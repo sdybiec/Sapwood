@@ -1,0 +1,526 @@
+{
+  "scenario" : "emfjson/load-ids-option",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0, emfjson-jackson 2.3.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Box"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : "B",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "B",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "N1",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "N1",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "N2",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "N2",
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//@items.2",
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//@items.3",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "F",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "F",
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "n2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "n1"
+        },
+        {
+          "ref" : "n3"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "b"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+          "pick" : {
+            "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+            "$ref" : "N2"
+          },
+          "items" : [
+            {
+              "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+              "text" : "one"
+            },
+            {
+              "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note"
+            },
+            {
+              "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note"
+            },
+            {
+              "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note"
+            }
+          ],
+          "first" : {
+            "text" : "f"
+          },
+          "notes" : [
+            {
+              "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+              "$ref" : "N1"
+            },
+            {
+              "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+              "$ref" : "//@items.2"
+            }
+          ]
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+          "@id" : "B",
+          "pick" : {
+            "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+            "$ref" : "N2"
+          },
+          "items" : [
+            {
+              "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+              "@id" : "N1",
+              "text" : "one"
+            },
+            {
+              "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+              "@id" : "N2"
+            },
+            {
+              "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+              "@id" : null
+            },
+            {
+              "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+              "@id" : null
+            }
+          ],
+          "first" : {
+            "@id" : "F",
+            "text" : "f"
+          },
+          "notes" : [
+            {
+              "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+              "$ref" : "N1"
+            },
+            {
+              "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+              "$ref" : "//@items.2"
+            }
+          ]
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rU"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Box"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rU"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rU"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : "B",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "B",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "N1",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "N1",
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//@items.1",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "ub"
+          },
+          "eventType" : "ADD",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "u3"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "<id:1>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:1>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//@items.1",
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+          "@id" : "B",
+          "items" : [
+            {
+              "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+              "@id" : "N1"
+            },
+            {
+              "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+              "@id" : null
+            },
+            {
+              "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+              "@id" : "<id:1>"
+            }
+          ]
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rU"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "b" : {
+      "eClass" : "Box",
+      "container" : null,
+      "features" : {
+        "pick" : {
+          "ref" : "n2"
+        },
+        "items" : [
+          {
+            "ref" : "n1"
+          },
+          {
+            "ref" : "n2"
+          },
+          {
+            "ref" : "n3"
+          },
+          {
+            "ref" : "n4"
+          }
+        ],
+        "first" : {
+          "ref" : "f"
+        },
+        "notes" : [
+          {
+            "ref" : "n1"
+          },
+          {
+            "ref" : "n3"
+          }
+        ]
+      }
+    },
+    "n1" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "b",
+        "feature" : "items"
+      },
+      "features" : {
+        "text" : "one"
+      }
+    },
+    "n2" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "b",
+        "feature" : "items"
+      },
+      "features" : { }
+    },
+    "n3" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "b",
+        "feature" : "items"
+      },
+      "features" : { }
+    },
+    "n4" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "b",
+        "feature" : "items"
+      },
+      "features" : { }
+    },
+    "f" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "b",
+        "feature" : "first"
+      },
+      "features" : {
+        "text" : "f"
+      }
+    },
+    "ub" : {
+      "eClass" : "Box",
+      "container" : null,
+      "features" : {
+        "items" : [
+          {
+            "ref" : "u1"
+          },
+          {
+            "ref" : "u2"
+          },
+          {
+            "ref" : "u3"
+          }
+        ]
+      }
+    },
+    "u1" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "ub",
+        "feature" : "items"
+      },
+      "features" : { }
+    },
+    "u2" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "ub",
+        "feature" : "items"
+      },
+      "features" : { }
+    },
+    "u3" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "ub",
+        "feature" : "items"
+      },
+      "features" : { }
+    }
+  },
+  "resources" : {
+    "rA" : {
+      "uri" : "mem:/a.json",
+      "contents" : [
+        {
+          "ref" : "b"
+        }
+      ]
+    },
+    "rU" : {
+      "uri" : "mem:/u.json",
+      "contents" : [
+        {
+          "ref" : "ub"
+        }
+      ]
+    }
+  }
+}

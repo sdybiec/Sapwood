@@ -36,5 +36,5 @@ Recorded in `resources/id-fragments` and `emfjson/id-fragments`; XMI and emfjson
 - A fragment that starts with `/` is always a path, even when an object has that text as its ID. Any other fragment is an ID: the first match wins, roots first and then depth first; no match is null.
 - Paths still reach objects that have IDs.
 - emfjson writes the ID attribute like any other and uses the ID as `$ref` (`a.json#two`); on load a `$ref` may name an ID defined later in the document.
-- Lookup by ID walks the resource; there is no ID index yet. Generated IDs (`xmi:id`, emfjson's `_id`) are not recorded.
+- Lookup by ID walks the resource; there is no ID index yet. IDs a resource holds for its objects, including generated ones, are in ADR 0008.
 - After a containment proxy resolves to an object that already has a container, a containment list can hold an object whose container is elsewhere, as in Java EMF. Removing an object from any containment list that holds it clears its container, even when the container is another object, which then still lists it. This is Java EMF's behavior, recorded in `proxies/containment-proxy-remove`.

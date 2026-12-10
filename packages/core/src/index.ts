@@ -31,7 +31,9 @@ export {
   RESOURCE__IS_LOADED,
   RESOURCE__IS_MODIFIED,
   ResourceSet,
+  generateUUID,
   type ResourceDiagnostic,
+  type ResourceOptions,
   type ResourceLoader,
 } from "./resource.js";
 export { EcorePackage, globalRegistry, PackageRegistry, packageFragment } from "./registry.js";
@@ -62,6 +64,7 @@ export {
   parseEmfJson,
   saveEmfJson,
   stringifyEmfJson,
+  type EmfJsonLoadOptions,
   type EmfJsonSaveOptions,
   type JsonValue,
 } from "./emfjson.js";

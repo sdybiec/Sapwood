@@ -7,6 +7,7 @@ import {
   leavesContainerForResource,
   resolveContainment,
   internalDirectResourceOf,
+  internalOnResourceChange,
   internalListOf,
   internalOnRemoveRoot,
   internalSetDirectResource,
@@ -44,6 +45,68 @@ export interface ResourceDiagnostic {
 let removeRoot: (resource: Resource, root: BasicEObject) => void;
 let markLoaded: (resource: Resource) => void;
 let setLoading: (resource: Resource, loading: boolean) => void;
+let attached: (resource: Resource, object: BasicEObject) => void;
+let detached: (resource: Resource, object: BasicEObject) => void;
+
+/** IDs of objects that left a resource that generates IDs, so they get them back on return. */
+const detachedIDs = new WeakMap<EObject, string>();
+let trackingIDs = false;
+
+/** Starts following objects in and out of resources. Costs nothing until a resource uses IDs. */
+function trackIDs(): void {
+  if (!trackingIDs) {
+    trackingIDs = true;
+    internalOnResourceChange((object, from, to) => {
+      if (from !== null) {
+        detached(from, object);
+      }
+      if (to !== null) {
+        attached(to, object);
+      }
+    });
+  }
+}
+
+/** The object and everything it contains that is not a root of a resource of its own. */
+function* held(object: BasicEObject): IterableIterator<BasicEObject> {
+  yield object;
+  for (const child of object.eContents() as readonly BasicEObject[]) {
+    if (internalDirectResourceOf(child) === null) {
+      yield* held(child);
+    }
+  }
+}
+
+/**
+ * A new ID in the form Java EMF generates: `_` and 22 characters of base64url, here from 128
+ * random bits.
+ */
+export function generateUUID(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  let text = "_";
+  for (let i = 0; i < 16; i += 3) {
+    const a = bytes[i] as number;
+    const b = bytes[i + 1] ?? 0;
+    const c = bytes[i + 2] ?? 0;
+    text += alphabet[a >> 2] as string;
+    text += alphabet[((a & 3) << 4) | (b >> 4)] as string;
+    if (i + 1 < 16) {
+      text += alphabet[((b & 15) << 2) | (c >> 6)] as string;
+      text += alphabet[c & 63] as string;
+    }
+  }
+  return text;
+}
+
+/** Options for a new resource. */
+export interface ResourceOptions {
+  /**
+   * Gives every object an ID when it joins the resource, as Java EMF's `useUUIDs` does. Objects
+   * that arrive through a load are left as the document has them.
+   */
+  readonly useUUIDs?: boolean;
+}
 let touchModified: (resource: Resource) => void;
 
 /**
@@ -83,6 +146,66 @@ export class Resource {
   readonly #adapters = new AdapterList(this);
   #deliver = true;
   #loaded = false;
+  #loading = false;
+  /** Whether objects get a generated ID when they join the resource. */
+  readonly useUUIDs: boolean;
+  readonly #ids = new Map<EObject, string>();
+  readonly #byID = new Map<string, EObject>();
+
+  /**
+   * The ID the resource holds for the object, or null. This is the ID set with {@link setID},
+   * read from a document or generated; an ID attribute's value is not one of these.
+   */
+  getID(object: EObject): string | null {
+    return this.#ids.get(object) ?? null;
+  }
+
+  /**
+   * Gives the object an ID in this resource, or takes it away with null. The object need not be
+   * in the resource yet. An ID given to a second object is found as that object from then on.
+   */
+  setID(object: EObject, id: string | null): void {
+    trackIDs();
+    const old = this.#ids.get(object);
+    if (old !== undefined) {
+      this.#byID.delete(old);
+    }
+    if (id === null) {
+      this.#ids.delete(object);
+    } else {
+      this.#ids.set(object, id);
+      this.#byID.set(id, object);
+    }
+  }
+
+  /** An object joined the resource, with what it contains. */
+  #attached(object: BasicEObject): void {
+    if (!this.useUUIDs || this.#loading) {
+      return;
+    }
+    for (const each of held(object)) {
+      if (!this.#ids.has(each)) {
+        this.setID(each, detachedIDs.get(each) ?? generateUUID());
+      }
+    }
+  }
+
+  /** An object left the resource, with what it contains: the resource forgets their IDs. */
+  #detached(object: BasicEObject): void {
+    if (this.#ids.size === 0) {
+      return;
+    }
+    for (const each of held(object)) {
+      const id = this.#ids.get(each);
+      if (id !== undefined) {
+        this.setID(each, null);
+        if (this.useUUIDs) {
+          detachedIDs.set(each, id);
+        }
+      }
+    }
+  }
+
   /**
    * The content type of the stored document: what the handler reported on the last load, or what
    * the application sets. When set, it picks the format on save ahead of the URI's extension.
@@ -92,14 +215,23 @@ export class Resource {
   static {
     removeRoot = (resource, root) => resource.#contents.remove(root);
     markLoaded = (resource) => resource.#contents.markLoaded();
-    setLoading = (resource, loading) => resource.#contents.setLoading(loading);
+    setLoading = (resource, loading) => {
+      resource.#loading = loading;
+      resource.#contents.setLoading(loading);
+    };
+    attached = (resource, object) => resource.#attached(object);
+    detached = (resource, object) => resource.#detached(object);
     touchModified = (resource) => resource.#contents.touchModified();
     internalOnRemoveRoot(removeRoot);
   }
 
-  constructor(uri: string, resourceSet: ResourceSet | null = null) {
+  constructor(uri: string, resourceSet: ResourceSet | null = null, options: ResourceOptions = {}) {
     this.uri = uri;
     this.#resourceSet = resourceSet;
+    this.useUUIDs = options.useUUIDs ?? false;
+    if (this.useUUIDs) {
+      trackIDs();
+    }
     this.#contents = new ResourceContents(this, (type, featureID, oldValue, newValue, position, wasSet, isTouch = false) => {
       if (featureID === RESOURCE__IS_LOADED) {
         this.#loaded = newValue as boolean;
@@ -195,8 +327,8 @@ export class Resource {
   }
 
   /**
-   * The object's fragment in this resource, or null when the object is not in it: the value of
-   * its ID attribute when its class has one and it is set, otherwise its path, such as
+   * The object's fragment in this resource, or null when the object is not in it: the ID the
+   * resource holds for it, else the value of its ID attribute when that is set, else its path, such as
    * `//@shelves.0/@books.1`. In a path a root is `/` when it is the only one, otherwise `/index`.
    */
   getURIFragment(object: EObject): string | null {
@@ -211,7 +343,7 @@ export class Resource {
       segments.unshift(namedSegment(container, current) ?? (positionalSegment(container, current) as string));
       current = container;
     }
-    const id = idOf(object);
+    const id = this.#ids.get(object) ?? idOf(object);
     if (id !== null) {
       return id;
     }
@@ -222,11 +354,15 @@ export class Resource {
   /**
    * The object at a fragment, or null. A fragment that starts with `/` is a path; it throws
    * `IllegalArgument` when a segment names a feature the object's class does not have. Any other
-   * fragment is an ID: the first object in the resource, roots first and then depth first, whose
-   * ID attribute is set to it.
+   * fragment is an ID: the object the resource holds that ID for, else the first object in the
+   * resource, roots first and then depth first, whose ID attribute is set to it.
    */
   getEObject(fragment: string): EObject | null {
     if (!fragment.startsWith("/")) {
+      const known = this.#byID.get(fragment);
+      if (known !== undefined) {
+        return known;
+      }
       for (const root of this.#contents) {
         if (idOf(root) === fragment) {
           return root;
@@ -450,11 +586,11 @@ export class ResourceSet {
     return this.#resources;
   }
 
-  createResource(uri: string): Resource {
+  createResource(uri: string, options: ResourceOptions = {}): Resource {
     if (this.getResource(uri) !== null) {
       throw illegalArgument(`the resource set already has a resource '${uri}'`);
     }
-    const resource = new Resource(uri, this);
+    const resource = new Resource(uri, this, options);
     this.#resources.push(resource);
     return resource;
   }

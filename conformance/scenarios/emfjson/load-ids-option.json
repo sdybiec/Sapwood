@@ -1,0 +1,244 @@
+{
+  "id": "emfjson/load-ids-option",
+  "level": 1,
+  "description": "Loading with OPTION_USE_ID: \"@id\" becomes the object's ID in the resource and references find objects by it. A resource that generates IDs gives none to objects that arrive through a load.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.json"
+    },
+    {
+      "op": "load",
+      "resource": "rA",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+        "@id": "B",
+        "pick": {
+          "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+          "$ref": "N2"
+        },
+        "notes": [
+          {
+            "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+            "$ref": "N1"
+          },
+          {
+            "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+            "$ref": "//@items.2"
+          }
+        ],
+        "first": {
+          "text": "f",
+          "@id": "F"
+        },
+        "items": [
+          {
+            "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+            "@id": "N1",
+            "text": "one"
+          },
+          {
+            "@id": "N2",
+            "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note"
+          },
+          {
+            "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+            "@id": null
+          },
+          {
+            "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note"
+          }
+        ]
+      },
+      "options": {
+        "OPTION_USE_ID": true
+      },
+      "names": {
+        "b": "B",
+        "n1": "N1",
+        "n2": "N2",
+        "n3": "//@items.2",
+        "n4": "//@items.3",
+        "f": "F"
+      }
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "b"
+    },
+    {
+      "op": "fragment",
+      "target": "b"
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "n1"
+    },
+    {
+      "op": "fragment",
+      "target": "n1"
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "n2"
+    },
+    {
+      "op": "fragment",
+      "target": "n2"
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "n3"
+    },
+    {
+      "op": "fragment",
+      "target": "n3"
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "n4"
+    },
+    {
+      "op": "fragment",
+      "target": "n4"
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "f"
+    },
+    {
+      "op": "fragment",
+      "target": "f"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "pick"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "notes"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "/"
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "save",
+      "resource": "rA",
+      "options": {
+        "OPTION_USE_ID": true
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "rU",
+      "uri": "mem:/u.json",
+      "uuids": true
+    },
+    {
+      "op": "load",
+      "resource": "rU",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+        "@id": "B",
+        "items": [
+          {
+            "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+            "@id": "N1"
+          },
+          {
+            "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note"
+          }
+        ]
+      },
+      "options": {
+        "OPTION_USE_ID": true
+      },
+      "names": {
+        "ub": "B",
+        "u1": "N1",
+        "u2": "//@items.1"
+      }
+    },
+    {
+      "op": "idOf",
+      "resource": "rU",
+      "target": "ub"
+    },
+    {
+      "op": "fragment",
+      "target": "ub"
+    },
+    {
+      "op": "idOf",
+      "resource": "rU",
+      "target": "u1"
+    },
+    {
+      "op": "fragment",
+      "target": "u1"
+    },
+    {
+      "op": "idOf",
+      "resource": "rU",
+      "target": "u2"
+    },
+    {
+      "op": "fragment",
+      "target": "u2"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "u3"
+    },
+    {
+      "op": "add",
+      "target": "ub",
+      "feature": "items",
+      "value": {
+        "ref": "u3"
+      }
+    },
+    {
+      "op": "idOf",
+      "resource": "rU",
+      "target": "u3"
+    },
+    {
+      "op": "fragment",
+      "target": "u3"
+    },
+    {
+      "op": "idOf",
+      "resource": "rU",
+      "target": "u2"
+    },
+    {
+      "op": "fragment",
+      "target": "u2"
+    },
+    {
+      "op": "save",
+      "resource": "rU",
+      "options": {
+        "OPTION_USE_ID": true
+      }
+    }
+  ]
+}
