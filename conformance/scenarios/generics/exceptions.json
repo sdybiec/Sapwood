@@ -1,0 +1,813 @@
+{
+  "id": "generics/exceptions",
+  "level": 1,
+  "description": "An operation's eExceptions and eGenericExceptions stay in step.",
+  "steps": [
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EOperation",
+      "as": "op"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "add",
+      "target": "op",
+      "feature": "eExceptions",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions",
+      "index": 0,
+      "as": "ga"
+    },
+    {
+      "op": "container",
+      "target": "ga"
+    },
+    {
+      "op": "get",
+      "target": "ga",
+      "feature": "eClassifier"
+    },
+    {
+      "op": "add",
+      "target": "op",
+      "feature": "eExceptions",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+      },
+      "index": 0
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions",
+      "index": 0,
+      "as": "gb"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "add",
+      "target": "op",
+      "feature": "eExceptions",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      }
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "g3"
+    },
+    {
+      "op": "set",
+      "target": "g3",
+      "feature": "eClassifier",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+      }
+    },
+    {
+      "op": "add",
+      "target": "op",
+      "feature": "eGenericExceptions",
+      "value": {
+        "ref": "g3"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "g4"
+    },
+    {
+      "op": "set",
+      "target": "g4",
+      "feature": "eClassifier",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EClass"
+      }
+    },
+    {
+      "op": "add",
+      "target": "op",
+      "feature": "eGenericExceptions",
+      "value": {
+        "ref": "g4"
+      },
+      "index": 0
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "move",
+      "target": "op",
+      "feature": "eExceptions",
+      "from": 0,
+      "to": 2
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "move",
+      "target": "op",
+      "feature": "eGenericExceptions",
+      "from": 3,
+      "to": 0
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "set",
+      "target": "g3",
+      "feature": "eClassifier",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "set",
+      "target": "g3",
+      "feature": "eClassifier",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "set",
+      "target": "g3",
+      "feature": "eClassifier",
+      "value": null
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "set",
+      "target": "g3",
+      "feature": "eClassifier",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+      }
+    },
+    {
+      "op": "setAt",
+      "target": "op",
+      "feature": "eExceptions",
+      "index": 0,
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "container",
+      "target": "gb"
+    },
+    {
+      "op": "remove",
+      "target": "op",
+      "feature": "eExceptions",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "container",
+      "target": "ga"
+    },
+    {
+      "op": "remove",
+      "target": "op",
+      "feature": "eGenericExceptions",
+      "value": {
+        "ref": "g4"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "container",
+      "target": "g4"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "dup"
+    },
+    {
+      "op": "set",
+      "target": "dup",
+      "feature": "eClassifier",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+      }
+    },
+    {
+      "op": "add",
+      "target": "op",
+      "feature": "eGenericExceptions",
+      "value": {
+        "ref": "dup"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "wild"
+    },
+    {
+      "op": "add",
+      "target": "op",
+      "feature": "eGenericExceptions",
+      "value": {
+        "ref": "wild"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "set",
+      "target": "wild",
+      "feature": "eClassifier",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EClass"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "arg"
+    },
+    {
+      "op": "set",
+      "target": "arg",
+      "feature": "eClassifier",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g3",
+      "feature": "eTypeArguments",
+      "value": {
+        "ref": "arg"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "clear",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "container",
+      "target": "g3"
+    },
+    {
+      "op": "addAll",
+      "target": "op",
+      "feature": "eExceptions",
+      "values": [
+        {
+          "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+        },
+        {
+          "uri": "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+        },
+        {
+          "uri": "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+        }
+      ]
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "removeAt",
+      "target": "op",
+      "feature": "eGenericExceptions",
+      "index": 1
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "set",
+      "target": "op",
+      "feature": "eExceptions",
+      "value": [
+        {
+          "uri": "http://www.eclipse.org/emf/2002/Ecore#//EClass"
+        },
+        {
+          "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+        }
+      ]
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "unset",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "add",
+      "target": "op",
+      "feature": "eGenericExceptions",
+      "value": {
+        "ref": "g3"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "unset",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "add",
+      "target": "op",
+      "feature": "eExceptions",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+      }
+    },
+    {
+      "op": "clear",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "isSet",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    }
+  ]
+}

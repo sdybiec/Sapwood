@@ -1,0 +1,843 @@
+{
+  "id": "generics/super-types",
+  "level": 1,
+  "description": "A class's eSuperTypes and eGenericSuperTypes stay in step.",
+  "steps": [
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "c"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "s3"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "s4"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "s5"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eSuperTypes",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "index": 0,
+      "as": "ga"
+    },
+    {
+      "op": "container",
+      "target": "ga"
+    },
+    {
+      "op": "get",
+      "target": "ga",
+      "feature": "eClassifier"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eSuperTypes",
+      "value": {
+        "ref": "s2"
+      },
+      "index": 0
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "index": 0,
+      "as": "gb"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eSuperTypes",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "g3"
+    },
+    {
+      "op": "set",
+      "target": "g3",
+      "feature": "eClassifier",
+      "value": {
+        "ref": "s3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "value": {
+        "ref": "g3"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "g4"
+    },
+    {
+      "op": "set",
+      "target": "g4",
+      "feature": "eClassifier",
+      "value": {
+        "ref": "s4"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "value": {
+        "ref": "g4"
+      },
+      "index": 0
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "move",
+      "target": "c",
+      "feature": "eSuperTypes",
+      "from": 0,
+      "to": 2
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "move",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "from": 3,
+      "to": 0
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "set",
+      "target": "g3",
+      "feature": "eClassifier",
+      "value": {
+        "ref": "s5"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "set",
+      "target": "g3",
+      "feature": "eClassifier",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "set",
+      "target": "g3",
+      "feature": "eClassifier",
+      "value": null
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "set",
+      "target": "g3",
+      "feature": "eClassifier",
+      "value": {
+        "ref": "s3"
+      }
+    },
+    {
+      "op": "setAt",
+      "target": "c",
+      "feature": "eSuperTypes",
+      "index": 0,
+      "value": {
+        "ref": "s5"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "container",
+      "target": "gb"
+    },
+    {
+      "op": "remove",
+      "target": "c",
+      "feature": "eSuperTypes",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "container",
+      "target": "ga"
+    },
+    {
+      "op": "remove",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "value": {
+        "ref": "g4"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "container",
+      "target": "g4"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "dup"
+    },
+    {
+      "op": "set",
+      "target": "dup",
+      "feature": "eClassifier",
+      "value": {
+        "ref": "s3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "value": {
+        "ref": "dup"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "wild"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "value": {
+        "ref": "wild"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "set",
+      "target": "wild",
+      "feature": "eClassifier",
+      "value": {
+        "ref": "s4"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "arg"
+    },
+    {
+      "op": "set",
+      "target": "arg",
+      "feature": "eClassifier",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g3",
+      "feature": "eTypeArguments",
+      "value": {
+        "ref": "arg"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "clear",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "container",
+      "target": "g3"
+    },
+    {
+      "op": "addAll",
+      "target": "c",
+      "feature": "eSuperTypes",
+      "values": [
+        {
+          "ref": "s1"
+        },
+        {
+          "ref": "s2"
+        },
+        {
+          "ref": "s3"
+        }
+      ]
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "removeAt",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "index": 1
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "eSuperTypes",
+      "value": [
+        {
+          "ref": "s4"
+        },
+        {
+          "ref": "s1"
+        }
+      ]
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "unset",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "value": {
+        "ref": "g3"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "unset",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eSuperTypes",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "clear",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    }
+  ]
+}

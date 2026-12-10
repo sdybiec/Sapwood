@@ -1,0 +1,181 @@
+{
+  "scenario" : "lists/remove-many-three",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h"
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : [
+            "a",
+            "c",
+            "e"
+          ],
+          "newValue" : [
+            0,
+            2,
+            4
+          ],
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : [
+            "d",
+            "f",
+            "g"
+          ],
+          "newValue" : [
+            1,
+            2,
+            3
+          ],
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : [
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : [
+            "h",
+            "c",
+            "d",
+            "e"
+          ],
+          "newValue" : [
+            1,
+            2,
+            3,
+            4
+          ],
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : [
+            "b",
+            "g"
+          ],
+          "newValue" : [
+            0,
+            2
+          ],
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        "f"
+      ],
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "b1" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : {
+        "tags" : [
+          "f"
+        ]
+      }
+    }
+  }
+}

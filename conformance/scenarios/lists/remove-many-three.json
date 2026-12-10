@@ -1,0 +1,85 @@
+{
+  "id": "lists/remove-many-three",
+  "level": 1,
+  "description": "Position reported by REMOVE_MANY when three or more elements are removed.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "addAll",
+      "target": "b1",
+      "feature": "tags",
+      "values": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ]
+    },
+    {
+      "op": "removeAll",
+      "target": "b1",
+      "feature": "tags",
+      "values": [
+        "a",
+        "c",
+        "e"
+      ]
+    },
+    {
+      "op": "removeAll",
+      "target": "b1",
+      "feature": "tags",
+      "values": [
+        "d",
+        "f",
+        "g"
+      ]
+    },
+    {
+      "op": "addAll",
+      "target": "b1",
+      "feature": "tags",
+      "values": [
+        "c",
+        "d",
+        "e",
+        "f",
+        "g"
+      ]
+    },
+    {
+      "op": "removeAll",
+      "target": "b1",
+      "feature": "tags",
+      "values": [
+        "h",
+        "c",
+        "d",
+        "e"
+      ]
+    },
+    {
+      "op": "removeAll",
+      "target": "b1",
+      "feature": "tags",
+      "values": [
+        "b",
+        "g"
+      ]
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "tags"
+    }
+  ]
+}

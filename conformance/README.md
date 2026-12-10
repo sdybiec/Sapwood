@@ -53,7 +53,7 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | --- | --- | --- |
 | `create` | `class`, `as`, optional `package` (nsURI) | none |
 | `set`, `unset` | `target`, `feature`, `value` (for `set`) | none |
-| `get`, `isSet` | `target`, `feature`; `get` takes an optional `as` | the value; a boolean. `as` names the object read, if it has no name yet, so later steps can use it and its notifications are recorded |
+| `get`, `isSet` | `target`, `feature`; `get` takes an optional `index` (one element of a list) and `as` | the value; a boolean. `as` names the object read, if it has no name yet, so later steps can use it and its notifications are recorded |
 | `add` | `target`, `feature`, `value`, optional `index` | boolean (only without `index`) |
 | `addAll` | `target`, `feature`, `values`, optional `index` | boolean |
 | `setAt` | `target`, `feature`, `index`, `value` | the replaced element |
