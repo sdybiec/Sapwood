@@ -1,0 +1,644 @@
+{
+  "scenario" : "emfjson/modified-state",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0, emfjson-jackson 2.3.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rJ"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 5,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rJ"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rJ"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Box"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rJ"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rJ"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : true,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rJ"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "m"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 0,
+          "oldValue" : "m",
+          "newValue" : "n",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+          "main" : {
+            "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+            "name" : "n"
+          },
+          "size" : 1
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rJ"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : true,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rJ"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "SET",
+          "feature" : "size",
+          "featureID" : 2,
+          "oldValue" : 1,
+          "newValue" : 2,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rJ"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : true,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rK"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rK"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Box"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rK"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rK"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : true,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rK"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+          "main" : {
+            "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+            "name" : "m"
+          },
+          "size" : 1
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rK"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : true,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "m2"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 0,
+          "oldValue" : "m",
+          "newValue" : "n",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rK"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 5,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "m2"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 0,
+          "oldValue" : "n",
+          "newValue" : "o",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rK"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+          "main" : {
+            "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+            "name" : "o"
+          },
+          "size" : 1
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rK"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : true,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rL"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 5,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rL"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rL"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Box"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rL"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : true,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        },
+        {
+          "notifier" : {
+            "resource" : "rL"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Box"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rL"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rL"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : true,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : 2,
+      "notifications" : [ ]
+    },
+    {
+      "result" : 2,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "b" : {
+      "eClass" : "Box",
+      "container" : null,
+      "features" : {
+        "main" : {
+          "ref" : "m"
+        },
+        "size" : 2
+      }
+    },
+    "m" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "b",
+        "feature" : "main"
+      },
+      "features" : {
+        "name" : "n"
+      }
+    },
+    "b2" : {
+      "eClass" : "Box",
+      "container" : null,
+      "features" : {
+        "main" : {
+          "ref" : "m2"
+        },
+        "size" : 1
+      }
+    },
+    "m2" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "b2",
+        "feature" : "main"
+      },
+      "features" : {
+        "name" : "o"
+      }
+    },
+    "b3" : {
+      "eClass" : "Box",
+      "container" : null,
+      "features" : {
+        "main" : {
+          "unnamed" : "Note"
+        },
+        "size" : 1
+      }
+    },
+    "m3" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : null,
+        "feature" : "main"
+      },
+      "features" : {
+        "name" : "m"
+      }
+    }
+  },
+  "resources" : {
+    "rJ" : {
+      "uri" : "mem:/j.json",
+      "contents" : [
+        {
+          "ref" : "b"
+        }
+      ]
+    },
+    "rK" : {
+      "uri" : "mem:/k.json",
+      "contents" : [
+        {
+          "ref" : "b2"
+        }
+      ]
+    },
+    "rL" : {
+      "uri" : "mem:/l.json",
+      "contents" : [
+        {
+          "ref" : "b3"
+        },
+        {
+          "unnamed" : "Box"
+        }
+      ]
+    }
+  }
+}

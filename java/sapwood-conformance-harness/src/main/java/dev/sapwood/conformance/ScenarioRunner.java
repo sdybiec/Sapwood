@@ -277,6 +277,23 @@ final class ScenarioRunner {
         }
         return mapper.getNodeFactory().booleanNode(resource(step).getContents().add(value));
       }
+      case "adapterCount" -> {
+        return mapper.getNodeFactory().numberNode(target(step).eAdapters().size());
+      }
+      case "setModified" -> {
+        resource(step).setModified(step.get("value").asBoolean());
+        return null;
+      }
+      case "isModified" -> {
+        return mapper.getNodeFactory().booleanNode(resource(step).isModified());
+      }
+      case "setTrackingModification" -> {
+        resource(step).setTrackingModification(step.get("value").asBoolean());
+        return null;
+      }
+      case "isTrackingModification" -> {
+        return mapper.getNodeFactory().booleanNode(resource(step).isTrackingModification());
+      }
       case "resourceRemove" -> {
         EObject value = object(step.get("value").get("ref").asText());
         return mapper.getNodeFactory().booleanNode(resource(step).getContents().remove(value));

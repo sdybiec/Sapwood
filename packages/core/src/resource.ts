@@ -16,7 +16,7 @@ import {
   type EObject,
 } from "./eobject.js";
 import { illegalArgument, indexOutOfBounds, SapwoodError, unsupported, wrongType } from "./errors.js";
-import { AdapterList, EventType, NO_INDEX } from "./notification.js";
+import { AdapterList, EventType, NO_INDEX, type Adapter } from "./notification.js";
 import { namedChild, namedSegment, positionalSegment } from "./ecore/fragments.js";
 import { globalRegistry, PackageRegistry } from "./registry.js";
 import {
@@ -32,6 +32,8 @@ import { splitFragment as splitURI } from "./uri.js";
 export const RESOURCE__CONTENTS = 2;
 /** Feature ID of a resource's modified state in its notifications, as in Java EMF. */
 export const RESOURCE__IS_MODIFIED = 3;
+/** Feature ID of a resource's modification tracking switch in its notifications, as in Java EMF. */
+export const RESOURCE__IS_TRACKING_MODIFICATION = 5;
 /** Feature ID of a resource's loaded state in its notifications, as in Java EMF. */
 export const RESOURCE__IS_LOADED = 4;
 
@@ -107,7 +109,7 @@ export interface ResourceOptions {
    */
   readonly useUUIDs?: boolean;
 }
-let touchModified: (resource: Resource) => void;
+let setModified: (resource: Resource, modified: boolean) => void;
 
 /**
  * Starts a load: until {@link internalEndLoad}, adding roots does not mark the resource loaded.
@@ -119,17 +121,17 @@ export function internalBeginLoad(resource: Resource): void {
 
 /**
  * Ends a load, whether it succeeded or not: the resource becomes loaded, with a notification,
- * and then reports its unchanged modified state, as Java EMF does.
+ * and then counts as not modified, as in Java EMF.
  */
 export function internalEndLoad(resource: Resource): void {
   setLoading(resource, false);
   markLoaded(resource);
-  touchModified(resource);
+  setModified(resource, false);
 }
 
-/** Reports the unchanged modified state after a save, as Java EMF does. Internal. */
+/** A saved resource counts as not modified, as in Java EMF. Internal. */
 export function internalSaved(resource: Resource): void {
-  touchModified(resource);
+  setModified(resource, false);
 }
 
 /**
@@ -180,6 +182,11 @@ export class Resource {
 
   /** An object joined the resource, with what it contains. */
   #attached(object: BasicEObject): void {
+    if (this.#tracking) {
+      for (const each of held(object)) {
+        this.#track(each);
+      }
+    }
     if (!this.useUUIDs || this.#loading) {
       return;
     }
@@ -192,6 +199,11 @@ export class Resource {
 
   /** An object left the resource, with what it contains: the resource forgets their IDs. */
   #detached(object: BasicEObject): void {
+    if (this.#tracking) {
+      for (const each of held(object)) {
+        each.eAdapters().remove(this.#tracker);
+      }
+    }
     if (this.#ids.size === 0) {
       return;
     }
@@ -221,7 +233,9 @@ export class Resource {
     };
     attached = (resource, object) => resource.#attached(object);
     detached = (resource, object) => resource.#detached(object);
-    touchModified = (resource) => resource.#contents.touchModified();
+    setModified = (resource, modified) => {
+      resource.isModified = modified;
+    };
     internalOnRemoveRoot(removeRoot);
   }
 
@@ -236,21 +250,44 @@ export class Resource {
       if (featureID === RESOURCE__IS_LOADED) {
         this.#loaded = newValue as boolean;
       }
-      if (this.#deliver && this.#adapters.size > 0) {
-        deliver(this.#adapters.toArray(), {
-          eventType: type,
-          notifier: this,
-          feature: null,
-          featureID,
-          oldValue,
-          newValue,
-          position,
-          wasSet,
-          isTouch,
-        });
-      }
+      this.#notify(type, featureID, oldValue, newValue, position, wasSet, isTouch);
     });
   }
+
+  #notify(
+    type: EventType,
+    featureID: number,
+    oldValue: unknown,
+    newValue: unknown,
+    position: number,
+    wasSet: boolean,
+    isTouch: boolean,
+  ): void {
+    if (this.#deliver && this.#adapters.size > 0) {
+      deliver(this.#adapters.toArray(), {
+        eventType: type,
+        notifier: this,
+        feature: null,
+        featureID,
+        oldValue,
+        newValue,
+        position,
+        wasSet,
+        isTouch,
+      });
+    }
+  }
+
+  #modified = false;
+  #tracking = false;
+  /** The adapter the resource puts on its objects while it tracks modification. */
+  readonly #tracker: Adapter = {
+    notifyChanged: (notification) => {
+      if (!notification.isTouch && notification.eventType !== EventType.REMOVING_ADAPTER) {
+        this.isModified = true;
+      }
+    },
+  };
 
   /** The root objects. Adding an object here takes it out of any other resource or container. */
   get contents(): EList<EObject> {
@@ -264,6 +301,59 @@ export class Resource {
   /** True once the resource has been given contents or a load has been tried, even one that failed. */
   get isLoaded(): boolean {
     return this.#loaded;
+  }
+
+  /**
+   * Whether the resource has changed since it was last loaded or saved. Loading and saving set
+   * it to false; the application can set it; and with {@link isTrackingModification} on, changes
+   * to the resource's objects and roots set it to true. Every assignment notifies, as a touch
+   * when the value stays the same.
+   */
+  get isModified(): boolean {
+    return this.#modified;
+  }
+
+  set isModified(modified: boolean) {
+    const old = this.#modified;
+    this.#modified = modified;
+    this.#notify(EventType.SET, RESOURCE__IS_MODIFIED, old, modified, NO_INDEX, false, old === modified);
+  }
+
+  /**
+   * Whether changes set {@link isModified}. While on, every object in the resource carries an
+   * adapter of the resource's, visible in the object's `eAdapters()` as it is in Java EMF; any
+   * notification the object delivers that is not a touch marks the resource modified. An object
+   * whose delivery is switched off does not.
+   */
+  get isTrackingModification(): boolean {
+    return this.#tracking;
+  }
+
+  set isTrackingModification(tracking: boolean) {
+    const old = this.#tracking;
+    this.#tracking = tracking;
+    if (old !== tracking) {
+      if (tracking) {
+        trackIDs();
+      }
+      for (const root of this.#contents) {
+        for (const each of held(root as BasicEObject)) {
+          if (tracking) {
+            this.#track(each);
+          } else {
+            each.eAdapters().remove(this.#tracker);
+          }
+        }
+      }
+    }
+    this.#notify(EventType.SET, RESOURCE__IS_TRACKING_MODIFICATION, old, tracking, NO_INDEX, false, old === tracking);
+  }
+
+  #track(object: BasicEObject): void {
+    const adapters = object.eAdapters();
+    if (!adapters.includes(this.#tracker)) {
+      adapters.add(this.#tracker);
+    }
   }
 
   /**
@@ -479,6 +569,7 @@ class ResourceContents implements EList<EObject> {
     }
     const wasSet = this.#items.length > 0;
     this.markLoaded();
+    this.#markModified();
     const old = internalDirectResourceOf(value);
     if (old !== null) {
       removeRoot(old, value);
@@ -502,6 +593,7 @@ class ResourceContents implements EList<EObject> {
 
   removeAt(index: number): EObject {
     this.#checkIndex(index, this.#items.length - 1);
+    this.#markModified();
     const [value] = this.#items.splice(index, 1) as [BasicEObject];
     internalSetDirectResource(value, null);
     this.#notify(EventType.REMOVE, RESOURCE__CONTENTS, value, null, index, true);
@@ -512,9 +604,11 @@ class ResourceContents implements EList<EObject> {
     this.#loading = loading;
   }
 
-  /** The modified state is not tracked yet; Java EMF reports it unchanged after a load or save. */
-  touchModified(): void {
-    this.#notify(EventType.SET, RESOURCE__IS_MODIFIED, false, false, NO_INDEX, false, true);
+  /** A change to the roots of a resource that tracks modification marks it, before it notifies. */
+  #markModified(): void {
+    if (this.#resource.isTrackingModification) {
+      this.#resource.isModified = true;
+    }
   }
 
   markLoaded(): void {

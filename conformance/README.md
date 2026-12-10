@@ -81,6 +81,9 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | `featureIds` | `class`, optional `package` | feature names in feature ID order |
 | `dumpPackage` | `nsURI`, optional `exclude` (feature names) | the package as a canonical tree |
 | `uri` | `value` (the URI text, or the text to escape), `call`, optional `args` | what Java EMF's `URI` answers: a text, a boolean, null, or for `parts` every part and the true questions under `flags` |
+| `setModified`, `setTrackingModification` | `resource`, `value` | none |
+| `isModified`, `isTrackingModification` | `resource` | boolean |
+| `adapterCount` | `target` | how many adapters the object has, the recorder included |
 
 `save` and `load` need a resource whose URI ends in `.json`; on Java EMF that makes it an emfjson-jackson resource. Sapwood runs them as `saveEmfJson` and `loadEmfJson`. emfjson-jackson can resolve a loaded proxy while saving and Sapwood never does, so scenarios do not save a resource that holds one. See [ADR 0006](../docs/decisions/0006-emfjson.md).
 

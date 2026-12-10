@@ -213,6 +213,18 @@ export class ScenarioRunner {
         }
         return contents.add(value);
       }
+      case "adapterCount":
+        return this.#target(step).eAdapters().size;
+      case "setModified":
+        this.#resource(step).isModified = step["value"] as boolean;
+        return undefined;
+      case "isModified":
+        return this.#resource(step).isModified;
+      case "setTrackingModification":
+        this.#resource(step).isTrackingModification = step["value"] as boolean;
+        return undefined;
+      case "isTrackingModification":
+        return this.#resource(step).isTrackingModification;
       case "resourceRemove":
         return this.#resource(step).contents.remove(this.#decode(step["value"]) as EObject);
       case "resourceOf":

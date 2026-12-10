@@ -1,0 +1,215 @@
+{
+ "id": "emfjson/modified-state",
+ "level": 1,
+ "description": "What loading and saving do to a resource's modified state, with tracking on and off.",
+ "metamodel": "metamodels/catalog.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "rJ",
+   "uri": "mem:/j.json"
+  },
+  {
+   "op": "setTrackingModification",
+   "resource": "rJ",
+   "value": true
+  },
+  {
+   "op": "load",
+   "resource": "rJ",
+   "json": {
+    "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+    "size": 1,
+    "main": {
+     "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+     "name": "m"
+    }
+   },
+   "names": {
+    "b": "/",
+    "m": "//@main"
+   }
+  },
+  {
+   "op": "isModified",
+   "resource": "rJ"
+  },
+  {
+   "op": "isTrackingModification",
+   "resource": "rJ"
+  },
+  {
+   "op": "set",
+   "target": "m",
+   "feature": "name",
+   "value": "n"
+  },
+  {
+   "op": "isModified",
+   "resource": "rJ"
+  },
+  {
+   "op": "save",
+   "resource": "rJ"
+  },
+  {
+   "op": "isModified",
+   "resource": "rJ"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "size",
+   "value": 2
+  },
+  {
+   "op": "isModified",
+   "resource": "rJ"
+  },
+  {
+   "op": "setModified",
+   "resource": "rJ",
+   "value": false
+  },
+  {
+   "op": "createResource",
+   "as": "rK",
+   "uri": "mem:/k.json"
+  },
+  {
+   "op": "setModified",
+   "resource": "rK",
+   "value": true
+  },
+  {
+   "op": "load",
+   "resource": "rK",
+   "json": {
+    "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+    "size": 1,
+    "main": {
+     "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+     "name": "m"
+    }
+   },
+   "names": {
+    "b2": "/",
+    "m2": "//@main"
+   }
+  },
+  {
+   "op": "isModified",
+   "resource": "rK"
+  },
+  {
+   "op": "setModified",
+   "resource": "rK",
+   "value": true
+  },
+  {
+   "op": "save",
+   "resource": "rK"
+  },
+  {
+   "op": "isModified",
+   "resource": "rK"
+  },
+  {
+   "op": "set",
+   "target": "m2",
+   "feature": "name",
+   "value": "n"
+  },
+  {
+   "op": "isModified",
+   "resource": "rK"
+  },
+  {
+   "op": "setTrackingModification",
+   "resource": "rK",
+   "value": true
+  },
+  {
+   "op": "set",
+   "target": "m2",
+   "feature": "name",
+   "value": "o"
+  },
+  {
+   "op": "isModified",
+   "resource": "rK"
+  },
+  {
+   "op": "save",
+   "resource": "rK"
+  },
+  {
+   "op": "isModified",
+   "resource": "rK"
+  },
+  {
+   "op": "createResource",
+   "as": "rL",
+   "uri": "mem:/l.json"
+  },
+  {
+   "op": "setTrackingModification",
+   "resource": "rL",
+   "value": true
+  },
+  {
+   "op": "load",
+   "resource": "rL",
+   "json": [
+    {
+     "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+     "size": 1,
+     "main": {
+      "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+      "name": "m"
+     }
+    },
+    {
+     "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+     "size": 1,
+     "main": {
+      "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+      "name": "m"
+     }
+    }
+   ],
+   "names": {
+    "b3": "/0",
+    "m3": "/1/@main"
+   }
+  },
+  {
+   "op": "isModified",
+   "resource": "rL"
+  },
+  {
+   "op": "adapterCount",
+   "target": "b3"
+  },
+  {
+   "op": "adapterCount",
+   "target": "m3"
+  },
+  {
+   "op": "load",
+   "resource": "rL",
+   "json": {
+    "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+    "size": 1,
+    "main": {
+     "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+     "name": "m"
+    }
+   }
+  },
+  {
+   "op": "isModified",
+   "resource": "rL"
+  }
+ ]
+}
