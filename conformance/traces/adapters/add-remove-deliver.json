@@ -1,0 +1,529 @@
+{
+  "scenario" : "adapters/add-remove-deliver",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "title",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "One",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "adapter" : "a1",
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "title",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "One",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "pages",
+          "featureID" : 2,
+          "oldValue" : 0,
+          "newValue" : 10,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "adapter" : "a1",
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "pages",
+          "featureID" : 2,
+          "oldValue" : 0,
+          "newValue" : 10,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "adapter" : "a2",
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "pages",
+          "featureID" : 2,
+          "oldValue" : 0,
+          "newValue" : 10,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "pages",
+          "featureID" : 2,
+          "oldValue" : 10,
+          "newValue" : 11,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "adapter" : "a1",
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "pages",
+          "featureID" : 2,
+          "oldValue" : 10,
+          "newValue" : 11,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "adapter" : "a2",
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "pages",
+          "featureID" : 2,
+          "oldValue" : 10,
+          "newValue" : 11,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "adapter" : "a1",
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "pages",
+          "featureID" : 2,
+          "oldValue" : 10,
+          "newValue" : 11,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b1"
+        },
+        {
+          "ref" : "b2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "title",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "Two",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "adapter" : "a1",
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "title",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "Two",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "adapter" : "a1",
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "REMOVING_ADAPTER",
+          "feature" : null,
+          "featureID" : -1,
+          "oldValue" : {
+            "adapter" : "a1"
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b1"
+        },
+        {
+          "ref" : "b2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "pages",
+          "featureID" : 2,
+          "oldValue" : 11,
+          "newValue" : 12,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "adapter" : "a2",
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "pages",
+          "featureID" : 2,
+          "oldValue" : 11,
+          "newValue" : 12,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "adapter" : "a1",
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "pages",
+          "featureID" : 2,
+          "oldValue" : 11,
+          "newValue" : 12,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "adapter" : "a1",
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "REMOVING_ADAPTER",
+          "feature" : null,
+          "featureID" : -1,
+          "oldValue" : {
+            "adapter" : "a1"
+          },
+          "newValue" : null,
+          "position" : 2,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : 13,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "pages",
+          "featureID" : 2,
+          "oldValue" : 13,
+          "newValue" : 14,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "adapter" : "a2",
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "pages",
+          "featureID" : 2,
+          "oldValue" : 13,
+          "newValue" : 14,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "adapter" : "ar",
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "adapter" : "ar",
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "adapter" : "ar",
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "REMOVING_ADAPTER",
+          "feature" : null,
+          "featureID" : -1,
+          "oldValue" : {
+            "adapter" : "ar"
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "REMOVE",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "b2"
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "b1" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : {
+        "title" : "One",
+        "pages" : 14
+      }
+    },
+    "b2" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : {
+        "title" : "Two"
+      }
+    }
+  },
+  "resources" : {
+    "rA" : {
+      "uri" : "mem:/a.xmi",
+      "contents" : [
+        {
+          "ref" : "b1"
+        }
+      ]
+    }
+  }
+}

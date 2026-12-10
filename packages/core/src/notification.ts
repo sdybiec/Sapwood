@@ -34,6 +34,9 @@ export function eventTypeName(type: EventType): string {
   return EVENT_NAMES[type];
 }
 
+/** The `featureID` of a notification that is about no feature, such as `REMOVING_ADAPTER`. */
+export const NO_FEATURE = -1;
+
 /** The `position` of a notification about a single-valued feature. */
 export const NO_INDEX = -1;
 
@@ -42,18 +45,18 @@ export interface Notification {
   readonly eventType: EventType;
   /** The object or resource that changed. */
   readonly notifier: EObject | Resource;
-  /** The feature that changed; null when the notifier is a resource. */
+  /** The feature that changed; null when the notifier is a resource, and for `REMOVING_ADAPTER`. */
   readonly feature: EStructuralFeature | null;
-  /** The feature's ID in the notifier's class, or one of the `RESOURCE__` constants. */
+  /** The feature's ID in the notifier's class, one of the `RESOURCE__` constants, or {@link NO_FEATURE}. */
   readonly featureID: number;
   /**
    * The value before the change. For `REMOVE_MANY`, the removed elements; for `MOVE`, the old
-   * index.
+   * index; for `REMOVING_ADAPTER`, the adapter.
    */
   readonly oldValue: unknown;
   /** The value after the change. For `ADD_MANY`, the added elements; for `REMOVE_MANY`, their indices or `null`. */
   readonly newValue: unknown;
-  /** The list index, the new index for `MOVE`, or {@link NO_INDEX}. */
+  /** The list index, the new index for `MOVE`, the adapter's index for `REMOVING_ADAPTER`, or {@link NO_INDEX}. */
   readonly position: number;
   /** Whether the feature was set before the change. */
   readonly wasSet: boolean;
@@ -61,7 +64,76 @@ export interface Notification {
   readonly isTouch: boolean;
 }
 
+/** Anything that sends notifications: a model object or a resource. */
+export type Notifier = EObject | Resource;
+
 /** Receives notifications from the objects it is attached to. */
 export interface Adapter {
   notifyChanged(notification: Notification): void;
+  /** Called after the adapter is added to a notifier's adapters. */
+  setTarget?(notifier: Notifier): void;
+  /** Called after the adapter is removed from a notifier's adapters. */
+  unsetTarget?(notifier: Notifier): void;
+}
+
+/**
+ * A notifier's adapters, in the order they were added. As recorded on Java EMF
+ * (`adapters/add-remove-deliver`): the same adapter can be added more than once and is then
+ * notified once per entry, and removing one sends it a `REMOVING_ADAPTER` notification, unless
+ * the notifier's delivery is switched off.
+ */
+export class AdapterList implements Iterable<Adapter> {
+  readonly #notifier: Notifier;
+  #items: Adapter[] = [];
+
+  constructor(notifier: Notifier) {
+    this.#notifier = notifier;
+  }
+
+  get size(): number {
+    return this.#items.length;
+  }
+
+  includes(adapter: Adapter): boolean {
+    return this.#items.includes(adapter);
+  }
+
+  toArray(): Adapter[] {
+    return [...this.#items];
+  }
+
+  [Symbol.iterator](): Iterator<Adapter> {
+    return this.toArray()[Symbol.iterator]();
+  }
+
+  add(adapter: Adapter): void {
+    this.#items.push(adapter);
+    adapter.setTarget?.(this.#notifier);
+  }
+
+  /** Removes the adapter's first entry. Returns whether there was one. */
+  remove(adapter: Adapter): boolean {
+    const index = this.#items.indexOf(adapter);
+    if (index < 0) {
+      return false;
+    }
+    this.#items.splice(index, 1);
+    if (this.#notifier.eDeliver()) {
+      adapter.notifyChanged(
+        Object.freeze({
+          eventType: EventType.REMOVING_ADAPTER,
+          notifier: this.#notifier,
+          feature: null,
+          featureID: NO_FEATURE,
+          oldValue: adapter,
+          newValue: null,
+          position: index,
+          wasSet: false,
+          isTouch: true,
+        }),
+      );
+    }
+    adapter.unsetTarget?.(this.#notifier);
+    return true;
+  }
 }

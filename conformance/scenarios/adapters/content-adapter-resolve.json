@@ -1,0 +1,161 @@
+{
+  "id": "adapters/content-adapter-resolve",
+  "level": 1,
+  "description": "A content adapter when a containment proxy resolves, and when a containment is set to the value it has. The proxy's target is added to its resource only after the adapter is attached: Java EMF's content adapter resolves what it can when attached, and Sapwood never resolves implicitly.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/b.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "sx"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "bx"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Cover",
+      "as": "c1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "add",
+      "target": "sx",
+      "feature": "books",
+      "value": {
+        "ref": "bx"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "cover",
+      "value": {
+        "ref": "c1"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w0"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rB",
+      "value": {
+        "ref": "w0"
+      }
+    },
+    {
+      "op": "createProxy",
+      "class": "Shelf",
+      "as": "px",
+      "uri": "mem:/b.xmi#/1"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "px"
+      }
+    },
+    {
+      "op": "addContentAdapter",
+      "target": "lib",
+      "as": "ca"
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rB",
+      "value": {
+        "ref": "sx"
+      }
+    },
+    {
+      "op": "resolve",
+      "target": "lib",
+      "feature": "shelves"
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "cover",
+      "value": {
+        "ref": "c1"
+      }
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "move",
+      "target": "lib",
+      "feature": "shelves",
+      "from": 0,
+      "to": 1
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    }
+  ]
+}

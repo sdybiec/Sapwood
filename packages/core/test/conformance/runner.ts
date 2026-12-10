@@ -4,6 +4,7 @@
 import {
   BasicEObject,
   create,
+  EContentAdapter,
   EPackage,
   createProxy,
   eventTypeName,
@@ -11,11 +12,13 @@ import {
   Resource,
   ResourceSet,
   SapwoodError,
+  type Adapter,
   type EClass,
   type EList,
   type EObject,
   type EStructuralFeature,
   type Notification,
+  type Notifier,
 } from "../../src/index.js";
 import { dumpTree, fragmentOf, rootOf } from "./tree.js";
 
@@ -51,6 +54,8 @@ export class ScenarioRunner {
   readonly #resourceNames = new Map<Resource, string>();
   readonly #resourceSet = new ResourceSet();
   #notifications: unknown[] = [];
+  readonly #adapters = new Map<string, Adapter>();
+  readonly #adapterNames = new Map<Adapter, string>();
 
   constructor(registry: PackageRegistry, metamodel: EPackage | null) {
     this.#registry = registry;
@@ -96,11 +101,52 @@ export class ScenarioRunner {
         const name = step["as"] as string;
         this.#objects.set(name, object);
         this.#names.set(object, name);
-        object.eAdapters().push(recorder);
+        object.eAdapters().add(recorder);
         return undefined;
       }
       case "isProxy":
         return this.#target(step).eIsProxy();
+      case "contents":
+        return this.#encode(this.#target(step).eContents());
+      case "allContents":
+        return this.#encode([...this.#target(step).eAllContents()]);
+      case "crossReferences":
+        return this.#encode(this.#target(step).eCrossReferences());
+      case "addAdapter":
+      case "addContentAdapter": {
+        const name = step["as"] as string;
+        let adapter = this.#adapters.get(name);
+        if (adapter === undefined) {
+          const record = (n: Notification): void => {
+            this.#notifications.push({ adapter: name, ...(this.#notification(n) as object) });
+          };
+          adapter =
+            step.op === "addAdapter"
+              ? { notifyChanged: record }
+              : new (class extends EContentAdapter {
+                  override notifyChanged(n: Notification): void {
+                    super.notifyChanged(n);
+                    record(n);
+                  }
+                })();
+          this.#adapters.set(name, adapter);
+          this.#adapterNames.set(adapter, name);
+        }
+        this.#notifier(step).eAdapters().add(adapter);
+        return undefined;
+      }
+      case "removeAdapter":
+        return this.#notifier(step).eAdapters().remove(this.#adapter(step));
+      case "adapterTargets": {
+        const adapter = this.#adapter(step);
+        const notifiers: Notifier[] = [...this.#objects.values(), ...this.#resources.values()];
+        return this.#encode(notifiers.filter((n) => n.eAdapters().includes(adapter)));
+      }
+      case "setDeliver":
+        this.#notifier(step).eSetDeliver(step["value"] as boolean);
+        return undefined;
+      case "deliver":
+        return this.#notifier(step).eDeliver();
       case "resolve":
         return this.#encode(await this.#resourceSet.resolveFeature(this.#target(step), this.#feature(step)));
       case "resolveAll":
@@ -111,7 +157,7 @@ export class ScenarioRunner {
         const name = step["as"] as string;
         this.#resources.set(name, resource);
         this.#resourceNames.set(resource, name);
-        resource.eAdapters().push(recorder);
+        resource.eAdapters().add(recorder);
         return undefined;
       }
       case "resourceAdd": {
@@ -148,7 +194,7 @@ export class ScenarioRunner {
           const name = step["as"] as string;
           this.#objects.set(name, value);
           this.#names.set(value, name);
-          value.eAdapters().push(recorder);
+          value.eAdapters().add(recorder);
         }
         return this.#encode(value);
       }
@@ -236,6 +282,18 @@ export class ScenarioRunner {
     return feature;
   }
 
+  #notifier(step: Step): Notifier {
+    return step["resource"] !== undefined ? this.#resource(step) : this.#target(step);
+  }
+
+  #adapter(step: Step): Adapter {
+    const adapter = this.#adapters.get(step["adapter"] as string);
+    if (adapter === undefined) {
+      throw new Error(`unknown adapter ${String(step["adapter"])}`);
+    }
+    return adapter;
+  }
+
   #list(step: Step): EList<unknown> {
     return this.#target(step).eGet(this.#feature(step)) as EList<unknown>;
   }
@@ -263,6 +321,9 @@ export class ScenarioRunner {
     }
     if (value instanceof Resource) {
       return { resource: this.#resourceNames.get(value) };
+    }
+    if (this.#adapterNames.has(value as Adapter)) {
+      return { adapter: this.#adapterNames.get(value as Adapter) };
     }
     if (value instanceof BasicEObject) {
       const name = this.#names.get(value);

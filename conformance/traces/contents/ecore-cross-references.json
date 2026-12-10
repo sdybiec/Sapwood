@@ -1,0 +1,656 @@
+{
+  "scenario" : "contents/ecore-cross-references",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "k"
+          },
+          "eventType" : "SET",
+          "feature" : "ePackage",
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "p"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "eClassifiers",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "SET",
+          "feature" : "ePackage",
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "p"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "eClassifiers",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eSuperTypes",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eGenericSuperTypes",
+          "featureID" : 22,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "EGenericType"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "ref"
+          },
+          "eventType" : "SET",
+          "feature" : "eContainingClass",
+          "featureID" : 17,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eStructuralFeatures",
+          "featureID" : 21,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "ref"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "att"
+          },
+          "eventType" : "SET",
+          "feature" : "eContainingClass",
+          "featureID" : 17,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eStructuralFeatures",
+          "featureID" : 21,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "att"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "op"
+          },
+          "eventType" : "SET",
+          "feature" : "eContainingClass",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eOperations",
+          "featureID" : 11,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "op"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "ref"
+          },
+          "eventType" : "SET",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "ref"
+          },
+          "eventType" : "SET",
+          "feature" : "eGenericType",
+          "featureID" : 9,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "EGenericType"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "att"
+          },
+          "eventType" : "SET",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : null,
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "att"
+          },
+          "eventType" : "SET",
+          "feature" : "eGenericType",
+          "featureID" : 9,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "EGenericType"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "op"
+          },
+          "eventType" : "ADD",
+          "feature" : "eExceptions",
+          "featureID" : 13,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "op"
+          },
+          "eventType" : "ADD",
+          "feature" : "eGenericExceptions",
+          "featureID" : 14,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "EGenericType"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "k"
+        },
+        {
+          "ref" : "c"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "op"
+        },
+        {
+          "ref" : "ref"
+        },
+        {
+          "ref" : "att"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "k"
+        },
+        {
+          "ref" : "c"
+        },
+        {
+          "ref" : "op"
+        },
+        {
+          "ref" : "ref"
+        },
+        {
+          "ref" : "att"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "EFactory"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "k"
+        },
+        {
+          "ref" : "att"
+        },
+        {
+          "ref" : "ref"
+        },
+        {
+          "ref" : "ref"
+        },
+        {
+          "ref" : "att"
+        },
+        {
+          "ref" : "op"
+        },
+        {
+          "ref" : "ref"
+        },
+        {
+          "ref" : "att"
+        },
+        {
+          "ref" : "k"
+        },
+        {
+          "unnamed" : "EGenericType"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "k"
+        },
+        {
+          "ref" : "k"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+        },
+        {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "k"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "g"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "k"
+        },
+        {
+          "ref" : "k"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "p" : {
+      "eClass" : "EPackage",
+      "container" : null,
+      "features" : {
+        "eFactoryInstance" : {
+          "unnamed" : "EFactory"
+        },
+        "eClassifiers" : [
+          {
+            "ref" : "k"
+          },
+          {
+            "ref" : "c"
+          }
+        ]
+      }
+    },
+    "k" : {
+      "eClass" : "EClass",
+      "container" : {
+        "ref" : "p",
+        "feature" : "eClassifiers"
+      },
+      "features" : {
+        "ePackage" : {
+          "ref" : "p"
+        }
+      }
+    },
+    "c" : {
+      "eClass" : "EClass",
+      "container" : {
+        "ref" : "p",
+        "feature" : "eClassifiers"
+      },
+      "features" : {
+        "ePackage" : {
+          "ref" : "p"
+        },
+        "eSuperTypes" : [
+          {
+            "ref" : "k"
+          }
+        ],
+        "eOperations" : [
+          {
+            "ref" : "op"
+          }
+        ],
+        "eAllAttributes" : [
+          {
+            "ref" : "att"
+          }
+        ],
+        "eAllReferences" : [
+          {
+            "ref" : "ref"
+          }
+        ],
+        "eReferences" : [
+          {
+            "ref" : "ref"
+          }
+        ],
+        "eAttributes" : [
+          {
+            "ref" : "att"
+          }
+        ],
+        "eAllOperations" : [
+          {
+            "ref" : "op"
+          }
+        ],
+        "eAllStructuralFeatures" : [
+          {
+            "ref" : "ref"
+          },
+          {
+            "ref" : "att"
+          }
+        ],
+        "eAllSuperTypes" : [
+          {
+            "ref" : "k"
+          }
+        ],
+        "eStructuralFeatures" : [
+          {
+            "ref" : "ref"
+          },
+          {
+            "ref" : "att"
+          }
+        ],
+        "eAllGenericSuperTypes" : [
+          {
+            "unnamed" : "EGenericType"
+          }
+        ]
+      }
+    },
+    "ref" : {
+      "eClass" : "EReference",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eStructuralFeatures"
+      },
+      "features" : {
+        "eType" : {
+          "ref" : "k"
+        },
+        "eContainingClass" : {
+          "ref" : "c"
+        },
+        "eReferenceType" : {
+          "ref" : "k"
+        }
+      }
+    },
+    "att" : {
+      "eClass" : "EAttribute",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eStructuralFeatures"
+      },
+      "features" : {
+        "eType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+        },
+        "eContainingClass" : {
+          "ref" : "c"
+        },
+        "eAttributeType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+        }
+      }
+    },
+    "op" : {
+      "eClass" : "EOperation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eOperations"
+      },
+      "features" : {
+        "eContainingClass" : {
+          "ref" : "c"
+        },
+        "eExceptions" : [
+          {
+            "ref" : "k"
+          }
+        ]
+      }
+    },
+    "g" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "ref",
+        "feature" : "eGenericType"
+      },
+      "features" : {
+        "eRawType" : {
+          "ref" : "k"
+        },
+        "eClassifier" : {
+          "ref" : "k"
+        }
+      }
+    }
+  }
+}

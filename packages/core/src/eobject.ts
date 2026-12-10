@@ -1,7 +1,7 @@
 import type { EClass, EReference, EStructuralFeature } from "./ecore/metaobjects.js";
 import { EListImpl, type EList } from "./elist.js";
 import { illegalArgument, unsupported, wrongType } from "./errors.js";
-import { EventType, NO_INDEX, type Adapter, type Notification } from "./notification.js";
+import { AdapterList, EventType, NO_INDEX, type Adapter, type Notification } from "./notification.js";
 import type { Resource } from "./resource.js";
 
 /** The reflective view of every model object. */
@@ -16,14 +16,25 @@ export interface EObject {
   eContainingFeature(): EReference | null;
   /** The containment feature of the container that holds this object. */
   eContainmentFeature(): EReference | null;
+  /**
+   * The objects this one contains, in feature order. As on Java EMF, only features that are set
+   * count, so Ecore's implied generic types are not listed. Proxies are listed as they are.
+   */
   eContents(): readonly EObject[];
+  /** Everything this object contains, directly or not, depth first: each object before its contents. */
+  eAllContents(): IterableIterator<EObject>;
+  /**
+   * The objects this one refers to without containing them or being contained by them, in
+   * feature order. Derived references count, and only features that are set.
+   */
+  eCrossReferences(): readonly EObject[];
   /** The resource that holds this object, directly or through its container. */
   eResource(): Resource | null;
   /** Whether this object stands in for one in a resource that is not loaded. */
   eIsProxy(): boolean;
   /** The URI of the object this proxy stands in for, or null. */
   eProxyURI(): string | null;
-  eAdapters(): Adapter[];
+  eAdapters(): AdapterList;
   eDeliver(): boolean;
   eSetDeliver(deliver: boolean): void;
 }
@@ -57,7 +68,7 @@ export class BasicEObject implements EObject {
   /** The resource this object is a root of. Contained objects find theirs through the container. */
   #resource: Resource | null = null;
   #proxyURI: string | null = null;
-  #adapters: Adapter[] | null = null;
+  #adapters: AdapterList | null = null;
   #deliver = true;
   #frozen = false;
 
@@ -185,16 +196,52 @@ export class BasicEObject implements EObject {
   }
 
   eContents(): readonly EObject[] {
+    return this.#referenced((reference) => reference.containment);
+  }
+
+  *eAllContents(): IterableIterator<EObject> {
+    for (const child of this.eContents()) {
+      yield child;
+      yield* child.eAllContents();
+    }
+  }
+
+  eCrossReferences(): readonly EObject[] {
+    return this.#referenced((reference) => !reference.containment && !reference.container);
+  }
+
+  /** As recorded in `contents/*`: the values of the chosen references that are set, in feature order. */
+  #referenced(chosen: (reference: EReference) => boolean): EObject[] {
     const result: EObject[] = [];
+    for (const feature of this.eClass().eAllStructuralFeatures) {
+      if (!feature.isReference || !chosen(feature as EReference) || !this.eIsSet(feature)) {
+        continue;
+      }
+      const value = this.eGet(feature);
+      if (feature.many) {
+        result.push(...(value as Iterable<EObject>));
+      } else if (value !== null) {
+        result.push(value as EObject);
+      }
+    }
+    return result;
+  }
+
+  /**
+   * Every object this one contains, whether or not the feature counts as set. For work that must
+   * reach the whole tree, such as freezing a package. Internal.
+   */
+  eAllContained(): BasicEObject[] {
+    const result: BasicEObject[] = [];
     for (const feature of this.eClass().eAllContainments) {
       if (feature.derived) {
         continue;
       }
       const value = this.eGet(feature);
       if (feature.many) {
-        result.push(...(value as EList<EObject>));
+        result.push(...(value as Iterable<BasicEObject>));
       } else if (value !== null) {
-        result.push(value as EObject);
+        result.push(value as BasicEObject);
       }
     }
     return result;
@@ -217,9 +264,14 @@ export class BasicEObject implements EObject {
     return this.#proxyURI;
   }
 
-  eAdapters(): Adapter[] {
-    this.#adapters ??= [];
+  eAdapters(): AdapterList {
+    this.#adapters ??= new AdapterList(this);
     return this.#adapters;
+  }
+
+  /** Whether any adapter is attached, without creating the list. Internal. */
+  eHasAdapters(): boolean {
+    return this.#adapters !== null && this.#adapters.size > 0;
   }
 
   eDeliver(): boolean {
@@ -432,11 +484,10 @@ export function notify(
   if (!notifier.eDeliver()) {
     return;
   }
-  const adapters = notifier.eAdapters();
-  if (adapters.length === 0) {
+  if (!notifier.eHasAdapters()) {
     return;
   }
-  deliver(adapters, {
+  deliver(notifier.eAdapters().toArray(), {
     eventType,
     notifier,
     feature,

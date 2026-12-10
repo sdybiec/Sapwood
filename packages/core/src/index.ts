@@ -1,10 +1,10 @@
 /**
  * Sapwood for TypeScript: a clean-room Ecore runtime.
  *
- * Phase 0 (spike): the Ecore bootstrap, dynamic objects with slot storage, notifying lists,
- * containment and opposite references, typed notifications, resources and asynchronous proxy
- * resolution, checked against traces recorded
- * on Java EMF. See docs/spec/sapwood-spec.md.
+ * Phase 1 (core runtime), in progress: the Ecore bootstrap, dynamic objects with slot storage,
+ * notifying lists, containment and opposite references, typed notifications, adapters, resources
+ * and asynchronous proxy resolution, checked against traces recorded on Java EMF. See
+ * docs/spec/sapwood-spec.md.
  */
 
 /** The version of the Sapwood Protocol this package implements. */
@@ -14,7 +14,17 @@ export { type EList } from "./elist.js";
 export { BasicEObject, type EObject } from "./eobject.js";
 export { SapwoodError, type ErrorKind } from "./errors.js";
 export { create, createProxy } from "./factory.js";
-export { EventType, eventTypeName, NO_INDEX, type Adapter, type Notification } from "./notification.js";
+export { EContentAdapter } from "./content-adapter.js";
+export {
+  AdapterList,
+  EventType,
+  eventTypeName,
+  NO_FEATURE,
+  NO_INDEX,
+  type Adapter,
+  type Notification,
+  type Notifier,
+} from "./notification.js";
 export {
   Resource,
   RESOURCE__CONTENTS,

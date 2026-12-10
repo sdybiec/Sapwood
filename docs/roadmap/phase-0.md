@@ -1,5 +1,7 @@
 # Phase 0 · Spike — status
 
+Phase 0 is complete; work continues in [phase-1.md](phase-1.md).
+
 Goal: prove the core design (feature IDs, slot storage, typed notifications, containment and opposite handling, async proxies) against the first recorded traces.
 
 Gate: core design proven against the first recorded traces.

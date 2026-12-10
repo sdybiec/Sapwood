@@ -9,7 +9,7 @@
 
 Sapwood makes EMF a cross-platform modeling architecture rather than a Java-specific runtime dependency. Ecore defines the model, a portable protocol defines changes, and Java and TypeScript provide interoperable implementations of the required semantics. That keeps most of EMF's value while opening it to browser-based, mobile and offline-first applications.
 
-> **Status:** design and phase 0 (spike). Nothing is published yet. The specification is in [`docs/spec/sapwood-spec.md`](docs/spec/sapwood-spec.md).
+> **Status:** phase 1 (core runtime), in progress. Nothing is published yet. The specification is in [`docs/spec/sapwood-spec.md`](docs/spec/sapwood-spec.md).
 
 ## The three layers
 
@@ -25,7 +25,7 @@ Sapwood for TypeScript is a clean-room implementation of Ecore: a small core wit
 
 | Package | Contents | Runs on | Status |
 | --- | --- | --- | --- |
-| [`@sapwood/core`](packages/core) | Ecore bootstrap, EObject, EList, notifications, resources, URIs, emfjson | Browser, Node.js, workers | Phase 0 |
+| [`@sapwood/core`](packages/core) | Ecore bootstrap, EObject, EList, notifications, resources, URIs, emfjson | Browser, Node.js, workers | Phase 1 |
 | `@sapwood/xmi` | XMI reader and writer | Browser, Node.js | Planned |
 | `@sapwood/change` | Change recorder, Sapwood Protocol change format, transactions | Browser, Node.js | Planned |
 | `@sapwood/edit` | Editing domain, commands, command stack, validation | Browser, Node.js | Planned |

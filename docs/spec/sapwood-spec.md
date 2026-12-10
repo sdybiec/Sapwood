@@ -434,7 +434,7 @@ TypeScript in strict mode, ES2022 target, ESM only. The public API follows seman
 ### Licensing and governance
 
 - EPL-2.0, matching EMF and EMF Cloud, so code and ideas can move between them.
-- Clean room: no code is ported or translated from Java EMF, ecore.js, ecore-ts, soft.ts or CrossEcore. The reading rules for implementers are an open question to settle before phase 1.
+- Clean room: no code is ported or translated from Java EMF, ecore.js, ecore-ts, soft.ts or CrossEcore. The reading rules for implementers are in `docs/decisions/0001-clean-room-implementation.md`.
 - Open: an independent project now, with a later proposal to EMF Cloud once the conformance suite shows parity (see Open questions).
 
 ## Roadmap
@@ -449,7 +449,7 @@ Durations are not yet estimated; they follow from the spike's findings.
 
 The first two decisions shape phase 1 and should be settled before work starts.
 
-- [ ] **Clean-room rules**: which sources implementers may read (the Ecore metamodel, Java EMF Javadoc, the EMF book, test traces) and which they may not (Java EMF source, other TypeScript implementations). Write them down before phase 1.
+- [x] **Clean-room rules**: which sources implementers may read (the Ecore metamodel, Java EMF Javadoc, the EMF book, test traces) and which they may not (Java EMF source, other TypeScript implementations). Settled in `docs/decisions/0001-clean-room-implementation.md`.
 - [ ] **First consuming project**: which of your projects adopts the runtime first, to test the public API before 1.0?
 - [ ] **Protocol split**: when to move the Sapwood Protocol into its own specification, and whether its schema is versioned separately from the implementations.
 - [ ] **Next platform**: after TypeScript, is the third implementation Swift, Kotlin, or Kotlin Multiplatform covering both mobile platforms?

@@ -1,0 +1,274 @@
+{
+  "id": "contents/contents-and-cross-references",
+  "level": 1,
+  "description": "eContents, the whole content tree and eCrossReferences: what they hold and in which order.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b3"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Cover",
+      "as": "c1"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "subShelves",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "s1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b1"
+        },
+        {
+          "ref": "b2"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "target": "s2",
+      "feature": "books",
+      "value": {
+        "ref": "b3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "writers",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "cover",
+      "value": {
+        "ref": "c1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "author",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "b1",
+      "feature": "related",
+      "values": [
+        {
+          "ref": "b3"
+        },
+        {
+          "ref": "b2"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "target": "lib",
+      "feature": "featured",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "translation",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "contents",
+      "target": "lib"
+    },
+    {
+      "op": "contents",
+      "target": "s1"
+    },
+    {
+      "op": "contents",
+      "target": "b1"
+    },
+    {
+      "op": "contents",
+      "target": "c1"
+    },
+    {
+      "op": "allContents",
+      "target": "lib"
+    },
+    {
+      "op": "allContents",
+      "target": "s1"
+    },
+    {
+      "op": "allContents",
+      "target": "b3"
+    },
+    {
+      "op": "crossReferences",
+      "target": "b1"
+    },
+    {
+      "op": "crossReferences",
+      "target": "b2"
+    },
+    {
+      "op": "crossReferences",
+      "target": "b3"
+    },
+    {
+      "op": "crossReferences",
+      "target": "w1"
+    },
+    {
+      "op": "crossReferences",
+      "target": "lib"
+    },
+    {
+      "op": "crossReferences",
+      "target": "s1"
+    },
+    {
+      "op": "createProxy",
+      "class": "Writer",
+      "as": "pw",
+      "uri": "mem:/x.xmi#//@writers.0"
+    },
+    {
+      "op": "createProxy",
+      "class": "Shelf",
+      "as": "ps",
+      "uri": "mem:/x.xmi#//@shelves.0"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "coauthors",
+      "value": {
+        "ref": "pw"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "ps"
+      }
+    },
+    {
+      "op": "contents",
+      "target": "lib"
+    },
+    {
+      "op": "allContents",
+      "target": "lib"
+    },
+    {
+      "op": "crossReferences",
+      "target": "b1"
+    },
+    {
+      "op": "remove",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "contents",
+      "target": "s1"
+    },
+    {
+      "op": "crossReferences",
+      "target": "b1"
+    },
+    {
+      "op": "crossReferences",
+      "target": "b2"
+    },
+    {
+      "op": "set",
+      "target": "lib",
+      "feature": "pinned",
+      "value": {
+        "ref": "b3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "archive",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "crossReferences",
+      "target": "lib"
+    },
+    {
+      "op": "contents",
+      "target": "lib"
+    }
+  ]
+}

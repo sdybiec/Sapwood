@@ -10,7 +10,9 @@ import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.eclipse.emf.common.notify.Adapter;
 import org.eclipse.emf.common.notify.Notification;
+import org.eclipse.emf.common.notify.Notifier;
 import org.eclipse.emf.common.notify.impl.AdapterImpl;
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.Enumerator;
@@ -25,6 +27,7 @@ import org.eclipse.emf.ecore.InternalEObject;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
+import org.eclipse.emf.ecore.util.EContentAdapter;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.eclipse.emf.ecore.util.InternalEList;
 import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
@@ -43,6 +46,8 @@ final class ScenarioRunner {
   private final Map<String, Resource> resources = new LinkedHashMap<>();
   private final Map<Resource, String> resourceNames = new IdentityHashMap<>();
   private final ResourceSet resourceSet = new ResourceSetImpl();
+  private final Map<String, Adapter> adapters = new LinkedHashMap<>();
+  private final Map<Adapter, String> adapterNames = new IdentityHashMap<>();
   private EPackage metamodel;
 
   ScenarioRunner(ObjectMapper mapper, Metamodels metamodels) {
@@ -257,6 +262,48 @@ final class ScenarioRunner {
         list(target, feature(target, step)).clear();
         return null;
       }
+      case "contents" -> {
+        // Like "get", these reads never resolve proxies.
+        return encode(((InternalEList<EObject>) target(step).eContents()).basicList());
+      }
+      case "allContents" -> {
+        List<EObject> all = new ArrayList<>();
+        collectContents(target(step), all);
+        return encode(all);
+      }
+      case "crossReferences" -> {
+        return encode(((InternalEList<EObject>) target(step).eCrossReferences()).basicList());
+      }
+      case "addAdapter", "addContentAdapter" -> {
+        String name = step.get("as").asText();
+        // A name used before attaches that same adapter again.
+        Adapter adapter = adapters.get(name);
+        if (adapter == null) {
+          adapter = op.equals("addAdapter") ? new Recorder(name) : new ContentRecorder(name);
+          adapters.put(name, adapter);
+          adapterNames.put(adapter, name);
+        }
+        notifier(step).eAdapters().add(adapter);
+        return null;
+      }
+      case "removeAdapter" -> {
+        return mapper.getNodeFactory().booleanNode(notifier(step).eAdapters().remove(adapter(step)));
+      }
+      case "adapterTargets" -> {
+        // The named objects and resources the adapter is attached to, in creation order.
+        Adapter adapter = adapter(step);
+        ArrayNode result = mapper.createArrayNode();
+        objects.values().stream().filter(o -> o.eAdapters().contains(adapter)).forEach(o -> result.add(encode(o)));
+        resources.values().stream().filter(r -> r.eAdapters().contains(adapter)).forEach(r -> result.add(encode(r)));
+        return result;
+      }
+      case "setDeliver" -> {
+        notifier(step).eSetDeliver(step.get("value").asBoolean());
+        return null;
+      }
+      case "deliver" -> {
+        return mapper.getNodeFactory().booleanNode(notifier(step).eDeliver());
+      }
       case "container" -> {
         EObject target = target(step);
         ObjectNode result = mapper.createObjectNode();
@@ -340,6 +387,26 @@ final class ScenarioRunner {
     return node;
   }
 
+  /** The object or resource a step about adapters names. */
+  private Notifier notifier(JsonNode step) {
+    return step.hasNonNull("resource") ? resource(step) : target(step);
+  }
+
+  private Adapter adapter(JsonNode step) {
+    Adapter adapter = adapters.get(step.get("adapter").asText());
+    if (adapter == null) {
+      throw new HarnessError("unknown adapter " + step.get("adapter").asText());
+    }
+    return adapter;
+  }
+
+  private static void collectContents(EObject object, List<EObject> all) {
+    for (EObject child : ((InternalEList<EObject>) object.eContents()).basicList()) {
+      all.add(child);
+      collectContents(child, all);
+    }
+  }
+
   private EObject target(JsonNode step) {
     return object(step.get("target").asText());
   }
@@ -399,6 +466,11 @@ final class ScenarioRunner {
     if (value instanceof Resource resource) {
       return encodeResource(resource);
     }
+    if (value instanceof Adapter adapter) {
+      ObjectNode ref = mapper.createObjectNode();
+      ref.put("adapter", adapterNames.get(adapter));
+      return ref;
+    }
     if (value instanceof EObject object) {
       ObjectNode ref = mapper.createObjectNode();
       String name = names.get(object);
@@ -445,10 +517,39 @@ final class ScenarioRunner {
   // ---------------------------------------------------------------------------------------------
   // Notifications and final state
 
+  /** Records what a named content adapter receives, after it has updated its targets. */
+  private final class ContentRecorder extends EContentAdapter {
+    private final Recorder recorder;
+
+    ContentRecorder(String name) {
+      recorder = new Recorder(name);
+    }
+
+    @Override
+    public void notifyChanged(Notification n) {
+      super.notifyChanged(n);
+      recorder.notifyChanged(n);
+    }
+  }
+
   private final class Recorder extends AdapterImpl {
+    /** Null for the recorder every named object gets; otherwise the adapter's name in the scenario. */
+    private final String name;
+
+    Recorder() {
+      this(null);
+    }
+
+    Recorder(String name) {
+      this.name = name;
+    }
+
     @Override
     public void notifyChanged(Notification n) {
       ObjectNode node = mapper.createObjectNode();
+      if (name != null) {
+        node.put("adapter", name);
+      }
       node.set("notifier", encode(n.getNotifier()));
       node.put("eventType", eventType(n.getEventType()));
       if (n.getNotifier() instanceof Resource) {

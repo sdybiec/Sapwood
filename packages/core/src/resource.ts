@@ -15,7 +15,7 @@ import {
   type EObject,
 } from "./eobject.js";
 import { illegalArgument, indexOutOfBounds, SapwoodError, unsupported, wrongType } from "./errors.js";
-import { EventType, NO_INDEX, type Adapter } from "./notification.js";
+import { AdapterList, EventType, NO_INDEX } from "./notification.js";
 import { namedChild, namedSegment, positionalSegment } from "./ecore/fragments.js";
 import { globalRegistry, PackageRegistry } from "./registry.js";
 
@@ -44,7 +44,7 @@ export class Resource {
   readonly errors: ResourceDiagnostic[] = [];
   readonly #contents: ResourceContents;
   #resourceSet: ResourceSet | null;
-  #adapters: Adapter[] = [];
+  readonly #adapters = new AdapterList(this);
   #deliver = true;
   #loaded = false;
 
@@ -61,8 +61,8 @@ export class Resource {
       if (featureID === RESOURCE__IS_LOADED) {
         this.#loaded = newValue as boolean;
       }
-      if (this.#deliver && this.#adapters.length > 0) {
-        deliver(this.#adapters, {
+      if (this.#deliver && this.#adapters.size > 0) {
+        deliver(this.#adapters.toArray(), {
           eventType: type,
           notifier: this,
           feature: null,
@@ -91,7 +91,7 @@ export class Resource {
     return this.#loaded;
   }
 
-  eAdapters(): Adapter[] {
+  eAdapters(): AdapterList {
     return this.#adapters;
   }
 
