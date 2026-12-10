@@ -1,0 +1,114 @@
+{
+  "scenario" : "opposites/same-value-set",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "author",
+          "featureID" : 8,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "author",
+          "featureID" : 8,
+          "oldValue" : {
+            "ref" : "w1"
+          },
+          "newValue" : {
+            "ref" : "w1"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "related",
+          "featureID" : 13,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "w1" : {
+      "eClass" : "Writer",
+      "container" : null,
+      "features" : {
+        "books" : [
+          {
+            "ref" : "b1"
+          }
+        ]
+      }
+    },
+    "b1" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : {
+        "author" : {
+          "ref" : "w1"
+        }
+      }
+    },
+    "b2" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : { }
+    }
+  }
+}

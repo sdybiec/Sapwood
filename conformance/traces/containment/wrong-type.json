@@ -1,0 +1,48 @@
+{
+  "scenario" : "containment/wrong-type",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "WrongType"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "WrongType"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "s1" : {
+      "eClass" : "Shelf",
+      "container" : null,
+      "features" : { }
+    },
+    "w1" : {
+      "eClass" : "Writer",
+      "container" : null,
+      "features" : { }
+    },
+    "b1" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : { }
+    }
+  }
+}

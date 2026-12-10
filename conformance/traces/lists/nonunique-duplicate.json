@@ -1,0 +1,80 @@
+{
+  "scenario" : "lists/nonunique-duplicate",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "ADD",
+          "feature" : "notes",
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : "x",
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "ADD",
+          "feature" : "notes",
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : "x",
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "notes",
+          "featureID" : 6,
+          "oldValue" : "x",
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        "x"
+      ],
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "b1" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : {
+        "notes" : [
+          "x"
+        ]
+      }
+    }
+  }
+}

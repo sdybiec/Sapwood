@@ -1,0 +1,75 @@
+{
+  "id": "opposites/many-to-single",
+  "level": 1,
+  "description": "Adding to the many end of a one-to-many pair sets the single end and removes from the old owner.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "add",
+      "target": "w1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "w1",
+      "feature": "books",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "w2",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "author"
+    },
+    {
+      "op": "remove",
+      "target": "w2",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "author"
+    },
+    {
+      "op": "clear",
+      "target": "w1",
+      "feature": "books"
+    }
+  ]
+}

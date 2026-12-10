@@ -1,0 +1,11 @@
+{
+  "id": "bootstrap/ecore-package",
+  "level": 1,
+  "description": "The Ecore package's full persistent structure, including generic types, type parameters and annotations.",
+  "steps": [
+    {
+      "op": "dumpPackage",
+      "nsURI": "http://www.eclipse.org/emf/2002/Ecore"
+    }
+  ]
+}

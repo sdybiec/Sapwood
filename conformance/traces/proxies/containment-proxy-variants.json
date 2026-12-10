@@ -1,0 +1,491 @@
+{
+  "scenario" : "proxies/containment-proxy-variants",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "ADD",
+          "feature" : "shelves",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s0"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "lib"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "top"
+          },
+          "eventType" : "ADD",
+          "feature" : "subShelves",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "sub"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rB"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rB"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "top"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rB"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "rootBook"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "ADD",
+          "feature" : "shelves",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "psub"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "pbook"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s0"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s0"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "pbook"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s0"
+        },
+        {
+          "ref" : "sub"
+        }
+      ],
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "shelves",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "psub"
+          },
+          "newValue" : {
+            "ref" : "sub"
+          },
+          "position" : 1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "container" : {
+          "ref" : "top"
+        },
+        "feature" : "subShelves"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "sub"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "resource" : "rB"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/0/@subShelves.0",
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "rootBook"
+        }
+      ],
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "pbook"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : {
+            "ref" : "s0"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "rootBook"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s0"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s0"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "pbook"
+          },
+          "newValue" : {
+            "ref" : "rootBook"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "container" : {
+          "ref" : "s0"
+        },
+        "feature" : "books"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "s0"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "resource" : "rB"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "container" : null,
+        "feature" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "rootBook"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : {
+            "ref" : "s0"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s0"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "rootBook"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "container" : null,
+        "feature" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "resource" : "rB"
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "lib" : {
+      "eClass" : "Library",
+      "container" : null,
+      "features" : {
+        "shelves" : [
+          {
+            "ref" : "s0"
+          },
+          {
+            "ref" : "sub"
+          }
+        ]
+      }
+    },
+    "s0" : {
+      "eClass" : "Shelf",
+      "container" : {
+        "ref" : "lib",
+        "feature" : "shelves"
+      },
+      "features" : { }
+    },
+    "top" : {
+      "eClass" : "Shelf",
+      "container" : null,
+      "features" : {
+        "subShelves" : [
+          {
+            "ref" : "sub"
+          }
+        ]
+      }
+    },
+    "sub" : {
+      "eClass" : "Shelf",
+      "container" : {
+        "ref" : "top",
+        "feature" : "subShelves"
+      },
+      "features" : { }
+    },
+    "rootBook" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : { }
+    },
+    "psub" : {
+      "eClass" : "Shelf",
+      "container" : null,
+      "proxy" : "mem:/b.xmi#//@subShelves.0",
+      "features" : { }
+    },
+    "pbook" : {
+      "eClass" : "Book",
+      "container" : null,
+      "proxy" : "mem:/b.xmi#/1",
+      "features" : { }
+    }
+  },
+  "resources" : {
+    "rA" : {
+      "uri" : "mem:/a.xmi",
+      "contents" : [
+        {
+          "ref" : "lib"
+        }
+      ]
+    },
+    "rB" : {
+      "uri" : "mem:/b.xmi",
+      "contents" : [
+        {
+          "ref" : "top"
+        },
+        {
+          "ref" : "rootBook"
+        }
+      ]
+    }
+  }
+}

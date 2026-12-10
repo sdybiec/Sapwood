@@ -1,0 +1,56 @@
+{
+  "id": "containment/replace-single-containment",
+  "level": 1,
+  "description": "Replacing a single-valued containment releases the old child.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Cover",
+      "as": "c1"
+    },
+    {
+      "op": "create",
+      "class": "Cover",
+      "as": "c2"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "cover",
+      "value": {
+        "ref": "c1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "cover",
+      "value": {
+        "ref": "c2"
+      }
+    },
+    {
+      "op": "container",
+      "target": "c1"
+    },
+    {
+      "op": "container",
+      "target": "c2"
+    },
+    {
+      "op": "unset",
+      "target": "b1",
+      "feature": "cover"
+    },
+    {
+      "op": "container",
+      "target": "c2"
+    }
+  ]
+}

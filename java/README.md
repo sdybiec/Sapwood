@@ -5,7 +5,7 @@ The Java side of Sapwood. It uses Java EMF as a library rather than replacing it
 | Module | Role | Status |
 | --- | --- | --- |
 | `sapwood-java` | Protocol adapter over Java EMF: maps EMF change descriptions to and from the Sapwood Protocol | Planned (phase 2) |
-| `sapwood-conformance-harness` | Runs conformance scenarios on Java EMF and records traces | Planned (phase 0) |
+| `sapwood-conformance-harness` | Runs conformance scenarios on Java EMF and records traces | Phase 0: records scenario traces (see `conformance/README.md`) |
 | `sapwood-reference-server` | Minimal sync server for end-to-end tests; runs Cambium to upgrade older documents | Planned (phase 3) |
 
 Requirements: Java 17 and Maven 3.9.

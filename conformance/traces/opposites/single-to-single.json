@@ -1,0 +1,190 @@
+{
+  "scenario" : "opposites/single-to-single",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "translationOf",
+          "featureID" : 11,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "translation",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "translation",
+          "featureID" : 10,
+          "oldValue" : {
+            "ref" : "b2"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "translationOf",
+          "featureID" : 11,
+          "oldValue" : {
+            "ref" : "b1"
+          },
+          "newValue" : {
+            "ref" : "b3"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "translation",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "b3"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "translation",
+          "featureID" : 10,
+          "oldValue" : {
+            "ref" : "b2"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "translation",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "translationOf",
+          "featureID" : 11,
+          "oldValue" : {
+            "ref" : "b3"
+          },
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "b1" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : {
+        "translation" : {
+          "ref" : "b2"
+        }
+      }
+    },
+    "b2" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : {
+        "translationOf" : {
+          "ref" : "b1"
+        }
+      }
+    },
+    "b3" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : { }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "scenario" : "unsettable/unsettable-attribute",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "isbn",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "isbn",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : "123",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "UNSET",
+          "feature" : "isbn",
+          "featureID" : 3,
+          "oldValue" : "123",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "UNSET",
+          "feature" : "isbn",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "b1" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : { }
+    }
+  }
+}

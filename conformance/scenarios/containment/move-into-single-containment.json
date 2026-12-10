@@ -1,0 +1,48 @@
+{
+  "id": "containment/move-into-single-containment",
+  "level": 1,
+  "description": "Moving a child from one single-valued containment to another.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Cover",
+      "as": "c1"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "cover",
+      "value": {
+        "ref": "c1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "cover",
+      "value": {
+        "ref": "c1"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "cover"
+    },
+    {
+      "op": "container",
+      "target": "c1"
+    }
+  ]
+}

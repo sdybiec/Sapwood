@@ -1,0 +1,44 @@
+{
+  "id": "containment/wrong-type",
+  "level": 1,
+  "description": "Adding an object of the wrong class to a reference.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "author",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "books"
+    }
+  ]
+}

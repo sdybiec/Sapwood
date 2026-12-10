@@ -1,0 +1,171 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import {
+  create,
+  createProxy,
+  EventType,
+  globalRegistry,
+  PackageRegistry,
+  ResourceSet,
+  type EClass,
+  type EList,
+  type EObject,
+  type Notification,
+  type Resource,
+} from "../src/index.js";
+import { loadTree, type TreeNode } from "./conformance/tree.js";
+
+const path = fileURLToPath(new URL("../../../conformance/metamodels/library.json", import.meta.url));
+const registry = new PackageRegistry(globalRegistry);
+const library = loadTree(JSON.parse(readFileSync(path, "utf8")) as TreeNode, registry);
+registry.register(library);
+const eClass = (name: string): EClass => library.getEClassifier(name) as EClass;
+
+const tick = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 1));
+
+/** A resource set whose loader builds `mem:/writers` (one library with one writer) after a tick. */
+function setUp(): { set: ResourceSet; book: EObject; holder: Resource; loads: string[]; writer: () => EObject } {
+  const set = new ResourceSet();
+  const loads: string[] = [];
+  let writer: EObject | null = null;
+  set.loader = async (resource) => {
+    loads.push(resource.uri);
+    await tick();
+    if (resource.uri !== "mem:/writers") {
+      throw new Error(`cannot open ${resource.uri}`);
+    }
+    const root = create(eClass("Library"));
+    writer = create(eClass("Writer"));
+    (root.eGet("writers") as EList<EObject>).add(writer);
+    resource.contents.add(root);
+  };
+  const holder = set.createResource("mem:/books");
+  const book = create(eClass("Book"));
+  holder.contents.add(book);
+  return { set, book, holder, loads, writer: () => writer as EObject };
+}
+
+describe("asynchronous proxy resolution", () => {
+  it("reads return the proxy and never load", () => {
+    const { set, book, loads } = setUp();
+    const proxy = createProxy(eClass("Writer"), "mem:/writers#//@writers.0");
+    book.eSet("author", proxy);
+    expect(book.eGet("author")).toBe(proxy);
+    expect(proxy.eIsProxy()).toBe(true);
+    expect(loads).toEqual([]);
+    expect(set.getResource("mem:/writers")).toBeNull();
+  });
+
+  it("resolveFeature loads the target resource, replaces the proxy and notifies RESOLVE", async () => {
+    const { set, book, loads, writer } = setUp();
+    const proxy = createProxy(eClass("Writer"), "mem:/writers#//@writers.0");
+    book.eSet("author", proxy);
+    const seen: Notification[] = [];
+    book.eAdapters().push({ notifyChanged: (n) => seen.push(n) });
+
+    const pending = set.resolveFeature(book, "author");
+    expect(book.eGet("author")).toBe(proxy); // still the proxy while the load is in flight
+    expect(await pending).toBe(writer());
+
+    expect(book.eGet("author")).toBe(writer());
+    expect(loads).toEqual(["mem:/writers"]);
+    expect(seen).toHaveLength(1);
+    expect(seen[0]).toMatchObject({ eventType: EventType.RESOLVE, oldValue: proxy, newValue: writer(), isTouch: true });
+    expect(set.getResource("mem:/writers")?.isLoaded).toBe(true);
+  });
+
+  it("loads a resource once for concurrent resolutions", async () => {
+    const { set, book, loads, writer } = setUp();
+    const other = create(eClass("Book"));
+    book.eSet("author", createProxy(eClass("Writer"), "mem:/writers#//@writers.0"));
+    other.eSet("author", createProxy(eClass("Writer"), "mem:/writers#//@writers.0"));
+    await Promise.all([set.resolveFeature(book, "author"), set.resolveFeature(other, "author")]);
+    expect(loads).toEqual(["mem:/writers"]);
+    expect(other.eGet("author")).toBe(writer());
+  });
+
+  it("resolve returns the target without replacing anything", async () => {
+    const { set, book, writer } = setUp();
+    const proxy = createProxy(eClass("Writer"), "mem:/writers#//@writers.0");
+    book.eSet("author", proxy);
+    expect(await set.resolve(proxy)).toBe(writer());
+    expect(book.eGet("author")).toBe(proxy);
+  });
+
+  it("keeps an unresolvable proxy and reports it on both resources", async () => {
+    const { set, book, holder } = setUp();
+    const missing = createProxy(eClass("Writer"), "mem:/nowhere#/");
+    const badFragment = createProxy(eClass("Book"), "mem:/writers#//@shelves.3");
+    book.eSet("author", missing);
+    (book.eGet("related") as EList<EObject>).add(badFragment);
+
+    await set.resolveAll(holder);
+    await set.resolveAll(holder); // a second attempt does not repeat the reports
+
+    expect(book.eGet("author")).toBe(missing);
+    expect((book.eGet("related") as EList<EObject>).toArray()).toEqual([badFragment]);
+    expect(holder.errors.map((e) => e.uri)).toEqual(["mem:/nowhere#/", "mem:/writers#//@shelves.3"]);
+    expect(set.getResource("mem:/nowhere")?.errors[0]?.message).toBe("cannot open mem:/nowhere");
+  });
+
+  it("does not overwrite a reference that changed while the resource loaded", async () => {
+    const { set, book } = setUp();
+    const local = create(eClass("Writer"));
+    book.eSet("author", createProxy(eClass("Writer"), "mem:/writers#//@writers.0"));
+    const pending = set.resolveFeature(book, "author");
+    book.eSet("author", local);
+    expect(await pending).toBe(local);
+  });
+
+  it("resolveAll without a scope follows references into the resources it loads", async () => {
+    const set = new ResourceSet();
+    const made = new Map<string, EObject>();
+    set.loader = async (resource) => {
+      await tick();
+      const book = create(eClass("Book"));
+      made.set(resource.uri, book);
+      if (resource.uri === "mem:/b") {
+        (book.eGet("related") as EList<EObject>).add(createProxy(eClass("Book"), "mem:/c#/"));
+      }
+      resource.contents.add(book);
+    };
+    const first = create(eClass("Book"));
+    (first.eGet("related") as EList<EObject>).add(createProxy(eClass("Book"), "mem:/b#/"));
+    set.createResource("mem:/a").contents.add(first);
+
+    await set.resolveAll();
+
+    expect(set.resources.map((r) => r.uri)).toEqual(["mem:/a", "mem:/b", "mem:/c"]);
+    expect((first.eGet("related") as EList<EObject>).get(0)).toBe(made.get("mem:/b"));
+    expect((made.get("mem:/b")!.eGet("related") as EList<EObject>).get(0)).toBe(made.get("mem:/c"));
+  });
+
+  it("resolves containment proxies across resources, keeping each target in its own resource", async () => {
+    const set = new ResourceSet();
+    const built = new Map<string, EObject>();
+    set.loader = async (resource) => {
+      await tick();
+      const shelf = create(eClass("Shelf"));
+      if (resource.uri === "mem:/outer") {
+        (shelf.eGet("subShelves") as EList<EObject>).add(createProxy(eClass("Shelf"), "mem:/inner#/"));
+      }
+      built.set(resource.uri, shelf);
+      resource.contents.add(shelf);
+    };
+    const root = create(eClass("Library"));
+    set.createResource("mem:/root").contents.add(root);
+    (root.eGet("shelves") as EList<EObject>).add(createProxy(eClass("Shelf"), "mem:/outer#/"));
+
+    await set.resolveAll();
+
+    const outer = built.get("mem:/outer") as EObject;
+    const inner = built.get("mem:/inner") as EObject;
+    expect((root.eGet("shelves") as EList<EObject>).toArray()).toEqual([outer]);
+    expect((outer.eGet("subShelves") as EList<EObject>).toArray()).toEqual([inner]);
+    expect(inner.eContainer()).toBe(outer);
+    expect(outer.eContainer()).toBe(root);
+    expect(outer.eResource()?.uri).toBe("mem:/outer");
+    expect(inner.eResource()?.uri).toBe("mem:/inner");
+  });
+});

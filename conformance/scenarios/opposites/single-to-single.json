@@ -1,0 +1,62 @@
+{
+  "id": "opposites/single-to-single",
+  "level": 1,
+  "description": "Replacing one end of a one-to-one pair clears the displaced partners.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b3"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "translation",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b3",
+      "feature": "translation",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "translation"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "translationOf"
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "translationOf",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "b3",
+      "feature": "translation"
+    }
+  ]
+}

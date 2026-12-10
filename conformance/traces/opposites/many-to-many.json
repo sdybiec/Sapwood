@@ -1,0 +1,216 @@
+{
+  "scenario" : "opposites/many-to-many",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "ADD",
+          "feature" : "coauthored",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "ADD",
+          "feature" : "coauthors",
+          "featureID" : 9,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "w2"
+          },
+          "eventType" : "ADD",
+          "feature" : "coauthored",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "ADD",
+          "feature" : "coauthors",
+          "featureID" : 9,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "ADD",
+          "feature" : "coauthors",
+          "featureID" : 9,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "ADD",
+          "feature" : "coauthored",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "coauthored",
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "b1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "coauthors",
+          "featureID" : 9,
+          "oldValue" : {
+            "ref" : "w1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b2"
+        }
+      ],
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "w1" : {
+      "eClass" : "Writer",
+      "container" : null,
+      "features" : {
+        "coauthored" : [
+          {
+            "ref" : "b2"
+          }
+        ]
+      }
+    },
+    "w2" : {
+      "eClass" : "Writer",
+      "container" : null,
+      "features" : {
+        "coauthored" : [
+          {
+            "ref" : "b1"
+          }
+        ]
+      }
+    },
+    "b1" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : {
+        "coauthors" : [
+          {
+            "ref" : "w2"
+          }
+        ]
+      }
+    },
+    "b2" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : {
+        "coauthors" : [
+          {
+            "ref" : "w1"
+          }
+        ]
+      }
+    }
+  }
+}

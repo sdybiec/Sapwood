@@ -1,0 +1,45 @@
+{
+  "id": "opposites/same-value-set",
+  "level": 1,
+  "description": "Setting a reference to its current value.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "author",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "author",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "related",
+      "value": []
+    }
+  ]
+}

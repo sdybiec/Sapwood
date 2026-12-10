@@ -1,0 +1,55 @@
+{
+  "id": "unsettable/unsettable-with-default",
+  "level": 1,
+  "description": "eIsSet on an unsettable attribute with a default literal.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "rating"
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "rating"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "rating",
+      "value": 3
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "rating"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "rating",
+      "value": 5
+    },
+    {
+      "op": "unset",
+      "target": "b1",
+      "feature": "rating"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "rating"
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "rating"
+    }
+  ]
+}

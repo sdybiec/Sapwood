@@ -121,10 +121,10 @@ The core is a reflective Ecore implementation in which the Ecore metamodel is an
 
 These rules are where the ecore.js prototype failed; they are normative.
 
-1. An object has at most one container. Adding it to a containment feature removes it from its previous container (or resource contents) first, and both removals and additions notify.
+1. An object has at most one container. Adding it to a containment feature removes it from its previous container first, and both removals and additions notify. Resource contents follow Java EMF: through a containment with `resolveProxies=true` (Ecore's default) an object can be contained and the root of its own resource at once, which is cross-resource containment, so neither place removes it from the other. Through a containment with `resolveProxies=false`, gaining a container removes the object from its resource's contents, and adding it to a resource's contents removes it from its container.
 2. Setting one end of a reference with an `eOpposite` updates the other end in the same operation, including removing the object from the old opposite's list.
 3. A containment cycle (an object containing one of its ancestors) is rejected with an error and changes nothing.
-4. Removing an object from a containment feature clears its container and containing feature. It stays reachable by direct reference but belongs to no resource.
+4. Removing an object from a containment feature clears its container and containing feature. It stays reachable by direct reference but belongs to no resource, unless it is itself a root of a resource (cross-resource containment), which it remains.
 5. `unsettable` features distinguish "unset" from "set to the default"; `eIsSet` follows Java EMF's rules for each case.
 
 ### Lists
@@ -184,9 +184,11 @@ Resources and resource sets follow Java EMF, with one deliberate change: all inp
 
 - A reference into a resource that is not loaded is held as a proxy: an object of the target class with `eProxyURI` set and no other state.
 - `eGet(ref)` returns the proxy without blocking, matching Java EMF's `resolve=false` behavior. It never triggers input or output.
-- `await resolve(proxy)` or `await resolveAll(resource)` loads the target resource and replaces proxies in place, sending `RESOLVE` notifications.
+- Resolution is asynchronous and explicit, through the resource set. `await resolve(proxy)` loads the target resource and returns the target, or the proxy itself when the target cannot be found. It replaces nothing, because a proxy does not know which objects refer to it.
+- `await resolveFeature(object, feature)` resolves the proxies that one reference of one object holds, and `await resolveAll(scope)` does so for a resource, an object and its contents, or the whole resource set. Both replace the proxies in place and send `RESOLVE` notifications. All needed resources load first; the replacements then happen in one synchronous pass.
+- A proxy held in a containment reference resolves the same way. Its target becomes contained by the holder and stays a root of its own resource; a target that already has a container keeps it.
 - A reference that cannot be resolved stays a proxy and is reported in the resource's `errors`. It is never silently dropped, and saving writes the original `href` back unchanged.
-- `resolveProxies=false` references keep Java EMF's meaning: reads never resolve them. How \`resolveAll\` treats them is pinned by a conformance scenario rather than assumed.
+- `resolveProxies=false` references keep Java EMF's meaning: they are never resolved, not by `resolveFeature` and not by `resolveAll` (pinned by the `proxies/resolve-proxies-false` scenario).
 
 ## Data types and serialization
 

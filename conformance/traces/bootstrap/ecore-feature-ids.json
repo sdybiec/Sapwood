@@ -1,0 +1,291 @@
+{
+  "scenario" : "bootstrap/ecore-feature-ids",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "result" : [
+        "eAnnotations",
+        "name",
+        "ordered",
+        "unique",
+        "lowerBound",
+        "upperBound",
+        "many",
+        "required",
+        "eType",
+        "eGenericType",
+        "changeable",
+        "volatile",
+        "transient",
+        "defaultValueLiteral",
+        "defaultValue",
+        "unsettable",
+        "derived",
+        "eContainingClass",
+        "iD",
+        "eAttributeType"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "eAnnotations",
+        "source",
+        "details",
+        "eModelElement",
+        "contents",
+        "references"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "eAnnotations",
+        "name",
+        "instanceClassName",
+        "instanceClass",
+        "defaultValue",
+        "instanceTypeName",
+        "ePackage",
+        "eTypeParameters",
+        "abstract",
+        "interface",
+        "eSuperTypes",
+        "eOperations",
+        "eAllAttributes",
+        "eAllReferences",
+        "eReferences",
+        "eAttributes",
+        "eAllContainments",
+        "eAllOperations",
+        "eAllStructuralFeatures",
+        "eAllSuperTypes",
+        "eIDAttribute",
+        "eStructuralFeatures",
+        "eGenericSuperTypes",
+        "eAllGenericSuperTypes"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "eAnnotations",
+        "name",
+        "instanceClassName",
+        "instanceClass",
+        "defaultValue",
+        "instanceTypeName",
+        "ePackage",
+        "eTypeParameters"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "eAnnotations",
+        "name",
+        "instanceClassName",
+        "instanceClass",
+        "defaultValue",
+        "instanceTypeName",
+        "ePackage",
+        "eTypeParameters",
+        "serializable"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "eAnnotations",
+        "name",
+        "instanceClassName",
+        "instanceClass",
+        "defaultValue",
+        "instanceTypeName",
+        "ePackage",
+        "eTypeParameters",
+        "serializable",
+        "eLiterals"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "eAnnotations",
+        "name",
+        "value",
+        "instance",
+        "literal",
+        "eEnum"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "eAnnotations",
+        "ePackage"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "eAnnotations"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "eAnnotations",
+        "name"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "eAnnotations",
+        "name",
+        "ordered",
+        "unique",
+        "lowerBound",
+        "upperBound",
+        "many",
+        "required",
+        "eType",
+        "eGenericType",
+        "eContainingClass",
+        "eTypeParameters",
+        "eParameters",
+        "eExceptions",
+        "eGenericExceptions"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "eAnnotations",
+        "name",
+        "nsURI",
+        "nsPrefix",
+        "eFactoryInstance",
+        "eClassifiers",
+        "eSubpackages",
+        "eSuperPackage"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "eAnnotations",
+        "name",
+        "ordered",
+        "unique",
+        "lowerBound",
+        "upperBound",
+        "many",
+        "required",
+        "eType",
+        "eGenericType",
+        "eOperation"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "eAnnotations",
+        "name",
+        "ordered",
+        "unique",
+        "lowerBound",
+        "upperBound",
+        "many",
+        "required",
+        "eType",
+        "eGenericType",
+        "changeable",
+        "volatile",
+        "transient",
+        "defaultValueLiteral",
+        "defaultValue",
+        "unsettable",
+        "derived",
+        "eContainingClass",
+        "containment",
+        "container",
+        "resolveProxies",
+        "eOpposite",
+        "eReferenceType",
+        "eKeys"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "eAnnotations",
+        "name",
+        "ordered",
+        "unique",
+        "lowerBound",
+        "upperBound",
+        "many",
+        "required",
+        "eType",
+        "eGenericType",
+        "changeable",
+        "volatile",
+        "transient",
+        "defaultValueLiteral",
+        "defaultValue",
+        "unsettable",
+        "derived",
+        "eContainingClass"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "eAnnotations",
+        "name",
+        "ordered",
+        "unique",
+        "lowerBound",
+        "upperBound",
+        "many",
+        "required",
+        "eType",
+        "eGenericType"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "key",
+        "value"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "eUpperBound",
+        "eTypeArguments",
+        "eRawType",
+        "eLowerBound",
+        "eTypeParameter",
+        "eClassifier"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "eAnnotations",
+        "name",
+        "eBounds"
+      ],
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

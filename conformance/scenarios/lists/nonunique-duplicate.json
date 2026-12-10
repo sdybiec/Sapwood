@@ -1,0 +1,36 @@
+{
+  "id": "lists/nonunique-duplicate",
+  "level": 1,
+  "description": "A non-unique attribute list accepts duplicates.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "notes",
+      "value": "x"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "notes",
+      "value": "x"
+    },
+    {
+      "op": "remove",
+      "target": "b1",
+      "feature": "notes",
+      "value": "x"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "notes"
+    }
+  ]
+}

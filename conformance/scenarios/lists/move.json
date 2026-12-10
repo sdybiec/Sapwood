@@ -1,0 +1,49 @@
+{
+  "id": "lists/move",
+  "level": 1,
+  "description": "Moving within a list notifies MOVE with the old index.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "addAll",
+      "target": "b1",
+      "feature": "tags",
+      "values": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "op": "move",
+      "target": "b1",
+      "feature": "tags",
+      "from": 0,
+      "to": 2
+    },
+    {
+      "op": "move",
+      "target": "b1",
+      "feature": "tags",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "tags"
+    },
+    {
+      "op": "move",
+      "target": "b1",
+      "feature": "tags",
+      "from": 5,
+      "to": 0
+    }
+  ]
+}

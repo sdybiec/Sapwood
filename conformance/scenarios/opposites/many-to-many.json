@@ -1,0 +1,73 @@
+{
+  "id": "opposites/many-to-many",
+  "level": 1,
+  "description": "Both ends of a many-to-many pair stay in step.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "coauthors",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "coauthors",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "w1",
+      "feature": "coauthored",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "w1",
+      "feature": "coauthored",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "remove",
+      "target": "b1",
+      "feature": "coauthors",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "coauthored"
+    }
+  ]
+}

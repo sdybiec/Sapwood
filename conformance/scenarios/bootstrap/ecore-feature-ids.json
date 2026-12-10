@@ -1,0 +1,107 @@
+{
+  "id": "bootstrap/ecore-feature-ids",
+  "level": 1,
+  "description": "Feature IDs of every Ecore class: the eAllStructuralFeatures order Java EMF assigns.",
+  "steps": [
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAttribute"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClassifier"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EDataType"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EEnum"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EEnumLiteral"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EFactory"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EModelElement"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "ENamedElement"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EObject"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EOperation"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EPackage"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EParameter"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EReference"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EStructuralFeature"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "ETypedElement"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EStringToStringMapEntry"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType"
+    },
+    {
+      "op": "featureIds",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "ETypeParameter"
+    }
+  ]
+}

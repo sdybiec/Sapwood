@@ -1,0 +1,500 @@
+package dev.sapwood.conformance;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import org.eclipse.emf.common.notify.Notification;
+import org.eclipse.emf.common.notify.impl.AdapterImpl;
+import org.eclipse.emf.common.util.EList;
+import org.eclipse.emf.common.util.Enumerator;
+import org.eclipse.emf.ecore.EAttribute;
+import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EDataType;
+import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.EPackage;
+import org.eclipse.emf.ecore.EStructuralFeature;
+import org.eclipse.emf.common.util.URI;
+import org.eclipse.emf.ecore.InternalEObject;
+import org.eclipse.emf.ecore.resource.Resource;
+import org.eclipse.emf.ecore.resource.ResourceSet;
+import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
+import org.eclipse.emf.ecore.util.EcoreUtil;
+import org.eclipse.emf.ecore.util.InternalEList;
+import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
+
+/**
+ * Runs one scenario script on Java EMF and returns its trace. The script format is described in
+ * {@code conformance/README.md}.
+ */
+final class ScenarioRunner {
+
+  private final ObjectMapper mapper;
+  private final Metamodels metamodels;
+  private final Map<String, EObject> objects = new LinkedHashMap<>();
+  private final Map<EObject, String> names = new IdentityHashMap<>();
+  private final List<ObjectNode> notifications = new ArrayList<>();
+  private final Map<String, Resource> resources = new LinkedHashMap<>();
+  private final Map<Resource, String> resourceNames = new IdentityHashMap<>();
+  private final ResourceSet resourceSet = new ResourceSetImpl();
+  private EPackage metamodel;
+
+  ScenarioRunner(ObjectMapper mapper, Metamodels metamodels) {
+    this.mapper = mapper;
+    this.metamodels = metamodels;
+    resourceSet
+        .getResourceFactoryRegistry()
+        .getExtensionToFactoryMap()
+        .put("*", new XMIResourceFactoryImpl());
+  }
+
+  ObjectNode run(JsonNode scenario) {
+    if (scenario.hasNonNull("metamodel")) {
+      metamodel = metamodels.load(scenario.get("metamodel").asText());
+    }
+    ObjectNode trace = mapper.createObjectNode();
+    trace.put("scenario", scenario.get("id").asText());
+    trace.put("oracle", "Java EMF " + System.getProperty("sapwood.emf.version", "unknown"));
+    ArrayNode steps = trace.putArray("steps");
+    for (JsonNode step : scenario.get("steps")) {
+      notifications.clear();
+      ObjectNode recorded = mapper.createObjectNode();
+      try {
+        JsonNode result = step(step);
+        if (result != null) {
+          recorded.set("result", result);
+        }
+      } catch (HarnessError e) {
+        throw e;
+      } catch (RuntimeException e) {
+        recorded.putObject("error").put("kind", errorKind(e));
+      }
+      ArrayNode list = recorded.putArray("notifications");
+      notifications.forEach(list::add);
+      steps.add(recorded);
+    }
+    trace.set("final", finalState());
+    if (!resources.isEmpty()) {
+      ObjectNode all = trace.putObject("resources");
+      resources.forEach(
+          (name, resource) -> {
+            ObjectNode node = all.putObject(name);
+            node.put("uri", resource.getURI().toString());
+            node.set("contents", encode(resource.getContents()));
+          });
+    }
+    return trace;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Steps
+
+  private JsonNode step(JsonNode step) {
+    String op = step.get("op").asText();
+    switch (op) {
+      case "create" -> {
+        EObject object = EcoreUtil.create(eClass(step));
+        String name = step.get("as").asText();
+        objects.put(name, object);
+        names.put(object, name);
+        object.eAdapters().add(new Recorder());
+        return null;
+      }
+      case "set" -> {
+        EObject target = target(step);
+        EStructuralFeature feature = feature(target, step);
+        target.eSet(feature, decode(step.get("value"), feature));
+        return null;
+      }
+      case "unset" -> {
+        EObject target = target(step);
+        target.eUnset(feature(target, step));
+        return null;
+      }
+      case "get" -> {
+        // Reads never resolve proxies unless the step says so; "resolve" is the resolving read.
+        EObject target = target(step);
+        return encode(raw(target, feature(target, step)));
+      }
+      case "resolve" -> {
+        EObject target = target(step);
+        Object value = target.eGet(feature(target, step), true);
+        if (value instanceof Collection<?> collection) {
+          collection.forEach(e -> {});
+        }
+        return encode(raw(target, feature(target, step)));
+      }
+      case "resolveAll" -> {
+        if (step.has("resource")) {
+          EcoreUtil.resolveAll(resource(step));
+        } else {
+          EcoreUtil.resolveAll(resourceSet);
+        }
+        return null;
+      }
+      case "createProxy" -> {
+        EObject object = EcoreUtil.create(eClass(step));
+        ((InternalEObject) object).eSetProxyURI(URI.createURI(step.get("uri").asText()));
+        String name = step.get("as").asText();
+        objects.put(name, object);
+        names.put(object, name);
+        object.eAdapters().add(new Recorder());
+        return null;
+      }
+      case "isProxy" -> {
+        return mapper.getNodeFactory().booleanNode(target(step).eIsProxy());
+      }
+      case "createResource" -> {
+        Resource resource = resourceSet.createResource(URI.createURI(step.get("uri").asText()));
+        String name = step.get("as").asText();
+        resources.put(name, resource);
+        resourceNames.put(resource, name);
+        resource.eAdapters().add(new Recorder());
+        return null;
+      }
+      case "resourceAdd" -> {
+        EObject value = object(step.get("value").get("ref").asText());
+        if (step.has("index")) {
+          resource(step).getContents().add(step.get("index").asInt(), value);
+          return null;
+        }
+        return mapper.getNodeFactory().booleanNode(resource(step).getContents().add(value));
+      }
+      case "resourceRemove" -> {
+        EObject value = object(step.get("value").get("ref").asText());
+        return mapper.getNodeFactory().booleanNode(resource(step).getContents().remove(value));
+      }
+      case "resourceOf" -> {
+        return encodeResource(target(step).eResource());
+      }
+      case "fragment" -> {
+        EObject target = target(step);
+        Resource resource = target.eResource();
+        return resource == null
+            ? mapper.nullNode()
+            : mapper.getNodeFactory().textNode(resource.getURIFragment(target));
+      }
+      case "objectAt" -> {
+        return encode(resource(step).getEObject(step.get("fragment").asText()));
+      }
+      case "isSet" -> {
+        EObject target = target(step);
+        return mapper.getNodeFactory().booleanNode(target.eIsSet(feature(target, step)));
+      }
+      case "add" -> {
+        EObject target = target(step);
+        EStructuralFeature feature = feature(target, step);
+        EList<Object> list = list(target, feature);
+        Object value = decode(step.get("value"), feature);
+        if (step.has("index")) {
+          list.add(step.get("index").asInt(), value);
+          return null;
+        }
+        return mapper.getNodeFactory().booleanNode(list.add(value));
+      }
+      case "addAll" -> {
+        EObject target = target(step);
+        EStructuralFeature feature = feature(target, step);
+        EList<Object> list = list(target, feature);
+        List<Object> values = decodeAll(step.get("values"), feature);
+        boolean changed =
+            step.has("index") ? list.addAll(step.get("index").asInt(), values) : list.addAll(values);
+        return mapper.getNodeFactory().booleanNode(changed);
+      }
+      case "setAt" -> {
+        EObject target = target(step);
+        EStructuralFeature feature = feature(target, step);
+        return encode(
+            list(target, feature).set(step.get("index").asInt(), decode(step.get("value"), feature)));
+      }
+      case "remove" -> {
+        EObject target = target(step);
+        EStructuralFeature feature = feature(target, step);
+        return mapper
+            .getNodeFactory()
+            .booleanNode(list(target, feature).remove(decode(step.get("value"), feature)));
+      }
+      case "removeAt" -> {
+        EObject target = target(step);
+        return encode(list(target, feature(target, step)).remove(step.get("index").asInt()));
+      }
+      case "removeAll" -> {
+        EObject target = target(step);
+        EStructuralFeature feature = feature(target, step);
+        return mapper
+            .getNodeFactory()
+            .booleanNode(list(target, feature).removeAll(decodeAll(step.get("values"), feature)));
+      }
+      case "move" -> {
+        EObject target = target(step);
+        return encode(
+            list(target, feature(target, step))
+                .move(step.get("to").asInt(), step.get("from").asInt()));
+      }
+      case "clear" -> {
+        EObject target = target(step);
+        list(target, feature(target, step)).clear();
+        return null;
+      }
+      case "container" -> {
+        EObject target = target(step);
+        ObjectNode result = mapper.createObjectNode();
+        result.set("container", encode(target.eContainer()));
+        EStructuralFeature containing = target.eContainingFeature();
+        result.set(
+            "feature",
+            containing == null
+                ? mapper.nullNode()
+                : mapper.getNodeFactory().textNode(containing.getName()));
+        return result;
+      }
+      case "featureIds" -> {
+        ArrayNode result = mapper.createArrayNode();
+        for (EStructuralFeature feature : eClass(step).getEAllStructuralFeatures()) {
+          result.add(feature.getName());
+        }
+        return result;
+      }
+      case "dumpPackage" -> {
+        List<String> exclude = new ArrayList<>();
+        if (step.has("exclude")) {
+          step.get("exclude").forEach(e -> exclude.add(e.asText()));
+        }
+        return new PackageDumper(mapper).dump(metamodels.byNsURI(step.get("nsURI").asText()), exclude);
+      }
+      default -> throw new HarnessError("unknown op " + op);
+    }
+  }
+
+  /** A mistake in the scenario script itself, never recorded as an EMF error. */
+  static final class HarnessError extends RuntimeException {
+    HarnessError(String message) {
+      super(message);
+    }
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Lookup
+
+  private EClass eClass(JsonNode step) {
+    EPackage pkg = step.has("package") ? metamodels.byNsURI(step.get("package").asText()) : metamodel;
+    EClass eClass = (EClass) pkg.getEClassifier(step.get("class").asText());
+    if (eClass == null) {
+      throw new HarnessError("unknown class " + step.get("class"));
+    }
+    return eClass;
+  }
+
+  private Resource resource(JsonNode step) {
+    Resource resource = resources.get(step.get("resource").asText());
+    if (resource == null) {
+      throw new HarnessError("unknown resource " + step.get("resource"));
+    }
+    return resource;
+  }
+
+  /** The feature's value without resolving proxies. */
+  private static Object raw(EObject target, EStructuralFeature feature) {
+    Object value = target.eGet(feature, false);
+    return value instanceof InternalEList<?> list ? list.basicList() : value;
+  }
+
+  private JsonNode encodeResource(Resource resource) {
+    if (resource == null) {
+      return mapper.nullNode();
+    }
+    ObjectNode node = mapper.createObjectNode();
+    node.put("resource", resourceNames.get(resource));
+    return node;
+  }
+
+  private EObject target(JsonNode step) {
+    return object(step.get("target").asText());
+  }
+
+  private EObject object(String name) {
+    EObject object = objects.get(name);
+    if (object == null) {
+      throw new HarnessError("unknown object " + name);
+    }
+    return object;
+  }
+
+  private static EStructuralFeature feature(EObject target, JsonNode step) {
+    String name = step.get("feature").asText();
+    EStructuralFeature feature = target.eClass().getEStructuralFeature(name);
+    if (feature == null) {
+      throw new HarnessError("unknown feature " + name);
+    }
+    return feature;
+  }
+
+  @SuppressWarnings("unchecked")
+  private static EList<Object> list(EObject target, EStructuralFeature feature) {
+    return (EList<Object>) target.eGet(feature);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Values
+
+  private Object decode(JsonNode value, EStructuralFeature feature) {
+    if (value == null || value.isNull()) {
+      return null;
+    }
+    if (value.isArray()) {
+      return decodeAll(value, feature);
+    }
+    if (value.isObject() && value.has("ref")) {
+      return object(value.get("ref").asText());
+    }
+    EDataType type = ((EAttribute) feature).getEAttributeType();
+    return EcoreUtil.createFromString(type, value.asText());
+  }
+
+  private List<Object> decodeAll(JsonNode values, EStructuralFeature feature) {
+    List<Object> result = new ArrayList<>();
+    values.forEach(v -> result.add(decode(v, feature)));
+    return result;
+  }
+
+  private JsonNode encode(Object value) {
+    if (value == null) {
+      return mapper.nullNode();
+    }
+    if (value instanceof Resource resource) {
+      return encodeResource(resource);
+    }
+    if (value instanceof EObject object) {
+      ObjectNode ref = mapper.createObjectNode();
+      String name = names.get(object);
+      if (name != null) {
+        ref.put("ref", name);
+      } else if (object instanceof EStructuralFeature feature) {
+        ref.put("feature", feature.getName());
+      } else {
+        ref.put("unnamed", object.eClass().getName());
+      }
+      return ref;
+    }
+    if (value instanceof Collection<?> collection) {
+      ArrayNode array = mapper.createArrayNode();
+      collection.forEach(e -> array.add(encode(e)));
+      return array;
+    }
+    if (value instanceof int[] ints) {
+      ArrayNode array = mapper.createArrayNode();
+      for (int i : ints) {
+        array.add(i);
+      }
+      return array;
+    }
+    if (value instanceof String s) {
+      return mapper.getNodeFactory().textNode(s);
+    }
+    if (value instanceof Boolean b) {
+      return mapper.getNodeFactory().booleanNode(b);
+    }
+    if (value instanceof Integer || value instanceof Short || value instanceof Byte) {
+      return mapper.getNodeFactory().numberNode(((Number) value).intValue());
+    }
+    if (value instanceof Enumerator e) {
+      return mapper.getNodeFactory().textNode(e.getLiteral());
+    }
+    return mapper.getNodeFactory().textNode(String.valueOf(value));
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Notifications and final state
+
+  private final class Recorder extends AdapterImpl {
+    @Override
+    public void notifyChanged(Notification n) {
+      ObjectNode node = mapper.createObjectNode();
+      node.set("notifier", encode(n.getNotifier()));
+      node.put("eventType", eventType(n.getEventType()));
+      if (n.getNotifier() instanceof Resource) {
+        node.putNull("feature");
+        node.put("featureID", n.getFeatureID(Resource.class));
+      } else {
+        EStructuralFeature feature = (EStructuralFeature) n.getFeature();
+        node.put("feature", feature == null ? null : feature.getName());
+        node.put(
+            "featureID",
+            feature == null ? -1 : ((EObject) n.getNotifier()).eClass().getFeatureID(feature));
+      }
+      node.set("oldValue", encode(n.getOldValue()));
+      node.set("newValue", encode(n.getNewValue()));
+      node.put("position", n.getPosition());
+      node.put("wasSet", n.wasSet());
+      node.put("touch", n.isTouch());
+      notifications.add(node);
+    }
+  }
+
+  private static String eventType(int type) {
+    return switch (type) {
+      case Notification.SET -> "SET";
+      case Notification.UNSET -> "UNSET";
+      case Notification.ADD -> "ADD";
+      case Notification.REMOVE -> "REMOVE";
+      case Notification.ADD_MANY -> "ADD_MANY";
+      case Notification.REMOVE_MANY -> "REMOVE_MANY";
+      case Notification.MOVE -> "MOVE";
+      case Notification.REMOVING_ADAPTER -> "REMOVING_ADAPTER";
+      case Notification.RESOLVE -> "RESOLVE";
+      default -> "EVENT_" + type;
+    };
+  }
+
+  /** Maps Java exceptions to the neutral error kinds the suite compares. */
+  private static String errorKind(RuntimeException e) {
+    if (e instanceof IndexOutOfBoundsException) {
+      return "IndexOutOfBounds";
+    }
+    if (e instanceof ClassCastException || e instanceof ArrayStoreException) {
+      return "WrongType";
+    }
+    if (e instanceof IllegalArgumentException) {
+      return "IllegalArgument";
+    }
+    if (e instanceof UnsupportedOperationException) {
+      return "Unsupported";
+    }
+    if (e instanceof IllegalStateException) {
+      return "IllegalState";
+    }
+    return "Other:" + e.getClass().getSimpleName();
+  }
+
+  private ObjectNode finalState() {
+    ObjectNode result = mapper.createObjectNode();
+    objects.forEach(
+        (name, object) -> {
+          ObjectNode node = result.putObject(name);
+          node.put("eClass", object.eClass().getName());
+          if (object.eContainer() == null) {
+            node.putNull("container");
+          } else {
+            ObjectNode container = node.putObject("container");
+            container.set("ref", encode(object.eContainer()).get("ref"));
+            container.put("feature", object.eContainingFeature().getName());
+          }
+          if (object.eIsProxy()) {
+            node.put("proxy", ((InternalEObject) object).eProxyURI().toString());
+          }
+          ObjectNode features = node.putObject("features");
+          for (EStructuralFeature feature : object.eClass().getEAllStructuralFeatures()) {
+            if (object.eIsSet(feature)) {
+              features.set(feature.getName(), encode(raw(object, feature)));
+            }
+          }
+        });
+    return result;
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "inheritance",
+  "nsURI" : "http://sapwood.example/conformance/inheritance/1.0.0",
+  "nsPrefix" : "inheritance",
+  "eClassifiers" : [
+    {
+      "$id" : "//Root",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Root",
+      "abstract" : true,
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Root/r",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "r",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Left",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Left",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Root"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Left/l",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "l",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Right",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Right",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Root"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Right/r1",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "r1",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Right/r2",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "r2",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Mixin",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Mixin",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Mixin/m",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "m",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Diamond",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Diamond",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Left"
+        },
+        {
+          "$ref" : "//Right"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Diamond/d",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "d",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//ReverseDiamond",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "ReverseDiamond",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Right"
+        },
+        {
+          "$ref" : "//Left"
+        }
+      ]
+    },
+    {
+      "$id" : "//Mixed",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Mixed",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Mixin"
+        },
+        {
+          "$ref" : "//Diamond"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Mixed/x",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "x",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Deep",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Deep",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Mixed"
+        },
+        {
+          "$ref" : "//Right"
+        },
+        {
+          "$ref" : "//Mixin"
+        }
+      ]
+    }
+  ]
+}

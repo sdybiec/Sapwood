@@ -1,0 +1,543 @@
+import type { EReference, EStructuralFeature } from "./ecore/metaobjects.js";
+import type { EList } from "./elist.js";
+import {
+  BasicEObject,
+  deliver,
+  detachFromContainer,
+  leavesContainerForResource,
+  resolveContainment,
+  internalDirectResourceOf,
+  internalListOf,
+  internalOnRemoveRoot,
+  internalSetDirectResource,
+  internalSlotsOf,
+  notify,
+  type EObject,
+} from "./eobject.js";
+import { illegalArgument, indexOutOfBounds, SapwoodError, unsupported, wrongType } from "./errors.js";
+import { EventType, NO_INDEX, type Adapter } from "./notification.js";
+import { globalRegistry, PackageRegistry } from "./registry.js";
+
+/** Feature ID of a resource's contents in its notifications, as in Java EMF. */
+export const RESOURCE__CONTENTS = 2;
+/** Feature ID of a resource's loaded state in its notifications, as in Java EMF. */
+export const RESOURCE__IS_LOADED = 4;
+
+/** A problem found while loading a resource or resolving a reference from it. */
+export interface ResourceDiagnostic {
+  readonly message: string;
+  /** The URI that could not be loaded or resolved, when there is one. */
+  readonly uri?: string;
+}
+
+let removeRoot: (resource: Resource, root: BasicEObject) => void;
+let markLoaded: (resource: Resource) => void;
+
+/**
+ * A document: an ordered list of root objects under a URI. Phase 0 has contents, membership and
+ * path fragments; `load` and `save` arrive with emfjson in phase 1.
+ */
+export class Resource {
+  readonly uri: string;
+  /** Problems recorded by loading and by resolving references held in this resource. */
+  readonly errors: ResourceDiagnostic[] = [];
+  readonly #contents: ResourceContents;
+  #resourceSet: ResourceSet | null;
+  #adapters: Adapter[] = [];
+  #deliver = true;
+  #loaded = false;
+
+  static {
+    removeRoot = (resource, root) => resource.#contents.remove(root);
+    markLoaded = (resource) => resource.#contents.markLoaded();
+    internalOnRemoveRoot(removeRoot);
+  }
+
+  constructor(uri: string, resourceSet: ResourceSet | null = null) {
+    this.uri = uri;
+    this.#resourceSet = resourceSet;
+    this.#contents = new ResourceContents(this, (type, featureID, oldValue, newValue, position, wasSet) => {
+      if (featureID === RESOURCE__IS_LOADED) {
+        this.#loaded = newValue as boolean;
+      }
+      if (this.#deliver && this.#adapters.length > 0) {
+        deliver(this.#adapters, {
+          eventType: type,
+          notifier: this,
+          feature: null,
+          featureID,
+          oldValue,
+          newValue,
+          position,
+          wasSet,
+          isTouch: false,
+        });
+      }
+    });
+  }
+
+  /** The root objects. Adding an object here takes it out of any other resource or container. */
+  get contents(): EList<EObject> {
+    return this.#contents;
+  }
+
+  get resourceSet(): ResourceSet | null {
+    return this.#resourceSet;
+  }
+
+  /** True once the resource has been given contents or has been loaded. */
+  get isLoaded(): boolean {
+    return this.#loaded;
+  }
+
+  eAdapters(): Adapter[] {
+    return this.#adapters;
+  }
+
+  eDeliver(): boolean {
+    return this.#deliver;
+  }
+
+  eSetDeliver(deliver: boolean): void {
+    this.#deliver = deliver;
+  }
+
+  /**
+   * The object's path fragment in this resource, such as `//@shelves.0/@books.1`, or null when
+   * the object is not in it. A root is `/` when it is the only one, otherwise `/index`.
+   */
+  getURIFragment(object: EObject): string | null {
+    const segments: string[] = [];
+    let current = object as BasicEObject;
+    while (internalDirectResourceOf(current) !== this) {
+      const container = current.eContainer() as BasicEObject | null;
+      const feature = current.eContainmentFeature();
+      if (container === null || feature === null) {
+        return null;
+      }
+      if (feature.many) {
+        const index = (container.eGet(feature) as EList<EObject>).indexOf(current);
+        segments.unshift(`@${feature.name}.${index}`);
+      } else {
+        segments.unshift(`@${feature.name}`);
+      }
+      current = container;
+    }
+    const root = this.#contents.size === 1 ? "" : String(this.#contents.indexOf(current));
+    return ["", root, ...segments].join("/");
+  }
+
+  /**
+   * The object at a path fragment, or null. Throws `IllegalArgument` when a segment names a
+   * feature the object's class does not have. ID fragments arrive in phase 1.
+   */
+  getEObject(fragment: string): EObject | null {
+    if (!fragment.startsWith("/")) {
+      return null;
+    }
+    const [, rootSegment = "", ...segments] = fragment.split("/");
+    const rootIndex = rootSegment === "" ? 0 : Number(rootSegment);
+    if (!Number.isInteger(rootIndex) || rootIndex < 0 || rootIndex >= this.#contents.size) {
+      return null;
+    }
+    let current: EObject = this.#contents.get(rootIndex);
+    for (const segment of segments) {
+      if (!segment.startsWith("@")) {
+        return null;
+      }
+      const dot = segment.lastIndexOf(".");
+      const name = dot < 0 ? segment.slice(1) : segment.slice(1, dot);
+      const feature = current.eClass().getEStructuralFeature(name);
+      if (feature === null) {
+        throw illegalArgument(`class '${current.eClass().name}' has no feature '${name}'`);
+      }
+      let next: unknown;
+      if (feature.many) {
+        const list = current.eGet(feature) as EList<unknown>;
+        const index = dot < 0 ? NaN : Number(segment.slice(dot + 1));
+        next = Number.isInteger(index) && index >= 0 && index < list.size ? list.get(index) : null;
+      } else {
+        next = current.eGet(feature);
+      }
+      if (!(next instanceof BasicEObject)) {
+        return null;
+      }
+      current = next;
+    }
+    return current;
+  }
+}
+
+type ResourceNotify = (
+  type: EventType,
+  featureID: number,
+  oldValue: unknown,
+  newValue: unknown,
+  position: number,
+  wasSet: boolean,
+) => void;
+
+/** A resource's root list. Unique; an object is a root of at most one resource. */
+class ResourceContents implements EList<EObject> {
+  readonly #resource: Resource;
+  readonly #notify: ResourceNotify;
+  #items: BasicEObject[] = [];
+
+  constructor(resource: Resource, notify: ResourceNotify) {
+    this.#resource = resource;
+    this.#notify = notify;
+  }
+
+  get size(): number {
+    return this.#items.length;
+  }
+
+  get(index: number): EObject {
+    this.#checkIndex(index, this.#items.length - 1);
+    return this.#items[index] as EObject;
+  }
+
+  contains(value: EObject): boolean {
+    return this.indexOf(value) >= 0;
+  }
+
+  indexOf(value: EObject): number {
+    return this.#items.indexOf(value as BasicEObject);
+  }
+
+  toArray(): EObject[] {
+    return [...this.#items];
+  }
+
+  [Symbol.iterator](): Iterator<EObject> {
+    return this.toArray()[Symbol.iterator]();
+  }
+
+  add(value: EObject): boolean {
+    if (this.contains(value)) {
+      return false;
+    }
+    this.addAt(this.#items.length, value);
+    return true;
+  }
+
+  addAt(index: number, value: EObject): void {
+    this.#checkIndex(index, this.#items.length);
+    if (!(value instanceof BasicEObject)) {
+      throw wrongType("resource contents take model objects");
+    }
+    if (this.contains(value)) {
+      throw illegalArgument("the resource already contains the object");
+    }
+    const wasSet = this.#items.length > 0;
+    this.markLoaded();
+    const old = internalDirectResourceOf(value);
+    if (old !== null) {
+      removeRoot(old, value);
+    }
+    if (leavesContainerForResource(value)) {
+      detachFromContainer(value);
+    }
+    internalSetDirectResource(value, this.#resource);
+    this.#items.splice(index, 0, value);
+    this.#notify(EventType.ADD, RESOURCE__CONTENTS, null, value, index, wasSet);
+  }
+
+  remove(value: EObject): boolean {
+    const index = this.indexOf(value);
+    if (index < 0) {
+      return false;
+    }
+    this.removeAt(index);
+    return true;
+  }
+
+  removeAt(index: number): EObject {
+    this.#checkIndex(index, this.#items.length - 1);
+    const [value] = this.#items.splice(index, 1) as [BasicEObject];
+    internalSetDirectResource(value, null);
+    this.#notify(EventType.REMOVE, RESOURCE__CONTENTS, value, null, index, true);
+    return value;
+  }
+
+  markLoaded(): void {
+    if (!this.#resource.isLoaded) {
+      this.#notify(EventType.SET, RESOURCE__IS_LOADED, false, true, NO_INDEX, false);
+    }
+  }
+
+  // Batch and reordering operations on resource contents wait for their conformance scenarios.
+  addAll(): boolean {
+    throw unsupported("addAll on resource contents is not implemented yet");
+  }
+  addAllAt(): boolean {
+    throw unsupported("addAllAt on resource contents is not implemented yet");
+  }
+  set(): EObject {
+    throw unsupported("set on resource contents is not implemented yet");
+  }
+  removeAll(): boolean {
+    throw unsupported("removeAll on resource contents is not implemented yet");
+  }
+  move(): EObject {
+    throw unsupported("move on resource contents is not implemented yet");
+  }
+  clear(): void {
+    throw unsupported("clear on resource contents is not implemented yet");
+  }
+
+  #checkIndex(index: number, max: number): void {
+    if (!Number.isInteger(index) || index < 0 || index > max) {
+      throw indexOutOfBounds(index, this.#items.length);
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------------------------
+// Resource sets and proxy resolution
+
+/**
+ * Fills a resource that is not loaded yet, by adding its roots to `resource.contents`. A stand-in
+ * for URI handlers and format readers until phase 1; rejecting means the resource cannot be loaded.
+ */
+export type ResourceLoader = (resource: Resource) => Promise<void>;
+
+/**
+ * A group of resources whose objects can refer to each other.
+ *
+ * Reads never perform input or output: `eGet` returns a proxy as it is. Resolution is an explicit
+ * asynchronous step, and it works in two parts: first every resource that is needed is loaded,
+ * then the proxies are replaced in one synchronous pass, so no other code runs between
+ * replacements. See docs/decisions/0004.
+ */
+export class ResourceSet {
+  readonly packageRegistry = new PackageRegistry(globalRegistry);
+  /** Loads resources on demand during resolution. Without one, only loaded resources resolve. */
+  loader: ResourceLoader | null = null;
+  readonly #resources: Resource[] = [];
+  readonly #loading = new Map<string, Promise<void>>();
+
+  get resources(): readonly Resource[] {
+    return this.#resources;
+  }
+
+  createResource(uri: string): Resource {
+    if (this.getResource(uri) !== null) {
+      throw illegalArgument(`the resource set already has a resource '${uri}'`);
+    }
+    const resource = new Resource(uri, this);
+    this.#resources.push(resource);
+    return resource;
+  }
+
+  /** The resource with this URI, if the set has it. Never loads. */
+  getResource(uri: string): Resource | null {
+    return this.#resources.find((r) => r.uri === uri) ?? null;
+  }
+
+  /** The object a URI (`resource#fragment`) points to, if its resource is loaded. Never loads. */
+  getEObject(uri: string): EObject | null {
+    const [resourceURI, fragment] = splitURI(uri);
+    const resource = this.getResource(resourceURI);
+    if (resource === null || !resource.isLoaded) {
+      return null;
+    }
+    try {
+      return resource.getEObject(fragment);
+    } catch (e) {
+      if (e instanceof SapwoodError) {
+        return null;
+      }
+      throw e;
+    }
+  }
+
+  /**
+   * Loads the proxy's resource if needed and returns the object it stands for, or the proxy
+   * itself when that cannot be found. Replaces nothing: a proxy does not know who refers to it.
+   * Use {@link resolveFeature} or {@link resolveAll} to replace proxies in place.
+   */
+  async resolve(proxy: EObject): Promise<EObject> {
+    const uri = proxy.eProxyURI();
+    if (uri === null) {
+      return proxy;
+    }
+    await this.#ensureLoaded(splitURI(uri)[0]);
+    return this.getEObject(uri) ?? proxy;
+  }
+
+  /**
+   * Resolves the proxies one reference of one object holds, replaces them in place with `RESOLVE`
+   * notifications, and returns the feature's value. The asynchronous counterpart of Java EMF's
+   * resolving `eGet`.
+   */
+  async resolveFeature(object: EObject, featureOrName: EStructuralFeature | string): Promise<unknown> {
+    const feature =
+      typeof featureOrName === "string" ? object.eClass().getEStructuralFeature(featureOrName) : featureOrName;
+    if (feature === null) {
+      throw illegalArgument(`class '${object.eClass().name}' has no feature '${String(featureOrName)}'`);
+    }
+    if (resolvable(feature)) {
+      await this.#loadTargets([[object as BasicEObject, feature]]);
+      this.#replace(object as BasicEObject, feature);
+    }
+    return object.eGet(feature);
+  }
+
+  /**
+   * Resolves every proxy held by the objects in scope: a resource, an object and its contents, or
+   * by default the whole set, including resources loaded along the way. Proxies are replaced in
+   * content order, then feature order. References with `resolveProxies=false` are left alone.
+   */
+  async resolveAll(scope?: Resource | EObject): Promise<void> {
+    if (scope !== undefined) {
+      await this.#resolveObjects(scope instanceof Resource ? scope.contents.toArray() : [scope]);
+      return;
+    }
+    const done = new Set<Resource>();
+    for (;;) {
+      const next = this.#resources.filter((r) => !done.has(r));
+      if (next.length === 0) {
+        return;
+      }
+      for (const resource of next) {
+        done.add(resource);
+        await this.#resolveObjects(resource.contents.toArray());
+      }
+    }
+  }
+
+  async #resolveObjects(roots: readonly EObject[]): Promise<void> {
+    // Each round loads what its proxies need, then replaces them in one synchronous pass.
+    // Objects that resolved containment proxies brought in are visited in the next round.
+    let pending: readonly EObject[] = roots;
+    while (pending.length > 0) {
+      const holders: [BasicEObject, EReference][] = [];
+      const visit = (object: EObject): void => {
+        // As recorded on Java EMF: an object's cross-references first, then its containments.
+        const features = object.eClass().eAllStructuralFeatures.filter(resolvable);
+        for (const feature of [...features.filter((f) => !f.containment), ...features.filter((f) => f.containment)]) {
+          holders.push([object as BasicEObject, feature]);
+        }
+        object.eContents().forEach(visit);
+      };
+      pending.forEach(visit);
+      await this.#loadTargets(holders);
+      const brought: BasicEObject[] = [];
+      for (const [object, feature] of holders) {
+        this.#replace(object, feature, brought);
+      }
+      pending = brought;
+    }
+  }
+
+  /** Loads, concurrently, every resource the given references' proxies point into. */
+  async #loadTargets(holders: readonly [BasicEObject, EStructuralFeature][]): Promise<void> {
+    const uris = new Set<string>();
+    for (const [object, feature] of holders) {
+      for (const value of heldValues(object, feature)) {
+        const uri = value.eProxyURI();
+        if (uri !== null) {
+          uris.add(splitURI(uri)[0]);
+        }
+      }
+    }
+    await Promise.all([...uris].map((uri) => this.#ensureLoaded(uri)));
+  }
+
+  /** Replaces the proxies one reference holds with their targets. Synchronous. */
+  #replace(object: BasicEObject, feature: EStructuralFeature, brought?: BasicEObject[]): void {
+    const id = object.eClass().getFeatureID(feature);
+    const target = (proxy: BasicEObject): BasicEObject | null => {
+      const uri = proxy.eProxyURI() as string;
+      const found = this.getEObject(uri);
+      if (found === null || found === proxy) {
+        this.#reportUnresolved(object, uri);
+        return null;
+      }
+      const type = (feature as EReference).eReferenceType;
+      if (type !== null && !type.isInstance(found)) {
+        throw wrongType(`'${uri}' is a ${found.eClass().name}, not a ${type.name}`);
+      }
+      return found as BasicEObject;
+    };
+    const adopt = (proxy: BasicEObject, found: BasicEObject): void => {
+      if ((feature as EReference).containment) {
+        resolveContainment(object, feature as EReference, proxy, found);
+        brought?.push(found);
+      }
+    };
+    if (feature.many) {
+      const list = internalListOf(object, id, feature);
+      list.toArray().forEach((value, index) => {
+        if (value instanceof BasicEObject && value.eIsProxy()) {
+          const found = target(value);
+          if (found !== null) {
+            adopt(value, found);
+            list.basicResolve(index, found);
+          }
+        }
+      });
+      return;
+    }
+    const slots = internalSlotsOf(object);
+    const value = slots[id];
+    if (value instanceof BasicEObject && value.eIsProxy()) {
+      const found = target(value);
+      if (found !== null) {
+        adopt(value, found);
+        slots[id] = found;
+        notify(object, EventType.RESOLVE, feature, value, found, NO_INDEX, false, true);
+      }
+    }
+  }
+
+  #reportUnresolved(holder: BasicEObject, uri: string): void {
+    const errors = holder.eResource()?.errors;
+    if (errors !== undefined && !errors.some((e) => e.uri === uri)) {
+      errors.push({ message: `unresolved reference '${uri}'`, uri });
+    }
+  }
+
+  async #ensureLoaded(uri: string): Promise<void> {
+    const existing = this.getResource(uri);
+    if (existing?.isLoaded === true || this.loader === null) {
+      return;
+    }
+    let loading = this.#loading.get(uri);
+    if (loading === undefined) {
+      const resource = existing ?? this.createResource(uri);
+      loading = this.loader(resource)
+        .then(() => markLoaded(resource))
+        .catch((e: unknown) => {
+          resource.errors.push({ message: e instanceof Error ? e.message : String(e), uri });
+        })
+        .finally(() => this.#loading.delete(uri));
+      this.#loading.set(uri, loading);
+    }
+    await loading;
+  }
+}
+
+/** Whether proxies in this feature are resolved: references with `resolveProxies`, except container references. */
+function resolvable(feature: EStructuralFeature): feature is EReference {
+  if (!feature.isReference || feature.derived) {
+    return false;
+  }
+  const reference = feature as EReference;
+  return reference.resolveProxies && !reference.container;
+}
+
+function heldValues(object: BasicEObject, feature: EStructuralFeature): BasicEObject[] {
+  const id = object.eClass().getFeatureID(feature);
+  const value = internalSlotsOf(object)[id];
+  if (feature.many) {
+    return value === undefined ? [] : (internalListOf(object, id, feature).toArray() as BasicEObject[]);
+  }
+  return value instanceof BasicEObject ? [value] : [];
+}
+
+function splitURI(uri: string): [string, string] {
+  const hash = uri.indexOf("#");
+  return hash < 0 ? [uri, ""] : [uri.slice(0, hash), uri.slice(hash + 1)];
+}

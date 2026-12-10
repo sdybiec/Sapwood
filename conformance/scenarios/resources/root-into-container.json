@@ -1,0 +1,131 @@
+{
+  "id": "resources/root-into-container",
+  "level": 1,
+  "description": "A resource root added to a containment feature, and index rules of resource contents.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/1.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "r2",
+      "uri": "mem:/2.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r1",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r1",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r2",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "resourceOf",
+      "target": "s1"
+    },
+    {
+      "op": "fragment",
+      "target": "s1"
+    },
+    {
+      "op": "fragment",
+      "target": "lib"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "resourceOf",
+      "target": "s2"
+    },
+    {
+      "op": "fragment",
+      "target": "s2"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r2",
+      "value": {
+        "ref": "b1"
+      },
+      "index": 0
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r2",
+      "value": {
+        "ref": "b1"
+      },
+      "index": 0
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r2",
+      "value": {
+        "ref": "lib"
+      },
+      "index": 5
+    },
+    {
+      "op": "remove",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "resourceOf",
+      "target": "s2"
+    }
+  ]
+}

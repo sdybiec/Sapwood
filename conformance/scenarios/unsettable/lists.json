@@ -1,0 +1,53 @@
+{
+  "id": "unsettable/lists",
+  "level": 1,
+  "description": "A list counts as set when non-empty; unset clears it.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "tags"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "tags",
+      "value": "a"
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "tags"
+    },
+    {
+      "op": "unset",
+      "target": "b1",
+      "feature": "tags"
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "tags"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "tags",
+      "value": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "tags"
+    }
+  ]
+}

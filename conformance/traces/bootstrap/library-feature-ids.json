@@ -1,0 +1,65 @@
+{
+  "scenario" : "bootstrap/library-feature-ids",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "result" : [
+        "name",
+        "shelves",
+        "writers",
+        "featured",
+        "pinned",
+        "archive"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "label"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "label",
+        "books",
+        "subShelves"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "label",
+        "title",
+        "pages",
+        "isbn",
+        "rating",
+        "tags",
+        "notes",
+        "shelf",
+        "author",
+        "coauthors",
+        "translation",
+        "translationOf",
+        "cover",
+        "related"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "label",
+        "books",
+        "coauthored"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "color"
+      ],
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

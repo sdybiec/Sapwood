@@ -1,0 +1,93 @@
+{
+  "id": "proxies/unloaded-reference",
+  "level": 1,
+  "description": "A proxy held in a reference is an ordinary value: reads return it and nothing resolves.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "createProxy",
+      "class": "Book",
+      "as": "pb",
+      "uri": "mem:/b.xmi#//@shelves.0/@books.0"
+    },
+    {
+      "op": "createProxy",
+      "class": "Writer",
+      "as": "pw",
+      "uri": "mem:/b.xmi#//@writers.0"
+    },
+    {
+      "op": "isProxy",
+      "target": "pb"
+    },
+    {
+      "op": "isProxy",
+      "target": "b1"
+    },
+    {
+      "op": "set",
+      "target": "lib",
+      "feature": "featured",
+      "value": {
+        "ref": "pb"
+      }
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "featured"
+    },
+    {
+      "op": "isSet",
+      "target": "lib",
+      "feature": "featured"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "author",
+      "value": {
+        "ref": "pw"
+      }
+    },
+    {
+      "op": "get",
+      "target": "pw",
+      "feature": "books"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "related",
+      "value": {
+        "ref": "pb"
+      }
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "related"
+    },
+    {
+      "op": "set",
+      "target": "pb",
+      "feature": "title",
+      "value": "on the proxy"
+    },
+    {
+      "op": "get",
+      "target": "pb",
+      "feature": "title"
+    }
+  ]
+}

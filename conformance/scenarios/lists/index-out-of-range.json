@@ -1,0 +1,44 @@
+{
+  "id": "lists/index-out-of-range",
+  "level": 1,
+  "description": "Index errors throw and change nothing.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "tags",
+      "value": "a"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "tags",
+      "value": "x",
+      "index": 5
+    },
+    {
+      "op": "removeAt",
+      "target": "b1",
+      "feature": "tags",
+      "index": 3
+    },
+    {
+      "op": "setAt",
+      "target": "b1",
+      "feature": "tags",
+      "index": 1,
+      "value": "y"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "tags"
+    }
+  ]
+}

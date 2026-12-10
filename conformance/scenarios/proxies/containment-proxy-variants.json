@@ -1,0 +1,178 @@
+{
+  "id": "proxies/containment-proxy-variants",
+  "level": 1,
+  "description": "Containment proxy resolution when the target already has a container, and when the containment has an opposite and the target is a resource root.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/b.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s0"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s0"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "top"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "sub"
+    },
+    {
+      "op": "add",
+      "target": "top",
+      "feature": "subShelves",
+      "value": {
+        "ref": "sub"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rB",
+      "value": {
+        "ref": "top"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "rootBook"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rB",
+      "value": {
+        "ref": "rootBook"
+      }
+    },
+    {
+      "op": "createProxy",
+      "class": "Shelf",
+      "as": "psub",
+      "uri": "mem:/b.xmi#//@subShelves.0"
+    },
+    {
+      "op": "createProxy",
+      "class": "Book",
+      "as": "pbook",
+      "uri": "mem:/b.xmi#/1"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "psub"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s0",
+      "feature": "books",
+      "value": {
+        "ref": "pbook"
+      }
+    },
+    {
+      "op": "resolve",
+      "target": "lib",
+      "feature": "shelves"
+    },
+    {
+      "op": "container",
+      "target": "sub"
+    },
+    {
+      "op": "get",
+      "target": "top",
+      "feature": "subShelves"
+    },
+    {
+      "op": "resourceOf",
+      "target": "sub"
+    },
+    {
+      "op": "fragment",
+      "target": "sub"
+    },
+    {
+      "op": "resolve",
+      "target": "s0",
+      "feature": "books"
+    },
+    {
+      "op": "container",
+      "target": "rootBook"
+    },
+    {
+      "op": "get",
+      "target": "rootBook",
+      "feature": "shelf"
+    },
+    {
+      "op": "resourceOf",
+      "target": "rootBook"
+    },
+    {
+      "op": "get",
+      "target": "pbook",
+      "feature": "shelf"
+    },
+    {
+      "op": "container",
+      "target": "pbook"
+    },
+    {
+      "op": "remove",
+      "target": "s0",
+      "feature": "books",
+      "value": {
+        "ref": "rootBook"
+      }
+    },
+    {
+      "op": "container",
+      "target": "rootBook"
+    },
+    {
+      "op": "get",
+      "target": "rootBook",
+      "feature": "shelf"
+    },
+    {
+      "op": "resourceOf",
+      "target": "rootBook"
+    }
+  ]
+}

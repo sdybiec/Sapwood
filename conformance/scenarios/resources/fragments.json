@@ -1,0 +1,241 @@
+{
+  "id": "resources/fragments",
+  "level": 1,
+  "description": "Path fragments of objects in a resource, and looking objects up by fragment.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/1.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Cover",
+      "as": "c1"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "sub"
+    },
+    {
+      "op": "addAll",
+      "target": "lib",
+      "feature": "shelves",
+      "values": [
+        {
+          "ref": "s1"
+        },
+        {
+          "ref": "s2"
+        }
+      ]
+    },
+    {
+      "op": "addAll",
+      "target": "s1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b1"
+        },
+        {
+          "ref": "b2"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "cover",
+      "value": {
+        "ref": "c1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "writers",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s2",
+      "feature": "subShelves",
+      "value": {
+        "ref": "sub"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "lib"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r1",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "lib"
+    },
+    {
+      "op": "fragment",
+      "target": "s1"
+    },
+    {
+      "op": "fragment",
+      "target": "s2"
+    },
+    {
+      "op": "fragment",
+      "target": "b2"
+    },
+    {
+      "op": "fragment",
+      "target": "c1"
+    },
+    {
+      "op": "fragment",
+      "target": "w1"
+    },
+    {
+      "op": "fragment",
+      "target": "sub"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "/"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@shelves.1"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@shelves.0/@books.1/@cover"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@shelves.1/@subShelves.0"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@shelves.9"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@nope.0"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@shelves.0/@books.1/@cover/@x"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "/0"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "/1"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": ""
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@writers.0"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib2"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r1",
+      "value": {
+        "ref": "lib2"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "lib"
+    },
+    {
+      "op": "fragment",
+      "target": "lib2"
+    },
+    {
+      "op": "fragment",
+      "target": "s1"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "/1"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "/0/@shelves.0"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@shelves.0"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "/"
+    }
+  ]
+}

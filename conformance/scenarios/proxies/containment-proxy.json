@@ -1,0 +1,261 @@
+{
+  "id": "proxies/containment-proxy",
+  "level": 1,
+  "description": "Proxies held in containment references: cross-resource containment resolves in place and the target keeps its own resource.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/b.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "rC",
+      "uri": "mem:/c.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s0"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "sx"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "bx"
+    },
+    {
+      "op": "create",
+      "class": "Cover",
+      "as": "cx"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "sy"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s0"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s0",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "add",
+      "target": "sx",
+      "feature": "books",
+      "value": {
+        "ref": "bx"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rB",
+      "value": {
+        "ref": "sx"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rC",
+      "value": {
+        "ref": "cx"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rC",
+      "value": {
+        "ref": "sy"
+      }
+    },
+    {
+      "op": "createProxy",
+      "class": "Shelf",
+      "as": "ps",
+      "uri": "mem:/b.xmi#/"
+    },
+    {
+      "op": "createProxy",
+      "class": "Cover",
+      "as": "pc",
+      "uri": "mem:/c.xmi#/0"
+    },
+    {
+      "op": "createProxy",
+      "class": "Shelf",
+      "as": "pa",
+      "uri": "mem:/c.xmi#/1"
+    },
+    {
+      "op": "createProxy",
+      "class": "Book",
+      "as": "pbook",
+      "uri": "mem:/b.xmi#//@books.0"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "ps"
+      }
+    },
+    {
+      "op": "container",
+      "target": "ps"
+    },
+    {
+      "op": "resourceOf",
+      "target": "ps"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "cover",
+      "value": {
+        "ref": "pc"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "archive",
+      "value": {
+        "ref": "pa"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s0",
+      "feature": "books",
+      "value": {
+        "ref": "pbook"
+      }
+    },
+    {
+      "op": "resolve",
+      "target": "lib",
+      "feature": "shelves"
+    },
+    {
+      "op": "container",
+      "target": "sx"
+    },
+    {
+      "op": "resourceOf",
+      "target": "sx"
+    },
+    {
+      "op": "fragment",
+      "target": "sx"
+    },
+    {
+      "op": "fragment",
+      "target": "bx"
+    },
+    {
+      "op": "container",
+      "target": "ps"
+    },
+    {
+      "op": "resolve",
+      "target": "b1",
+      "feature": "cover"
+    },
+    {
+      "op": "container",
+      "target": "cx"
+    },
+    {
+      "op": "resourceOf",
+      "target": "cx"
+    },
+    {
+      "op": "container",
+      "target": "pc"
+    },
+    {
+      "op": "resolve",
+      "target": "lib",
+      "feature": "archive"
+    },
+    {
+      "op": "resolve",
+      "target": "s0",
+      "feature": "books"
+    },
+    {
+      "op": "container",
+      "target": "bx"
+    },
+    {
+      "op": "get",
+      "target": "sx",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "bx",
+      "feature": "shelf"
+    },
+    {
+      "op": "get",
+      "target": "pbook",
+      "feature": "shelf"
+    },
+    {
+      "op": "remove",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "sx"
+      }
+    },
+    {
+      "op": "resourceOf",
+      "target": "sx"
+    },
+    {
+      "op": "container",
+      "target": "sx"
+    }
+  ]
+}
