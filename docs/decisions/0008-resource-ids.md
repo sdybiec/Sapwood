@@ -30,7 +30,7 @@ Recorded in `resources/explicit-ids`, `resources/generated-ids`, `emfjson/save-r
 ## Consequences
 
 - **Traces**: a generated ID is random, so both harnesses write `"<id:n>"` for it in `fragment`, `idOf` and `save` results, numbered in order of first appearance in the scenario. `objectAt` takes `{ "idOf": name }` to look an object up by the ID it has at that moment.
-- **The property is `@id`**, as emfjson-jackson 2.3.0 writes it. The specification says `_id`, the name older emfjson releases used; the specification should be corrected.
+- **The property is `@id`**, as emfjson-jackson 2.3.0 writes it. The specification said `_id`; it was corrected to `@id` on 2026-12-10, at the author's decision.
 - **Not reproduced**: a plain emfjson-jackson resource starts generating IDs for newly joined objects once any ID has been set in it. Java EMF's XMI resource does not, and Sapwood follows the XMI resource. The emfjson scenarios set IDs after the objects have joined, so the traces do not show it.
 - **Not reproduced**: without `OPTION_USE_ID`, emfjson-jackson ignores `@id` silently. Sapwood reports it in `resource.errors` like any unknown property (ADR 0006).
 - **Not recorded**: unloading a resource, IDs of objects contained across resources, and `xmi:id` in XMI documents, since the core has no XMI reader.

@@ -211,7 +211,7 @@ The runtime reads and writes XMI 2.x and emfjson so that Java EMF loads its outp
 
 ### emfjson
 
-- The JSON format is the one written by emfjson-jackson (Eclipse EMF Cloud's maintained release), including `eClass`, `$ref`, `_id` and type information options.
+- The JSON format is the one written by emfjson-jackson (Eclipse EMF Cloud's maintained release), including `eClass`, `$ref`, `@id` and type information options.
 - emfjson is the default format for the sync channel and local persistence. XMI is for interchange with files and Eclipse tools.
 
 ## Generated TypeScript API
