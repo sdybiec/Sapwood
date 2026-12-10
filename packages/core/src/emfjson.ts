@@ -14,7 +14,7 @@ import { BasicEObject, internalDirectResourceOf, type EObject } from "./eobject.
 import { illegalArgument } from "./errors.js";
 import { create, createProxy } from "./factory.js";
 import { globalRegistry, type PackageRegistry } from "./registry.js";
-import { internalBeginLoad, internalEndLoad, internalSaved, type Resource } from "./resource.js";
+import { internalBeginLoad, internalBeginSave, internalEndLoad, internalSaved, type Resource } from "./resource.js";
 import { defaultResourceFormats, type ResourceFormat } from "./storage.js";
 import { relativizeURI, resolveURI, splitFragment } from "./uri.js";
 
@@ -65,6 +65,7 @@ const REF_KEY = "$ref";
  * to its URI.
  */
 export function saveEmfJson(resource: Resource, options: EmfJsonSaveOptions = {}): JsonValue {
+  internalBeginSave(resource);
   const writer = new Writer(resource, options);
   const roots = resource.contents.toArray();
   const document = roots.length === 1 ? writer.object(roots[0] as EObject, null) : roots.map((r) => writer.object(r, null));

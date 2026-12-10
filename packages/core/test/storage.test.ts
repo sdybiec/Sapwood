@@ -50,6 +50,36 @@ async function kindOf(action: () => Promise<unknown>): Promise<string> {
 const text = (bytes: Uint8Array): string => new TextDecoder().decode(bytes);
 
 describe("Resource.save and Resource.load", () => {
+  it("loads again from storage after an unload, and resolves old objects to the new ones", async () => {
+    const store = new MemoryURIHandler();
+    const set = newSet(store);
+    const a = set.createResource("mem:/a.json");
+    const box = create(eClass("Box"));
+    const note = create(eClass("Note"));
+    note.eSet("name", "first");
+    box.eSet("main", note);
+    a.contents.add(box);
+    await a.save();
+    const b = set.createResource("mem:/b.json");
+    const other = create(eClass("Box"));
+    b.contents.add(other);
+    other.eSet("pick", note);
+
+    a.unload();
+    expect(a.isLoaded).toBe(false);
+    expect(a.contents.size).toBe(0);
+    expect(note.eIsProxy()).toBe(true);
+    expect(note.eResource()).toBeNull();
+
+    // Resolving the stale reference loads the resource again and finds the new object.
+    const resolved = (await set.resolveFeature(other, eClass("Box").getEStructuralFeature("pick")!)) as EObject;
+    expect(a.isLoaded).toBe(true);
+    expect(resolved).not.toBe(note);
+    expect(resolved.eIsProxy()).toBe(false);
+    expect(resolved.eGet("name")).toBe("first");
+    expect(resolved.eResource()).toBe(a);
+  });
+
   it("round-trips a resource through a URI handler, keeping a large long exact", async () => {
     const store = new MemoryURIHandler();
     const a = newSet(store).createResource("mem:/a.json");

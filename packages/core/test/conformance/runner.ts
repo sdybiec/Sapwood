@@ -215,6 +215,11 @@ export class ScenarioRunner {
       }
       case "adapterCount":
         return this.#target(step).eAdapters().size;
+      case "unload":
+        this.#resource(step).unload();
+        return undefined;
+      case "isLoaded":
+        return this.#resource(step).isLoaded;
       case "setModified":
         this.#resource(step).isModified = step["value"] as boolean;
         return undefined;
@@ -426,8 +431,9 @@ export class ScenarioRunner {
     if (value instanceof Resource) {
       return { resource: this.#resourceNames.get(value) };
     }
-    if (this.#adapterNames.has(value as Adapter)) {
-      return { adapter: this.#adapterNames.get(value as Adapter) };
+    if (typeof value === "object" && value !== null && typeof (value as Adapter).notifyChanged === "function") {
+      // An adapter: one a step named, or the recorder every named object carries.
+      return { adapter: this.#adapterNames.get(value as Adapter) ?? null };
     }
     if (value instanceof BasicEObject) {
       const name = this.#names.get(value);
@@ -462,6 +468,10 @@ export class ScenarioRunner {
   }
 
   #notification(n: Notification): unknown {
+    if (n.notifier instanceof Resource && n.featureID === 8) {
+      // A time stamp is a Java long, which a trace holds as text.
+      return { ...(this.#notification({ ...n, featureID: -8 }) as object), featureID: 8, oldValue: String(n.oldValue), newValue: String(n.newValue) };
+    }
     return {
       notifier: this.#encode(n.notifier),
       eventType: eventTypeName(n.eventType),

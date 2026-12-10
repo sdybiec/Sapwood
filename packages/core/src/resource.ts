@@ -11,6 +11,7 @@ import {
   internalListOf,
   internalOnRemoveRoot,
   internalSetDirectResource,
+  internalSetProxyURI,
   internalSlotsOf,
   notify,
   type EObject,
@@ -34,6 +35,12 @@ export const RESOURCE__CONTENTS = 2;
 export const RESOURCE__IS_MODIFIED = 3;
 /** Feature ID of a resource's modification tracking switch in its notifications, as in Java EMF. */
 export const RESOURCE__IS_TRACKING_MODIFICATION = 5;
+/** Feature ID of a resource's errors in its notifications, as in Java EMF. */
+export const RESOURCE__ERRORS = 6;
+/** Feature ID of a resource's warnings in its notifications, as in Java EMF. */
+export const RESOURCE__WARNINGS = 7;
+/** Feature ID of a resource's time stamp in its notifications, as in Java EMF. */
+export const RESOURCE__TIME_STAMP = 8;
 /** Feature ID of a resource's loaded state in its notifications, as in Java EMF. */
 export const RESOURCE__IS_LOADED = 4;
 
@@ -110,12 +117,14 @@ export interface ResourceOptions {
   readonly useUUIDs?: boolean;
 }
 let setModified: (resource: Resource, modified: boolean) => void;
+let clearDiagnostics: (resource: Resource) => void;
 
 /**
  * Starts a load: until {@link internalEndLoad}, adding roots does not mark the resource loaded.
  * Internal; format readers use it.
  */
 export function internalBeginLoad(resource: Resource): void {
+  clearDiagnostics(resource);
   setLoading(resource, true);
 }
 
@@ -127,6 +136,11 @@ export function internalEndLoad(resource: Resource): void {
   setLoading(resource, false);
   markLoaded(resource);
   setModified(resource, false);
+}
+
+/** Starts a save: the resource's errors and warnings are cleared, as in Java EMF. Internal. */
+export function internalBeginSave(resource: Resource): void {
+  clearDiagnostics(resource);
 }
 
 /** A saved resource counts as not modified, as in Java EMF. Internal. */
@@ -141,8 +155,81 @@ export function internalSaved(resource: Resource): void {
  */
 export class Resource {
   readonly uri: string;
-  /** Problems recorded by loading and by resolving references held in this resource. */
-  readonly errors: ResourceDiagnostic[] = [];
+  readonly #errors: ResourceDiagnostic[] = [];
+  readonly #warnings: ResourceDiagnostic[] = [];
+  // Java EMF creates these two lists when they are first asked for, and only clears, and
+  // notifies about, a list that exists.
+  #errorsUsed = false;
+  #warningsUsed = false;
+  #timeStamp = 0;
+
+  /**
+   * Problems recorded by loading and by resolving references held in this resource. Cleared at
+   * the start of a load or save and by {@link unload}.
+   */
+  get errors(): ResourceDiagnostic[] {
+    this.#errorsUsed = true;
+    return this.#errors;
+  }
+
+  /** Problems that did not stop a load or save. Cleared when {@link errors} is. */
+  get warnings(): ResourceDiagnostic[] {
+    this.#warningsUsed = true;
+    return this.#warnings;
+  }
+
+  /**
+   * When the stored document was last known to change, in milliseconds: 0 until something sets
+   * it, and -1 once the resource has been unloaded.
+   */
+  get timeStamp(): number {
+    return this.#timeStamp;
+  }
+
+  #clearDiagnostics(): void {
+    if (this.#errorsUsed) {
+      const old = this.#errors.splice(0);
+      this.#notify(EventType.REMOVE_MANY, RESOURCE__ERRORS, old, null, NO_INDEX, false, false);
+    }
+    if (this.#warningsUsed) {
+      const old = this.#warnings.splice(0);
+      this.#notify(EventType.REMOVE_MANY, RESOURCE__WARNINGS, old, null, NO_INDEX, false, false);
+    }
+  }
+
+  /**
+   * Empties the resource and marks it not loaded, so that it can be loaded again. Every object it
+   * held becomes a proxy for the place it had, `uri#fragment`, and loses its adapters; the
+   * objects keep their values, containers and contents. An object that is already a proxy keeps
+   * its URI. Does nothing when the resource is not loaded.
+   */
+  unload(): void {
+    if (!this.#loaded) {
+      return;
+    }
+    const objects: [BasicEObject, string][] = [];
+    for (const root of this.#contents) {
+      for (const each of held(root as BasicEObject)) {
+        objects.push([each, `${this.uri}#${this.getURIFragment(each) as string}`]);
+      }
+    }
+    this.#contents.removeEverything();
+    this.#errorsUsed = true;
+    this.#warningsUsed = true;
+    this.#clearDiagnostics();
+    for (const [object, uri] of objects) {
+      // An object that is already a proxy keeps the URI it has, as in Java EMF.
+      if (!object.eIsProxy()) {
+        internalSetProxyURI(object, uri);
+      }
+      object.eAdapters().clear();
+    }
+    this.#loaded = false;
+    this.#notify(EventType.SET, RESOURCE__IS_LOADED, true, false, NO_INDEX, false, false);
+    const old = this.#timeStamp;
+    this.#timeStamp = -1;
+    this.#notify(EventType.SET, RESOURCE__TIME_STAMP, old, -1, NO_INDEX, false, old === -1);
+  }
   readonly #contents: ResourceContents;
   #resourceSet: ResourceSet | null;
   readonly #adapters = new AdapterList(this);
@@ -233,6 +320,7 @@ export class Resource {
     };
     attached = (resource, object) => resource.#attached(object);
     detached = (resource, object) => resource.#detached(object);
+    clearDiagnostics = (resource) => resource.#clearDiagnostics();
     setModified = (resource, modified) => {
       resource.isModified = modified;
     };
@@ -602,6 +690,21 @@ class ResourceContents implements EList<EObject> {
 
   setLoading(loading: boolean): void {
     this.#loading = loading;
+  }
+
+  /** Removes every root, for an unload: one notification for all of them. */
+  removeEverything(): void {
+    const removed = this.#items;
+    for (const value of removed) {
+      this.#markModified();
+      internalSetDirectResource(value, null);
+    }
+    this.#items = [];
+    if (removed.length === 1) {
+      this.#notify(EventType.REMOVE, RESOURCE__CONTENTS, removed[0], null, 0, true);
+    } else if (removed.length > 1) {
+      this.#notify(EventType.REMOVE_MANY, RESOURCE__CONTENTS, removed, null, NO_INDEX, true);
+    }
   }
 
   /** A change to the roots of a resource that tracks modification marks it, before it notifies. */

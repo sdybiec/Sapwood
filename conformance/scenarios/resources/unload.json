@@ -1,0 +1,547 @@
+{
+ "id": "resources/unload",
+ "level": 1,
+ "description": "Unloading a resource: its objects become proxies and lose their adapters, and the resource is empty and not loaded.",
+ "metamodel": "metamodels/catalog.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "rA",
+   "uri": "mem:/a.xmi"
+  },
+  {
+   "op": "createResource",
+   "as": "rB",
+   "uri": "mem:/b.xmi"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "rA"
+  },
+  {
+   "op": "unload",
+   "resource": "rA"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "rA"
+  },
+  {
+   "op": "create",
+   "class": "Box",
+   "as": "b"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "i1"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "i2"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "n1"
+  },
+  {
+   "op": "create",
+   "class": "Box",
+   "as": "c"
+  },
+  {
+   "op": "create",
+   "class": "Tag",
+   "as": "t"
+  },
+  {
+   "op": "create",
+   "class": "Tag",
+   "as": "t2"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "main",
+   "value": {
+    "ref": "i1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "b",
+   "feature": "items",
+   "value": {
+    "ref": "i2"
+   }
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "pick",
+   "value": {
+    "ref": "i2"
+   }
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "size",
+   "value": 4
+  },
+  {
+   "op": "set",
+   "target": "t",
+   "feature": "key",
+   "value": "K"
+  },
+  {
+   "op": "add",
+   "target": "t",
+   "feature": "parts",
+   "value": {
+    "ref": "t2"
+   }
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "b"
+   }
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "n1"
+   }
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "t"
+   }
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rB",
+   "value": {
+    "ref": "c"
+   }
+  },
+  {
+   "op": "set",
+   "target": "c",
+   "feature": "pick",
+   "value": {
+    "ref": "i1"
+   }
+  },
+  {
+   "op": "setId",
+   "resource": "rA",
+   "target": "i2",
+   "id": "X"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "rA"
+  },
+  {
+   "op": "fragment",
+   "target": "b"
+  },
+  {
+   "op": "fragment",
+   "target": "i1"
+  },
+  {
+   "op": "fragment",
+   "target": "i2"
+  },
+  {
+   "op": "fragment",
+   "target": "t"
+  },
+  {
+   "op": "fragment",
+   "target": "t2"
+  },
+  {
+   "op": "unload",
+   "resource": "rA"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "rA"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "isProxy",
+   "target": "b"
+  },
+  {
+   "op": "resourceOf",
+   "target": "b"
+  },
+  {
+   "op": "container",
+   "target": "b"
+  },
+  {
+   "op": "adapterCount",
+   "target": "b"
+  },
+  {
+   "op": "isProxy",
+   "target": "i1"
+  },
+  {
+   "op": "resourceOf",
+   "target": "i1"
+  },
+  {
+   "op": "container",
+   "target": "i1"
+  },
+  {
+   "op": "adapterCount",
+   "target": "i1"
+  },
+  {
+   "op": "isProxy",
+   "target": "i2"
+  },
+  {
+   "op": "resourceOf",
+   "target": "i2"
+  },
+  {
+   "op": "container",
+   "target": "i2"
+  },
+  {
+   "op": "adapterCount",
+   "target": "i2"
+  },
+  {
+   "op": "isProxy",
+   "target": "n1"
+  },
+  {
+   "op": "resourceOf",
+   "target": "n1"
+  },
+  {
+   "op": "container",
+   "target": "n1"
+  },
+  {
+   "op": "adapterCount",
+   "target": "n1"
+  },
+  {
+   "op": "isProxy",
+   "target": "t"
+  },
+  {
+   "op": "resourceOf",
+   "target": "t"
+  },
+  {
+   "op": "container",
+   "target": "t"
+  },
+  {
+   "op": "adapterCount",
+   "target": "t"
+  },
+  {
+   "op": "isProxy",
+   "target": "t2"
+  },
+  {
+   "op": "resourceOf",
+   "target": "t2"
+  },
+  {
+   "op": "container",
+   "target": "t2"
+  },
+  {
+   "op": "adapterCount",
+   "target": "t2"
+  },
+  {
+   "op": "idOf",
+   "resource": "rA",
+   "target": "i2"
+  },
+  {
+   "op": "objectAt",
+   "resource": "rA",
+   "fragment": "X"
+  },
+  {
+   "op": "objectAt",
+   "resource": "rA",
+   "fragment": "/0"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "main"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "items"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "pick"
+  },
+  {
+   "op": "get",
+   "target": "c",
+   "feature": "pick"
+  },
+  {
+   "op": "contents",
+   "target": "b"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "size",
+   "value": 5
+  },
+  {
+   "op": "set",
+   "target": "i1",
+   "feature": "name",
+   "value": "z"
+  },
+  {
+   "op": "unload",
+   "resource": "rA"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "n1"
+   }
+  },
+  {
+   "op": "isLoaded",
+   "resource": "rA"
+  },
+  {
+   "op": "isProxy",
+   "target": "n1"
+  },
+  {
+   "op": "fragment",
+   "target": "n1"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "b"
+   }
+  },
+  {
+   "op": "isProxy",
+   "target": "b"
+  },
+  {
+   "op": "isProxy",
+   "target": "i1"
+  },
+  {
+   "op": "fragment",
+   "target": "i1"
+  },
+  {
+   "op": "setTrackingModification",
+   "resource": "rA",
+   "value": true
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "unload",
+   "resource": "rA"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "isTrackingModification",
+   "resource": "rA"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "rA"
+  },
+  {
+   "op": "isProxy",
+   "target": "b"
+  },
+  {
+   "op": "resourceOf",
+   "target": "b"
+  },
+  {
+   "op": "container",
+   "target": "b"
+  },
+  {
+   "op": "adapterCount",
+   "target": "b"
+  },
+  {
+   "op": "isProxy",
+   "target": "n1"
+  },
+  {
+   "op": "resourceOf",
+   "target": "n1"
+  },
+  {
+   "op": "container",
+   "target": "n1"
+  },
+  {
+   "op": "adapterCount",
+   "target": "n1"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "size",
+   "value": 6
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setDeliver",
+   "target": "c",
+   "value": false
+  },
+  {
+   "op": "unload",
+   "resource": "rB"
+  },
+  {
+   "op": "isProxy",
+   "target": "c"
+  },
+  {
+   "op": "adapterCount",
+   "target": "c"
+  },
+  {
+   "op": "deliver",
+   "target": "c"
+  },
+  {
+   "op": "createResource",
+   "as": "rC",
+   "uri": "mem:/c.xmi"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "n2"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rC",
+   "value": {
+    "ref": "n2"
+   }
+  },
+  {
+   "op": "resourceRemove",
+   "resource": "rC",
+   "value": {
+    "ref": "n2"
+   }
+  },
+  {
+   "op": "isLoaded",
+   "resource": "rC"
+  },
+  {
+   "op": "unload",
+   "resource": "rC"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "rC"
+  },
+  {
+   "op": "isProxy",
+   "target": "n2"
+  },
+  {
+   "op": "adapterCount",
+   "target": "n2"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rC",
+   "value": {
+    "ref": "n2"
+   }
+  },
+  {
+   "op": "addAdapter",
+   "target": "n2",
+   "as": "a1"
+  },
+  {
+   "op": "addAdapter",
+   "target": "n2",
+   "as": "a2"
+  },
+  {
+   "op": "addAdapter",
+   "resource": "rC",
+   "as": "a1"
+  },
+  {
+   "op": "unload",
+   "resource": "rC"
+  },
+  {
+   "op": "adapterCount",
+   "target": "n2"
+  },
+  {
+   "op": "adapterTargets",
+   "adapter": "a1"
+  }
+ ]
+}

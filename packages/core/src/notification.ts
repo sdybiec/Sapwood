@@ -136,4 +136,28 @@ export class AdapterList implements Iterable<Adapter> {
     adapter.unsetTarget?.(this.#notifier);
     return true;
   }
+
+  /** Removes every adapter. Each is told with the position it had, as long as delivery is on. */
+  clear(): void {
+    const removed = this.#items;
+    this.#items = [];
+    removed.forEach((adapter, index) => {
+      if (this.#notifier.eDeliver()) {
+        adapter.notifyChanged(
+          Object.freeze({
+            eventType: EventType.REMOVING_ADAPTER,
+            notifier: this.#notifier,
+            feature: null,
+            featureID: NO_FEATURE,
+            oldValue: adapter,
+            newValue: null,
+            position: index,
+            wasSet: false,
+            isTouch: true,
+          }),
+        );
+      }
+      adapter.unsetTarget?.(this.#notifier);
+    });
+  }
 }

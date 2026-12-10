@@ -280,6 +280,13 @@ final class ScenarioRunner {
       case "adapterCount" -> {
         return mapper.getNodeFactory().numberNode(target(step).eAdapters().size());
       }
+      case "unload" -> {
+        resource(step).unload();
+        return null;
+      }
+      case "isLoaded" -> {
+        return mapper.getNodeFactory().booleanNode(resource(step).isLoaded());
+      }
       case "setModified" -> {
         resource(step).setModified(step.get("value").asBoolean());
         return null;
