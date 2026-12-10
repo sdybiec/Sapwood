@@ -98,7 +98,7 @@ function segmentOf(object: EObject, container: EObject): string {
   return feature.many ? `@${feature.name}.${(container.eGet(feature) as EList<EObject>).indexOf(object)}` : `@${feature.name}`;
 }
 
-function rootOf(object: EObject): EObject {
+export function rootOf(object: EObject): EObject {
   let current = object;
   while (current.eContainer() !== null) {
     current = current.eContainer() as EObject;

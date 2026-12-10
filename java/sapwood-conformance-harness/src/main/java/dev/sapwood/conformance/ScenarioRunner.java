@@ -120,7 +120,15 @@ final class ScenarioRunner {
       case "get" -> {
         // Reads never resolve proxies unless the step says so; "resolve" is the resolving read.
         EObject target = target(step);
-        return encode(raw(target, feature(target, step)));
+        Object value = raw(target, feature(target, step));
+        // "as" names the object read, so later steps can use it and its notifications are recorded.
+        if (step.has("as") && value instanceof EObject object && !names.containsKey(object)) {
+          String name = step.get("as").asText();
+          objects.put(name, object);
+          names.put(object, name);
+          object.eAdapters().add(new Recorder());
+        }
+        return encode(value);
       }
       case "resolve" -> {
         EObject target = target(step);
@@ -291,6 +299,17 @@ final class ScenarioRunner {
     return eClass;
   }
 
+  /** An object of a registered metamodel, by {@code nsURI#fragment}. */
+  private EObject metamodelObject(String uri) {
+    int hash = uri.indexOf('#');
+    EPackage pkg = hash < 0 ? null : metamodels.byNsURI(uri.substring(0, hash));
+    EObject object = pkg == null ? null : pkg.eResource().getEObject(uri.substring(hash + 1));
+    if (object == null) {
+      throw new HarnessError("unknown metamodel object " + uri);
+    }
+    return object;
+  }
+
   private Resource resource(JsonNode step) {
     Resource resource = resources.get(step.get("resource").asText());
     if (resource == null) {
@@ -353,6 +372,9 @@ final class ScenarioRunner {
     if (value.isObject() && value.has("ref")) {
       return object(value.get("ref").asText());
     }
+    if (value.isObject() && value.has("uri")) {
+      return metamodelObject(value.get("uri").asText());
+    }
     EDataType type = ((EAttribute) feature).getEAttributeType();
     return EcoreUtil.createFromString(type, value.asText());
   }
@@ -375,6 +397,10 @@ final class ScenarioRunner {
       String name = names.get(object);
       if (name != null) {
         ref.put("ref", name);
+      } else if (EcoreUtil.getRootContainer(object) instanceof EPackage pkg
+          && pkg.getNsURI() != null
+          && pkg.eResource() != null) {
+        ref.put("uri", pkg.getNsURI() + "#" + pkg.eResource().getURIFragment(object));
       } else if (object instanceof EStructuralFeature feature) {
         ref.put("feature", feature.getName());
       } else {

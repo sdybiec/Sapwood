@@ -4,6 +4,7 @@
 import {
   BasicEObject,
   create,
+  EPackage,
   createProxy,
   eventTypeName,
   PackageRegistry,
@@ -13,11 +14,10 @@ import {
   type EClass,
   type EList,
   type EObject,
-  type EPackage,
   type EStructuralFeature,
   type Notification,
 } from "../../src/index.js";
-import { dumpTree } from "./tree.js";
+import { dumpTree, fragmentOf, rootOf } from "./tree.js";
 
 export interface Step {
   readonly op: string;
@@ -139,8 +139,16 @@ export class ScenarioRunner {
       case "unset":
         this.#target(step).eUnset(this.#feature(step));
         return undefined;
-      case "get":
-        return this.#encode(this.#target(step).eGet(this.#feature(step)));
+      case "get": {
+        const value = this.#target(step).eGet(this.#feature(step));
+        if (step["as"] !== undefined && value instanceof BasicEObject && !this.#names.has(value)) {
+          const name = step["as"] as string;
+          this.#objects.set(name, value);
+          this.#names.set(value, name);
+          value.eAdapters().push(recorder);
+        }
+        return this.#encode(value);
+      }
       case "isSet":
         return this.#target(step).eIsSet(this.#feature(step));
       case "add": {
@@ -236,6 +244,13 @@ export class ScenarioRunner {
     if (value !== null && typeof value === "object" && "ref" in value) {
       return this.#object((value as { ref: string }).ref);
     }
+    if (value !== null && typeof value === "object" && "uri" in value) {
+      const found = this.#registry.getEObject((value as { uri: string }).uri);
+      if (found === null) {
+        throw new Error(`unknown metamodel object ${(value as { uri: string }).uri}`);
+      }
+      return found;
+    }
     return value;
   }
 
@@ -250,6 +265,10 @@ export class ScenarioRunner {
       const name = this.#names.get(value);
       if (name !== undefined) {
         return { ref: name };
+      }
+      const root = rootOf(value);
+      if (root instanceof EPackage && root.nsURI !== null && this.#registry.getEPackage(root.nsURI) === root) {
+        return { uri: `${root.nsURI}#${fragmentOf(value)}` };
       }
       return { unnamed: value.eClass().name };
     }

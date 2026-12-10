@@ -133,6 +133,9 @@ export class BasicEObject implements EObject {
   eSet(featureOrName: EStructuralFeature | string, value: unknown): void {
     const [id, feature] = this.#resolve(featureOrName);
     this.#checkWritable(feature);
+    if (this.eCustomSet(id, feature, value)) {
+      return;
+    }
     if (feature.many) {
       if (value === null || value === undefined || typeof (value as Iterable<unknown>)[Symbol.iterator] !== "function") {
         throw wrongType(`feature '${feature.name}' takes a collection`);
@@ -157,6 +160,9 @@ export class BasicEObject implements EObject {
   eUnset(featureOrName: EStructuralFeature | string): void {
     const [id, feature] = this.#resolve(featureOrName);
     this.#checkWritable(feature);
+    if (!feature.many && this.eCustomSet(id, feature, feature.isReference ? null : feature.defaultValue)) {
+      return;
+    }
     if (feature.many) {
       listOf(this, id, feature).clear();
     } else if (feature.unsettable) {
@@ -239,6 +245,14 @@ export class BasicEObject implements EObject {
       return (value as EList<unknown>).size > 0;
     }
     return value !== null && value !== undefined && !sameValue(value, feature.defaultValue);
+  }
+
+  /**
+   * Lets a class take over setting (and unsetting, as a set to the default) one of its features,
+   * when a change has to keep other features in step. Returns whether it handled the change.
+   */
+  protected eCustomSet(_id: number, _feature: EStructuralFeature, _value: unknown): boolean {
+    return false;
   }
 
   /** The raw slot value, `undefined` when unset. For accessors in subclasses. */
@@ -336,7 +350,7 @@ function isSetInSlot(object: BasicEObject, id: number, feature: EStructuralFeatu
   return feature.isReference ? value !== null : !sameValue(value, feature.defaultValue);
 }
 
-function checkReferenceValue(feature: EStructuralFeature, value: unknown): asserts value is BasicEObject | null {
+export function checkReferenceValue(feature: EStructuralFeature, value: unknown): asserts value is BasicEObject | null {
   if (value === null) {
     return;
   }
@@ -394,7 +408,7 @@ export function deliver(adapters: readonly Adapter[], notification: Notification
 // -----------------------------------------------------------------------------------------------
 // Single-valued features
 
-function setSingle(object: BasicEObject, id: number, feature: EStructuralFeature, value: unknown): void {
+export function setSingle(object: BasicEObject, id: number, feature: EStructuralFeature, value: unknown): void {
   const slots = slotsOf(object);
   const wasSet = isSetInSlot(object, id, feature);
 
