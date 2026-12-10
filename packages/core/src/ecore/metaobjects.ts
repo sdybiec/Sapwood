@@ -311,7 +311,11 @@ export class EEnumLiteral extends ENamedElement {
 
 export class EFactory extends EModelElement {}
 
-export class EAnnotation extends EModelElement {}
+export class EAnnotation extends EModelElement {
+  get source(): string | null {
+    return (this.eSlot(F.EANNOTATION__SOURCE) ?? null) as string | null;
+  }
+}
 
 export class ETypeParameter extends ENamedElement {}
 
@@ -349,6 +353,23 @@ export class ETypedElement extends ENamedElement {
 
   get eType(): EClassifier | null {
     return (this.eSlot(F.ETYPED_ELEMENT__ETYPE) ?? null) as EClassifier | null;
+  }
+
+  /** The type with its type arguments, when it has any; otherwise null and `eType` says it all. */
+  get eGenericType(): EGenericType | null {
+    return (this.eSlot(F.ETYPED_ELEMENT__EGENERIC_TYPE) ?? null) as EGenericType | null;
+  }
+
+  /**
+   * As recorded on Java EMF's Ecore package: an element whose generic type is set reports its
+   * `eType` as not set, so a type is stored once, in one feature or the other.
+   */
+  override eIsSet(featureOrName: EStructuralFeature | string): boolean {
+    const feature = typeof featureOrName === "string" ? this.eClass().getEStructuralFeature(featureOrName) : featureOrName;
+    if (feature !== null && feature.name === "eType" && this.eGenericType !== null) {
+      return false;
+    }
+    return super.eIsSet(featureOrName);
   }
 
   protected override eDerivedGet(id: number, feature: EStructuralFeature): unknown {

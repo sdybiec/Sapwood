@@ -1,7 +1,6 @@
 // The Ecore metamodel as data. Generated once from the conformance suite's recorded dump of
 // Java EMF's Ecore package (conformance/traces/bootstrap/ecore-package.json), then maintained
 // as source; the bootstrap scenarios check it. See docs/decisions/0002.
-// Generic types and annotations are left out in phase 0.
 
 import type { PackageSpec } from "./spec.js";
 
@@ -11,14 +10,16 @@ export const ECORE_SPEC: PackageSpec = {
   nsPrefix: "ecore",
   classifiers: [
     {
-      kind: "class", name: "EAttribute", superTypes: ["EStructuralFeature"],
+      kind: "class", name: "EAttribute",
+      annotations: [{ source: "http://www.eclipse.org/emf/2002/Ecore", details: [["constraints", "ConsistentTransient"]] }], superTypes: ["EStructuralFeature"],
       features: [
         { kind: "attribute", name: "iD", type: "EBoolean" },
         { kind: "reference", name: "eAttributeType", type: "EDataType", lowerBound: 1, changeable: false, volatile: true, transient: true, derived: true },
       ],
     },
     {
-      kind: "class", name: "EAnnotation", superTypes: ["EModelElement"],
+      kind: "class", name: "EAnnotation",
+      annotations: [{ source: "http://www.eclipse.org/emf/2002/Ecore", details: [["constraints", "WellFormed WellFormedSourceURI"]] }], superTypes: ["EModelElement"],
       features: [
         { kind: "attribute", name: "source", type: "EString" },
         { kind: "reference", name: "details", type: "EStringToStringMapEntry", upperBound: -1, containment: true, resolveProxies: false },
@@ -28,7 +29,8 @@ export const ECORE_SPEC: PackageSpec = {
       ],
     },
     {
-      kind: "class", name: "EClass", superTypes: ["EClassifier"],
+      kind: "class", name: "EClass",
+      annotations: [{ source: "http://www.eclipse.org/emf/2002/Ecore", details: [["constraints", "InterfaceIsAbstract AtMostOneID UniqueFeatureNames UniqueOperationSignatures NoCircularSuperTypes WellFormedMapEntryClass ConsistentSuperTypes DisjointFeatureAndOperationSignatures"]] }], superTypes: ["EClassifier"],
       features: [
         { kind: "attribute", name: "abstract", type: "EBoolean" },
         { kind: "attribute", name: "interface", type: "EBoolean" },
@@ -61,10 +63,11 @@ export const ECORE_SPEC: PackageSpec = {
       ],
     },
     {
-      kind: "class", name: "EClassifier", abstract: true, superTypes: ["ENamedElement"],
+      kind: "class", name: "EClassifier",
+      annotations: [{ source: "http://www.eclipse.org/emf/2002/Ecore", details: [["constraints", "WellFormedInstanceTypeName UniqueTypeParameterNames"]] }], abstract: true, superTypes: ["ENamedElement"],
       features: [
         { kind: "attribute", name: "instanceClassName", type: "EString", volatile: true, unsettable: true },
-        { kind: "attribute", name: "instanceClass", changeable: false, volatile: true, transient: true, derived: true },
+        { kind: "attribute", name: "instanceClass", genericType: { classifier: "EJavaClass", typeArguments: [{}] }, changeable: false, volatile: true, transient: true, derived: true },
         { kind: "attribute", name: "defaultValue", type: "EJavaObject", changeable: false, volatile: true, transient: true, derived: true },
         { kind: "attribute", name: "instanceTypeName", type: "EString", volatile: true, unsettable: true },
         { kind: "reference", name: "ePackage", type: "EPackage", changeable: false, transient: true, opposite: "eClassifiers" },
@@ -82,7 +85,8 @@ export const ECORE_SPEC: PackageSpec = {
       ],
     },
     {
-      kind: "class", name: "EEnum", superTypes: ["EDataType"],
+      kind: "class", name: "EEnum",
+      annotations: [{ source: "http://www.eclipse.org/emf/2002/Ecore", details: [["constraints", "UniqueEnumeratorNames UniqueEnumeratorLiterals"]] }], superTypes: ["EDataType"],
       features: [
         { kind: "reference", name: "eLiterals", type: "EEnumLiteral", upperBound: -1, containment: true, resolveProxies: false, opposite: "eEnum" },
       ],
@@ -122,7 +126,8 @@ export const ECORE_SPEC: PackageSpec = {
       ],
     },
     {
-      kind: "class", name: "ENamedElement", abstract: true, superTypes: ["EModelElement"],
+      kind: "class", name: "ENamedElement",
+      annotations: [{ source: "http://www.eclipse.org/emf/2002/Ecore", details: [["constraints", "WellFormedName"]] }], abstract: true, superTypes: ["EModelElement"],
       features: [
         { kind: "attribute", name: "name", type: "EString" },
       ],
@@ -138,19 +143,20 @@ export const ECORE_SPEC: PackageSpec = {
         { name: "eContainer", type: "EObject" },
         { name: "eContainingFeature", type: "EStructuralFeature" },
         { name: "eContainmentFeature", type: "EReference" },
-        { name: "eContents" },
-        { name: "eAllContents" },
-        { name: "eCrossReferences" },
+        { name: "eContents", genericType: { classifier: "EEList", typeArguments: [{ classifier: "EObject" }] } },
+        { name: "eAllContents", genericType: { classifier: "ETreeIterator", typeArguments: [{ classifier: "EObject" }] } },
+        { name: "eCrossReferences", genericType: { classifier: "EEList", typeArguments: [{ classifier: "EObject" }] } },
         { name: "eGet", type: "EJavaObject", parameters: [{ name: "feature", type: "EStructuralFeature" }] },
         { name: "eGet", type: "EJavaObject", parameters: [{ name: "feature", type: "EStructuralFeature" }, { name: "resolve", type: "EBoolean" }] },
         { name: "eSet", parameters: [{ name: "feature", type: "EStructuralFeature" }, { name: "newValue", type: "EJavaObject" }] },
         { name: "eIsSet", type: "EBoolean", parameters: [{ name: "feature", type: "EStructuralFeature" }] },
         { name: "eUnset", parameters: [{ name: "feature", type: "EStructuralFeature" }] },
-        { name: "eInvoke", type: "EJavaObject", parameters: [{ name: "operation", type: "EOperation" }, { name: "arguments" }], exceptions: ["EInvocationTargetException"] },
+        { name: "eInvoke", type: "EJavaObject", parameters: [{ name: "operation", type: "EOperation" }, { name: "arguments", genericType: { classifier: "EEList", typeArguments: [{}] } }], exceptions: ["EInvocationTargetException"] },
       ],
     },
     {
-      kind: "class", name: "EOperation", superTypes: ["ETypedElement"],
+      kind: "class", name: "EOperation",
+      annotations: [{ source: "http://www.eclipse.org/emf/2002/Ecore", details: [["constraints", "UniqueParameterNames UniqueTypeParameterNames NoRepeatingVoid"]] }], superTypes: ["ETypedElement"],
       features: [
         { kind: "reference", name: "eContainingClass", type: "EClass", changeable: false, transient: true, resolveProxies: false, opposite: "eOperations" },
         { kind: "reference", name: "eTypeParameters", type: "ETypeParameter", upperBound: -1, containment: true },
@@ -164,7 +170,8 @@ export const ECORE_SPEC: PackageSpec = {
       ],
     },
     {
-      kind: "class", name: "EPackage", superTypes: ["ENamedElement"],
+      kind: "class", name: "EPackage",
+      annotations: [{ source: "http://www.eclipse.org/emf/2002/Ecore", details: [["constraints", "WellFormedNsURI WellFormedNsPrefix UniqueSubpackageNames UniqueClassifierNames UniqueNsURIs"]] }], superTypes: ["ENamedElement"],
       features: [
         { kind: "attribute", name: "nsURI", type: "EString" },
         { kind: "attribute", name: "nsPrefix", type: "EString" },
@@ -184,7 +191,8 @@ export const ECORE_SPEC: PackageSpec = {
       ],
     },
     {
-      kind: "class", name: "EReference", superTypes: ["EStructuralFeature"],
+      kind: "class", name: "EReference",
+      annotations: [{ source: "http://www.eclipse.org/emf/2002/Ecore", details: [["constraints", "ConsistentOpposite SingleContainer ConsistentKeys ConsistentUnique ConsistentContainer"]] }], superTypes: ["EStructuralFeature"],
       features: [
         { kind: "attribute", name: "containment", type: "EBoolean" },
         { kind: "attribute", name: "container", type: "EBoolean", changeable: false, volatile: true, transient: true, derived: true },
@@ -195,7 +203,8 @@ export const ECORE_SPEC: PackageSpec = {
       ],
     },
     {
-      kind: "class", name: "EStructuralFeature", abstract: true, superTypes: ["ETypedElement"],
+      kind: "class", name: "EStructuralFeature",
+      annotations: [{ source: "http://www.eclipse.org/emf/2002/Ecore", details: [["constraints", "ValidDefaultValueLiteral"]] }], abstract: true, superTypes: ["ETypedElement"],
       features: [
         { kind: "attribute", name: "changeable", type: "EBoolean", defaultValueLiteral: "true" },
         { kind: "attribute", name: "volatile", type: "EBoolean" },
@@ -208,11 +217,12 @@ export const ECORE_SPEC: PackageSpec = {
       ],
       operations: [
         { name: "getFeatureID", type: "EInt" },
-        { name: "getContainerClass" },
+        { name: "getContainerClass", genericType: { classifier: "EJavaClass", typeArguments: [{}] } },
       ],
     },
     {
-      kind: "class", name: "ETypedElement", abstract: true, superTypes: ["ENamedElement"],
+      kind: "class", name: "ETypedElement",
+      annotations: [{ source: "http://www.eclipse.org/emf/2002/Ecore", details: [["constraints", "ValidLowerBound ValidUpperBound ConsistentBounds ValidType"]] }], abstract: true, superTypes: ["ENamedElement"],
       features: [
         { kind: "attribute", name: "ordered", type: "EBoolean", defaultValueLiteral: "true" },
         { kind: "attribute", name: "unique", type: "EBoolean", defaultValueLiteral: "true" },
@@ -233,6 +243,7 @@ export const ECORE_SPEC: PackageSpec = {
     },
     {
       kind: "class", name: "EGenericType",
+      annotations: [{ source: "http://www.eclipse.org/emf/2002/Ecore", details: [["constraints", "ConsistentType ConsistentBounds ConsistentArguments"]] }],
       features: [
         { kind: "reference", name: "eUpperBound", type: "EGenericType", containment: true, resolveProxies: false },
         { kind: "reference", name: "eTypeArguments", type: "EGenericType", upperBound: -1, containment: true, resolveProxies: false },
@@ -251,38 +262,38 @@ export const ECORE_SPEC: PackageSpec = {
         { kind: "reference", name: "eBounds", type: "EGenericType", upperBound: -1, containment: true, resolveProxies: false },
       ],
     },
-    { kind: "datatype", name: "EBigDecimal", instanceClassName: "java.math.BigDecimal" },
-    { kind: "datatype", name: "EBigInteger", instanceClassName: "java.math.BigInteger" },
-    { kind: "datatype", name: "EBoolean", instanceClassName: "boolean" },
-    { kind: "datatype", name: "EBooleanObject", instanceClassName: "java.lang.Boolean" },
-    { kind: "datatype", name: "EByte", instanceClassName: "byte" },
-    { kind: "datatype", name: "EByteArray", instanceClassName: "byte[]" },
-    { kind: "datatype", name: "EByteObject", instanceClassName: "java.lang.Byte" },
+    { kind: "datatype", name: "EBigDecimal", instanceClassName: "java.math.BigDecimal", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "http://www.w3.org/2001/XMLSchema#decimal"]] }] },
+    { kind: "datatype", name: "EBigInteger", instanceClassName: "java.math.BigInteger", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "http://www.w3.org/2001/XMLSchema#integer"]] }] },
+    { kind: "datatype", name: "EBoolean", instanceClassName: "boolean", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "http://www.w3.org/2001/XMLSchema#boolean"]] }] },
+    { kind: "datatype", name: "EBooleanObject", instanceClassName: "java.lang.Boolean", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "EBoolean"], ["name", "EBoolean:Object"]] }] },
+    { kind: "datatype", name: "EByte", instanceClassName: "byte", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "http://www.w3.org/2001/XMLSchema#byte"]] }] },
+    { kind: "datatype", name: "EByteArray", instanceClassName: "byte[]", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "http://www.w3.org/2001/XMLSchema#hexBinary"]] }] },
+    { kind: "datatype", name: "EByteObject", instanceClassName: "java.lang.Byte", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "EByte"], ["name", "EByte:Object"]] }] },
     { kind: "datatype", name: "EChar", instanceClassName: "char" },
-    { kind: "datatype", name: "ECharacterObject", instanceClassName: "java.lang.Character" },
+    { kind: "datatype", name: "ECharacterObject", instanceClassName: "java.lang.Character", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "EChar"], ["name", "EChar:Object"]] }] },
     { kind: "datatype", name: "EDate", instanceClassName: "java.util.Date" },
     { kind: "datatype", name: "EDiagnosticChain", instanceClassName: "org.eclipse.emf.common.util.DiagnosticChain", serializable: false },
-    { kind: "datatype", name: "EDouble", instanceClassName: "double" },
-    { kind: "datatype", name: "EDoubleObject", instanceClassName: "java.lang.Double" },
-    { kind: "datatype", name: "EEList", instanceClassName: "org.eclipse.emf.common.util.EList", serializable: false },
+    { kind: "datatype", name: "EDouble", instanceClassName: "double", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "http://www.w3.org/2001/XMLSchema#double"]] }] },
+    { kind: "datatype", name: "EDoubleObject", instanceClassName: "java.lang.Double", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "EDouble"], ["name", "EDouble:Object"]] }] },
+    { kind: "datatype", name: "EEList", instanceClassName: "org.eclipse.emf.common.util.EList", serializable: false, typeParameters: ["E"] },
     { kind: "datatype", name: "EEnumerator", instanceClassName: "org.eclipse.emf.common.util.Enumerator", serializable: false },
     { kind: "datatype", name: "EFeatureMap", instanceClassName: "org.eclipse.emf.ecore.util.FeatureMap", serializable: false },
     { kind: "datatype", name: "EFeatureMapEntry", instanceClassName: "org.eclipse.emf.ecore.util.FeatureMap$Entry", serializable: false },
-    { kind: "datatype", name: "EFloat", instanceClassName: "float" },
-    { kind: "datatype", name: "EFloatObject", instanceClassName: "java.lang.Float" },
-    { kind: "datatype", name: "EInt", instanceClassName: "int" },
-    { kind: "datatype", name: "EIntegerObject", instanceClassName: "java.lang.Integer" },
-    { kind: "datatype", name: "EJavaClass", instanceClassName: "java.lang.Class" },
+    { kind: "datatype", name: "EFloat", instanceClassName: "float", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "http://www.w3.org/2001/XMLSchema#float"]] }] },
+    { kind: "datatype", name: "EFloatObject", instanceClassName: "java.lang.Float", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "EFloat"], ["name", "EFloat:Object"]] }] },
+    { kind: "datatype", name: "EInt", instanceClassName: "int", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "http://www.w3.org/2001/XMLSchema#int"]] }] },
+    { kind: "datatype", name: "EIntegerObject", instanceClassName: "java.lang.Integer", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "EInt"], ["name", "EInt:Object"]] }] },
+    { kind: "datatype", name: "EJavaClass", instanceClassName: "java.lang.Class", typeParameters: ["T"] },
     { kind: "datatype", name: "EJavaObject", instanceClassName: "java.lang.Object" },
-    { kind: "datatype", name: "ELong", instanceClassName: "long" },
-    { kind: "datatype", name: "ELongObject", instanceClassName: "java.lang.Long" },
-    { kind: "datatype", name: "EMap", instanceClassName: "java.util.Map", serializable: false },
+    { kind: "datatype", name: "ELong", instanceClassName: "long", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "http://www.w3.org/2001/XMLSchema#long"]] }] },
+    { kind: "datatype", name: "ELongObject", instanceClassName: "java.lang.Long", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "ELong"], ["name", "ELong:Object"]] }] },
+    { kind: "datatype", name: "EMap", instanceClassName: "java.util.Map", serializable: false, typeParameters: ["K", "V"] },
     { kind: "datatype", name: "EResource", instanceClassName: "org.eclipse.emf.ecore.resource.Resource", serializable: false },
     { kind: "datatype", name: "EResourceSet", instanceClassName: "org.eclipse.emf.ecore.resource.ResourceSet", serializable: false },
-    { kind: "datatype", name: "EShort", instanceClassName: "short" },
-    { kind: "datatype", name: "EShortObject", instanceClassName: "java.lang.Short" },
-    { kind: "datatype", name: "EString", instanceClassName: "java.lang.String" },
-    { kind: "datatype", name: "ETreeIterator", instanceClassName: "org.eclipse.emf.common.util.TreeIterator", serializable: false },
+    { kind: "datatype", name: "EShort", instanceClassName: "short", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "http://www.w3.org/2001/XMLSchema#short"]] }] },
+    { kind: "datatype", name: "EShortObject", instanceClassName: "java.lang.Short", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "EShort"], ["name", "EShort:Object"]] }] },
+    { kind: "datatype", name: "EString", instanceClassName: "java.lang.String", annotations: [{ source: "http:///org/eclipse/emf/ecore/util/ExtendedMetaData", details: [["baseType", "http://www.w3.org/2001/XMLSchema#string"]] }] },
+    { kind: "datatype", name: "ETreeIterator", instanceClassName: "org.eclipse.emf.common.util.TreeIterator", serializable: false, typeParameters: ["E"] },
     { kind: "datatype", name: "EInvocationTargetException", instanceClassName: "java.lang.reflect.InvocationTargetException", serializable: false },
   ],
 };

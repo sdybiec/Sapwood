@@ -8,9 +8,22 @@ export interface PackageSpec {
 
 export type ClassifierSpec = ClassSpec | DataTypeSpec;
 
+/** An annotation: its source and its details as key and value pairs, in order. */
+export interface AnnotationSpec {
+  readonly source: string;
+  readonly details: readonly (readonly [key: string, value: string])[];
+}
+
+/** A generic type: a classifier with type arguments. Without a classifier it is the wildcard `?`. */
+export interface GenericTypeSpec {
+  readonly classifier?: string;
+  readonly typeArguments?: readonly GenericTypeSpec[];
+}
+
 export interface ClassSpec {
   readonly kind: "class";
   readonly name: string;
+  readonly annotations?: readonly AnnotationSpec[];
   readonly abstract?: boolean;
   readonly interface?: boolean;
   readonly instanceClassName?: string;
@@ -22,14 +35,19 @@ export interface ClassSpec {
 export interface DataTypeSpec {
   readonly kind: "datatype";
   readonly name: string;
+  readonly annotations?: readonly AnnotationSpec[];
+  /** Names of the data type's type parameters. */
+  readonly typeParameters?: readonly string[];
   readonly instanceClassName?: string;
   readonly serializable?: boolean;
 }
 
 export interface TypedSpec {
   readonly name: string;
-  /** The classifier's name within the same package; absent when the type is generic. */
+  /** The classifier's name within the same package; absent when `genericType` gives the type. */
   readonly type?: string;
+  /** The type when it has type arguments; its classifier is then also the element's `eType`. */
+  readonly genericType?: GenericTypeSpec;
   readonly lowerBound?: number;
   readonly upperBound?: number;
   readonly ordered?: boolean;

@@ -98,7 +98,7 @@ Values: JSON strings, numbers and booleans for attributes, `{ "ref": "name" }` f
 
 ### Canonical tree
 
-`dumpPackage` results and `metamodels/*.json` use one tree form: each object is `{ "$id": fragment, "eClass": classURI, feature: value, ... }` with the features that are neither derived nor transient and are set, in feature ID order. Contained objects nest. Other references are `{ "$ref": fragment }` inside the same resource or `{ "$ref": uri }` outside it. This form is test infrastructure only; emfjson replaces it as the interchange format in phase 1.
+`dumpPackage` results and `metamodels/*.json` use one tree form: each object is `{ "$id": fragment, "eClass": classURI, feature: value, ... }` with the features that are neither derived nor transient and are set, in feature ID order. Contained objects nest. Other references are `{ "$ref": fragment }` inside the same resource or `{ "$ref": uri }` outside it. Fragments in a package are name-based: a named object uses its name (`name.n` when n earlier siblings share it), an annotation uses `%source%` with `/` written as `%2F`, and an unnamed object such as a generic type uses `@feature` or `@feature.index`. This form is test infrastructure only; emfjson replaces it as the interchange format in phase 1.
 
 ## Deviations
 

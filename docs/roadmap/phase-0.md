@@ -8,7 +8,7 @@ Gate: core design proven against the first recorded traces.
 | --- | --- | --- |
 | Java harness records traces on Java EMF | Done | `java/sapwood-conformance-harness`, ADR 0002 |
 | TypeScript harness replays scenarios against traces | Done | `packages/core/test/conformance` |
-| Ecore bootstrap, `EClass.eClass() === EClass` | Done | `bootstrap/ecore-package` (generics and annotations excluded) |
+| Ecore bootstrap, `EClass.eClass() === EClass` | Done | `bootstrap/ecore-package` (the full package, nothing excluded) |
 | Feature IDs, including multiple inheritance | Done | `bootstrap/*-feature-ids` |
 | Slot storage, `eIsSet` and unsettable features | Done | `unsettable/*`, ADR 0003 |
 | `EList` with unique, move, batch and index rules | Done | `lists/*` |
@@ -17,6 +17,6 @@ Gate: core design proven against the first recorded traces.
 | Resources: contents, membership, path fragments | Done | `resources/*` |
 | Async proxies: explicit resolve step, synchronous reads | Done | `proxies/*`, `packages/core/test/proxies.test.ts`, ADR 0004 |
 | Cross-resource containment | Done | Follows Java EMF, including containment proxies (`resources/*`, `proxies/containment-proxy*`) |
-| Generic types and annotations in the bootstrap | Not started | Needed for a full `Ecore.ecore` comparison |
+| Generic types and annotations in the bootstrap | Done | `bootstrap/ecore-package`; changing a type through `eType` or `eGenericType` at run time is not recorded yet |
 
 All scenarios pass: 50 scenarios, all recorded on Java EMF 2.44.0.

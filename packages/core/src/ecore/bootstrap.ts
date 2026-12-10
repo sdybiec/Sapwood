@@ -1,4 +1,4 @@
-import { internalListOf, internalSetContainer, internalSetEClass, internalSlotsOf, type BasicEObject } from "../eobject.js";
+import { BasicEObject, internalListOf, internalSetContainer, internalSetEClass, internalSlotsOf } from "../eobject.js";
 import * as F from "./feature-ids.js";
 import {
   EAnnotation,
@@ -18,7 +18,7 @@ import {
   EStructuralFeature,
   ETypeParameter,
 } from "./metaobjects.js";
-import type { ClassSpec, FeatureSpec, PackageSpec, TypedSpec } from "./spec.js";
+import type { AnnotationSpec, ClassSpec, FeatureSpec, GenericTypeSpec, PackageSpec, TypedSpec } from "./spec.js";
 import { ECORE_SPEC } from "./table.js";
 
 type MetaConstructor = new (eClass: EClass | null, slotCount?: number) => BasicEObject;
@@ -100,10 +100,54 @@ export function bootstrapEcore(spec: PackageSpec = ECORE_SPEC): EPackage {
       internalSetContainer(value, owner, listFeature as EReference);
     }
   };
+  /** Creates an object after step 2, with its class already known. */
+  const late = <T extends BasicEObject>(ctor: new (eClass: EClass | null, slotCount?: number) => T, className: string): T =>
+    new ctor(classifier(className) as EClass, featureCount(className));
+  // Whether the feature is many comes from the spec: its metaobject may not be filled in yet.
+  const contain = (owner: BasicEObject, id: number, ownerClass: string, featureName: string, value: BasicEObject): void => {
+    const containment = feature(ownerClass, featureName);
+    const upperBound = classSpecs.get(ownerClass)?.features.find((f) => f.name === featureName)?.upperBound ?? 1;
+    if (upperBound !== 1) {
+      push(owner, id, containment, value, true);
+    } else {
+      set(owner, id, value);
+      internalSetContainer(value, owner, containment as EReference);
+    }
+  };
+  const genericType = (g: GenericTypeSpec): EGenericType => {
+    const object = late(EGenericType, "EGenericType");
+    if (g.classifier !== undefined) {
+      set(object, F.EGENERIC_TYPE__ECLASSIFIER, classifier(g.classifier));
+    }
+    for (const argument of g.typeArguments ?? []) {
+      contain(object, F.EGENERIC_TYPE__ETYPE_ARGUMENTS, "EGenericType", "eTypeArguments", genericType(argument));
+    }
+    return object;
+  };
+  const annotate = (object: BasicEObject, annotations: readonly AnnotationSpec[] | undefined): void => {
+    for (const a of annotations ?? []) {
+      const annotation = late(EAnnotation, "EAnnotation");
+      contain(object, F.EMODEL_ELEMENT__EANNOTATIONS, "EModelElement", "eAnnotations", annotation);
+      set(annotation, F.EANNOTATION__SOURCE, a.source);
+      for (const [key, value] of a.details) {
+        const entry = late(BasicEObject, "EStringToStringMapEntry");
+        contain(annotation, F.EANNOTATION__DETAILS, "EAnnotation", "details", entry);
+        set(entry, F.ESTRING_TO_STRING_MAP_ENTRY__KEY, key);
+        set(entry, F.ESTRING_TO_STRING_MAP_ENTRY__VALUE, value);
+      }
+    }
+  };
   const setTyped = (object: BasicEObject, t: TypedSpec): void => {
     set(object, F.ENAMED_ELEMENT__NAME, t.name);
     if (t.type !== undefined) {
       set(object, F.ETYPED_ELEMENT__ETYPE, classifier(t.type));
+    }
+    if (t.genericType !== undefined) {
+      // The generic type's classifier is also the element's eType (its erasure).
+      if (t.genericType.classifier !== undefined) {
+        set(object, F.ETYPED_ELEMENT__ETYPE, classifier(t.genericType.classifier));
+      }
+      contain(object, F.ETYPED_ELEMENT__EGENERIC_TYPE, "ETypedElement", "eGenericType", genericType(t.genericType));
     }
     set(object, F.ETYPED_ELEMENT__ORDERED, t.ordered);
     set(object, F.ETYPED_ELEMENT__UNIQUE, t.unique);
@@ -120,7 +164,13 @@ export function bootstrapEcore(spec: PackageSpec = ECORE_SPEC): EPackage {
     push(pkg, F.EPACKAGE__ECLASSIFIERS, feature("EPackage", "eClassifiers"), object, true);
     set(object, F.ENAMED_ELEMENT__NAME, c.name);
     set(object, F.ECLASSIFIER__INSTANCE_CLASS_NAME, c.instanceClassName);
+    annotate(object, c.annotations);
     if (c.kind === "datatype") {
+      for (const name of c.typeParameters ?? []) {
+        const parameter = late(ETypeParameter, "ETypeParameter");
+        contain(object, F.ECLASSIFIER__ETYPE_PARAMETERS, "EClassifier", "eTypeParameters", parameter);
+        set(parameter, F.ENAMED_ELEMENT__NAME, name);
+      }
       set(object, F.EDATA_TYPE__SERIALIZABLE, c.serializable);
       continue;
     }

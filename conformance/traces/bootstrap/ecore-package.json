@@ -13,6 +13,21 @@
           {
             "$id" : "//EAttribute",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "eAnnotations" : [
+              {
+                "$id" : "//EAttribute/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http://www.eclipse.org/emf/2002/Ecore",
+                "details" : [
+                  {
+                    "$id" : "//EAttribute/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "constraints",
+                    "value" : "ConsistentTransient"
+                  }
+                ]
+              }
+            ],
             "name" : "EAttribute",
             "eSuperTypes" : [
               {
@@ -46,6 +61,21 @@
           {
             "$id" : "//EAnnotation",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "eAnnotations" : [
+              {
+                "$id" : "//EAnnotation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http://www.eclipse.org/emf/2002/Ecore",
+                "details" : [
+                  {
+                    "$id" : "//EAnnotation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "constraints",
+                    "value" : "WellFormed WellFormedSourceURI"
+                  }
+                ]
+              }
+            ],
             "name" : "EAnnotation",
             "eSuperTypes" : [
               {
@@ -110,6 +140,21 @@
           {
             "$id" : "//EClass",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "eAnnotations" : [
+              {
+                "$id" : "//EClass/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http://www.eclipse.org/emf/2002/Ecore",
+                "details" : [
+                  {
+                    "$id" : "//EClass/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "constraints",
+                    "value" : "InterfaceIsAbstract AtMostOneID UniqueFeatureNames UniqueOperationSignatures NoCircularSuperTypes WellFormedMapEntryClass ConsistentSuperTypes DisjointFeatureAndOperationSignatures"
+                  }
+                ]
+              }
+            ],
             "name" : "EClass",
             "eSuperTypes" : [
               {
@@ -480,6 +525,21 @@
           {
             "$id" : "//EClassifier",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "eAnnotations" : [
+              {
+                "$id" : "//EClassifier/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http://www.eclipse.org/emf/2002/Ecore",
+                "details" : [
+                  {
+                    "$id" : "//EClassifier/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "constraints",
+                    "value" : "WellFormedInstanceTypeName UniqueTypeParameterNames"
+                  }
+                ]
+              }
+            ],
             "name" : "EClassifier",
             "abstract" : true,
             "eSuperTypes" : [
@@ -530,6 +590,19 @@
                 "$id" : "//EClassifier/instanceClass",
                 "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
                 "name" : "instanceClass",
+                "eGenericType" : {
+                  "$id" : "//EClassifier/instanceClass/@eGenericType",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EGenericType",
+                  "eTypeArguments" : [
+                    {
+                      "$id" : "//EClassifier/instanceClass/@eGenericType/@eTypeArguments.0",
+                      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EGenericType"
+                    }
+                  ],
+                  "eClassifier" : {
+                    "$ref" : "//EJavaClass"
+                  }
+                },
                 "changeable" : false,
                 "volatile" : true,
                 "transient" : true,
@@ -606,6 +679,21 @@
           {
             "$id" : "//EEnum",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "eAnnotations" : [
+              {
+                "$id" : "//EEnum/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http://www.eclipse.org/emf/2002/Ecore",
+                "details" : [
+                  {
+                    "$id" : "//EEnum/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "constraints",
+                    "value" : "UniqueEnumeratorNames UniqueEnumeratorLiterals"
+                  }
+                ]
+              }
+            ],
             "name" : "EEnum",
             "eSuperTypes" : [
               {
@@ -879,6 +967,21 @@
           {
             "$id" : "//ENamedElement",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "eAnnotations" : [
+              {
+                "$id" : "//ENamedElement/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http://www.eclipse.org/emf/2002/Ecore",
+                "details" : [
+                  {
+                    "$id" : "//ENamedElement/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "constraints",
+                    "value" : "WellFormedName"
+                  }
+                ]
+              }
+            ],
             "name" : "ENamedElement",
             "abstract" : true,
             "eSuperTypes" : [
@@ -953,17 +1056,65 @@
               {
                 "$id" : "//EObject/eContents",
                 "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
-                "name" : "eContents"
+                "name" : "eContents",
+                "eGenericType" : {
+                  "$id" : "//EObject/eContents/@eGenericType",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EGenericType",
+                  "eTypeArguments" : [
+                    {
+                      "$id" : "//EObject/eContents/@eGenericType/@eTypeArguments.0",
+                      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EGenericType",
+                      "eClassifier" : {
+                        "$ref" : "//EObject"
+                      }
+                    }
+                  ],
+                  "eClassifier" : {
+                    "$ref" : "//EEList"
+                  }
+                }
               },
               {
                 "$id" : "//EObject/eAllContents",
                 "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
-                "name" : "eAllContents"
+                "name" : "eAllContents",
+                "eGenericType" : {
+                  "$id" : "//EObject/eAllContents/@eGenericType",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EGenericType",
+                  "eTypeArguments" : [
+                    {
+                      "$id" : "//EObject/eAllContents/@eGenericType/@eTypeArguments.0",
+                      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EGenericType",
+                      "eClassifier" : {
+                        "$ref" : "//EObject"
+                      }
+                    }
+                  ],
+                  "eClassifier" : {
+                    "$ref" : "//ETreeIterator"
+                  }
+                }
               },
               {
                 "$id" : "//EObject/eCrossReferences",
                 "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
-                "name" : "eCrossReferences"
+                "name" : "eCrossReferences",
+                "eGenericType" : {
+                  "$id" : "//EObject/eCrossReferences/@eGenericType",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EGenericType",
+                  "eTypeArguments" : [
+                    {
+                      "$id" : "//EObject/eCrossReferences/@eGenericType/@eTypeArguments.0",
+                      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EGenericType",
+                      "eClassifier" : {
+                        "$ref" : "//EObject"
+                      }
+                    }
+                  ],
+                  "eClassifier" : {
+                    "$ref" : "//EEList"
+                  }
+                }
               },
               {
                 "$id" : "//EObject/eGet",
@@ -1084,7 +1235,20 @@
                   {
                     "$id" : "//EObject/eInvoke/arguments",
                     "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
-                    "name" : "arguments"
+                    "name" : "arguments",
+                    "eGenericType" : {
+                      "$id" : "//EObject/eInvoke/arguments/@eGenericType",
+                      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EGenericType",
+                      "eTypeArguments" : [
+                        {
+                          "$id" : "//EObject/eInvoke/arguments/@eGenericType/@eTypeArguments.0",
+                          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EGenericType"
+                        }
+                      ],
+                      "eClassifier" : {
+                        "$ref" : "//EEList"
+                      }
+                    }
                   }
                 ],
                 "eExceptions" : [
@@ -1098,6 +1262,21 @@
           {
             "$id" : "//EOperation",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "eAnnotations" : [
+              {
+                "$id" : "//EOperation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http://www.eclipse.org/emf/2002/Ecore",
+                "details" : [
+                  {
+                    "$id" : "//EOperation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "constraints",
+                    "value" : "UniqueParameterNames UniqueTypeParameterNames NoRepeatingVoid"
+                  }
+                ]
+              }
+            ],
             "name" : "EOperation",
             "eSuperTypes" : [
               {
@@ -1198,6 +1377,21 @@
           {
             "$id" : "//EPackage",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "eAnnotations" : [
+              {
+                "$id" : "//EPackage/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http://www.eclipse.org/emf/2002/Ecore",
+                "details" : [
+                  {
+                    "$id" : "//EPackage/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "constraints",
+                    "value" : "WellFormedNsURI WellFormedNsPrefix UniqueSubpackageNames UniqueClassifierNames UniqueNsURIs"
+                  }
+                ]
+              }
+            ],
             "name" : "EPackage",
             "eSuperTypes" : [
               {
@@ -1325,6 +1519,21 @@
           {
             "$id" : "//EReference",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "eAnnotations" : [
+              {
+                "$id" : "//EReference/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http://www.eclipse.org/emf/2002/Ecore",
+                "details" : [
+                  {
+                    "$id" : "//EReference/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "constraints",
+                    "value" : "ConsistentOpposite SingleContainer ConsistentKeys ConsistentUnique ConsistentContainer"
+                  }
+                ]
+              }
+            ],
             "name" : "EReference",
             "eSuperTypes" : [
               {
@@ -1396,6 +1605,21 @@
           {
             "$id" : "//EStructuralFeature",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "eAnnotations" : [
+              {
+                "$id" : "//EStructuralFeature/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http://www.eclipse.org/emf/2002/Ecore",
+                "details" : [
+                  {
+                    "$id" : "//EStructuralFeature/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "constraints",
+                    "value" : "ValidDefaultValueLiteral"
+                  }
+                ]
+              }
+            ],
             "name" : "EStructuralFeature",
             "abstract" : true,
             "eSuperTypes" : [
@@ -1415,7 +1639,20 @@
               {
                 "$id" : "//EStructuralFeature/getContainerClass",
                 "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
-                "name" : "getContainerClass"
+                "name" : "getContainerClass",
+                "eGenericType" : {
+                  "$id" : "//EStructuralFeature/getContainerClass/@eGenericType",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EGenericType",
+                  "eTypeArguments" : [
+                    {
+                      "$id" : "//EStructuralFeature/getContainerClass/@eGenericType/@eTypeArguments.0",
+                      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EGenericType"
+                    }
+                  ],
+                  "eClassifier" : {
+                    "$ref" : "//EJavaClass"
+                  }
+                }
               }
             ],
             "eStructuralFeatures" : [
@@ -1499,6 +1736,21 @@
           {
             "$id" : "//ETypedElement",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "eAnnotations" : [
+              {
+                "$id" : "//ETypedElement/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http://www.eclipse.org/emf/2002/Ecore",
+                "details" : [
+                  {
+                    "$id" : "//ETypedElement/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "constraints",
+                    "value" : "ValidLowerBound ValidUpperBound ConsistentBounds ValidType"
+                  }
+                ]
+              }
+            ],
             "name" : "ETypedElement",
             "abstract" : true,
             "eSuperTypes" : [
@@ -1617,6 +1869,21 @@
           {
             "$id" : "//EGenericType",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "eAnnotations" : [
+              {
+                "$id" : "//EGenericType/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http://www.eclipse.org/emf/2002/Ecore",
+                "details" : [
+                  {
+                    "$id" : "//EGenericType/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "constraints",
+                    "value" : "ConsistentType ConsistentBounds ConsistentArguments"
+                  }
+                ]
+              }
+            ],
             "name" : "EGenericType",
             "eOperations" : [
               {
@@ -1727,42 +1994,159 @@
           {
             "$id" : "//EBigDecimal",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//EBigDecimal/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//EBigDecimal/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "http://www.w3.org/2001/XMLSchema#decimal"
+                  }
+                ]
+              }
+            ],
             "name" : "EBigDecimal",
             "instanceClassName" : "java.math.BigDecimal"
           },
           {
             "$id" : "//EBigInteger",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//EBigInteger/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//EBigInteger/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "http://www.w3.org/2001/XMLSchema#integer"
+                  }
+                ]
+              }
+            ],
             "name" : "EBigInteger",
             "instanceClassName" : "java.math.BigInteger"
           },
           {
             "$id" : "//EBoolean",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//EBoolean/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//EBoolean/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "http://www.w3.org/2001/XMLSchema#boolean"
+                  }
+                ]
+              }
+            ],
             "name" : "EBoolean",
             "instanceClassName" : "boolean"
           },
           {
             "$id" : "//EBooleanObject",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//EBooleanObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//EBooleanObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "EBoolean"
+                  },
+                  {
+                    "$id" : "//EBooleanObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "name",
+                    "value" : "EBoolean:Object"
+                  }
+                ]
+              }
+            ],
             "name" : "EBooleanObject",
             "instanceClassName" : "java.lang.Boolean"
           },
           {
             "$id" : "//EByte",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//EByte/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//EByte/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "http://www.w3.org/2001/XMLSchema#byte"
+                  }
+                ]
+              }
+            ],
             "name" : "EByte",
             "instanceClassName" : "byte"
           },
           {
             "$id" : "//EByteArray",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//EByteArray/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//EByteArray/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "http://www.w3.org/2001/XMLSchema#hexBinary"
+                  }
+                ]
+              }
+            ],
             "name" : "EByteArray",
             "instanceClassName" : "byte[]"
           },
           {
             "$id" : "//EByteObject",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//EByteObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//EByteObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "EByte"
+                  },
+                  {
+                    "$id" : "//EByteObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "name",
+                    "value" : "EByte:Object"
+                  }
+                ]
+              }
+            ],
             "name" : "EByteObject",
             "instanceClassName" : "java.lang.Byte"
           },
@@ -1775,6 +2159,27 @@
           {
             "$id" : "//ECharacterObject",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//ECharacterObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//ECharacterObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "EChar"
+                  },
+                  {
+                    "$id" : "//ECharacterObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "name",
+                    "value" : "EChar:Object"
+                  }
+                ]
+              }
+            ],
             "name" : "ECharacterObject",
             "instanceClassName" : "java.lang.Character"
           },
@@ -1794,12 +2199,48 @@
           {
             "$id" : "//EDouble",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//EDouble/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//EDouble/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "http://www.w3.org/2001/XMLSchema#double"
+                  }
+                ]
+              }
+            ],
             "name" : "EDouble",
             "instanceClassName" : "double"
           },
           {
             "$id" : "//EDoubleObject",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//EDoubleObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//EDoubleObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "EDouble"
+                  },
+                  {
+                    "$id" : "//EDoubleObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "name",
+                    "value" : "EDouble:Object"
+                  }
+                ]
+              }
+            ],
             "name" : "EDoubleObject",
             "instanceClassName" : "java.lang.Double"
           },
@@ -1808,6 +2249,13 @@
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
             "name" : "EEList",
             "instanceClassName" : "org.eclipse.emf.common.util.EList",
+            "eTypeParameters" : [
+              {
+                "$id" : "//EEList/E",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//ETypeParameter",
+                "name" : "E"
+              }
+            ],
             "serializable" : false
           },
           {
@@ -1834,24 +2282,96 @@
           {
             "$id" : "//EFloat",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//EFloat/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//EFloat/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "http://www.w3.org/2001/XMLSchema#float"
+                  }
+                ]
+              }
+            ],
             "name" : "EFloat",
             "instanceClassName" : "float"
           },
           {
             "$id" : "//EFloatObject",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//EFloatObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//EFloatObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "EFloat"
+                  },
+                  {
+                    "$id" : "//EFloatObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "name",
+                    "value" : "EFloat:Object"
+                  }
+                ]
+              }
+            ],
             "name" : "EFloatObject",
             "instanceClassName" : "java.lang.Float"
           },
           {
             "$id" : "//EInt",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//EInt/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//EInt/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "http://www.w3.org/2001/XMLSchema#int"
+                  }
+                ]
+              }
+            ],
             "name" : "EInt",
             "instanceClassName" : "int"
           },
           {
             "$id" : "//EIntegerObject",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//EIntegerObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//EIntegerObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "EInt"
+                  },
+                  {
+                    "$id" : "//EIntegerObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "name",
+                    "value" : "EInt:Object"
+                  }
+                ]
+              }
+            ],
             "name" : "EIntegerObject",
             "instanceClassName" : "java.lang.Integer"
           },
@@ -1859,7 +2379,14 @@
             "$id" : "//EJavaClass",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
             "name" : "EJavaClass",
-            "instanceClassName" : "java.lang.Class"
+            "instanceClassName" : "java.lang.Class",
+            "eTypeParameters" : [
+              {
+                "$id" : "//EJavaClass/T",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//ETypeParameter",
+                "name" : "T"
+              }
+            ]
           },
           {
             "$id" : "//EJavaObject",
@@ -1870,12 +2397,48 @@
           {
             "$id" : "//ELong",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//ELong/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//ELong/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "http://www.w3.org/2001/XMLSchema#long"
+                  }
+                ]
+              }
+            ],
             "name" : "ELong",
             "instanceClassName" : "long"
           },
           {
             "$id" : "//ELongObject",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//ELongObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//ELongObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "ELong"
+                  },
+                  {
+                    "$id" : "//ELongObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "name",
+                    "value" : "ELong:Object"
+                  }
+                ]
+              }
+            ],
             "name" : "ELongObject",
             "instanceClassName" : "java.lang.Long"
           },
@@ -1884,6 +2447,18 @@
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
             "name" : "EMap",
             "instanceClassName" : "java.util.Map",
+            "eTypeParameters" : [
+              {
+                "$id" : "//EMap/K",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//ETypeParameter",
+                "name" : "K"
+              },
+              {
+                "$id" : "//EMap/V",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//ETypeParameter",
+                "name" : "V"
+              }
+            ],
             "serializable" : false
           },
           {
@@ -1903,18 +2478,69 @@
           {
             "$id" : "//EShort",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//EShort/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//EShort/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "http://www.w3.org/2001/XMLSchema#short"
+                  }
+                ]
+              }
+            ],
             "name" : "EShort",
             "instanceClassName" : "short"
           },
           {
             "$id" : "//EShortObject",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//EShortObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//EShortObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "EShort"
+                  },
+                  {
+                    "$id" : "//EShortObject/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "name",
+                    "value" : "EShort:Object"
+                  }
+                ]
+              }
+            ],
             "name" : "EShortObject",
             "instanceClassName" : "java.lang.Short"
           },
           {
             "$id" : "//EString",
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "eAnnotations" : [
+              {
+                "$id" : "//EString/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+                "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+                "details" : [
+                  {
+                    "$id" : "//EString/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                    "key" : "baseType",
+                    "value" : "http://www.w3.org/2001/XMLSchema#string"
+                  }
+                ]
+              }
+            ],
             "name" : "EString",
             "instanceClassName" : "java.lang.String"
           },
@@ -1923,6 +2549,13 @@
             "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
             "name" : "ETreeIterator",
             "instanceClassName" : "org.eclipse.emf.common.util.TreeIterator",
+            "eTypeParameters" : [
+              {
+                "$id" : "//ETreeIterator/E",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//ETypeParameter",
+                "name" : "E"
+              }
+            ],
             "serializable" : false
           },
           {

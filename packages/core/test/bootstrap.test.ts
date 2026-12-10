@@ -43,6 +43,22 @@ describe("Ecore bootstrap", () => {
     expect(ecoreClass("EClass").featureCount).toBe(F.ECLASS_FEATURE_COUNT);
   });
 
+  it("carries generic types, type parameters and annotations", () => {
+    const at = (fragment: string) => globalRegistry.getEObject(`${ECORE_NS_URI}#${fragment}`);
+    const instanceClass = ecoreClass("EClassifier").getEStructuralFeature("instanceClass")!;
+    const generic = at("//EClassifier/instanceClass/@eGenericType");
+    expect(generic).toBe(instanceClass.eGenericType);
+    expect(generic?.eGet("eClassifier")).toBe(EcorePackage.getEClassifier("EJavaClass"));
+    expect(instanceClass.eType).toBe(EcorePackage.getEClassifier("EJavaClass"));
+    expect(instanceClass.eIsSet("eType")).toBe(false);
+    expect(at("//EClassifier/instanceClass/@eGenericType/@eTypeArguments.0")?.eIsSet("eClassifier")).toBe(false);
+    expect(at("//EEList/E")?.eClass().name).toBe("ETypeParameter");
+    const annotation = at("//EAttribute/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%");
+    expect(annotation?.eGet("source")).toBe(ECORE_NS_URI);
+    expect(at("//EAttribute/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%/@details.0")?.eGet("value")).toBe("ConsistentTransient");
+    expect(ecoreClass("EAttribute").getEStructuralFeature("iD")!.eIsSet("eType")).toBe(true);
+  });
+
   it("is frozen", () => {
     expect(() => ecoreClass("EClass").eSet("name", "Other")).toThrow(SapwoodError);
   });

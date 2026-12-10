@@ -72,12 +72,30 @@ export function loadTree(root: TreeNode, registry: PackageRegistry): EPackage {
 export function fragmentOf(object: EObject): string {
   const segments: string[] = [];
   for (let current: EObject | null = object; current?.eContainer() != null; current = current.eContainer()) {
-    const name = String(current.eGet("name"));
-    const siblings = (current.eContainer() as EObject).eContents();
-    const earlier = siblings.slice(0, siblings.indexOf(current)).filter((s) => s.eGet("name") === name).length;
-    segments.unshift(earlier === 0 ? name : `${name}.${earlier}`);
+    segments.unshift(segmentOf(current, current.eContainer() as EObject));
   }
   return segments.length === 0 ? "/" : `//${segments.join("/")}`;
+}
+
+/**
+ * One segment of EMF's fragment for a metamodel object, as recorded in `bootstrap/ecore-package`:
+ * a named object uses its name, with `.n` when n earlier siblings share it; an annotation uses
+ * its source between percent signs, with `/` written as `%2F`; anything else uses its position,
+ * `@feature` or `@feature.index`.
+ */
+function segmentOf(object: EObject, container: EObject): string {
+  const named = (o: EObject): boolean => o.eClass().getEStructuralFeature("name") !== null;
+  if (named(object)) {
+    const name = String(object.eGet("name"));
+    const siblings = container.eContents();
+    const earlier = siblings.slice(0, siblings.indexOf(object)).filter((s) => named(s) && s.eGet("name") === name).length;
+    return earlier === 0 ? name : `${name}.${earlier}`;
+  }
+  if (object.eClass().name === "EAnnotation") {
+    return `%${String(object.eGet("source")).replaceAll("/", "%2F")}%`;
+  }
+  const feature = object.eContainmentFeature() as EReference;
+  return feature.many ? `@${feature.name}.${(container.eGet(feature) as EList<EObject>).indexOf(object)}` : `@${feature.name}`;
 }
 
 function rootOf(object: EObject): EObject {
