@@ -19,7 +19,7 @@ Java EMF's input and output is synchronous, so this layer is Sapwood's own desig
 
 ## Consequences
 
-- This differs in shape from the specification's wording, which names a "resource factory registry keyed by file extension and content type" as in Java EMF. Here one `Resource` class serves every format and the registry holds formats; there is no lookup by content type yet. The specification should be reworded to match, or this revisited; that is the author's call.
+- The specification first named a "resource factory registry keyed by file extension and content type", as in Java EMF. Here one `Resource` class serves every format and the registry holds formats. The specification was reworded to match on 2026-12-10, at the author's decision. Lookup by content type is dropped from it; it can come back if a format needs it.
 - `load` and `save` take no options yet. The emfjson options are reachable through `saveEmfJson`.
 - Only the in-memory handler exists. The specification's `http(s)`, Origin Private File System and IndexedDB handlers are not in the core's phase 1 scope.
 - A missing stored document leaves the resource unloaded. What Java EMF does to a resource whose load fails on input is not recorded.
