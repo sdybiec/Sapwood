@@ -1,0 +1,143 @@
+{
+ "id": "emfjson/unload",
+ "level": 1,
+ "description": "Unloading an emfjson resource and loading it again: references to the old objects resolve to the new ones.",
+ "metamodel": "metamodels/catalog.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "rJ",
+   "uri": "mem:/j.json"
+  },
+  {
+   "op": "createResource",
+   "as": "rK",
+   "uri": "mem:/k.json"
+  },
+  {
+   "op": "load",
+   "resource": "rJ",
+   "json": {
+    "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+    "size": 1,
+    "main": {
+     "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+     "name": "m"
+    }
+   },
+   "names": {
+    "b": "/",
+    "m": "//@main"
+   }
+  },
+  {
+   "op": "create",
+   "class": "Box",
+   "as": "c"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rK",
+   "value": {
+    "ref": "c"
+   }
+  },
+  {
+   "op": "set",
+   "target": "c",
+   "feature": "pick",
+   "value": {
+    "ref": "m"
+   }
+  },
+  {
+   "op": "setModified",
+   "resource": "rJ",
+   "value": true
+  },
+  {
+   "op": "unload",
+   "resource": "rJ"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "rJ"
+  },
+  {
+   "op": "isModified",
+   "resource": "rJ"
+  },
+  {
+   "op": "isProxy",
+   "target": "m"
+  },
+  {
+   "op": "isProxy",
+   "target": "b"
+  },
+  {
+   "op": "resourceOf",
+   "target": "m"
+  },
+  {
+   "op": "get",
+   "target": "c",
+   "feature": "pick"
+  },
+  {
+   "op": "load",
+   "resource": "rJ",
+   "json": {
+    "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+    "size": 1,
+    "main": {
+     "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+     "name": "m"
+    }
+   },
+   "names": {
+    "b2": "/",
+    "m2": "//@main"
+   }
+  },
+  {
+   "op": "isLoaded",
+   "resource": "rJ"
+  },
+  {
+   "op": "get",
+   "target": "c",
+   "feature": "pick"
+  },
+  {
+   "op": "resolve",
+   "target": "c",
+   "feature": "pick"
+  },
+  {
+   "op": "get",
+   "target": "c",
+   "feature": "pick"
+  },
+  {
+   "op": "isProxy",
+   "target": "m"
+  },
+  {
+   "op": "save",
+   "resource": "rJ"
+  },
+  {
+   "op": "unload",
+   "resource": "rJ"
+  },
+  {
+   "op": "isProxy",
+   "target": "m2"
+  },
+  {
+   "op": "unload",
+   "resource": "rK"
+  }
+ ]
+}

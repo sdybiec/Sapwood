@@ -12,7 +12,7 @@ Phase 0 already built much of this as a spike; see [phase-0.md](phase-0.md). Thi
 | Adapters: add, remove, `REMOVING_ADAPTER`, delivery switch | Done | `adapters/add-remove-deliver`, ADR 0005 |
 | `EContentAdapter` | Done | `adapters/content-adapter`, `adapters/content-adapter-resolve`, ADR 0005 |
 | Notifications family: event order and touch events across more cases | Open | |
-| Resource events (`LOADED`, `UNLOADED`, `IS_MODIFIED`), `isModified` | Partly | Modified state and modification tracking: `resources/modified-state`, `emfjson/modified-state`, ADR 0010. There is no unload yet |
+| Resource events (`LOADED`, `UNLOADED`, `IS_MODIFIED`), `isModified` | Done | Modified state and tracking: `resources/modified-state`, `emfjson/modified-state`, ADR 0010. Unload: `resources/unload`, `emfjson/unload`, ADR 0011 |
 | `URI` class: parts, resolve, deresolve, editing, escaping | Done | ADR 0009, the six `uri` scenarios. `Resource.uri` and proxy URIs are still strings |
 | ID fragments (`iD` attribute) | Done | `resources/id-fragments`, `emfjson/id-fragments`, `emfjson/save-ids`, `emfjson/load-ids`; ADR 0004 |
 | `URIHandler` and the in-memory handler; formats by content type and extension; `load` and `save` on resources | Done | ADR 0007, `packages/core/test/storage.test.ts`. Sapwood's own design, so unit tests in place of scenarios |
@@ -22,11 +22,11 @@ Phase 0 already built much of this as a spike; see [phase-0.md](phase-0.md). Thi
 | Derived and volatile features without behavior are stored | Done | `derived/stored-attributes`, `derived/stored-references`, `derived/resolve-proxies`, `emfjson/derived-features`; ADR 0003 |
 | Data type conversion needed by emfjson (the full `EFactory` conversion is phase 2) | Done, except `EBigDecimal` and single precision for `EFloat` | `emfjson/save-values`, `emfjson/load-values`, ADR 0006 |
 | emfjson as text: a parser that keeps integers above 2^53 exact | Done | `parseEmfJson`, ADR 0007 |
-| Bootstrap check by loading `Ecore.ecore` | Open | Depends on a reader; today the check is the package dump in `bootstrap/ecore-package` |
+| Bootstrap check by loading `Ecore.ecore` | Done | `bootstrap/ecore-file`, through emfjson (`fixtures/Ecore.json`); ADR 0012 lists how the file differs from the built-in package on Java EMF |
 | `eInvoke` and operations | Open | |
 | Test files covered by `npm run typecheck` | Open | |
 
-All scenarios pass: 101 scenarios, all recorded on Java EMF 2.44.0; the eighteen `emfjson` ones also on emfjson-jackson 2.3.0.
+All scenarios pass: 104 scenarios, all recorded on Java EMF 2.44.0; the nineteen `emfjson` ones also on emfjson-jackson 2.3.0.
 
 ## Decisions waiting
 
