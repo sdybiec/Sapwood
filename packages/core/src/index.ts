@@ -2,7 +2,8 @@
  * Sapwood for TypeScript: a clean-room Ecore runtime.
  *
  * Phase 0 (spike): the Ecore bootstrap, dynamic objects with slot storage, notifying lists,
- * containment and opposite references, and typed notifications, checked against traces recorded
+ * containment and opposite references, typed notifications, resources and asynchronous proxy
+ * resolution, checked against traces recorded
  * on Java EMF. See docs/spec/sapwood-spec.md.
  */
 
@@ -12,8 +13,16 @@ export const PROTOCOL_VERSION = "0.0.0";
 export { type EList } from "./elist.js";
 export { BasicEObject, type EObject } from "./eobject.js";
 export { SapwoodError, type ErrorKind } from "./errors.js";
-export { create } from "./factory.js";
+export { create, createProxy } from "./factory.js";
 export { EventType, eventTypeName, NO_INDEX, type Adapter, type Notification } from "./notification.js";
+export {
+  Resource,
+  RESOURCE__CONTENTS,
+  RESOURCE__IS_LOADED,
+  ResourceSet,
+  type ResourceDiagnostic,
+  type ResourceLoader,
+} from "./resource.js";
 export { EcorePackage, globalRegistry, PackageRegistry, packageFragment } from "./registry.js";
 export {
   EAnnotation,

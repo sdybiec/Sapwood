@@ -1,0 +1,28 @@
+# 0004 — Resources and asynchronous proxy resolution
+
+Status: accepted for the phase 0 spike (December 2026)
+
+## Context
+
+Java EMF resolves a proxy inside `eGet`, loading the target resource synchronously. A browser cannot block on input and output, so the spec splits resolution into an explicit asynchronous step and a synchronous accessor. The `proxies/*` and `resources/*` scenarios record what Java EMF does, so the two models can be compared step by step.
+
+## Decision
+
+- **A proxy is an ordinary object** of the target class with a proxy URI (`resource#fragment`). It can be read, written and referenced like any other, as in Java EMF.
+- **Reads never resolve and never load.** `eGet` returns the proxy.
+- **Resolution lives on `ResourceSet`**, because a proxy alone knows neither its resource set nor who refers to it:
+  - `resolve(proxy)` loads the target resource and returns the target, or the proxy when it cannot be found. It replaces nothing.
+  - `resolveFeature(object, feature)` resolves the proxies one reference holds and replaces them in place. It is the counterpart of Java EMF's resolving `eGet`, and what the scenarios' `resolve` step runs.
+  - `resolveAll(scope?)` does the same for a resource, an object's subtree or the whole set.
+- **Load first, then replace.** A resolution loads every resource it needs, concurrently, and only then replaces proxies, in one synchronous pass in content order and feature order. No other code runs between replacements, and a reference that changed while resources loaded is read again rather than overwritten.
+- **Replacement follows the recorded traces**: one `RESOLVE` notification per replaced slot (old value the proxy, new value the target, `wasSet` false, `isTouch` true), no update of the opposite end, no uniqueness check, and references with `resolveProxies=false` are never resolved, not even by `resolveAll`. A target of the wrong class throws `WrongType`.
+- **Unresolvable proxies stay.** The reference keeps the proxy; the holder's resource records the URI in `errors`, and a resource that failed to load records why.
+- **Resources** hold roots in a unique list and notify with Java EMF's feature IDs (`RESOURCE__CONTENTS` 2, `RESOURCE__IS_LOADED` 4). Path fragments follow Java EMF (`/`, `/1`, `//@shelves.0/@books.1`).
+- **One location per object** (deviation D2, proposed): an object is a resource root or contained, never both.
+- **Loading is a hook for now.** `ResourceSet.loader` fills a resource on demand. URI handlers and format readers replace it in phase 1.
+
+## Consequences
+
+- The spec's `await resolve(proxy)` cannot replace "in place" as written. Proposed wording: `resolve(proxy)` returns the target; `resolveFeature` and `resolveAll` replace in place.
+- URIs are plain strings and proxy URIs must be absolute. The `URI` class, relative references and ID fragments are phase 1 work.
+- Containment proxies are not supported while D2 stands.

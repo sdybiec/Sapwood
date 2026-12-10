@@ -14,7 +14,9 @@ Gate: core design proven against the first recorded traces.
 | `EList` with unique, move, batch and index rules | Done | `lists/*` |
 | Containment and opposites, with notification order | Done | `containment/*`, `opposites/*` |
 | Containment cycles | Done | Rejected, as the spec requires; Java EMF allows them (accepted deviation D1) |
-| Async proxies | Not started | Needs resources and URIs, and `resolve` steps in the scenario format |
+| Resources: contents, membership, path fragments | Done | `resources/*` |
+| Async proxies: explicit resolve step, synchronous reads | Done | `proxies/*`, `packages/core/test/proxies.test.ts`, ADR 0004 |
+| Cross-resource containment | Decision needed | Java EMF allows it for `resolveProxies=true` containments; deviation D2 proposes one location per object |
 | Generic types and annotations in the bootstrap | Not started | Needed for a full `Ecore.ecore` comparison |
 
-All scenarios pass: 36 scenarios, all recorded on Java EMF 2.44.0.
+All scenarios pass: 47 scenarios, all recorded on Java EMF 2.44.0.

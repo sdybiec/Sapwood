@@ -13,6 +13,7 @@ interface Deviation {
   readonly scenario: string;
   readonly steps?: Record<string, StepTrace>;
   readonly final?: Record<string, unknown>;
+  readonly resources?: Record<string, unknown>;
 }
 
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;
@@ -37,6 +38,9 @@ function expected(scenario: Scenario): Trace {
     }
     if (deviation.final !== undefined) {
       trace.final = deviation.final;
+    }
+    if (deviation.resources !== undefined) {
+      trace.resources = deviation.resources;
     }
   }
   return trace;
@@ -65,14 +69,15 @@ for (const path of files(join(ROOT, "scenarios"))) {
 for (const [family, scenarios] of byFamily) {
   describe(`conformance: ${family}`, () => {
     for (const scenario of scenarios) {
-      it(scenario.id, () => {
+      it(scenario.id, async () => {
         const pkg = scenario.metamodel !== undefined ? metamodel(scenario.metamodel) : null;
-        const actual = new ScenarioRunner(registry, pkg).run(scenario);
+        const actual = await new ScenarioRunner(registry, pkg).run(scenario);
         const want = expected(scenario);
         scenario.steps.forEach((step, i) => {
           expect(actual.steps[i], `step ${i}: ${JSON.stringify(step)}`).toEqual(want.steps[i]);
         });
         expect(actual.final, "final state").toEqual(want.final);
+        expect(actual.resources, "resources").toEqual(want.resources);
       });
     }
   });

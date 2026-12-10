@@ -4,8 +4,11 @@
 import {
   BasicEObject,
   create,
+  createProxy,
   eventTypeName,
   PackageRegistry,
+  Resource,
+  ResourceSet,
   SapwoodError,
   type EClass,
   type EList,
@@ -36,6 +39,7 @@ export interface StepTrace {
 export interface Trace {
   steps: StepTrace[];
   final: Record<string, unknown>;
+  resources?: Record<string, unknown>;
 }
 
 export class ScenarioRunner {
@@ -43,6 +47,9 @@ export class ScenarioRunner {
   readonly #metamodel: EPackage | null;
   readonly #objects = new Map<string, EObject>();
   readonly #names = new Map<EObject, string>();
+  readonly #resources = new Map<string, Resource>();
+  readonly #resourceNames = new Map<Resource, string>();
+  readonly #resourceSet = new ResourceSet();
   #notifications: unknown[] = [];
 
   constructor(registry: PackageRegistry, metamodel: EPackage | null) {
@@ -50,13 +57,13 @@ export class ScenarioRunner {
     this.#metamodel = metamodel;
   }
 
-  run(scenario: Scenario): Trace {
+  async run(scenario: Scenario): Promise<Trace> {
     const steps: StepTrace[] = [];
     for (const step of scenario.steps) {
       this.#notifications = [];
       const recorded: StepTrace = { notifications: [] };
       try {
-        const result = this.#step(step);
+        const result = await this.#step(step);
         if (result !== undefined) {
           recorded.result = result;
         }
@@ -69,19 +76,63 @@ export class ScenarioRunner {
       recorded.notifications = this.#notifications;
       steps.push(recorded);
     }
-    return { steps, final: this.#finalState() };
+    const trace: Trace = { steps, final: this.#finalState() };
+    if (this.#resources.size > 0) {
+      trace.resources = {};
+      for (const [name, resource] of this.#resources) {
+        trace.resources[name] = { uri: resource.uri, contents: this.#encode(resource.contents) };
+      }
+    }
+    return trace;
   }
 
-  #step(step: Step): unknown {
+  async #step(step: Step): Promise<unknown> {
+    const recorder = { notifyChanged: (n: Notification) => this.#notifications.push(this.#notification(n)) };
     switch (step.op) {
-      case "create": {
-        const object = create(this.#eClass(step));
+      case "create":
+      case "createProxy": {
+        const eClass = this.#eClass(step);
+        const object = step.op === "create" ? create(eClass) : createProxy(eClass, step["uri"] as string);
         const name = step["as"] as string;
         this.#objects.set(name, object);
         this.#names.set(object, name);
-        object.eAdapters().push({ notifyChanged: (n) => this.#notifications.push(this.#notification(n)) });
+        object.eAdapters().push(recorder);
         return undefined;
       }
+      case "isProxy":
+        return this.#target(step).eIsProxy();
+      case "resolve":
+        return this.#encode(await this.#resourceSet.resolveFeature(this.#target(step), this.#feature(step)));
+      case "resolveAll":
+        await this.#resourceSet.resolveAll(step["resource"] !== undefined ? this.#resource(step) : undefined);
+        return undefined;
+      case "createResource": {
+        const resource = this.#resourceSet.createResource(step["uri"] as string);
+        const name = step["as"] as string;
+        this.#resources.set(name, resource);
+        this.#resourceNames.set(resource, name);
+        resource.eAdapters().push(recorder);
+        return undefined;
+      }
+      case "resourceAdd": {
+        const contents = this.#resource(step).contents;
+        const value = this.#decode(step["value"]) as EObject;
+        if (step["index"] !== undefined) {
+          contents.addAt(step["index"] as number, value);
+          return undefined;
+        }
+        return contents.add(value);
+      }
+      case "resourceRemove":
+        return this.#resource(step).contents.remove(this.#decode(step["value"]) as EObject);
+      case "resourceOf":
+        return this.#encode(this.#target(step).eResource());
+      case "fragment": {
+        const target = this.#target(step);
+        return target.eResource()?.getURIFragment(target) ?? null;
+      }
+      case "objectAt":
+        return this.#encode(this.#resource(step).getEObject(step["fragment"] as string));
       case "set":
         this.#target(step).eSet(this.#feature(step), this.#decode(step["value"]));
         return undefined;
@@ -145,6 +196,14 @@ export class ScenarioRunner {
     return eClass as EClass;
   }
 
+  #resource(step: Step): Resource {
+    const resource = this.#resources.get(step["resource"] as string);
+    if (resource === undefined) {
+      throw new Error(`unknown resource ${String(step["resource"])}`);
+    }
+    return resource;
+  }
+
   #target(step: Step): EObject {
     return this.#object(step["target"] as string);
   }
@@ -184,6 +243,9 @@ export class ScenarioRunner {
     if (value === null || value === undefined) {
       return null;
     }
+    if (value instanceof Resource) {
+      return { resource: this.#resourceNames.get(value) };
+    }
     if (value instanceof BasicEObject) {
       const name = this.#names.get(value);
       if (name !== undefined) {
@@ -207,7 +269,7 @@ export class ScenarioRunner {
     return {
       notifier: this.#encode(n.notifier),
       eventType: eventTypeName(n.eventType),
-      feature: n.feature.name,
+      feature: n.feature?.name ?? null,
       featureID: n.featureID,
       oldValue: this.#encode(n.oldValue),
       newValue: this.#encode(n.newValue),
@@ -233,6 +295,7 @@ export class ScenarioRunner {
           container === null
             ? null
             : { ref: this.#names.get(container) ?? null, feature: object.eContainingFeature()?.name ?? null },
+        ...(object.eIsProxy() ? { proxy: object.eProxyURI() } : {}),
         features,
       };
     }

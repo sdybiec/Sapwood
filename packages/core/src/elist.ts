@@ -318,6 +318,13 @@ export class EListImpl<T> implements EList<T> {
     }
   }
 
+  /** Replaces a proxy with its target in place: no checks, no inverse updates, notifies `RESOLVE`. */
+  basicResolve(index: number, target: T): void {
+    const proxy = this.#items[index] as T;
+    this.#items[index] = target;
+    notify(this.#owner, EventType.RESOLVE, this.#feature, proxy, target, index, false, true);
+  }
+
   /** Fills the list during bootstrap: no checks, no notifications, no inverse updates. */
   bootstrapPush(value: T): void {
     this.#items.push(value);

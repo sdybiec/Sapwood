@@ -1,4 +1,5 @@
 import type { EObject } from "./eobject.js";
+import type { Resource } from "./resource.js";
 import type { EStructuralFeature } from "./ecore/metaobjects.js";
 
 /** Notification event types, with Java EMF's numeric values. */
@@ -39,9 +40,11 @@ export const NO_INDEX = -1;
 /** One state change. Every change to a model produces exactly one. */
 export interface Notification {
   readonly eventType: EventType;
-  readonly notifier: EObject;
-  readonly feature: EStructuralFeature;
-  /** The feature's ID in the notifier's class. */
+  /** The object or resource that changed. */
+  readonly notifier: EObject | Resource;
+  /** The feature that changed; null when the notifier is a resource. */
+  readonly feature: EStructuralFeature | null;
+  /** The feature's ID in the notifier's class, or one of the `RESOURCE__` constants. */
   readonly featureID: number;
   /**
    * The value before the change. For `REMOVE_MANY`, the removed elements; for `MOVE`, the old

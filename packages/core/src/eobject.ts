@@ -2,6 +2,7 @@ import type { EClass, EReference, EStructuralFeature } from "./ecore/metaobjects
 import { EListImpl, type EList } from "./elist.js";
 import { illegalArgument, unsupported, wrongType } from "./errors.js";
 import { EventType, NO_INDEX, type Adapter, type Notification } from "./notification.js";
+import type { Resource } from "./resource.js";
 
 /** The reflective view of every model object. */
 export interface EObject {
@@ -16,6 +17,12 @@ export interface EObject {
   /** The containment feature of the container that holds this object. */
   eContainmentFeature(): EReference | null;
   eContents(): readonly EObject[];
+  /** The resource that holds this object, directly or through its container. */
+  eResource(): Resource | null;
+  /** Whether this object stands in for one in a resource that is not loaded. */
+  eIsProxy(): boolean;
+  /** The URI of the object this proxy stands in for, or null. */
+  eProxyURI(): string | null;
   eAdapters(): Adapter[];
   eDeliver(): boolean;
   eSetDeliver(deliver: boolean): void;
@@ -33,6 +40,9 @@ let setEClass: (o: BasicEObject, eClass: EClass) => void;
 let setFrozen: (o: BasicEObject) => void;
 let isFrozen: (o: BasicEObject) => boolean;
 let listOf: (o: BasicEObject, id: number, feature: EStructuralFeature) => EListImpl<unknown>;
+let directResourceOf: (o: BasicEObject) => Resource | null;
+let setDirectResource: (o: BasicEObject, resource: Resource | null) => void;
+let setProxyURI: (o: BasicEObject, uri: string | null) => void;
 
 /**
  * The base of every model object: dynamic instances, Ecore's own metaobjects and, later,
@@ -44,6 +54,9 @@ export class BasicEObject implements EObject {
   #slots: unknown[];
   #container: BasicEObject | null = null;
   #containingFeature: EReference | null = null;
+  /** The resource this object is a root of. Contained objects find theirs through the container. */
+  #resource: Resource | null = null;
+  #proxyURI: string | null = null;
   #adapters: Adapter[] | null = null;
   #deliver = true;
   #frozen = false;
@@ -63,6 +76,13 @@ export class BasicEObject implements EObject {
       o.#frozen = true;
     };
     isFrozen = (o) => o.#frozen;
+    directResourceOf = (o) => o.#resource;
+    setDirectResource = (o, resource) => {
+      o.#resource = resource;
+    };
+    setProxyURI = (o, uri) => {
+      o.#proxyURI = uri;
+    };
     listOf = (o, id, feature) => {
       let list = o.#slots[id] as EListImpl<unknown> | undefined;
       if (list === undefined) {
@@ -174,6 +194,23 @@ export class BasicEObject implements EObject {
     return result;
   }
 
+  eResource(): Resource | null {
+    for (let current: BasicEObject | null = this; current !== null; current = current.#container) {
+      if (current.#resource !== null) {
+        return current.#resource;
+      }
+    }
+    return null;
+  }
+
+  eIsProxy(): boolean {
+    return this.#proxyURI !== null;
+  }
+
+  eProxyURI(): string | null {
+    return this.#proxyURI;
+  }
+
   eAdapters(): Adapter[] {
     this.#adapters ??= [];
     return this.#adapters;
@@ -255,6 +292,9 @@ export class BasicEObject implements EObject {
 
 export {
   containerOf as internalContainerOf,
+  directResourceOf as internalDirectResourceOf,
+  setDirectResource as internalSetDirectResource,
+  setProxyURI as internalSetProxyURI,
   isFrozen as internalIsFrozen,
   listOf as internalListOf,
   setContainer as internalSetContainer,
@@ -330,7 +370,7 @@ export function notify(
   if (adapters.length === 0) {
     return;
   }
-  const notification: Notification = Object.freeze({
+  deliver(adapters, {
     eventType,
     notifier,
     feature,
@@ -341,6 +381,11 @@ export function notify(
     wasSet,
     isTouch,
   });
+}
+
+/** Hands a notification to each adapter, in insertion order. */
+export function deliver(adapters: readonly Adapter[], notification: Notification): void {
+  Object.freeze(notification);
   for (const adapter of [...adapters]) {
     adapter.notifyChanged(notification);
   }
@@ -437,6 +482,7 @@ function setContainerReference(child: BasicEObject, reference: EReference, conta
     }
   }
   if (container !== null) {
+    leaveResource(child);
     setContainer(child, container, containment);
     basicAddToFeature(container, containment, child);
   }
@@ -517,6 +563,7 @@ function attach(child: BasicEObject, container: BasicEObject, containment: ERefe
   if (oldContainer !== null && oldFeature !== null) {
     basicRemoveFromContainer(child, oldContainer, oldFeature);
   }
+  leaveResource(child);
   setContainer(child, container, containment);
   if (oldContainer !== null && oldFeature !== null && oldFeature !== containment) {
     notifyContainerReferenceCleared(child, oldFeature, oldContainer);
@@ -526,6 +573,37 @@ function attach(child: BasicEObject, container: BasicEObject, containment: ERefe
     const old = oldFeature === containment ? oldContainer : null;
     notify(child, EventType.SET, opposite, old, container, NO_INDEX, old !== null);
   }
+}
+
+/**
+ * A resource root that gains a container stops being a root: an object lives in one place (spec,
+ * containment rule 1). Java EMF does this only for containments with resolveProxies=false; see
+ * conformance deviation D2.
+ */
+function leaveResource(child: BasicEObject): void {
+  const resource = directResourceOf(child);
+  if (resource !== null && removeRoot !== null) {
+    removeRoot(resource, child);
+  }
+}
+
+let removeRoot: ((resource: Resource, root: BasicEObject) => void) | null = null;
+
+/** Lets the resource module provide root removal without this module importing it. */
+export function internalOnRemoveRoot(hook: (resource: Resource, root: BasicEObject) => void): void {
+  removeRoot = hook;
+}
+
+/** Removes `child` from its container, if any, notifying on the container and on the child. */
+export function detachFromContainer(child: BasicEObject): void {
+  const container = containerOf(child);
+  const feature = containingFeatureOf(child);
+  if (container === null || feature === null) {
+    return;
+  }
+  basicRemoveFromContainer(child, container, feature);
+  setContainer(child, null, null);
+  notifyContainerReferenceCleared(child, feature, container);
 }
 
 /** When a child leaves a containment that has a container reference, that reference becomes null. */

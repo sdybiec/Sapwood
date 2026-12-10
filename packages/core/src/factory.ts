@@ -1,6 +1,6 @@
 import { ECORE_CONSTRUCTORS } from "./ecore/bootstrap.js";
 import { ECORE_NS_URI, type EClass } from "./ecore/metaobjects.js";
-import { BasicEObject, type EObject } from "./eobject.js";
+import { BasicEObject, internalSetProxyURI, type EObject } from "./eobject.js";
 import { illegalArgument } from "./errors.js";
 
 /**
@@ -18,4 +18,14 @@ export function create(eClass: EClass): EObject {
     }
   }
   return new BasicEObject(eClass);
+}
+
+/**
+ * Creates a proxy: an object of the given class that stands in for the object at `uri`
+ * (`resource#fragment`) until it is resolved.
+ */
+export function createProxy(eClass: EClass, uri: string): EObject {
+  const proxy = create(eClass);
+  internalSetProxyURI(proxy as BasicEObject, uri);
+  return proxy;
 }

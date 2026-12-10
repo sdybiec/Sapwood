@@ -4,14 +4,308 @@
     "scenario": "containment/cycle-rejected",
     "reason": "Containment cycles are rejected (spec, containment rule 3). See deviations.md.",
     "steps": {
-      "5": { "error": { "kind": "IllegalArgument" }, "notifications": [] },
-      "6": { "result": { "container": null, "feature": null }, "notifications": [] },
-      "7": { "error": { "kind": "IllegalArgument" }, "notifications": [] }
+      "5": {
+        "error": {
+          "kind": "IllegalArgument"
+        },
+        "notifications": []
+      },
+      "6": {
+        "result": {
+          "container": null,
+          "feature": null
+        },
+        "notifications": []
+      },
+      "7": {
+        "error": {
+          "kind": "IllegalArgument"
+        },
+        "notifications": []
+      }
     },
     "final": {
-      "a": { "eClass": "Shelf", "container": null, "features": { "subShelves": [{ "ref": "b" }] } },
-      "b": { "eClass": "Shelf", "container": { "ref": "a", "feature": "subShelves" }, "features": { "subShelves": [{ "ref": "c" }] } },
-      "c": { "eClass": "Shelf", "container": { "ref": "b", "feature": "subShelves" }, "features": {} }
+      "a": {
+        "eClass": "Shelf",
+        "container": null,
+        "features": {
+          "subShelves": [
+            {
+              "ref": "b"
+            }
+          ]
+        }
+      },
+      "b": {
+        "eClass": "Shelf",
+        "container": {
+          "ref": "a",
+          "feature": "subShelves"
+        },
+        "features": {
+          "subShelves": [
+            {
+              "ref": "c"
+            }
+          ]
+        }
+      },
+      "c": {
+        "eClass": "Shelf",
+        "container": {
+          "ref": "b",
+          "feature": "subShelves"
+        },
+        "features": {}
+      }
+    }
+  },
+  {
+    "id": "D2",
+    "scenario": "resources/contents",
+    "reason": "No cross-resource containment: an object is a resource root or contained, never both (spec, containment rule 1). See deviations.md.",
+    "steps": {
+      "16": {
+        "notifications": [
+          {
+            "notifier": {
+              "ref": "lib"
+            },
+            "eventType": "REMOVE",
+            "feature": "shelves",
+            "featureID": 1,
+            "oldValue": {
+              "ref": "s1"
+            },
+            "newValue": null,
+            "position": 0,
+            "wasSet": true,
+            "touch": false
+          },
+          {
+            "notifier": {
+              "resource": "r1"
+            },
+            "eventType": "ADD",
+            "feature": null,
+            "featureID": 2,
+            "oldValue": null,
+            "newValue": {
+              "ref": "s1"
+            },
+            "position": 0,
+            "wasSet": false,
+            "touch": false
+          }
+        ],
+        "result": true
+      },
+      "17": {
+        "notifications": [],
+        "result": {
+          "container": null,
+          "feature": null
+        }
+      },
+      "20": {
+        "notifications": [],
+        "result": []
+      },
+      "21": {
+        "notifications": [
+          {
+            "notifier": {
+              "resource": "r1"
+            },
+            "eventType": "REMOVE",
+            "feature": null,
+            "featureID": 2,
+            "oldValue": {
+              "ref": "s1"
+            },
+            "newValue": null,
+            "position": 0,
+            "wasSet": true,
+            "touch": false
+          },
+          {
+            "notifier": {
+              "ref": "lib"
+            },
+            "eventType": "ADD",
+            "feature": "shelves",
+            "featureID": 1,
+            "oldValue": null,
+            "newValue": {
+              "ref": "s1"
+            },
+            "position": 0,
+            "wasSet": false,
+            "touch": false
+          }
+        ],
+        "result": true
+      },
+      "22": {
+        "notifications": [],
+        "result": {
+          "resource": "r2"
+        }
+      },
+      "24": {
+        "notifications": [],
+        "result": null
+      }
+    },
+    "resources": {
+      "r1": {
+        "uri": "mem:/1.xmi",
+        "contents": []
+      },
+      "r2": {
+        "uri": "mem:/2.xmi",
+        "contents": [
+          {
+            "ref": "lib2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "D2",
+    "scenario": "resources/root-into-container",
+    "reason": "No cross-resource containment: an object is a resource root or contained, never both (spec, containment rule 1). See deviations.md.",
+    "steps": {
+      "9": {
+        "notifications": [
+          {
+            "notifier": {
+              "resource": "r1"
+            },
+            "eventType": "REMOVE",
+            "feature": null,
+            "featureID": 2,
+            "oldValue": {
+              "ref": "s1"
+            },
+            "newValue": null,
+            "position": 1,
+            "wasSet": true,
+            "touch": false
+          },
+          {
+            "notifier": {
+              "ref": "lib"
+            },
+            "eventType": "ADD",
+            "feature": "shelves",
+            "featureID": 1,
+            "oldValue": null,
+            "newValue": {
+              "ref": "s1"
+            },
+            "position": 0,
+            "wasSet": false,
+            "touch": false
+          }
+        ],
+        "result": true
+      },
+      "11": {
+        "notifications": [],
+        "result": "//@shelves.0"
+      },
+      "12": {
+        "notifications": [],
+        "result": "/"
+      },
+      "13": {
+        "notifications": [
+          {
+            "notifier": {
+              "resource": "r2"
+            },
+            "eventType": "REMOVE",
+            "feature": null,
+            "featureID": 2,
+            "oldValue": {
+              "ref": "s2"
+            },
+            "newValue": null,
+            "position": 0,
+            "wasSet": true,
+            "touch": false
+          },
+          {
+            "notifier": {
+              "ref": "lib"
+            },
+            "eventType": "ADD",
+            "feature": "shelves",
+            "featureID": 1,
+            "oldValue": null,
+            "newValue": {
+              "ref": "s2"
+            },
+            "position": 1,
+            "wasSet": true,
+            "touch": false
+          }
+        ],
+        "result": true
+      },
+      "14": {
+        "notifications": [],
+        "result": {
+          "resource": "r1"
+        }
+      },
+      "15": {
+        "notifications": [],
+        "result": "//@shelves.1"
+      },
+      "16": {
+        "notifications": [
+          {
+            "notifier": {
+              "resource": "r2"
+            },
+            "eventType": "ADD",
+            "feature": null,
+            "featureID": 2,
+            "oldValue": null,
+            "newValue": {
+              "ref": "b1"
+            },
+            "position": 0,
+            "wasSet": false,
+            "touch": false
+          }
+        ]
+      },
+      "20": {
+        "notifications": [],
+        "result": null
+      }
+    },
+    "resources": {
+      "r1": {
+        "uri": "mem:/1.xmi",
+        "contents": [
+          {
+            "ref": "lib"
+          }
+        ]
+      },
+      "r2": {
+        "uri": "mem:/2.xmi",
+        "contents": [
+          {
+            "ref": "b1"
+          }
+        ]
+      }
     }
   }
 ]
