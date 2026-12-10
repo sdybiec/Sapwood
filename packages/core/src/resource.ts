@@ -27,8 +27,10 @@ import {
   type ResourceFormat,
   type URIHandler,
 } from "./storage.js";
-import { splitFragment as splitURI } from "./uri.js";
+import { splitFragment as splitURI, URI } from "./uri.js";
 
+/** Feature ID of a resource's URI in its notifications, as in Java EMF. */
+export const RESOURCE__URI = 1;
 /** Feature ID of a resource's contents in its notifications, as in Java EMF. */
 export const RESOURCE__CONTENTS = 2;
 /** Feature ID of a resource's modified state in its notifications, as in Java EMF. */
@@ -48,7 +50,7 @@ export const RESOURCE__IS_LOADED = 4;
 export interface ResourceDiagnostic {
   readonly message: string;
   /** The URI that could not be loaded or resolved, when there is one. */
-  readonly uri?: string;
+  readonly uri?: URI;
 }
 
 let removeRoot: (resource: Resource, root: BasicEObject) => void;
@@ -154,7 +156,7 @@ export function internalSaved(resource: Resource): void {
  * registered for its URI.
  */
 export class Resource {
-  readonly uri: string;
+  #uri: URI;
   readonly #errors: ResourceDiagnostic[] = [];
   readonly #warnings: ResourceDiagnostic[] = [];
   // Java EMF creates these two lists when they are first asked for, and only clears, and
@@ -327,8 +329,24 @@ export class Resource {
     internalOnRemoveRoot(removeRoot);
   }
 
-  constructor(uri: string, resourceSet: ResourceSet | null = null, options: ResourceOptions = {}) {
-    this.uri = uri;
+  /**
+   * Where the resource is stored and what references to its objects start with. Assigning a
+   * URI, or its text, notifies as a `SET` (a touch when it is the same URI). It moves nothing in
+   * storage and does not mark the resource modified; the resource set finds the resource by its
+   * current URI, and references and proxies made afterwards use it (`resources/set-uri`).
+   */
+  get uri(): URI {
+    return this.#uri;
+  }
+
+  set uri(value: URI | string) {
+    const old = this.#uri;
+    this.#uri = toURI(value);
+    this.#notify(EventType.SET, RESOURCE__URI, old, this.#uri, NO_INDEX, true, old.equals(this.#uri));
+  }
+
+  constructor(uri: URI | string, resourceSet: ResourceSet | null = null, options: ResourceOptions = {}) {
+    this.#uri = toURI(uri);
     this.#resourceSet = resourceSet;
     this.useUUIDs = options.useUUIDs ?? false;
     if (this.useUUIDs) {
@@ -783,7 +801,7 @@ export class ResourceSet {
     return this.#resources;
   }
 
-  createResource(uri: string, options: ResourceOptions = {}): Resource {
+  createResource(uri: URI | string, options: ResourceOptions = {}): Resource {
     if (this.getResource(uri) !== null) {
       throw illegalArgument(`the resource set already has a resource '${uri}'`);
     }
@@ -793,13 +811,14 @@ export class ResourceSet {
   }
 
   /** The resource with this URI, if the set has it. Never loads. */
-  getResource(uri: string): Resource | null {
-    return this.#resources.find((r) => r.uri === uri) ?? null;
+  getResource(uri: URI | string): Resource | null {
+    const text = uri.toString();
+    return this.#resources.find((r) => r.uri.toString() === text) ?? null;
   }
 
   /** The object a URI (`resource#fragment`) points to, if its resource is loaded. Never loads. */
-  getEObject(uri: string): EObject | null {
-    const [resourceURI, fragment] = splitURI(uri);
+  getEObject(uri: URI | string): EObject | null {
+    const [resourceURI, fragment] = splitURI(uri.toString());
     const resource = this.getResource(resourceURI);
     if (resource === null || !resource.isLoaded) {
       return null;
@@ -824,7 +843,7 @@ export class ResourceSet {
     if (uri === null) {
       return proxy;
     }
-    await this.#ensureLoaded(splitURI(uri)[0]);
+    await this.#ensureLoaded(uri.trimFragment().toString());
     return this.getEObject(uri) ?? proxy;
   }
 
@@ -900,7 +919,7 @@ export class ResourceSet {
       for (const value of heldValues(object, feature)) {
         const uri = value.eProxyURI();
         if (uri !== null) {
-          uris.add(splitURI(uri)[0]);
+          uris.add(uri.trimFragment().toString());
         }
       }
     }
@@ -911,7 +930,7 @@ export class ResourceSet {
   #replace(object: BasicEObject, feature: EStructuralFeature, brought?: BasicEObject[]): void {
     const id = object.eClass().getFeatureID(feature);
     const target = (proxy: BasicEObject): BasicEObject | null => {
-      const uri = proxy.eProxyURI() as string;
+      const uri = proxy.eProxyURI() as URI;
       const found = this.getEObject(uri);
       if (found === null || found === proxy) {
         this.#reportUnresolved(object, uri);
@@ -956,9 +975,9 @@ export class ResourceSet {
     }
   }
 
-  #reportUnresolved(holder: BasicEObject, uri: string): void {
+  #reportUnresolved(holder: BasicEObject, uri: URI): void {
     const errors = holder.eResource()?.errors;
-    if (errors !== undefined && !errors.some((e) => e.uri === uri)) {
+    if (errors !== undefined && !errors.some((e) => e.uri !== undefined && e.uri.equals(uri))) {
       errors.push({ message: `unresolved reference '${uri}'`, uri });
     }
   }
@@ -976,7 +995,7 @@ export class ResourceSet {
       loading = load(resource)
         .then(() => markLoaded(resource))
         .catch((e: unknown) => {
-          resource.errors.push({ message: e instanceof Error ? e.message : String(e), uri });
+          resource.errors.push({ message: e instanceof Error ? e.message : String(e), uri: URI.createURI(uri) });
         })
         .finally(() => this.#loading.delete(uri));
       this.#loading.set(uri, loading);
@@ -1009,3 +1028,7 @@ function heldValues(object: BasicEObject, feature: EStructuralFeature): BasicEOb
   return value instanceof BasicEObject ? [value] : [];
 }
 
+
+function toURI(uri: URI | string): URI {
+  return typeof uri === "string" ? URI.createURI(uri) : uri;
+}

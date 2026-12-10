@@ -82,7 +82,7 @@ describe("emfjson reader, where Sapwood is stricter than emfjson-jackson", () =>
     const r = resource();
     loadEmfJson(r, { eClass: `${NS}Box`, pick: { eClass: `${NS}Note`, $ref: "//@items.9" } });
     const pick = r.contents.get(0).eGet("pick") as EObject;
-    expect(pick.eProxyURI()).toBe("mem:/a.json#//@items.9");
+    expect(pick.eProxyURI()?.toString()).toBe("mem:/a.json#//@items.9");
   });
 
   it("gives a proxy without a class the reference's type", () => {
@@ -90,7 +90,7 @@ describe("emfjson reader, where Sapwood is stricter than emfjson-jackson", () =>
     loadEmfJson(r, { eClass: `${NS}Box`, notes: [{ $ref: "b.json#/" }] });
     const note = (r.contents.get(0).eGet("notes") as EList<EObject>).get(0);
     expect(note.eClass().name).toBe("Note");
-    expect(note.eProxyURI()).toBe("mem:/b.json#/");
+    expect(note.eProxyURI()?.toString()).toBe("mem:/b.json#/");
   });
 });
 

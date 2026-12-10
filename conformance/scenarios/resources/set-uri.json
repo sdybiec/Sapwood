@@ -1,0 +1,171 @@
+{
+ "id": "resources/set-uri",
+ "level": 1,
+ "description": "Changing a resource's URI: the notification, lookup in the resource set, and what references and proxies use afterwards.",
+ "metamodel": "metamodels/catalog.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "rA",
+   "uri": "mem:/dir/a.json"
+  },
+  {
+   "op": "createResource",
+   "as": "rB",
+   "uri": "mem:/dir/b.json"
+  },
+  {
+   "op": "create",
+   "class": "Box",
+   "as": "a"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "n"
+  },
+  {
+   "op": "create",
+   "class": "Box",
+   "as": "b"
+  },
+  {
+   "op": "set",
+   "target": "a",
+   "feature": "main",
+   "value": {
+    "ref": "n"
+   }
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "a"
+   }
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rB",
+   "value": {
+    "ref": "b"
+   }
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "pick",
+   "value": {
+    "ref": "n"
+   }
+  },
+  {
+   "op": "resourceUri",
+   "resource": "rA"
+  },
+  {
+   "op": "save",
+   "resource": "rB"
+  },
+  {
+   "op": "setUri",
+   "resource": "rA",
+   "uri": "mem:/other/z.json"
+  },
+  {
+   "op": "resourceUri",
+   "resource": "rA"
+  },
+  {
+   "op": "findResource",
+   "uri": "mem:/dir/a.json"
+  },
+  {
+   "op": "findResource",
+   "uri": "mem:/other/z.json"
+  },
+  {
+   "op": "resourceOf",
+   "target": "n"
+  },
+  {
+   "op": "fragment",
+   "target": "n"
+  },
+  {
+   "op": "save",
+   "resource": "rB"
+  },
+  {
+   "op": "setUri",
+   "resource": "rA",
+   "uri": "mem:/other/z.json"
+  },
+  {
+   "op": "setTrackingModification",
+   "resource": "rA",
+   "value": true
+  },
+  {
+   "op": "setUri",
+   "resource": "rA",
+   "uri": "mem:/other/y.json"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setUri",
+   "resource": "rA",
+   "uri": "mem:/dir/b.json"
+  },
+  {
+   "op": "findResource",
+   "uri": "mem:/dir/b.json"
+  },
+  {
+   "op": "setUri",
+   "resource": "rA",
+   "uri": "relative/c.json"
+  },
+  {
+   "op": "resourceUri",
+   "resource": "rA"
+  },
+  {
+   "op": "findResource",
+   "uri": "relative/c.json"
+  },
+  {
+   "op": "setUri",
+   "resource": "rA",
+   "uri": "mem:/other/x.json#frag"
+  },
+  {
+   "op": "resourceUri",
+   "resource": "rA"
+  },
+  {
+   "op": "findResource",
+   "uri": "mem:/other/x.json"
+  },
+  {
+   "op": "findResource",
+   "uri": "mem:/other/x.json#frag"
+  },
+  {
+   "op": "setUri",
+   "resource": "rA",
+   "uri": "mem:/last/w.json"
+  },
+  {
+   "op": "unload",
+   "resource": "rA"
+  },
+  {
+   "op": "isProxy",
+   "target": "n"
+  }
+ ]
+}

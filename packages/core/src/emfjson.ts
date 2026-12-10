@@ -16,7 +16,7 @@ import { create, createProxy } from "./factory.js";
 import { globalRegistry, type PackageRegistry } from "./registry.js";
 import { internalBeginLoad, internalBeginSave, internalEndLoad, internalSaved, type Resource } from "./resource.js";
 import { defaultResourceFormats, type ResourceFormat } from "./storage.js";
-import { relativizeURI, resolveURI, splitFragment } from "./uri.js";
+import { relativizeURI, resolveURI, splitFragment, type URI } from "./uri.js";
 
 /**
  * emfjson: the JSON format written by emfjson-jackson. The conformance suite's `emfjson`
@@ -339,17 +339,17 @@ class Writer {
   #uriOf(target: EObject): string {
     let uri: string;
     if (target.eIsProxy()) {
-      uri = target.eProxyURI() as string;
+      uri = (target.eProxyURI() as URI).toString();
     } else {
       const resource = target.eResource();
       // An object in no resource is addressed by its path from its root, with no resource part.
       uri = resource === null ? `#/${detachedPath(target)}` : `${resource.uri}#${resource.getURIFragment(target) as string}`;
     }
     const [resourceURI, fragment] = splitFragment(uri);
-    if (resourceURI === this.#resource.uri) {
+    if (resourceURI === this.#resource.uri.toString()) {
       return fragment;
     }
-    return `${relativizeURI(resourceURI, this.#resource.uri)}#${fragment}`;
+    return `${relativizeURI(resourceURI, this.#resource.uri.toString())}#${fragment}`;
   }
 }
 
@@ -480,7 +480,7 @@ class Reader {
       throw illegalArgument(`reference '${reference.name}' has no type`);
     }
     const [resourceURI, fragment] = ref.includes("#") ? splitFragment(ref) : ["", ref];
-    return createProxy(eClass, `${resolveURI(resourceURI, this.#resource.uri)}#${fragment}`);
+    return createProxy(eClass, `${resolveURI(resourceURI, this.#resource.uri.toString())}#${fragment}`);
   }
 
   /** An attribute value from its JSON form, in the forms the conformance suite records being read. */

@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
   create,
+  URI,
   createProxy,
   EventType,
   globalRegistry,
@@ -30,9 +31,9 @@ function setUp(): { set: ResourceSet; book: EObject; holder: Resource; loads: st
   const loads: string[] = [];
   let writer: EObject | null = null;
   set.loader = async (resource) => {
-    loads.push(resource.uri);
+    loads.push(resource.uri.toString());
     await tick();
-    if (resource.uri !== "mem:/writers") {
+    if (resource.uri.toString() !== "mem:/writers") {
       throw new Error(`cannot open ${resource.uri}`);
     }
     const root = create(eClass("Library"));
@@ -105,7 +106,7 @@ describe("asynchronous proxy resolution", () => {
 
     expect(book.eGet("author")).toBe(missing);
     expect((book.eGet("related") as EList<EObject>).toArray()).toEqual([badFragment]);
-    expect(holder.errors.map((e) => e.uri)).toEqual(["mem:/nowhere#/", "mem:/writers#//@shelves.3"]);
+    expect(holder.errors.map((e) => e.uri?.toString())).toEqual(["mem:/nowhere#/", "mem:/writers#//@shelves.3"]);
     expect(set.getResource("mem:/nowhere")?.errors[0]?.message).toBe("cannot open mem:/nowhere");
   });
 
@@ -124,8 +125,8 @@ describe("asynchronous proxy resolution", () => {
     set.loader = async (resource) => {
       await tick();
       const book = create(eClass("Book"));
-      made.set(resource.uri, book);
-      if (resource.uri === "mem:/b") {
+      made.set(resource.uri.toString(), book);
+      if (resource.uri.toString() === "mem:/b") {
         (book.eGet("related") as EList<EObject>).add(createProxy(eClass("Book"), "mem:/c#/"));
       }
       resource.contents.add(book);
@@ -136,7 +137,7 @@ describe("asynchronous proxy resolution", () => {
 
     await set.resolveAll();
 
-    expect(set.resources.map((r) => r.uri)).toEqual(["mem:/a", "mem:/b", "mem:/c"]);
+    expect(set.resources.map((r) => r.uri.toString())).toEqual(["mem:/a", "mem:/b", "mem:/c"]);
     expect((first.eGet("related") as EList<EObject>).get(0)).toBe(made.get("mem:/b"));
     expect((made.get("mem:/b")!.eGet("related") as EList<EObject>).get(0)).toBe(made.get("mem:/c"));
   });
@@ -147,10 +148,10 @@ describe("asynchronous proxy resolution", () => {
     set.loader = async (resource) => {
       await tick();
       const shelf = create(eClass("Shelf"));
-      if (resource.uri === "mem:/outer") {
+      if (resource.uri.toString() === "mem:/outer") {
         (shelf.eGet("subShelves") as EList<EObject>).add(createProxy(eClass("Shelf"), "mem:/inner#/"));
       }
-      built.set(resource.uri, shelf);
+      built.set(resource.uri.toString(), shelf);
       resource.contents.add(shelf);
     };
     const root = create(eClass("Library"));
@@ -165,7 +166,18 @@ describe("asynchronous proxy resolution", () => {
     expect((outer.eGet("subShelves") as EList<EObject>).toArray()).toEqual([inner]);
     expect(inner.eContainer()).toBe(outer);
     expect(outer.eContainer()).toBe(root);
-    expect(outer.eResource()?.uri).toBe("mem:/outer");
-    expect(inner.eResource()?.uri).toBe("mem:/inner");
+    expect(outer.eResource()?.uri.toString()).toBe("mem:/outer");
+    expect(inner.eResource()?.uri.toString()).toBe("mem:/inner");
+  });
+
+  it("holds a proxy's URI as a URI, given one or its text", () => {
+    const byText = createProxy(eClass("Writer"), "mem:/writers#//@writers.0");
+    const uri = byText.eProxyURI();
+    expect(uri).toBeInstanceOf(URI);
+    expect(uri?.fragment).toBe("//@writers.0");
+    expect(uri?.trimFragment().toString()).toBe("mem:/writers");
+    const byURI = createProxy(eClass("Writer"), URI.createURI("mem:/writers#//@writers.0"));
+    expect(byURI.eProxyURI()?.equals(uri)).toBe(true);
+    expect(create(eClass("Writer")).eProxyURI()).toBeNull();
   });
 });

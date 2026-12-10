@@ -305,6 +305,18 @@ final class ScenarioRunner {
         resource(step).unload();
         return null;
       }
+      case "setUri" -> {
+        resource(step).setURI(step.get("uri").isNull() ? null : URI.createURI(step.get("uri").asText()));
+        return null;
+      }
+      case "resourceUri" -> {
+        URI uri = resource(step).getURI();
+        return uri == null ? mapper.nullNode() : mapper.getNodeFactory().textNode(uri.toString());
+      }
+      case "findResource" -> {
+        // Never loads or creates: only a resource the set already has.
+        return encodeResource(resourceSet.getResource(URI.createURI(step.get("uri").asText()), false));
+      }
       case "isLoaded" -> {
         return mapper.getNodeFactory().booleanNode(resource(step).isLoaded());
       }

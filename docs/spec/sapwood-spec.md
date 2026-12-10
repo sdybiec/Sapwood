@@ -111,7 +111,7 @@ The core is a reflective Ecore implementation in which the Ecore metamodel is an
 
 - Each structural feature has a stable integer ID within its class, assigned in `eAllStructuralFeatures` order exactly as Java EMF does. Generated classes and the change protocol use these IDs.
 - Reflective calls accept an `EStructuralFeature` object or a feature name; names resolve through a precomputed map, never a linear search.
-- Instances store values in a slot array indexed by feature ID, not in a name-keyed object. Behavior (derived features, operations) lives on the class, never in instance slots.
+- Instances store values in a slot array indexed by feature ID, not in a name-keyed object. Behavior (computed derived features, operations) lives on the class, never in instance slots. A derived feature the class does not compute is stored in its slot and read, set and notified like any other feature, as on Java EMF's dynamic objects; `derived` and `volatile` alone do not change how a feature behaves.
 
 ### EObject contract
 

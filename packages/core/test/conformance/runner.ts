@@ -109,7 +109,7 @@ export class ScenarioRunner {
     if (this.#resources.size > 0) {
       trace.resources = {};
       for (const [name, resource] of this.#resources) {
-        trace.resources[name] = { uri: resource.uri, contents: this.#encode(resource.contents) };
+        trace.resources[name] = { uri: resource.uri.toString(), contents: this.#encode(resource.contents) };
       }
     }
     return trace;
@@ -249,6 +249,13 @@ export class ScenarioRunner {
       case "unload":
         this.#resource(step).unload();
         return undefined;
+      case "setUri":
+        this.#resource(step).uri = step["uri"] as string;
+        return undefined;
+      case "resourceUri":
+        return this.#resource(step).uri.toString();
+      case "findResource":
+        return this.#encode(this.#resourceSet.getResource(step["uri"] as string));
       case "isLoaded":
         return this.#resource(step).isLoaded;
       case "setModified":
@@ -492,6 +499,9 @@ export class ScenarioRunner {
     if (value instanceof Resource) {
       return { resource: this.#resourceNames.get(value) };
     }
+    if (value instanceof URI) {
+      return value.toString();
+    }
     if (typeof value === "object" && value !== null && typeof (value as Adapter).notifyChanged === "function") {
       // An adapter: one a step named, or the recorder every named object carries.
       return { adapter: this.#adapterNames.get(value as Adapter) ?? null };
@@ -511,7 +521,7 @@ export class ScenarioRunner {
       ) {
         return { uri: `${root.nsURI}#${fragmentOf(value)}` };
       }
-      return { unnamed: value.eClass().name, ...(value.eIsProxy() ? { proxy: value.eProxyURI() } : {}) };
+      return { unnamed: value.eClass().name, ...(value.eIsProxy() ? { proxy: value.eProxyURI()?.toString() } : {}) };
     }
     if (value instanceof Uint8Array) {
       return { bytes: [...value].map((b) => b.toString(16).padStart(2, "0")).join("") };
@@ -568,7 +578,7 @@ export class ScenarioRunner {
           container === null
             ? null
             : { ref: this.#names.get(container) ?? null, feature: object.eContainingFeature()?.name ?? null },
-        ...(object.eIsProxy() ? { proxy: object.eProxyURI() } : {}),
+        ...(object.eIsProxy() ? { proxy: object.eProxyURI()?.toString() } : {}),
         features,
       };
     }

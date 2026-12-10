@@ -13,7 +13,7 @@ Phase 0 already built much of this as a spike; see [phase-0.md](phase-0.md). Thi
 | `EContentAdapter` | Done | `adapters/content-adapter`, `adapters/content-adapter-resolve`, ADR 0005 |
 | Notifications family: event order and touch events across more cases | Open | |
 | Resource events (`LOADED`, `UNLOADED`, `IS_MODIFIED`), `isModified` | Done | Modified state and tracking: `resources/modified-state`, `emfjson/modified-state`, ADR 0010. Unload: `resources/unload`, `emfjson/unload`, ADR 0011 |
-| `URI` class: parts, resolve, deresolve, editing, escaping | Done | ADR 0009, the six `uri` scenarios. `Resource.uri` and proxy URIs are still strings |
+| `URI` class: parts, resolve, deresolve, editing, escaping | Done | ADR 0009, the six `uri` scenarios. `Resource.uri` is a `URI` and can be assigned (`resources/set-uri`); proxy URIs are `URI`s |
 | ID fragments (`iD` attribute) | Done | `resources/id-fragments`, `emfjson/id-fragments`, `emfjson/save-ids`, `emfjson/load-ids`; ADR 0004 |
 | `URIHandler` and the in-memory handler; formats by content type and extension; `load` and `save` on resources | Done | ADR 0007, `packages/core/test/storage.test.ts`. Sapwood's own design, so unit tests in place of scenarios |
 | emfjson reader and writer, with `load` and `save` scenario steps | Done for objects and references | `emfjson/*`, ADR 0006. `saveEmfJson` and `loadEmfJson`; oracle is emfjson-jackson 2.3.0 |
@@ -26,7 +26,7 @@ Phase 0 already built much of this as a spike; see [phase-0.md](phase-0.md). Thi
 | `eInvoke` and operations | Done | `operations/*`; ADR 0013. Bodies come from subclasses (`eDerivedInvoke`), later from generated code |
 | Test files covered by `npm run typecheck` | Open | |
 
-All scenarios pass: 107 scenarios, all recorded on Java EMF 2.44.0; the nineteen `emfjson` ones also on emfjson-jackson 2.3.0.
+All scenarios pass: 108 scenarios, all recorded on Java EMF 2.44.0; the nineteen `emfjson` ones also on emfjson-jackson 2.3.0.
 
 ## Decisions waiting
 

@@ -14,6 +14,8 @@ import {
   SapwoodError,
   saveEmfJson,
   stringifyEmfJson,
+  URI,
+  type URIHandler,
   type EClass,
   type EList,
   type EObject,
@@ -241,7 +243,7 @@ describe("resolution through URI handlers", () => {
     await r.load();
     await set.resolveAll();
     expect((r.contents.get(0).eGet("notes") as EList<EObject>).get(0).eIsProxy()).toBe(true);
-    expect(r.errors.some((e) => e.uri === "mem:/gone.json#/")).toBe(true);
+    expect(r.errors.some((e) => e.uri?.toString() === "mem:/gone.json#/")).toBe(true);
   });
 });
 
@@ -302,5 +304,54 @@ describe("resource IDs", () => {
     expect(plain.errors).toHaveLength(1);
     const bad = set.createResource("mem:/q.json");
     expect(() => loadEmfJson(bad, { eClass: `${NS}Box`, "@id": 5 }, { useIds: true })).toThrow(SapwoodError);
+  });
+});
+
+describe("resource URIs", () => {
+  it("holds its URI as a URI, given one or its text", () => {
+    const set = newSet(new MemoryURIHandler());
+    const byText = set.createResource("mem:/dir/a.json");
+    const byURI = set.createResource(URI.createURI("mem:/dir/b.json"));
+    expect(byText.uri).toBeInstanceOf(URI);
+    expect(byText.uri.lastSegment).toBe("a.json");
+    expect(byURI.uri.toString()).toBe("mem:/dir/b.json");
+    expect(set.getResource(URI.createURI("mem:/dir/a.json"))).toBe(byText);
+    expect(set.getResource("mem:/dir/b.json")).toBe(byURI);
+    expect(() => set.createResource(URI.createURI("mem:/dir/a.json"))).toThrow(SapwoodError);
+  });
+
+  it("hands URIs without a fragment to the handlers", async () => {
+    const seen: URI[] = [];
+    const inner = new MemoryURIHandler();
+    const handler: URIHandler = {
+      canHandle: (uri) => uri.scheme === "mem",
+      read: (uri) => (seen.push(uri), inner.read(uri)),
+      write: (uri, contents, contentType) => (seen.push(uri), inner.write(uri, contents, contentType)),
+      exists: (uri) => inner.exists(uri),
+      delete: (uri) => inner.delete(uri),
+    };
+    const set = new ResourceSet();
+    set.packageRegistry.register(catalog);
+    set.uriConverter.handlers.push(handler);
+    const r = set.createResource("mem:/a.json");
+    r.contents.add(create(eClass("Box")));
+    await r.save();
+    expect(seen.map((uri) => uri.toString())).toEqual(["mem:/a.json"]);
+    expect(seen[0]).toBeInstanceOf(URI);
+    expect(set.uriConverter.getURIHandler("mem:/a.json#/")).toBe(handler);
+    expect(set.uriConverter.getURIHandler(URI.createURI("file:/a.json"))).toBeNull();
+  });
+
+  it("saves under the URI it has now, and leaves what was stored under the old one", async () => {
+    const store = new MemoryURIHandler();
+    const set = newSet(store);
+    const r = set.createResource("mem:/old.json");
+    r.contents.add(create(eClass("Box")));
+    await r.save();
+    r.uri = "mem:/new.json";
+    await r.save();
+    expect(await store.exists("mem:/old.json")).toBe(true);
+    expect(await store.exists(URI.createURI("mem:/new.json"))).toBe(true);
+    expect(r.isModified).toBe(false);
   });
 });

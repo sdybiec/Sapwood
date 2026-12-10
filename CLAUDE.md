@@ -23,7 +23,7 @@ The specification is `docs/spec/sapwood-spec.md`. When code and spec disagree, t
 - Strict mode, ES2022 target, ESM only, no default exports.
 - `@sapwood/core` has **no runtime dependencies**. Add-ons depend on the core, never the reverse.
 - Anything not exported from a package's `src/index.ts` is internal.
-- Values live in a slot array indexed by feature ID; behavior (derived features, operations) lives on the class, never in instance slots.
+- Values live in a slot array indexed by feature ID; behavior (computed derived features, operations) lives on the class, never in instance slots. A derived feature the class does not compute is a stored value like any other, as in Java EMF.
 - Every state change emits exactly one typed `Notification` (see the spec's notification table).
 - Tests use Vitest and sit in `packages/<name>/test/`.
 

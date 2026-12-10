@@ -3,6 +3,7 @@ import { EListImpl, type EList } from "./elist.js";
 import { illegalArgument, unsupported, wrongType } from "./errors.js";
 import { AdapterList, EventType, NO_INDEX, type Adapter, type Notification } from "./notification.js";
 import type { Resource } from "./resource.js";
+import { URI } from "./uri.js";
 
 /** The reflective view of every model object. */
 export interface EObject {
@@ -33,7 +34,7 @@ export interface EObject {
   /** Whether this object stands in for one in a resource that is not loaded. */
   eIsProxy(): boolean;
   /** The URI of the object this proxy stands in for, or null. */
-  eProxyURI(): string | null;
+  eProxyURI(): URI | null;
   /**
    * Invokes an operation of this object's class. An operation of another class is an
    * `IllegalArgument`; one the class has no behavior for is `Unsupported`, as on Java EMF's
@@ -72,7 +73,7 @@ let isFrozen: (o: BasicEObject) => boolean;
 let listOf: (o: BasicEObject, id: number, feature: EStructuralFeature) => EListImpl<unknown>;
 let directResourceOf: (o: BasicEObject) => Resource | null;
 let setDirectResource: (o: BasicEObject, resource: Resource | null) => void;
-let setProxyURI: (o: BasicEObject, uri: string | null) => void;
+let setProxyURI: (o: BasicEObject, uri: URI | string | null) => void;
 
 /**
  * The base of every model object: dynamic instances, Ecore's own metaobjects and, later,
@@ -86,7 +87,7 @@ export class BasicEObject implements EObject {
   #containingFeature: EReference | null = null;
   /** The resource this object is a root of. Contained objects find theirs through the container. */
   #resource: Resource | null = null;
-  #proxyURI: string | null = null;
+  #proxyURI: URI | null = null;
   #adapters: AdapterList | null = null;
   #deliver = true;
   #frozen = false;
@@ -119,7 +120,7 @@ export class BasicEObject implements EObject {
       }
     };
     setProxyURI = (o, uri) => {
-      o.#proxyURI = uri;
+      o.#proxyURI = typeof uri === "string" ? URI.createURI(uri) : uri;
     };
     listOf = (o, id, feature) => {
       let list = o.#slots[id] as EListImpl<unknown> | undefined;
@@ -290,7 +291,7 @@ export class BasicEObject implements EObject {
     return this.#proxyURI !== null;
   }
 
-  eProxyURI(): string | null {
+  eProxyURI(): URI | null {
     return this.#proxyURI;
   }
 
