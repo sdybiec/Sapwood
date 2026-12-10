@@ -1,0 +1,998 @@
+{
+  "scenario" : "generics/super-types-edges",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "eGenericSuperTypes",
+          "featureID" : 22,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "eGenericSuperTypes",
+          "featureID" : 22,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "m1"
+          },
+          "eventType" : "ADD",
+          "feature" : "eSuperTypes",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "top"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "m1"
+          },
+          "eventType" : "ADD",
+          "feature" : "eGenericSuperTypes",
+          "featureID" : 22,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "EGenericType"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "m2"
+          },
+          "eventType" : "ADD",
+          "feature" : "eSuperTypes",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "top"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "m2"
+          },
+          "eventType" : "ADD",
+          "feature" : "eGenericSuperTypes",
+          "featureID" : 22,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "EGenericType"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "m2"
+          },
+          "eventType" : "ADD",
+          "feature" : "eSuperTypes",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "x"
+          },
+          "position" : 1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "m2"
+          },
+          "eventType" : "ADD",
+          "feature" : "eGenericSuperTypes",
+          "featureID" : 22,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "EGenericType"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eSuperTypes",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "m1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eGenericSuperTypes",
+          "featureID" : 22,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "EGenericType"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eSuperTypes",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "m2"
+          },
+          "position" : 1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eGenericSuperTypes",
+          "featureID" : 22,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "EGenericType"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "m1"
+        },
+        {
+          "ref" : "m2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "EGenericType"
+        },
+        {
+          "unnamed" : "EGenericType"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "top"
+        },
+        {
+          "ref" : "m1"
+        },
+        {
+          "ref" : "x"
+        },
+        {
+          "ref" : "m2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "EGenericType"
+        },
+        {
+          "unnamed" : "EGenericType"
+        },
+        {
+          "unnamed" : "EGenericType"
+        },
+        {
+          "unnamed" : "EGenericType"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "g0"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "g1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "g0"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "SET",
+          "feature" : "eSuperTypes",
+          "featureID" : 10,
+          "oldValue" : {
+            "ref" : "m1"
+          },
+          "newValue" : {
+            "ref" : "m1"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : true
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "SET",
+          "feature" : "eGenericSuperTypes",
+          "featureID" : 22,
+          "oldValue" : {
+            "ref" : "g0"
+          },
+          "newValue" : {
+            "ref" : "g0"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "ref" : "g1"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "MOVE",
+          "feature" : "eGenericSuperTypes",
+          "featureID" : 22,
+          "oldValue" : 1,
+          "newValue" : {
+            "ref" : "g1"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : true
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "MOVE",
+          "feature" : "eSuperTypes",
+          "featureID" : 10,
+          "oldValue" : 1,
+          "newValue" : {
+            "ref" : "m2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "m1"
+        },
+        {
+          "ref" : "m2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "m1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "WrongType"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gd"
+          },
+          "eventType" : "SET",
+          "feature" : "eClassifier",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "m1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "gd"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "ref" : "m1"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eSuperTypes",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "m1"
+          },
+          "position" : 2,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eGenericSuperTypes",
+          "featureID" : 22,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "gd"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "m1"
+        },
+        {
+          "ref" : "m2"
+        },
+        {
+          "ref" : "m1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "g0"
+        },
+        {
+          "ref" : "g1"
+        },
+        {
+          "ref" : "gd"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "top"
+        },
+        {
+          "ref" : "m1"
+        },
+        {
+          "ref" : "x"
+        },
+        {
+          "ref" : "m2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "EGenericType"
+        },
+        {
+          "ref" : "g0"
+        },
+        {
+          "unnamed" : "EGenericType"
+        },
+        {
+          "ref" : "g1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gdt"
+          },
+          "eventType" : "SET",
+          "feature" : "eClassifier",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "gdt"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eSuperTypes",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+          },
+          "position" : 3,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eGenericSuperTypes",
+          "featureID" : 22,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "gdt"
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "m1"
+        },
+        {
+          "ref" : "m2"
+        },
+        {
+          "ref" : "m1"
+        },
+        {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eSuperTypes",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : 4,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eGenericSuperTypes",
+          "featureID" : 22,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "EGenericType"
+          },
+          "position" : 4,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "top"
+        },
+        {
+          "ref" : "m1"
+        },
+        {
+          "ref" : "x"
+        },
+        {
+          "ref" : "m2"
+        },
+        {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+        },
+        {
+          "ref" : "c"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g0"
+          },
+          "eventType" : "SET",
+          "feature" : "eTypeParameter",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "op"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "eGenericExceptions",
+          "featureID" : 14,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "op"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "eGenericExceptions",
+          "featureID" : 14,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "c" : {
+      "eClass" : "EClass",
+      "container" : null,
+      "features" : {
+        "eSuperTypes" : [
+          {
+            "ref" : "m1"
+          },
+          {
+            "ref" : "m2"
+          },
+          {
+            "ref" : "m1"
+          },
+          {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+          },
+          {
+            "ref" : "c"
+          }
+        ],
+        "eAllOperations" : [
+          {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject/eClass"
+          },
+          {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject/eIsProxy"
+          },
+          {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject/eResource"
+          },
+          {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject/eContainer"
+          },
+          {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject/eContainingFeature"
+          },
+          {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject/eContainmentFeature"
+          },
+          {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject/eContents"
+          },
+          {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject/eAllContents"
+          },
+          {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject/eCrossReferences"
+          },
+          {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject/eGet"
+          },
+          {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject/eGet.1"
+          },
+          {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject/eSet"
+          },
+          {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject/eIsSet"
+          },
+          {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject/eUnset"
+          },
+          {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject/eInvoke"
+          }
+        ],
+        "eAllSuperTypes" : [
+          {
+            "ref" : "top"
+          },
+          {
+            "ref" : "m1"
+          },
+          {
+            "ref" : "x"
+          },
+          {
+            "ref" : "m2"
+          },
+          {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+          },
+          {
+            "ref" : "c"
+          }
+        ],
+        "eAllGenericSuperTypes" : [
+          {
+            "unnamed" : "EGenericType"
+          },
+          {
+            "ref" : "g0"
+          },
+          {
+            "unnamed" : "EGenericType"
+          },
+          {
+            "ref" : "g1"
+          },
+          {
+            "ref" : "gdt"
+          },
+          {
+            "unnamed" : "EGenericType"
+          }
+        ]
+      }
+    },
+    "m1" : {
+      "eClass" : "EClass",
+      "container" : null,
+      "features" : {
+        "eSuperTypes" : [
+          {
+            "ref" : "top"
+          }
+        ],
+        "eAllSuperTypes" : [
+          {
+            "ref" : "top"
+          }
+        ],
+        "eAllGenericSuperTypes" : [
+          {
+            "unnamed" : "EGenericType"
+          }
+        ]
+      }
+    },
+    "m2" : {
+      "eClass" : "EClass",
+      "container" : null,
+      "features" : {
+        "eSuperTypes" : [
+          {
+            "ref" : "top"
+          },
+          {
+            "ref" : "x"
+          }
+        ],
+        "eAllSuperTypes" : [
+          {
+            "ref" : "top"
+          },
+          {
+            "ref" : "x"
+          }
+        ],
+        "eAllGenericSuperTypes" : [
+          {
+            "unnamed" : "EGenericType"
+          },
+          {
+            "unnamed" : "EGenericType"
+          }
+        ]
+      }
+    },
+    "top" : {
+      "eClass" : "EClass",
+      "container" : null,
+      "features" : { }
+    },
+    "x" : {
+      "eClass" : "EClass",
+      "container" : null,
+      "features" : { }
+    },
+    "g0" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eGenericSuperTypes"
+      },
+      "features" : {
+        "eRawType" : {
+          "ref" : "m1"
+        },
+        "eClassifier" : {
+          "ref" : "m1"
+        }
+      }
+    },
+    "g1" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eGenericSuperTypes"
+      },
+      "features" : {
+        "eRawType" : {
+          "ref" : "m2"
+        },
+        "eClassifier" : {
+          "ref" : "m2"
+        }
+      }
+    },
+    "gd" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eGenericSuperTypes"
+      },
+      "features" : {
+        "eRawType" : {
+          "ref" : "m1"
+        },
+        "eClassifier" : {
+          "ref" : "m1"
+        }
+      }
+    },
+    "gdt" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eGenericSuperTypes"
+      },
+      "features" : {
+        "eRawType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+        },
+        "eClassifier" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+        }
+      }
+    },
+    "op" : {
+      "eClass" : "EOperation",
+      "container" : null,
+      "features" : { }
+    }
+  }
+}

@@ -1,0 +1,811 @@
+{
+  "scenario" : "generics/proxy-types",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "C",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "SET",
+          "feature" : "ePackage",
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "pa"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "pa"
+          },
+          "eventType" : "ADD",
+          "feature" : "eClassifiers",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "pa"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "t"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "T",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "t2"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "T2",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "t"
+          },
+          "eventType" : "SET",
+          "feature" : "ePackage",
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "pb"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "t2"
+          },
+          "eventType" : "SET",
+          "feature" : "ePackage",
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "pb"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "pb"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "eClassifiers",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : [
+            {
+              "ref" : "t"
+            },
+            {
+              "ref" : "t2"
+            }
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rB"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rB"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "pb"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//T",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eSuperTypes",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "pt"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eGenericSuperTypes",
+          "featureID" : 22,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "EGenericType"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "ref" : "g"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "pt"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "a"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "a",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "a"
+          },
+          "eventType" : "SET",
+          "feature" : "eContainingClass",
+          "featureID" : 17,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eStructuralFeatures",
+          "featureID" : 21,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "a"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "ref"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "ref",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "ref"
+          },
+          "eventType" : "SET",
+          "feature" : "eContainingClass",
+          "featureID" : 17,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eStructuralFeatures",
+          "featureID" : 21,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "ref"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "ref"
+          },
+          "eventType" : "SET",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "pt2"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "ref"
+          },
+          "eventType" : "SET",
+          "feature" : "eGenericType",
+          "featureID" : 9,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "EGenericType"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "ref" : "gr"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "t"
+        }
+      ],
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "pt"
+          },
+          "newValue" : {
+            "ref" : "t"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "eSuperTypes",
+          "featureID" : 10,
+          "oldValue" : {
+            "ref" : "pt"
+          },
+          "newValue" : {
+            "ref" : "t"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "ref" : "pt"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "t"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "t"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "eClassifier",
+          "featureID" : 5,
+          "oldValue" : {
+            "ref" : "pt"
+          },
+          "newValue" : {
+            "ref" : "t"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "t"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "t2"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "ref"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : {
+            "ref" : "pt2"
+          },
+          "newValue" : {
+            "ref" : "t2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "ref" : "pt2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "t2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "t2"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gr"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "eClassifier",
+          "featureID" : 5,
+          "oldValue" : {
+            "ref" : "pt2"
+          },
+          "newValue" : {
+            "ref" : "t2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "ref" : "t2"
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "pa" : {
+      "eClass" : "EPackage",
+      "container" : null,
+      "features" : {
+        "eFactoryInstance" : {
+          "unnamed" : "EFactory"
+        },
+        "eClassifiers" : [
+          {
+            "ref" : "c"
+          }
+        ]
+      }
+    },
+    "c" : {
+      "eClass" : "EClass",
+      "container" : {
+        "ref" : "pa",
+        "feature" : "eClassifiers"
+      },
+      "features" : {
+        "name" : "C",
+        "ePackage" : {
+          "ref" : "pa"
+        },
+        "eSuperTypes" : [
+          {
+            "ref" : "t"
+          }
+        ],
+        "eAllAttributes" : [
+          {
+            "ref" : "a"
+          }
+        ],
+        "eAllReferences" : [
+          {
+            "ref" : "ref"
+          }
+        ],
+        "eReferences" : [
+          {
+            "ref" : "ref"
+          }
+        ],
+        "eAttributes" : [
+          {
+            "ref" : "a"
+          }
+        ],
+        "eAllStructuralFeatures" : [
+          {
+            "ref" : "a"
+          },
+          {
+            "ref" : "ref"
+          }
+        ],
+        "eAllSuperTypes" : [
+          {
+            "ref" : "t"
+          }
+        ],
+        "eStructuralFeatures" : [
+          {
+            "ref" : "a"
+          },
+          {
+            "ref" : "ref"
+          }
+        ],
+        "eAllGenericSuperTypes" : [
+          {
+            "ref" : "g"
+          }
+        ]
+      }
+    },
+    "pb" : {
+      "eClass" : "EPackage",
+      "container" : null,
+      "features" : {
+        "eFactoryInstance" : {
+          "unnamed" : "EFactory"
+        },
+        "eClassifiers" : [
+          {
+            "ref" : "t"
+          },
+          {
+            "ref" : "t2"
+          }
+        ]
+      }
+    },
+    "t" : {
+      "eClass" : "EClass",
+      "container" : {
+        "ref" : "pb",
+        "feature" : "eClassifiers"
+      },
+      "features" : {
+        "name" : "T",
+        "ePackage" : {
+          "ref" : "pb"
+        }
+      }
+    },
+    "t2" : {
+      "eClass" : "EClass",
+      "container" : {
+        "ref" : "pb",
+        "feature" : "eClassifiers"
+      },
+      "features" : {
+        "name" : "T2",
+        "ePackage" : {
+          "ref" : "pb"
+        }
+      }
+    },
+    "pt" : {
+      "eClass" : "EClass",
+      "container" : null,
+      "proxy" : "mem:/b.ecore#//T",
+      "features" : { }
+    },
+    "g" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eGenericSuperTypes"
+      },
+      "features" : {
+        "eRawType" : {
+          "ref" : "t"
+        },
+        "eClassifier" : {
+          "ref" : "t"
+        }
+      }
+    },
+    "a" : {
+      "eClass" : "EAttribute",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eStructuralFeatures"
+      },
+      "features" : {
+        "name" : "a",
+        "eContainingClass" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "pt2" : {
+      "eClass" : "EClass",
+      "container" : null,
+      "proxy" : "mem:/b.ecore#//T2",
+      "features" : { }
+    },
+    "ref" : {
+      "eClass" : "EReference",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eStructuralFeatures"
+      },
+      "features" : {
+        "name" : "ref",
+        "eType" : {
+          "ref" : "t2"
+        },
+        "eContainingClass" : {
+          "ref" : "c"
+        },
+        "eReferenceType" : {
+          "ref" : "t2"
+        }
+      }
+    },
+    "gr" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "ref",
+        "feature" : "eGenericType"
+      },
+      "features" : {
+        "eRawType" : {
+          "ref" : "pt2"
+        },
+        "eClassifier" : {
+          "ref" : "t2"
+        }
+      }
+    }
+  },
+  "resources" : {
+    "rA" : {
+      "uri" : "mem:/a.ecore",
+      "contents" : [
+        {
+          "ref" : "pa"
+        }
+      ]
+    },
+    "rB" : {
+      "uri" : "mem:/b.ecore",
+      "contents" : [
+        {
+          "ref" : "pb"
+        }
+      ]
+    }
+  }
+}

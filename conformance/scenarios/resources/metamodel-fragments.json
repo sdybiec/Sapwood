@@ -1,0 +1,633 @@
+{
+  "id": "resources/metamodel-fragments",
+  "level": 1,
+  "description": "Fragments of metamodel objects in a resource: names, repeated names, annotations and escaping.",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.ecore"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EPackage",
+      "as": "p"
+    },
+    {
+      "op": "set",
+      "target": "p",
+      "feature": "name",
+      "value": "p"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "c"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "name",
+      "value": "My Class%1#x"
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "eClassifiers",
+      "value": {
+        "ref": "c"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "p"
+      }
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "an0"
+    },
+    {
+      "op": "set",
+      "target": "an0",
+      "feature": "source",
+      "value": "plain"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "an0"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "an0"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "an1"
+    },
+    {
+      "op": "set",
+      "target": "an1",
+      "feature": "source",
+      "value": "a b"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "an1"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "an1"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "an2"
+    },
+    {
+      "op": "set",
+      "target": "an2",
+      "feature": "source",
+      "value": "a%b"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "an2"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "an2"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "an3"
+    },
+    {
+      "op": "set",
+      "target": "an3",
+      "feature": "source",
+      "value": "a#b"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "an3"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "an3"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "an4"
+    },
+    {
+      "op": "set",
+      "target": "an4",
+      "feature": "source",
+      "value": "a?b"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "an4"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "an4"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "an5"
+    },
+    {
+      "op": "set",
+      "target": "an5",
+      "feature": "source",
+      "value": "a/b"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "an5"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "an5"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "an6"
+    },
+    {
+      "op": "set",
+      "target": "an6",
+      "feature": "source",
+      "value": "a:b"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "an6"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "an6"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "an7"
+    },
+    {
+      "op": "set",
+      "target": "an7",
+      "feature": "source",
+      "value": "a&b=c"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "an7"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "an7"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "an8"
+    },
+    {
+      "op": "set",
+      "target": "an8",
+      "feature": "source",
+      "value": "a.1"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "an8"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "an8"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "an9"
+    },
+    {
+      "op": "set",
+      "target": "an9",
+      "feature": "source",
+      "value": "\u00e9"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "an9"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "an9"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "an10"
+    },
+    {
+      "op": "set",
+      "target": "an10",
+      "feature": "source",
+      "value": "a%2Fb"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "an10"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "an10"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "an11"
+    },
+    {
+      "op": "set",
+      "target": "an11",
+      "feature": "source",
+      "value": ""
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "an11"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "an11"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "an12"
+    },
+    {
+      "op": "set",
+      "target": "an12",
+      "feature": "source",
+      "value": "a@b"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "an12"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "an12"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "an13"
+    },
+    {
+      "op": "set",
+      "target": "an13",
+      "feature": "source",
+      "value": "a[b]"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "an13"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "an13"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "dup"
+    },
+    {
+      "op": "set",
+      "target": "dup",
+      "feature": "source",
+      "value": "plain"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "dup"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "dup"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "nosrc"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "nosrc"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "nosrc"
+    },
+    {
+      "op": "fragment",
+      "target": "c"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "c2"
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "eClassifiers",
+      "value": {
+        "ref": "c2"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "c2"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "c3"
+    },
+    {
+      "op": "set",
+      "target": "c3",
+      "feature": "name",
+      "value": "a/b.c d"
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "eClassifiers",
+      "value": {
+        "ref": "c3"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "c3"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAttribute",
+      "as": "f"
+    },
+    {
+      "op": "set",
+      "target": "f",
+      "feature": "name",
+      "value": "f"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eStructuralFeatures",
+      "value": {
+        "ref": "f"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "f"
+    },
+    {
+      "op": "set",
+      "target": "f",
+      "feature": "eType",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      }
+    },
+    {
+      "op": "get",
+      "target": "f",
+      "feature": "eGenericType",
+      "as": "gf"
+    },
+    {
+      "op": "fragment",
+      "target": "gf"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EOperation",
+      "as": "op1"
+    },
+    {
+      "op": "set",
+      "target": "op1",
+      "feature": "name",
+      "value": "f"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eOperations",
+      "value": {
+        "ref": "op1"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "op1"
+    },
+    {
+      "op": "fragment",
+      "target": "f"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EOperation",
+      "as": "op2"
+    },
+    {
+      "op": "set",
+      "target": "op2",
+      "feature": "name",
+      "value": "f"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eOperations",
+      "value": {
+        "ref": "op2"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "op2"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EPackage",
+      "as": "sub"
+    },
+    {
+      "op": "set",
+      "target": "sub",
+      "feature": "name",
+      "value": "sub"
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "eSubpackages",
+      "value": {
+        "ref": "sub"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "sub"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "//My%20Class%251%23x"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "//My Class%1#x/f"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "//My Class%1#x/f.1"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "//My Class%1#x/%plain%"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "//My Class%1#x/%plain%.1"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "//sub"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "//@eClassifiers.0"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "//nope"
+    }
+  ]
+}

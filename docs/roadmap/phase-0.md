@@ -21,4 +21,6 @@ Gate: core design proven against the first recorded traces.
 | `eType` and `eGenericType` stay in step | Done | `generics/etype-sets-generic-type`, `generics/generic-type-sets-etype` |
 | Super types and exceptions stay in step with their generic lists | Done | `generics/super-types`, `generics/super-types-batch`, `generics/exceptions` |
 
-All scenarios pass: 56 scenarios, all recorded on Java EMF 2.44.0.
+| Edge cases left open by the rows above | Done | `proxies/containment-proxy-remove`, `proxies/resolve-all-nested`, `generics/type-parameter-bounds`, `generics/super-types-edges`, `generics/proxy-types`, `resources/metamodel-fragments` |
+
+All scenarios pass: 62 scenarios, all recorded on Java EMF 2.44.0.

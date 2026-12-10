@@ -272,6 +272,13 @@ export class BasicEObject implements EObject {
     return false;
   }
 
+  /**
+   * Called before a proxy this object holds in the reference with the given feature ID is
+   * replaced by its target (`index` is `NO_INDEX` for a single-valued reference), for a class
+   * that keeps something else in step. Internal.
+   */
+  eResolving(_id: number, _index: number, _proxy: BasicEObject, _target: BasicEObject): void {}
+
   /** The raw slot value, `undefined` when unset. For accessors in subclasses. */
   protected eSlot(id: number): unknown {
     return this.#slots[id];
@@ -383,6 +390,29 @@ export function checkReferenceValue(feature: EStructuralFeature, value: unknown)
 // -----------------------------------------------------------------------------------------------
 // Notification
 
+let held: { readonly notifier: BasicEObject; readonly queue: (() => void)[] } | null = null;
+
+/**
+ * Runs `action` while holding back the notifications `notifier` sends. If it sent any, runs
+ * `beforeRelease` and then delivers them. For a change that other objects must report first.
+ */
+export function holdingNotifications<T>(notifier: BasicEObject, action: () => T, beforeRelease: () => void): T {
+  const outer = held;
+  const mine = { notifier, queue: [] as (() => void)[] };
+  held = mine;
+  let result: T;
+  try {
+    result = action();
+  } finally {
+    held = outer;
+  }
+  if (mine.queue.length > 0) {
+    beforeRelease();
+    mine.queue.forEach((send) => send());
+  }
+  return result;
+}
+
 /** Delivers a notification to the notifier's adapters, if any are listening. */
 export function notify(
   notifier: BasicEObject,
@@ -394,6 +424,11 @@ export function notify(
   wasSet: boolean,
   isTouch = false,
 ): void {
+  if (held !== null && held.notifier === notifier) {
+    const queue = held.queue;
+    queue.push(() => notify(notifier, eventType, feature, oldValue, newValue, position, wasSet, isTouch));
+    return;
+  }
   if (!notifier.eDeliver()) {
     return;
   }
@@ -560,15 +595,14 @@ export function inverseAdd(owner: BasicEObject, reference: EReference, value: Ba
 /** `owner.reference` no longer includes `value`: update `value`'s side. */
 export function inverseRemove(owner: BasicEObject, reference: EReference, value: BasicEObject): void {
   if (reference.containment) {
-    // After a containment proxy resolved to an object that already had a container, the list
-    // holds an object contained elsewhere; removing it must not touch that container.
-    if (containerOf(value) !== owner || containingFeatureOf(value) !== reference) {
-      return;
-    }
+    // As recorded on Java EMF (`proxies/containment-proxy-remove`): leaving a containment list
+    // always clears the container, even when the container is another object (which a resolved
+    // containment proxy can cause). A container reference reports the container it had.
+    const container = containerOf(value);
     setContainer(value, null, null);
     const opposite = reference.eOpposite;
-    if (opposite !== null) {
-      notify(value, EventType.SET, opposite, owner, null, NO_INDEX, true);
+    if (opposite !== null && container !== null) {
+      notify(value, EventType.SET, opposite, container, null, NO_INDEX, true);
     }
     return;
   }

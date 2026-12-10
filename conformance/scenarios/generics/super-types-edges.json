@@ -1,0 +1,298 @@
+{
+  "id": "generics/super-types-edges",
+  "level": 1,
+  "description": "Edge cases for super types: empty clears, same-value sets and moves, duplicates, and eAllGenericSuperTypes over several levels.",
+  "steps": [
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "c"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "m1"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "m2"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "top"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "x"
+    },
+    {
+      "op": "clear",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "clear",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "add",
+      "target": "m1",
+      "feature": "eSuperTypes",
+      "value": {
+        "ref": "top"
+      }
+    },
+    {
+      "op": "add",
+      "target": "m2",
+      "feature": "eSuperTypes",
+      "value": {
+        "ref": "top"
+      }
+    },
+    {
+      "op": "add",
+      "target": "m2",
+      "feature": "eSuperTypes",
+      "value": {
+        "ref": "x"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eSuperTypes",
+      "value": {
+        "ref": "m1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eSuperTypes",
+      "value": {
+        "ref": "m2"
+      }
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eAllSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eAllGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "index": 0,
+      "as": "g0"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "index": 1,
+      "as": "g1"
+    },
+    {
+      "op": "setAt",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "index": 0,
+      "value": {
+        "ref": "g0"
+      }
+    },
+    {
+      "op": "move",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "op": "setAt",
+      "target": "c",
+      "feature": "eSuperTypes",
+      "index": 0,
+      "value": {
+        "ref": "m2"
+      }
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "setAt",
+      "target": "c",
+      "feature": "eSuperTypes",
+      "index": 0,
+      "value": {
+        "ref": "m1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eSuperTypes",
+      "value": {
+        "ref": "m1"
+      },
+      "index": 0
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eSuperTypes",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      }
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "gd"
+    },
+    {
+      "op": "set",
+      "target": "gd",
+      "feature": "eClassifier",
+      "value": {
+        "ref": "m1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "value": {
+        "ref": "gd"
+      }
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eAllSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eAllGenericSuperTypes"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "value": {
+        "ref": "gd"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "value": {
+        "ref": "gd"
+      },
+      "index": 0
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "gdt"
+    },
+    {
+      "op": "set",
+      "target": "gdt",
+      "feature": "eClassifier",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "value": {
+        "ref": "gdt"
+      }
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eSuperTypes",
+      "value": {
+        "ref": "c"
+      }
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eAllSuperTypes"
+    },
+    {
+      "op": "set",
+      "target": "g0",
+      "feature": "eTypeParameter",
+      "value": null
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EOperation",
+      "as": "op"
+    },
+    {
+      "op": "clear",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "clear",
+      "target": "op",
+      "feature": "eGenericExceptions"
+    }
+  ]
+}
