@@ -18,6 +18,7 @@ Gate: core design proven against the first recorded traces.
 | Async proxies: explicit resolve step, synchronous reads | Done | `proxies/*`, `packages/core/test/proxies.test.ts`, ADR 0004 |
 | Cross-resource containment | Done | Follows Java EMF, including containment proxies (`resources/*`, `proxies/containment-proxy*`) |
 | Generic types and annotations in the bootstrap | Done | `bootstrap/ecore-package` |
-| `eType` and `eGenericType` stay in step | Done | `generics/*`; super types and exceptions (`eGenericSuperTypes`, `eGenericExceptions`) are not recorded yet |
+| `eType` and `eGenericType` stay in step | Done | `generics/etype-sets-generic-type`, `generics/generic-type-sets-etype` |
+| Super types and exceptions stay in step with their generic lists | Done | `generics/super-types`, `generics/super-types-batch`, `generics/exceptions` |
 
-All scenarios pass: 52 scenarios, all recorded on Java EMF 2.44.0.
+All scenarios pass: 56 scenarios, all recorded on Java EMF 2.44.0.

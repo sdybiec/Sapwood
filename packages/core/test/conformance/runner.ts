@@ -140,7 +140,10 @@ export class ScenarioRunner {
         this.#target(step).eUnset(this.#feature(step));
         return undefined;
       case "get": {
-        const value = this.#target(step).eGet(this.#feature(step));
+        let value = this.#target(step).eGet(this.#feature(step));
+        if (step["index"] !== undefined) {
+          value = (value as EList<unknown>).get(step["index"] as number);
+        }
         if (step["as"] !== undefined && value instanceof BasicEObject && !this.#names.has(value)) {
           const name = step["as"] as string;
           this.#objects.set(name, value);

@@ -325,6 +325,16 @@ export class EListImpl<T> implements EList<T> {
     notify(this.#owner, EventType.RESOLVE, this.#feature, proxy, target, index, false, true);
   }
 
+  /** Inserts with no checks, notifications or inverse updates, for lists a class keeps in step itself. */
+  rawInsert(index: number, ...values: T[]): void {
+    this.#items.splice(index, 0, ...values);
+  }
+
+  /** Removes with no checks, notifications or inverse updates, for lists a class keeps in step itself. */
+  rawRemoveAt(index: number): T {
+    return this.#items.splice(index, 1)[0] as T;
+  }
+
   /** Fills the list during bootstrap: no checks, no notifications, no inverse updates. */
   bootstrapPush(value: T): void {
     this.#items.push(value);

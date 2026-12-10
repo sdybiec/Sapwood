@@ -119,7 +119,7 @@ export class BasicEObject implements EObject {
       return this.eDerivedGet(id, feature);
     }
     if (feature.many) {
-      return listOf(this, id, feature);
+      return this.eListView(id, feature, listOf(this, id, feature));
     }
     if (isContainerReference(feature)) {
       return this.#containingFeature !== null && this.#containingFeature === feature.eOpposite
@@ -141,7 +141,7 @@ export class BasicEObject implements EObject {
         throw wrongType(`feature '${feature.name}' takes a collection`);
       }
       const values = [...(value as Iterable<unknown>)];
-      const list = listOf(this, id, feature);
+      const list = this.eListView(id, feature, listOf(this, id, feature));
       list.clear();
       list.addAll(values);
       return;
@@ -164,7 +164,7 @@ export class BasicEObject implements EObject {
       return;
     }
     if (feature.many) {
-      listOf(this, id, feature).clear();
+      this.eListView(id, feature, listOf(this, id, feature)).clear();
     } else if (feature.unsettable) {
       unsetSingle(this, id, feature);
     } else {
@@ -252,6 +252,23 @@ export class BasicEObject implements EObject {
    * when a change has to keep other features in step. Returns whether it handled the change.
    */
   protected eCustomSet(_id: number, _feature: EStructuralFeature, _value: unknown): boolean {
+    return false;
+  }
+
+  /**
+   * The list callers see for a many-valued feature. A class overrides this when changes to the
+   * list have to keep another feature in step; `list` is the stored one.
+   */
+  protected eListView(_id: number, _feature: EStructuralFeature, list: EListImpl<unknown>): EList<unknown> {
+    return list;
+  }
+
+  /**
+   * Called when `child` leaves this container's containment `feature` for another place. A class
+   * that keeps other features in step with it returns true after doing the removal itself.
+   * Internal.
+   */
+  eReleaseContained(_feature: EReference, _child: BasicEObject): boolean {
     return false;
   }
 
@@ -677,6 +694,9 @@ function notifyContainerReferenceCleared(child: BasicEObject, oldFeature: ERefer
 
 /** Removes `child` from its container's feature, notifying on the container only. */
 function basicRemoveFromContainer(child: BasicEObject, container: BasicEObject, feature: EReference): void {
+  if (container.eReleaseContained(feature, child)) {
+    return;
+  }
   const id = container.eClass().getFeatureID(feature);
   if (feature.many) {
     listOf(container, id, feature).basicRemove(child);

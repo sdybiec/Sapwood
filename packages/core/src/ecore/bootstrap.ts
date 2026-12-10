@@ -179,7 +179,9 @@ export function bootstrapEcore(spec: PackageSpec = ECORE_SPEC): EPackage {
     set(object, F.ECLASS__ABSTRACT, c.abstract);
     set(object, F.ECLASS__INTERFACE, c.interface);
     for (const superType of c.superTypes ?? []) {
+      // A super type is held twice, as a class and as a generic type, like every type.
       push(object, F.ECLASS__ESUPER_TYPES, feature("EClass", "eSuperTypes"), classifier(superType), false);
+      contain(object, F.ECLASS__EGENERIC_SUPER_TYPES, "EClass", "eGenericSuperTypes", genericType({ classifier: superType }));
     }
     for (const f of c.features) {
       const object2 = feature(c.name, f.name);
@@ -199,6 +201,7 @@ export function bootstrapEcore(spec: PackageSpec = ECORE_SPEC): EPackage {
       }
       for (const e of o.exceptions ?? []) {
         push(operation, F.EOPERATION__EEXCEPTIONS, feature("EOperation", "eExceptions"), classifier(e), false);
+        contain(operation, F.EOPERATION__EGENERIC_EXCEPTIONS, "EOperation", "eGenericExceptions", genericType({ classifier: e }));
       }
     }
   }

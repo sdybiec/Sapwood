@@ -121,6 +121,9 @@ final class ScenarioRunner {
         // Reads never resolve proxies unless the step says so; "resolve" is the resolving read.
         EObject target = target(step);
         Object value = raw(target, feature(target, step));
+        if (step.has("index")) {
+          value = ((List<?>) value).get(step.get("index").asInt());
+        }
         // "as" names the object read, so later steps can use it and its notifications are recorded.
         if (step.has("as") && value instanceof EObject object && !names.containsKey(object)) {
           String name = step.get("as").asText();
