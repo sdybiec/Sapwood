@@ -1,0 +1,32 @@
+{
+  "id": "bootstrap/library-feature-ids",
+  "level": 1,
+  "description": "Feature IDs of the library test metamodel, including inherited features.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "featureIds",
+      "class": "Library"
+    },
+    {
+      "op": "featureIds",
+      "class": "Named"
+    },
+    {
+      "op": "featureIds",
+      "class": "Shelf"
+    },
+    {
+      "op": "featureIds",
+      "class": "Book"
+    },
+    {
+      "op": "featureIds",
+      "class": "Writer"
+    },
+    {
+      "op": "featureIds",
+      "class": "Cover"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "unsettable/plain-attribute-default",
+  "level": 1,
+  "description": "A plain attribute counts as set only when it differs from its default.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "pages"
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "pages"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "pages",
+      "value": 0
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "pages"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "pages",
+      "value": 10
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "pages"
+    },
+    {
+      "op": "unset",
+      "target": "b1",
+      "feature": "pages"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "pages"
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "pages"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "title",
+      "value": "T"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "title",
+      "value": "T"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "title",
+      "value": null
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "title"
+    }
+  ]
+}

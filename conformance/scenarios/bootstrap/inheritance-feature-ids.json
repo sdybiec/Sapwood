@@ -1,0 +1,63 @@
+{
+  "id": "bootstrap/inheritance-feature-ids",
+  "level": 1,
+  "description": "Feature IDs under multiple inheritance, including diamonds and repeated supertypes.",
+  "metamodel": "metamodels/inheritance.ecore",
+  "steps": [
+    {
+      "op": "featureIds",
+      "class": "Root"
+    },
+    {
+      "op": "featureIds",
+      "class": "Left"
+    },
+    {
+      "op": "featureIds",
+      "class": "Right"
+    },
+    {
+      "op": "featureIds",
+      "class": "Mixin"
+    },
+    {
+      "op": "featureIds",
+      "class": "Diamond"
+    },
+    {
+      "op": "featureIds",
+      "class": "ReverseDiamond"
+    },
+    {
+      "op": "featureIds",
+      "class": "Mixed"
+    },
+    {
+      "op": "featureIds",
+      "class": "Deep"
+    },
+    {
+      "op": "create",
+      "class": "Deep",
+      "as": "d"
+    },
+    {
+      "op": "set",
+      "target": "d",
+      "feature": "m",
+      "value": "M"
+    },
+    {
+      "op": "set",
+      "target": "d",
+      "feature": "r2",
+      "value": "R2"
+    },
+    {
+      "op": "set",
+      "target": "d",
+      "feature": "r",
+      "value": "R"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "containment/move-via-container-reference",
+  "level": 1,
+  "description": "Setting the container-side opposite (Book.shelf) moves the book between shelves.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "shelf",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "shelf",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "books"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "shelf",
+      "value": null
+    },
+    {
+      "op": "container",
+      "target": "b1"
+    }
+  ]
+}

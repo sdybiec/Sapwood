@@ -1,0 +1,41 @@
+{
+  "id": "lists/set-at",
+  "level": 1,
+  "description": "Replacing an element by index.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "addAll",
+      "target": "b1",
+      "feature": "tags",
+      "values": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "op": "setAt",
+      "target": "b1",
+      "feature": "tags",
+      "index": 0,
+      "value": "c"
+    },
+    {
+      "op": "setAt",
+      "target": "b1",
+      "feature": "tags",
+      "index": 0,
+      "value": "b"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "tags"
+    }
+  ]
+}

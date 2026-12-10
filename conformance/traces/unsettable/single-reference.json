@@ -1,0 +1,78 @@
+{
+  "scenario" : "unsettable/single-reference",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "SET",
+          "feature" : "featured",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "SET",
+          "feature" : "featured",
+          "featureID" : 3,
+          "oldValue" : {
+            "ref" : "b1"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "lib" : {
+      "eClass" : "Library",
+      "container" : null,
+      "features" : { }
+    },
+    "b1" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : { }
+    }
+  }
+}

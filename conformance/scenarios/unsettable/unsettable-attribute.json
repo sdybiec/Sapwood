@@ -1,0 +1,60 @@
+{
+  "id": "unsettable/unsettable-attribute",
+  "level": 1,
+  "description": "eIsSet on an unsettable attribute with a null default.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "isbn"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "isbn"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "isbn",
+      "value": null
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "isbn"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "isbn",
+      "value": "123"
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "isbn"
+    },
+    {
+      "op": "unset",
+      "target": "b1",
+      "feature": "isbn"
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "isbn"
+    },
+    {
+      "op": "unset",
+      "target": "b1",
+      "feature": "isbn"
+    }
+  ]
+}

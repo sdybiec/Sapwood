@@ -19,22 +19,79 @@ deviations.md                    accepted differences, each with its reason
 | 2 · Changes | Recording, applying and reversing changes in the Sapwood Protocol format |
 | 3 · Sync | Protocol sessions: open, change, rebase, offline replay, metamodel handshake |
 
-## Scenario format (draft)
+## Recording traces
+
+Traces are recorded by the Java harness in `java/sapwood-conformance-harness` and committed, so the TypeScript suite runs without a JVM:
+
+```bash
+cd java
+mvn -q install
+mvn -q -pl sapwood-conformance-harness exec:java
+```
+
+This rewrites `traces/**` from `scenarios/**` and writes each `metamodels/*.ecore` as canonical JSON (`metamodels/*.json`) for the TypeScript harness, which has no XMI reader yet. The oracle release is pinned in `java/pom.xml`.
+
+## Scenario format (phase 0)
+
+Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.md). A scenario is a list of steps run against dynamic objects that the scenario creates and names:
 
 ```json
 {
   "id": "containment/move-between-containers",
   "level": 1,
+  "description": "Adding a contained object to another container removes it from the first.",
   "metamodel": "metamodels/library.ecore",
-  "start": "fixtures/library-two-shelves.json",
   "steps": [
-    { "op": "add", "target": "//@shelves.1", "feature": "books", "value": "//@shelves.0/@books.0" }
-  ],
-  "record": ["model", "notifications", "errors"]
+    { "op": "create", "class": "Shelf", "as": "s1" },
+    { "op": "create", "class": "Book", "as": "b1" },
+    { "op": "add", "target": "s1", "feature": "books", "value": { "ref": "b1" } }
+  ]
 }
 ```
 
-A trace holds the final model as emfjson, the full notification sequence and any errors. The format is settled in phase 0; this sketch is a starting point.
+| Op | Fields | Result |
+| --- | --- | --- |
+| `create` | `class`, `as`, optional `package` (nsURI) | none |
+| `set`, `unset` | `target`, `feature`, `value` (for `set`) | none |
+| `get`, `isSet` | `target`, `feature` | the value; a boolean |
+| `add` | `target`, `feature`, `value`, optional `index` | boolean (only without `index`) |
+| `addAll` | `target`, `feature`, `values`, optional `index` | boolean |
+| `setAt` | `target`, `feature`, `index`, `value` | the replaced element |
+| `remove`, `removeAt` | `target`, `feature`, `value` or `index` | boolean; the removed element |
+| `removeAll` | `target`, `feature`, `values` | boolean |
+| `move` | `target`, `feature`, `from`, `to` | the moved element |
+| `clear` | `target`, `feature` | none |
+| `container` | `target` | `{ "container", "feature" }` |
+| `featureIds` | `class`, optional `package` | feature names in feature ID order |
+| `dumpPackage` | `nsURI`, optional `exclude` (feature names) | the package as a canonical tree |
+
+Values: JSON strings, numbers and booleans for attributes, `{ "ref": "name" }` for objects, arrays for many-valued features, `null`.
+
+## Trace format (phase 0)
+
+```json
+{
+  "scenario": "containment/move-between-containers",
+  "oracle": "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps": [
+    { "result": true, "notifications": [ { "notifier": { "ref": "s1" }, "eventType": "ADD", "feature": "books",
+      "featureID": 1, "oldValue": null, "newValue": { "ref": "b1" }, "position": 0, "wasSet": false, "touch": false } ] }
+  ],
+  "final": { "b1": { "eClass": "Book", "container": { "ref": "s1", "feature": "books" }, "features": { } } }
+}
+```
+
+- Every step records the notifications delivered during it, to adapters on every named object, in delivery order. `featureID` is the feature's ID in the notifier's class. `position` is `-1` for `NO_INDEX`.
+- A step that throws records `"error": { "kind": ... }` instead of a result. Kinds are neutral: `IndexOutOfBounds`, `IllegalArgument`, `WrongType`, `Unsupported`, `IllegalState`.
+- `final` lists every named object's class, container and the value of each feature for which `eIsSet` is true.
+
+### Canonical tree
+
+`dumpPackage` results and `metamodels/*.json` use one tree form: each object is `{ "$id": fragment, "eClass": classURI, feature: value, ... }` with the features that are neither derived nor transient and are set, in feature ID order. Contained objects nest. Other references are `{ "$ref": fragment }` inside the same resource or `{ "$ref": uri }` outside it. This form is test infrastructure only; emfjson replaces it as the interchange format in phase 1.
+
+## Deviations
+
+[`deviations.md`](deviations.md) lists accepted differences from Java EMF. Each has a machine-readable entry in `deviations.json` that overrides the expected trace for the affected steps.
 
 ## Scenario families
 

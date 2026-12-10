@@ -1,0 +1,141 @@
+{
+  "scenario" : "bootstrap/inheritance-feature-ids",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "result" : [
+        "r"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "r",
+        "l"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "r",
+        "r1",
+        "r2"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "m"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "r",
+        "l",
+        "r1",
+        "r2",
+        "d"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "r",
+        "r1",
+        "r2",
+        "l"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "m",
+        "r",
+        "l",
+        "r1",
+        "r2",
+        "d",
+        "x"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "m",
+        "r",
+        "l",
+        "r1",
+        "r2",
+        "d",
+        "x"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "m",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "M",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "r2",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : "R2",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "r",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "R",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "d" : {
+      "eClass" : "Deep",
+      "container" : null,
+      "features" : {
+        "m" : "M",
+        "r" : "R",
+        "r2" : "R2"
+      }
+    }
+  }
+}

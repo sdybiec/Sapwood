@@ -1,0 +1,51 @@
+{
+  "id": "unsettable/single-reference",
+  "level": 1,
+  "description": "A single non-containment reference.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "isSet",
+      "target": "lib",
+      "feature": "featured"
+    },
+    {
+      "op": "set",
+      "target": "lib",
+      "feature": "featured",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "lib",
+      "feature": "featured"
+    },
+    {
+      "op": "unset",
+      "target": "lib",
+      "feature": "featured"
+    },
+    {
+      "op": "isSet",
+      "target": "lib",
+      "feature": "featured"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "featured"
+    }
+  ]
+}

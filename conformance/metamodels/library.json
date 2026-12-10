@@ -1,0 +1,294 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "library",
+  "nsURI" : "http://sapwood.example/conformance/library/1.0.0",
+  "nsPrefix" : "library",
+  "eClassifiers" : [
+    {
+      "$id" : "//Library",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Library",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Library/name",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "name",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Library/shelves",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "shelves",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Shelf"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//Library/writers",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "writers",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Writer"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//Library/featured",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "featured",
+          "eType" : {
+            "$ref" : "//Book"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Named",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Named",
+      "abstract" : true,
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Named/label",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "label",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Shelf",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Shelf",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Named"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Shelf/books",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "books",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Book"
+          },
+          "containment" : true,
+          "eOpposite" : {
+            "$ref" : "//Book/shelf"
+          }
+        },
+        {
+          "$id" : "//Shelf/subShelves",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "subShelves",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Shelf"
+          },
+          "containment" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//Book",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Book",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Named"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Book/title",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "title",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Book/pages",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "pages",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          }
+        },
+        {
+          "$id" : "//Book/isbn",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "isbn",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//Book/rating",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "rating",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          },
+          "defaultValueLiteral" : "3",
+          "unsettable" : true
+        },
+        {
+          "$id" : "//Book/tags",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "tags",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Book/notes",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "notes",
+          "unique" : false,
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Book/shelf",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "shelf",
+          "eType" : {
+            "$ref" : "//Shelf"
+          },
+          "eOpposite" : {
+            "$ref" : "//Shelf/books"
+          }
+        },
+        {
+          "$id" : "//Book/author",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "author",
+          "eType" : {
+            "$ref" : "//Writer"
+          },
+          "eOpposite" : {
+            "$ref" : "//Writer/books"
+          }
+        },
+        {
+          "$id" : "//Book/coauthors",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "coauthors",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Writer"
+          },
+          "eOpposite" : {
+            "$ref" : "//Writer/coauthored"
+          }
+        },
+        {
+          "$id" : "//Book/translation",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "translation",
+          "eType" : {
+            "$ref" : "//Book"
+          },
+          "eOpposite" : {
+            "$ref" : "//Book/translationOf"
+          }
+        },
+        {
+          "$id" : "//Book/translationOf",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "translationOf",
+          "eType" : {
+            "$ref" : "//Book"
+          },
+          "eOpposite" : {
+            "$ref" : "//Book/translation"
+          }
+        },
+        {
+          "$id" : "//Book/cover",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "cover",
+          "eType" : {
+            "$ref" : "//Cover"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//Book/related",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "related",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Book"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Writer",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Writer",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Named"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Writer/books",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "books",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Book"
+          },
+          "eOpposite" : {
+            "$ref" : "//Book/author"
+          }
+        },
+        {
+          "$id" : "//Writer/coauthored",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "coauthored",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Book"
+          },
+          "eOpposite" : {
+            "$ref" : "//Book/coauthors"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Cover",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Cover",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Cover/color",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "color",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "scenario" : "containment/move-across-features",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "ADD",
+          "feature" : "shelves",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "shelves",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "s1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "ADD",
+          "feature" : "subShelves",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "container" : {
+          "ref" : "s2"
+        },
+        "feature" : "subShelves"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "lib" : {
+      "eClass" : "Library",
+      "container" : null,
+      "features" : { }
+    },
+    "s1" : {
+      "eClass" : "Shelf",
+      "container" : {
+        "ref" : "s2",
+        "feature" : "subShelves"
+      },
+      "features" : { }
+    },
+    "s2" : {
+      "eClass" : "Shelf",
+      "container" : null,
+      "features" : {
+        "subShelves" : [
+          {
+            "ref" : "s1"
+          }
+        ]
+      }
+    }
+  }
+}

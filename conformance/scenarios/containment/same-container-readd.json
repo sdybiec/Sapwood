@@ -1,0 +1,61 @@
+{
+  "id": "containment/same-container-readd",
+  "level": 1,
+  "description": "Adding an object again to the list that already contains it.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      },
+      "index": 1
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "books"
+    }
+  ]
+}

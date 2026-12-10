@@ -1,0 +1,18 @@
+{
+  "id": "bootstrap/ecore-package",
+  "level": 1,
+  "description": "The Ecore package's persistent structure, without generics and annotations (out of phase 0 scope).",
+  "steps": [
+    {
+      "op": "dumpPackage",
+      "nsURI": "http://www.eclipse.org/emf/2002/Ecore",
+      "exclude": [
+        "eAnnotations",
+        "eGenericType",
+        "eGenericSuperTypes",
+        "eGenericExceptions",
+        "eTypeParameters"
+      ]
+    }
+  ]
+}

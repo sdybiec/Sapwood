@@ -1,0 +1,73 @@
+{
+  "scenario" : "lists/set-at",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : [
+            "a",
+            "b"
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "a",
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : "a",
+          "newValue" : "c",
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "c",
+        "b"
+      ],
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "b1" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : {
+        "tags" : [
+          "c",
+          "b"
+        ]
+      }
+    }
+  }
+}

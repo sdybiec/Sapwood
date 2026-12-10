@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="library" nsURI="http://sapwood.example/conformance/library/1.0.0"
+    nsPrefix="library">
+  <eClassifiers xsi:type="ecore:EClass" name="Library">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="shelves" upperBound="-1"
+        eType="#//Shelf" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="writers" upperBound="-1"
+        eType="#//Writer" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="featured" eType="#//Book"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Named" abstract="true">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Shelf" eSuperTypes="#//Named">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="books" upperBound="-1"
+        eType="#//Book" containment="true" eOpposite="#//Book/shelf"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="subShelves" upperBound="-1"
+        eType="#//Shelf" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Book" eSuperTypes="#//Named">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="title" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="pages" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="isbn" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+        unsettable="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="rating" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
+        defaultValueLiteral="3" unsettable="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="tags" upperBound="-1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="notes" upperBound="-1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" unique="false"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="shelf" eType="#//Shelf"
+        eOpposite="#//Shelf/books"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="author" eType="#//Writer"
+        eOpposite="#//Writer/books"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="coauthors" upperBound="-1"
+        eType="#//Writer" eOpposite="#//Writer/coauthored"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="translation" eType="#//Book"
+        eOpposite="#//Book/translationOf"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="translationOf" eType="#//Book"
+        eOpposite="#//Book/translation"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="cover" eType="#//Cover"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="related" upperBound="-1"
+        eType="#//Book"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Writer" eSuperTypes="#//Named">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="books" upperBound="-1"
+        eType="#//Book" eOpposite="#//Book/author"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="coauthored" upperBound="-1"
+        eType="#//Book" eOpposite="#//Book/coauthors"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Cover">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="color" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+</ecore:EPackage>

@@ -1,0 +1,48 @@
+{
+  "id": "containment/move-across-features",
+  "level": 1,
+  "description": "Moving an object from one containment feature to a different one on another object.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s2"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s2",
+      "feature": "subShelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "container",
+      "target": "s1"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "shelves"
+    }
+  ]
+}

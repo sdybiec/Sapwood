@@ -1,0 +1,30 @@
+{
+  "id": "containment/add-to-container",
+  "level": 1,
+  "description": "Adding an object to a containment list sets its container and notifies.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "container",
+      "target": "s1"
+    }
+  ]
+}

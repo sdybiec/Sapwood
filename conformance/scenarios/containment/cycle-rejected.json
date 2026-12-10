@@ -1,0 +1,59 @@
+{
+  "id": "containment/cycle-rejected",
+  "level": 1,
+  "description": "Adding an ancestor into one of its descendants.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "a"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "b"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "c"
+    },
+    {
+      "op": "add",
+      "target": "a",
+      "feature": "subShelves",
+      "value": {
+        "ref": "b"
+      }
+    },
+    {
+      "op": "add",
+      "target": "b",
+      "feature": "subShelves",
+      "value": {
+        "ref": "c"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "subShelves",
+      "value": {
+        "ref": "a"
+      }
+    },
+    {
+      "op": "container",
+      "target": "a"
+    },
+    {
+      "op": "add",
+      "target": "a",
+      "feature": "subShelves",
+      "value": {
+        "ref": "a"
+      }
+    }
+  ]
+}

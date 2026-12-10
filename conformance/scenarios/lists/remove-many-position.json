@@ -1,0 +1,67 @@
+{
+  "id": "lists/remove-many-position",
+  "level": 1,
+  "description": "Position and indices reported by REMOVE_MANY when the first removed element is not at index 0.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "addAll",
+      "target": "b1",
+      "feature": "tags",
+      "values": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ]
+    },
+    {
+      "op": "removeAll",
+      "target": "b1",
+      "feature": "tags",
+      "values": [
+        "e",
+        "c"
+      ]
+    },
+    {
+      "op": "removeAll",
+      "target": "b1",
+      "feature": "tags",
+      "values": [
+        "x"
+      ]
+    },
+    {
+      "op": "addAll",
+      "target": "b1",
+      "feature": "tags",
+      "values": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "op": "addAll",
+      "target": "b1",
+      "feature": "tags",
+      "values": [
+        "a",
+        "q",
+        "b",
+        "q"
+      ]
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "tags"
+    }
+  ]
+}

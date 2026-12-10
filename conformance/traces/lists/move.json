@@ -1,0 +1,94 @@
+{
+  "scenario" : "lists/move",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : [
+            "a",
+            "b",
+            "c"
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "a",
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "MOVE",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : 0,
+          "newValue" : "a",
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "c",
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "MOVE",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : 1,
+          "newValue" : "c",
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : [
+        "b",
+        "c",
+        "a"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IndexOutOfBounds"
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "b1" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : {
+        "tags" : [
+          "b",
+          "c",
+          "a"
+        ]
+      }
+    }
+  }
+}

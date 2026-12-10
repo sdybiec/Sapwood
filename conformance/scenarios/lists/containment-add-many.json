@@ -1,0 +1,54 @@
+{
+  "id": "lists/containment-add-many",
+  "level": 1,
+  "description": "Batch operations on containment lists.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "s2",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b1"
+        },
+        {
+          "ref": "b2"
+        }
+      ]
+    },
+    {
+      "op": "clear",
+      "target": "s2",
+      "feature": "books"
+    }
+  ]
+}

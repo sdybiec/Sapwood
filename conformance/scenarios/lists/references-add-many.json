@@ -1,0 +1,62 @@
+{
+  "id": "lists/references-add-many",
+  "level": 1,
+  "description": "Batch operations on reference lists with opposites.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b3"
+    },
+    {
+      "op": "addAll",
+      "target": "w1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b1"
+        },
+        {
+          "ref": "b2"
+        },
+        {
+          "ref": "b3"
+        }
+      ]
+    },
+    {
+      "op": "removeAll",
+      "target": "w1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b1"
+        },
+        {
+          "ref": "b3"
+        }
+      ]
+    },
+    {
+      "op": "clear",
+      "target": "w1",
+      "feature": "books"
+    }
+  ]
+}

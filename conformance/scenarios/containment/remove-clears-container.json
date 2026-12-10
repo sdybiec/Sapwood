@@ -1,0 +1,43 @@
+{
+  "id": "containment/remove-clears-container",
+  "level": 1,
+  "description": "Removing an object from its containment list clears its container.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "remove",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "container",
+      "target": "b1"
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "shelf"
+    }
+  ]
+}

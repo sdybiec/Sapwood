@@ -1,0 +1,1941 @@
+{
+  "scenario" : "bootstrap/ecore-package",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "result" : {
+        "$id" : "/",
+        "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+        "name" : "ecore",
+        "nsURI" : "http://www.eclipse.org/emf/2002/Ecore",
+        "nsPrefix" : "ecore",
+        "eClassifiers" : [
+          {
+            "$id" : "//EAttribute",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "EAttribute",
+            "eSuperTypes" : [
+              {
+                "$ref" : "//EStructuralFeature"
+              }
+            ],
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//EAttribute/iD",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "iD",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                }
+              },
+              {
+                "$id" : "//EAttribute/eAttributeType",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eAttributeType",
+                "lowerBound" : 1,
+                "eType" : {
+                  "$ref" : "//EDataType"
+                },
+                "changeable" : false,
+                "volatile" : true,
+                "transient" : true,
+                "derived" : true
+              }
+            ]
+          },
+          {
+            "$id" : "//EAnnotation",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "EAnnotation",
+            "eSuperTypes" : [
+              {
+                "$ref" : "//EModelElement"
+              }
+            ],
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//EAnnotation/source",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "source",
+                "eType" : {
+                  "$ref" : "//EString"
+                }
+              },
+              {
+                "$id" : "//EAnnotation/details",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "details",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EStringToStringMapEntry"
+                },
+                "containment" : true,
+                "resolveProxies" : false
+              },
+              {
+                "$id" : "//EAnnotation/eModelElement",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eModelElement",
+                "eType" : {
+                  "$ref" : "//EModelElement"
+                },
+                "transient" : true,
+                "resolveProxies" : false,
+                "eOpposite" : {
+                  "$ref" : "//EModelElement/eAnnotations"
+                }
+              },
+              {
+                "$id" : "//EAnnotation/contents",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "contents",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EObject"
+                },
+                "containment" : true,
+                "resolveProxies" : false
+              },
+              {
+                "$id" : "//EAnnotation/references",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "references",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EObject"
+                }
+              }
+            ]
+          },
+          {
+            "$id" : "//EClass",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "EClass",
+            "eSuperTypes" : [
+              {
+                "$ref" : "//EClassifier"
+              }
+            ],
+            "eOperations" : [
+              {
+                "$id" : "//EClass/isSuperTypeOf",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "isSuperTypeOf",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EClass/isSuperTypeOf/someClass",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "someClass",
+                    "eType" : {
+                      "$ref" : "//EClass"
+                    }
+                  }
+                ]
+              },
+              {
+                "$id" : "//EClass/getFeatureCount",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "getFeatureCount",
+                "eType" : {
+                  "$ref" : "//EInt"
+                }
+              },
+              {
+                "$id" : "//EClass/getEStructuralFeature",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "getEStructuralFeature",
+                "eType" : {
+                  "$ref" : "//EStructuralFeature"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EClass/getEStructuralFeature/featureID",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "featureID",
+                    "eType" : {
+                      "$ref" : "//EInt"
+                    }
+                  }
+                ]
+              },
+              {
+                "$id" : "//EClass/getFeatureID",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "getFeatureID",
+                "eType" : {
+                  "$ref" : "//EInt"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EClass/getFeatureID/feature",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "feature",
+                    "eType" : {
+                      "$ref" : "//EStructuralFeature"
+                    }
+                  }
+                ]
+              },
+              {
+                "$id" : "//EClass/getEStructuralFeature.1",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "getEStructuralFeature",
+                "eType" : {
+                  "$ref" : "//EStructuralFeature"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EClass/getEStructuralFeature.1/featureName",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "featureName",
+                    "eType" : {
+                      "$ref" : "//EString"
+                    }
+                  }
+                ]
+              },
+              {
+                "$id" : "//EClass/getOperationCount",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "getOperationCount",
+                "eType" : {
+                  "$ref" : "//EInt"
+                }
+              },
+              {
+                "$id" : "//EClass/getEOperation",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "getEOperation",
+                "eType" : {
+                  "$ref" : "//EOperation"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EClass/getEOperation/operationID",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "operationID",
+                    "eType" : {
+                      "$ref" : "//EInt"
+                    }
+                  }
+                ]
+              },
+              {
+                "$id" : "//EClass/getOperationID",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "getOperationID",
+                "eType" : {
+                  "$ref" : "//EInt"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EClass/getOperationID/operation",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "operation",
+                    "eType" : {
+                      "$ref" : "//EOperation"
+                    }
+                  }
+                ]
+              },
+              {
+                "$id" : "//EClass/getOverride",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "getOverride",
+                "eType" : {
+                  "$ref" : "//EOperation"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EClass/getOverride/operation",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "operation",
+                    "eType" : {
+                      "$ref" : "//EOperation"
+                    }
+                  }
+                ]
+              },
+              {
+                "$id" : "//EClass/getFeatureType",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "getFeatureType",
+                "eType" : {
+                  "$ref" : "//EGenericType"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EClass/getFeatureType/feature",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "feature",
+                    "eType" : {
+                      "$ref" : "//EStructuralFeature"
+                    }
+                  }
+                ]
+              }
+            ],
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//EClass/abstract",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "abstract",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                }
+              },
+              {
+                "$id" : "//EClass/interface",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "interface",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                }
+              },
+              {
+                "$id" : "//EClass/eSuperTypes",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eSuperTypes",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EClass"
+                },
+                "unsettable" : true
+              },
+              {
+                "$id" : "//EClass/eOperations",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eOperations",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EOperation"
+                },
+                "containment" : true,
+                "resolveProxies" : false,
+                "eOpposite" : {
+                  "$ref" : "//EOperation/eContainingClass"
+                }
+              },
+              {
+                "$id" : "//EClass/eAllAttributes",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eAllAttributes",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EAttribute"
+                },
+                "changeable" : false,
+                "volatile" : true,
+                "transient" : true,
+                "derived" : true
+              },
+              {
+                "$id" : "//EClass/eAllReferences",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eAllReferences",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EReference"
+                },
+                "changeable" : false,
+                "volatile" : true,
+                "transient" : true,
+                "derived" : true
+              },
+              {
+                "$id" : "//EClass/eReferences",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eReferences",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EReference"
+                },
+                "changeable" : false,
+                "volatile" : true,
+                "transient" : true,
+                "derived" : true
+              },
+              {
+                "$id" : "//EClass/eAttributes",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eAttributes",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EAttribute"
+                },
+                "changeable" : false,
+                "volatile" : true,
+                "transient" : true,
+                "derived" : true
+              },
+              {
+                "$id" : "//EClass/eAllContainments",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eAllContainments",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EReference"
+                },
+                "changeable" : false,
+                "volatile" : true,
+                "transient" : true,
+                "derived" : true
+              },
+              {
+                "$id" : "//EClass/eAllOperations",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eAllOperations",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EOperation"
+                },
+                "changeable" : false,
+                "volatile" : true,
+                "transient" : true,
+                "derived" : true
+              },
+              {
+                "$id" : "//EClass/eAllStructuralFeatures",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eAllStructuralFeatures",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EStructuralFeature"
+                },
+                "changeable" : false,
+                "volatile" : true,
+                "transient" : true,
+                "derived" : true
+              },
+              {
+                "$id" : "//EClass/eAllSuperTypes",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eAllSuperTypes",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EClass"
+                },
+                "changeable" : false,
+                "volatile" : true,
+                "transient" : true,
+                "derived" : true
+              },
+              {
+                "$id" : "//EClass/eIDAttribute",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eIDAttribute",
+                "eType" : {
+                  "$ref" : "//EAttribute"
+                },
+                "changeable" : false,
+                "volatile" : true,
+                "transient" : true,
+                "derived" : true,
+                "resolveProxies" : false
+              },
+              {
+                "$id" : "//EClass/eStructuralFeatures",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eStructuralFeatures",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EStructuralFeature"
+                },
+                "containment" : true,
+                "resolveProxies" : false,
+                "eOpposite" : {
+                  "$ref" : "//EStructuralFeature/eContainingClass"
+                }
+              },
+              {
+                "$id" : "//EClass/eGenericSuperTypes",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eGenericSuperTypes",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EGenericType"
+                },
+                "unsettable" : true,
+                "containment" : true,
+                "resolveProxies" : false
+              },
+              {
+                "$id" : "//EClass/eAllGenericSuperTypes",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eAllGenericSuperTypes",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EGenericType"
+                },
+                "changeable" : false,
+                "volatile" : true,
+                "transient" : true,
+                "derived" : true
+              }
+            ]
+          },
+          {
+            "$id" : "//EClassifier",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "EClassifier",
+            "abstract" : true,
+            "eSuperTypes" : [
+              {
+                "$ref" : "//ENamedElement"
+              }
+            ],
+            "eOperations" : [
+              {
+                "$id" : "//EClassifier/isInstance",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "isInstance",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EClassifier/isInstance/object",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "object",
+                    "eType" : {
+                      "$ref" : "//EJavaObject"
+                    }
+                  }
+                ]
+              },
+              {
+                "$id" : "//EClassifier/getClassifierID",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "getClassifierID",
+                "eType" : {
+                  "$ref" : "//EInt"
+                }
+              }
+            ],
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//EClassifier/instanceClassName",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "instanceClassName",
+                "eType" : {
+                  "$ref" : "//EString"
+                },
+                "volatile" : true,
+                "unsettable" : true
+              },
+              {
+                "$id" : "//EClassifier/instanceClass",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "instanceClass",
+                "changeable" : false,
+                "volatile" : true,
+                "transient" : true,
+                "derived" : true
+              },
+              {
+                "$id" : "//EClassifier/defaultValue",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "defaultValue",
+                "eType" : {
+                  "$ref" : "//EJavaObject"
+                },
+                "changeable" : false,
+                "volatile" : true,
+                "transient" : true,
+                "derived" : true
+              },
+              {
+                "$id" : "//EClassifier/instanceTypeName",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "instanceTypeName",
+                "eType" : {
+                  "$ref" : "//EString"
+                },
+                "volatile" : true,
+                "unsettable" : true
+              },
+              {
+                "$id" : "//EClassifier/ePackage",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "ePackage",
+                "eType" : {
+                  "$ref" : "//EPackage"
+                },
+                "changeable" : false,
+                "transient" : true,
+                "eOpposite" : {
+                  "$ref" : "//EPackage/eClassifiers"
+                }
+              },
+              {
+                "$id" : "//EClassifier/eTypeParameters",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eTypeParameters",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//ETypeParameter"
+                },
+                "containment" : true
+              }
+            ]
+          },
+          {
+            "$id" : "//EDataType",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "EDataType",
+            "eSuperTypes" : [
+              {
+                "$ref" : "//EClassifier"
+              }
+            ],
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//EDataType/serializable",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "serializable",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                },
+                "defaultValueLiteral" : "true"
+              }
+            ]
+          },
+          {
+            "$id" : "//EEnum",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "EEnum",
+            "eSuperTypes" : [
+              {
+                "$ref" : "//EDataType"
+              }
+            ],
+            "eOperations" : [
+              {
+                "$id" : "//EEnum/getEEnumLiteral",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "getEEnumLiteral",
+                "eType" : {
+                  "$ref" : "//EEnumLiteral"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EEnum/getEEnumLiteral/name",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "name",
+                    "eType" : {
+                      "$ref" : "//EString"
+                    }
+                  }
+                ]
+              },
+              {
+                "$id" : "//EEnum/getEEnumLiteral.1",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "getEEnumLiteral",
+                "eType" : {
+                  "$ref" : "//EEnumLiteral"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EEnum/getEEnumLiteral.1/value",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "value",
+                    "eType" : {
+                      "$ref" : "//EInt"
+                    }
+                  }
+                ]
+              },
+              {
+                "$id" : "//EEnum/getEEnumLiteralByLiteral",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "getEEnumLiteralByLiteral",
+                "eType" : {
+                  "$ref" : "//EEnumLiteral"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EEnum/getEEnumLiteralByLiteral/literal",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "literal",
+                    "eType" : {
+                      "$ref" : "//EString"
+                    }
+                  }
+                ]
+              }
+            ],
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//EEnum/eLiterals",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eLiterals",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EEnumLiteral"
+                },
+                "containment" : true,
+                "resolveProxies" : false,
+                "eOpposite" : {
+                  "$ref" : "//EEnumLiteral/eEnum"
+                }
+              }
+            ]
+          },
+          {
+            "$id" : "//EEnumLiteral",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "EEnumLiteral",
+            "eSuperTypes" : [
+              {
+                "$ref" : "//ENamedElement"
+              }
+            ],
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//EEnumLiteral/value",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "value",
+                "eType" : {
+                  "$ref" : "//EInt"
+                }
+              },
+              {
+                "$id" : "//EEnumLiteral/instance",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "instance",
+                "eType" : {
+                  "$ref" : "//EEnumerator"
+                },
+                "transient" : true
+              },
+              {
+                "$id" : "//EEnumLiteral/literal",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "literal",
+                "eType" : {
+                  "$ref" : "//EString"
+                }
+              },
+              {
+                "$id" : "//EEnumLiteral/eEnum",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eEnum",
+                "eType" : {
+                  "$ref" : "//EEnum"
+                },
+                "changeable" : false,
+                "transient" : true,
+                "resolveProxies" : false,
+                "eOpposite" : {
+                  "$ref" : "//EEnum/eLiterals"
+                }
+              }
+            ]
+          },
+          {
+            "$id" : "//EFactory",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "EFactory",
+            "eSuperTypes" : [
+              {
+                "$ref" : "//EModelElement"
+              }
+            ],
+            "eOperations" : [
+              {
+                "$id" : "//EFactory/create",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "create",
+                "eType" : {
+                  "$ref" : "//EObject"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EFactory/create/eClass",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "eClass",
+                    "eType" : {
+                      "$ref" : "//EClass"
+                    }
+                  }
+                ]
+              },
+              {
+                "$id" : "//EFactory/createFromString",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "createFromString",
+                "eType" : {
+                  "$ref" : "//EJavaObject"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EFactory/createFromString/eDataType",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "eDataType",
+                    "eType" : {
+                      "$ref" : "//EDataType"
+                    }
+                  },
+                  {
+                    "$id" : "//EFactory/createFromString/literalValue",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "literalValue",
+                    "eType" : {
+                      "$ref" : "//EString"
+                    }
+                  }
+                ]
+              },
+              {
+                "$id" : "//EFactory/convertToString",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "convertToString",
+                "eType" : {
+                  "$ref" : "//EString"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EFactory/convertToString/eDataType",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "eDataType",
+                    "eType" : {
+                      "$ref" : "//EDataType"
+                    }
+                  },
+                  {
+                    "$id" : "//EFactory/convertToString/instanceValue",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "instanceValue",
+                    "eType" : {
+                      "$ref" : "//EJavaObject"
+                    }
+                  }
+                ]
+              }
+            ],
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//EFactory/ePackage",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "ePackage",
+                "lowerBound" : 1,
+                "eType" : {
+                  "$ref" : "//EPackage"
+                },
+                "transient" : true,
+                "resolveProxies" : false,
+                "eOpposite" : {
+                  "$ref" : "//EPackage/eFactoryInstance"
+                }
+              }
+            ]
+          },
+          {
+            "$id" : "//EModelElement",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "EModelElement",
+            "abstract" : true,
+            "eOperations" : [
+              {
+                "$id" : "//EModelElement/getEAnnotation",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "getEAnnotation",
+                "eType" : {
+                  "$ref" : "//EAnnotation"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EModelElement/getEAnnotation/source",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "source",
+                    "eType" : {
+                      "$ref" : "//EString"
+                    }
+                  }
+                ]
+              }
+            ],
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//EModelElement/eAnnotations",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eAnnotations",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EAnnotation"
+                },
+                "containment" : true,
+                "resolveProxies" : false,
+                "eOpposite" : {
+                  "$ref" : "//EAnnotation/eModelElement"
+                }
+              }
+            ]
+          },
+          {
+            "$id" : "//ENamedElement",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "ENamedElement",
+            "abstract" : true,
+            "eSuperTypes" : [
+              {
+                "$ref" : "//EModelElement"
+              }
+            ],
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//ENamedElement/name",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "name",
+                "eType" : {
+                  "$ref" : "//EString"
+                }
+              }
+            ]
+          },
+          {
+            "$id" : "//EObject",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "EObject",
+            "eOperations" : [
+              {
+                "$id" : "//EObject/eClass",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "eClass",
+                "eType" : {
+                  "$ref" : "//EClass"
+                }
+              },
+              {
+                "$id" : "//EObject/eIsProxy",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "eIsProxy",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                }
+              },
+              {
+                "$id" : "//EObject/eResource",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "eResource",
+                "eType" : {
+                  "$ref" : "//EResource"
+                }
+              },
+              {
+                "$id" : "//EObject/eContainer",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "eContainer",
+                "eType" : {
+                  "$ref" : "//EObject"
+                }
+              },
+              {
+                "$id" : "//EObject/eContainingFeature",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "eContainingFeature",
+                "eType" : {
+                  "$ref" : "//EStructuralFeature"
+                }
+              },
+              {
+                "$id" : "//EObject/eContainmentFeature",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "eContainmentFeature",
+                "eType" : {
+                  "$ref" : "//EReference"
+                }
+              },
+              {
+                "$id" : "//EObject/eContents",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "eContents"
+              },
+              {
+                "$id" : "//EObject/eAllContents",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "eAllContents"
+              },
+              {
+                "$id" : "//EObject/eCrossReferences",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "eCrossReferences"
+              },
+              {
+                "$id" : "//EObject/eGet",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "eGet",
+                "eType" : {
+                  "$ref" : "//EJavaObject"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EObject/eGet/feature",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "feature",
+                    "eType" : {
+                      "$ref" : "//EStructuralFeature"
+                    }
+                  }
+                ]
+              },
+              {
+                "$id" : "//EObject/eGet.1",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "eGet",
+                "eType" : {
+                  "$ref" : "//EJavaObject"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EObject/eGet.1/feature",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "feature",
+                    "eType" : {
+                      "$ref" : "//EStructuralFeature"
+                    }
+                  },
+                  {
+                    "$id" : "//EObject/eGet.1/resolve",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "resolve",
+                    "eType" : {
+                      "$ref" : "//EBoolean"
+                    }
+                  }
+                ]
+              },
+              {
+                "$id" : "//EObject/eSet",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "eSet",
+                "eParameters" : [
+                  {
+                    "$id" : "//EObject/eSet/feature",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "feature",
+                    "eType" : {
+                      "$ref" : "//EStructuralFeature"
+                    }
+                  },
+                  {
+                    "$id" : "//EObject/eSet/newValue",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "newValue",
+                    "eType" : {
+                      "$ref" : "//EJavaObject"
+                    }
+                  }
+                ]
+              },
+              {
+                "$id" : "//EObject/eIsSet",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "eIsSet",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EObject/eIsSet/feature",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "feature",
+                    "eType" : {
+                      "$ref" : "//EStructuralFeature"
+                    }
+                  }
+                ]
+              },
+              {
+                "$id" : "//EObject/eUnset",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "eUnset",
+                "eParameters" : [
+                  {
+                    "$id" : "//EObject/eUnset/feature",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "feature",
+                    "eType" : {
+                      "$ref" : "//EStructuralFeature"
+                    }
+                  }
+                ]
+              },
+              {
+                "$id" : "//EObject/eInvoke",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "eInvoke",
+                "eType" : {
+                  "$ref" : "//EJavaObject"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EObject/eInvoke/operation",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "operation",
+                    "eType" : {
+                      "$ref" : "//EOperation"
+                    }
+                  },
+                  {
+                    "$id" : "//EObject/eInvoke/arguments",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "arguments"
+                  }
+                ],
+                "eExceptions" : [
+                  {
+                    "$ref" : "//EInvocationTargetException"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$id" : "//EOperation",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "EOperation",
+            "eSuperTypes" : [
+              {
+                "$ref" : "//ETypedElement"
+              }
+            ],
+            "eOperations" : [
+              {
+                "$id" : "//EOperation/getOperationID",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "getOperationID",
+                "eType" : {
+                  "$ref" : "//EInt"
+                }
+              },
+              {
+                "$id" : "//EOperation/isOverrideOf",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "isOverrideOf",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EOperation/isOverrideOf/someOperation",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "someOperation",
+                    "eType" : {
+                      "$ref" : "//EOperation"
+                    }
+                  }
+                ]
+              }
+            ],
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//EOperation/eContainingClass",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eContainingClass",
+                "eType" : {
+                  "$ref" : "//EClass"
+                },
+                "changeable" : false,
+                "transient" : true,
+                "resolveProxies" : false,
+                "eOpposite" : {
+                  "$ref" : "//EClass/eOperations"
+                }
+              },
+              {
+                "$id" : "//EOperation/eTypeParameters",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eTypeParameters",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//ETypeParameter"
+                },
+                "containment" : true
+              },
+              {
+                "$id" : "//EOperation/eParameters",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eParameters",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EParameter"
+                },
+                "containment" : true,
+                "resolveProxies" : false,
+                "eOpposite" : {
+                  "$ref" : "//EParameter/eOperation"
+                }
+              },
+              {
+                "$id" : "//EOperation/eExceptions",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eExceptions",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EClassifier"
+                },
+                "unsettable" : true
+              },
+              {
+                "$id" : "//EOperation/eGenericExceptions",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eGenericExceptions",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EGenericType"
+                },
+                "unsettable" : true,
+                "containment" : true,
+                "resolveProxies" : false
+              }
+            ]
+          },
+          {
+            "$id" : "//EPackage",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "EPackage",
+            "eSuperTypes" : [
+              {
+                "$ref" : "//ENamedElement"
+              }
+            ],
+            "eOperations" : [
+              {
+                "$id" : "//EPackage/getEClassifier",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "getEClassifier",
+                "eType" : {
+                  "$ref" : "//EClassifier"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EPackage/getEClassifier/name",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "name",
+                    "eType" : {
+                      "$ref" : "//EString"
+                    }
+                  }
+                ]
+              }
+            ],
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//EPackage/nsURI",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "nsURI",
+                "eType" : {
+                  "$ref" : "//EString"
+                }
+              },
+              {
+                "$id" : "//EPackage/nsPrefix",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "nsPrefix",
+                "eType" : {
+                  "$ref" : "//EString"
+                }
+              },
+              {
+                "$id" : "//EPackage/eFactoryInstance",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eFactoryInstance",
+                "lowerBound" : 1,
+                "eType" : {
+                  "$ref" : "//EFactory"
+                },
+                "transient" : true,
+                "resolveProxies" : false,
+                "eOpposite" : {
+                  "$ref" : "//EFactory/ePackage"
+                }
+              },
+              {
+                "$id" : "//EPackage/eClassifiers",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eClassifiers",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EClassifier"
+                },
+                "containment" : true,
+                "eOpposite" : {
+                  "$ref" : "//EClassifier/ePackage"
+                }
+              },
+              {
+                "$id" : "//EPackage/eSubpackages",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eSubpackages",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EPackage"
+                },
+                "containment" : true,
+                "eOpposite" : {
+                  "$ref" : "//EPackage/eSuperPackage"
+                }
+              },
+              {
+                "$id" : "//EPackage/eSuperPackage",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eSuperPackage",
+                "eType" : {
+                  "$ref" : "//EPackage"
+                },
+                "changeable" : false,
+                "transient" : true,
+                "eOpposite" : {
+                  "$ref" : "//EPackage/eSubpackages"
+                }
+              }
+            ]
+          },
+          {
+            "$id" : "//EParameter",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "EParameter",
+            "eSuperTypes" : [
+              {
+                "$ref" : "//ETypedElement"
+              }
+            ],
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//EParameter/eOperation",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eOperation",
+                "eType" : {
+                  "$ref" : "//EOperation"
+                },
+                "changeable" : false,
+                "transient" : true,
+                "resolveProxies" : false,
+                "eOpposite" : {
+                  "$ref" : "//EOperation/eParameters"
+                }
+              }
+            ]
+          },
+          {
+            "$id" : "//EReference",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "EReference",
+            "eSuperTypes" : [
+              {
+                "$ref" : "//EStructuralFeature"
+              }
+            ],
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//EReference/containment",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "containment",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                }
+              },
+              {
+                "$id" : "//EReference/container",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "container",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                },
+                "changeable" : false,
+                "volatile" : true,
+                "transient" : true,
+                "derived" : true
+              },
+              {
+                "$id" : "//EReference/resolveProxies",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "resolveProxies",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                },
+                "defaultValueLiteral" : "true"
+              },
+              {
+                "$id" : "//EReference/eOpposite",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eOpposite",
+                "eType" : {
+                  "$ref" : "//EReference"
+                }
+              },
+              {
+                "$id" : "//EReference/eReferenceType",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eReferenceType",
+                "lowerBound" : 1,
+                "eType" : {
+                  "$ref" : "//EClass"
+                },
+                "changeable" : false,
+                "volatile" : true,
+                "transient" : true,
+                "derived" : true
+              },
+              {
+                "$id" : "//EReference/eKeys",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eKeys",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EAttribute"
+                }
+              }
+            ]
+          },
+          {
+            "$id" : "//EStructuralFeature",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "EStructuralFeature",
+            "abstract" : true,
+            "eSuperTypes" : [
+              {
+                "$ref" : "//ETypedElement"
+              }
+            ],
+            "eOperations" : [
+              {
+                "$id" : "//EStructuralFeature/getFeatureID",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "getFeatureID",
+                "eType" : {
+                  "$ref" : "//EInt"
+                }
+              },
+              {
+                "$id" : "//EStructuralFeature/getContainerClass",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "getContainerClass"
+              }
+            ],
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//EStructuralFeature/changeable",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "changeable",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                },
+                "defaultValueLiteral" : "true"
+              },
+              {
+                "$id" : "//EStructuralFeature/volatile",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "volatile",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                }
+              },
+              {
+                "$id" : "//EStructuralFeature/transient",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "transient",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                }
+              },
+              {
+                "$id" : "//EStructuralFeature/defaultValueLiteral",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "defaultValueLiteral",
+                "eType" : {
+                  "$ref" : "//EString"
+                }
+              },
+              {
+                "$id" : "//EStructuralFeature/defaultValue",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "defaultValue",
+                "eType" : {
+                  "$ref" : "//EJavaObject"
+                },
+                "changeable" : false,
+                "volatile" : true,
+                "transient" : true,
+                "derived" : true
+              },
+              {
+                "$id" : "//EStructuralFeature/unsettable",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "unsettable",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                }
+              },
+              {
+                "$id" : "//EStructuralFeature/derived",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "derived",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                }
+              },
+              {
+                "$id" : "//EStructuralFeature/eContainingClass",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eContainingClass",
+                "eType" : {
+                  "$ref" : "//EClass"
+                },
+                "changeable" : false,
+                "transient" : true,
+                "resolveProxies" : false,
+                "eOpposite" : {
+                  "$ref" : "//EClass/eStructuralFeatures"
+                }
+              }
+            ]
+          },
+          {
+            "$id" : "//ETypedElement",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "ETypedElement",
+            "abstract" : true,
+            "eSuperTypes" : [
+              {
+                "$ref" : "//ENamedElement"
+              }
+            ],
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//ETypedElement/ordered",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "ordered",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                },
+                "defaultValueLiteral" : "true"
+              },
+              {
+                "$id" : "//ETypedElement/unique",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "unique",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                },
+                "defaultValueLiteral" : "true"
+              },
+              {
+                "$id" : "//ETypedElement/lowerBound",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "lowerBound",
+                "eType" : {
+                  "$ref" : "//EInt"
+                }
+              },
+              {
+                "$id" : "//ETypedElement/upperBound",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "upperBound",
+                "eType" : {
+                  "$ref" : "//EInt"
+                },
+                "defaultValueLiteral" : "1"
+              },
+              {
+                "$id" : "//ETypedElement/many",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "many",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                },
+                "changeable" : false,
+                "volatile" : true,
+                "transient" : true,
+                "derived" : true
+              },
+              {
+                "$id" : "//ETypedElement/required",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "required",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                },
+                "changeable" : false,
+                "volatile" : true,
+                "transient" : true,
+                "derived" : true
+              },
+              {
+                "$id" : "//ETypedElement/eType",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eType",
+                "eType" : {
+                  "$ref" : "//EClassifier"
+                },
+                "volatile" : true,
+                "unsettable" : true
+              },
+              {
+                "$id" : "//ETypedElement/eGenericType",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eGenericType",
+                "eType" : {
+                  "$ref" : "//EGenericType"
+                },
+                "volatile" : true,
+                "unsettable" : true,
+                "containment" : true,
+                "resolveProxies" : false
+              }
+            ]
+          },
+          {
+            "$id" : "//EStringToStringMapEntry",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "EStringToStringMapEntry",
+            "instanceClassName" : "java.util.Map$Entry",
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//EStringToStringMapEntry/key",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "key",
+                "eType" : {
+                  "$ref" : "//EString"
+                }
+              },
+              {
+                "$id" : "//EStringToStringMapEntry/value",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+                "name" : "value",
+                "eType" : {
+                  "$ref" : "//EString"
+                }
+              }
+            ]
+          },
+          {
+            "$id" : "//EGenericType",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "EGenericType",
+            "eOperations" : [
+              {
+                "$id" : "//EGenericType/isInstance",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+                "name" : "isInstance",
+                "eType" : {
+                  "$ref" : "//EBoolean"
+                },
+                "eParameters" : [
+                  {
+                    "$id" : "//EGenericType/isInstance/object",
+                    "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+                    "name" : "object",
+                    "eType" : {
+                      "$ref" : "//EJavaObject"
+                    }
+                  }
+                ]
+              }
+            ],
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//EGenericType/eUpperBound",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eUpperBound",
+                "eType" : {
+                  "$ref" : "//EGenericType"
+                },
+                "containment" : true,
+                "resolveProxies" : false
+              },
+              {
+                "$id" : "//EGenericType/eTypeArguments",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eTypeArguments",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EGenericType"
+                },
+                "containment" : true,
+                "resolveProxies" : false
+              },
+              {
+                "$id" : "//EGenericType/eRawType",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eRawType",
+                "lowerBound" : 1,
+                "eType" : {
+                  "$ref" : "//EClassifier"
+                },
+                "changeable" : false,
+                "transient" : true,
+                "derived" : true
+              },
+              {
+                "$id" : "//EGenericType/eLowerBound",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eLowerBound",
+                "eType" : {
+                  "$ref" : "//EGenericType"
+                },
+                "containment" : true,
+                "resolveProxies" : false
+              },
+              {
+                "$id" : "//EGenericType/eTypeParameter",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eTypeParameter",
+                "eType" : {
+                  "$ref" : "//ETypeParameter"
+                },
+                "resolveProxies" : false
+              },
+              {
+                "$id" : "//EGenericType/eClassifier",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eClassifier",
+                "eType" : {
+                  "$ref" : "//EClassifier"
+                }
+              }
+            ]
+          },
+          {
+            "$id" : "//ETypeParameter",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+            "name" : "ETypeParameter",
+            "eSuperTypes" : [
+              {
+                "$ref" : "//ENamedElement"
+              }
+            ],
+            "eStructuralFeatures" : [
+              {
+                "$id" : "//ETypeParameter/eBounds",
+                "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                "name" : "eBounds",
+                "upperBound" : -1,
+                "eType" : {
+                  "$ref" : "//EGenericType"
+                },
+                "containment" : true,
+                "resolveProxies" : false
+              }
+            ]
+          },
+          {
+            "$id" : "//EBigDecimal",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EBigDecimal",
+            "instanceClassName" : "java.math.BigDecimal"
+          },
+          {
+            "$id" : "//EBigInteger",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EBigInteger",
+            "instanceClassName" : "java.math.BigInteger"
+          },
+          {
+            "$id" : "//EBoolean",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EBoolean",
+            "instanceClassName" : "boolean"
+          },
+          {
+            "$id" : "//EBooleanObject",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EBooleanObject",
+            "instanceClassName" : "java.lang.Boolean"
+          },
+          {
+            "$id" : "//EByte",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EByte",
+            "instanceClassName" : "byte"
+          },
+          {
+            "$id" : "//EByteArray",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EByteArray",
+            "instanceClassName" : "byte[]"
+          },
+          {
+            "$id" : "//EByteObject",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EByteObject",
+            "instanceClassName" : "java.lang.Byte"
+          },
+          {
+            "$id" : "//EChar",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EChar",
+            "instanceClassName" : "char"
+          },
+          {
+            "$id" : "//ECharacterObject",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "ECharacterObject",
+            "instanceClassName" : "java.lang.Character"
+          },
+          {
+            "$id" : "//EDate",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EDate",
+            "instanceClassName" : "java.util.Date"
+          },
+          {
+            "$id" : "//EDiagnosticChain",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EDiagnosticChain",
+            "instanceClassName" : "org.eclipse.emf.common.util.DiagnosticChain",
+            "serializable" : false
+          },
+          {
+            "$id" : "//EDouble",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EDouble",
+            "instanceClassName" : "double"
+          },
+          {
+            "$id" : "//EDoubleObject",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EDoubleObject",
+            "instanceClassName" : "java.lang.Double"
+          },
+          {
+            "$id" : "//EEList",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EEList",
+            "instanceClassName" : "org.eclipse.emf.common.util.EList",
+            "serializable" : false
+          },
+          {
+            "$id" : "//EEnumerator",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EEnumerator",
+            "instanceClassName" : "org.eclipse.emf.common.util.Enumerator",
+            "serializable" : false
+          },
+          {
+            "$id" : "//EFeatureMap",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EFeatureMap",
+            "instanceClassName" : "org.eclipse.emf.ecore.util.FeatureMap",
+            "serializable" : false
+          },
+          {
+            "$id" : "//EFeatureMapEntry",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EFeatureMapEntry",
+            "instanceClassName" : "org.eclipse.emf.ecore.util.FeatureMap$Entry",
+            "serializable" : false
+          },
+          {
+            "$id" : "//EFloat",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EFloat",
+            "instanceClassName" : "float"
+          },
+          {
+            "$id" : "//EFloatObject",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EFloatObject",
+            "instanceClassName" : "java.lang.Float"
+          },
+          {
+            "$id" : "//EInt",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EInt",
+            "instanceClassName" : "int"
+          },
+          {
+            "$id" : "//EIntegerObject",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EIntegerObject",
+            "instanceClassName" : "java.lang.Integer"
+          },
+          {
+            "$id" : "//EJavaClass",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EJavaClass",
+            "instanceClassName" : "java.lang.Class"
+          },
+          {
+            "$id" : "//EJavaObject",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EJavaObject",
+            "instanceClassName" : "java.lang.Object"
+          },
+          {
+            "$id" : "//ELong",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "ELong",
+            "instanceClassName" : "long"
+          },
+          {
+            "$id" : "//ELongObject",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "ELongObject",
+            "instanceClassName" : "java.lang.Long"
+          },
+          {
+            "$id" : "//EMap",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EMap",
+            "instanceClassName" : "java.util.Map",
+            "serializable" : false
+          },
+          {
+            "$id" : "//EResource",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EResource",
+            "instanceClassName" : "org.eclipse.emf.ecore.resource.Resource",
+            "serializable" : false
+          },
+          {
+            "$id" : "//EResourceSet",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EResourceSet",
+            "instanceClassName" : "org.eclipse.emf.ecore.resource.ResourceSet",
+            "serializable" : false
+          },
+          {
+            "$id" : "//EShort",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EShort",
+            "instanceClassName" : "short"
+          },
+          {
+            "$id" : "//EShortObject",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EShortObject",
+            "instanceClassName" : "java.lang.Short"
+          },
+          {
+            "$id" : "//EString",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EString",
+            "instanceClassName" : "java.lang.String"
+          },
+          {
+            "$id" : "//ETreeIterator",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "ETreeIterator",
+            "instanceClassName" : "org.eclipse.emf.common.util.TreeIterator",
+            "serializable" : false
+          },
+          {
+            "$id" : "//EInvocationTargetException",
+            "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+            "name" : "EInvocationTargetException",
+            "instanceClassName" : "java.lang.reflect.InvocationTargetException",
+            "serializable" : false
+          }
+        ]
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

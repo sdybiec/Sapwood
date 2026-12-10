@@ -1,0 +1,52 @@
+{
+  "id": "lists/unique-reference-duplicate",
+  "level": 1,
+  "description": "Adding a duplicate to a unique non-containment reference list.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "related",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "related",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "b1",
+      "feature": "related",
+      "values": [
+        {
+          "ref": "b2"
+        },
+        {
+          "ref": "b1"
+        }
+      ]
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "related"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "D1",
+    "scenario": "containment/cycle-rejected",
+    "reason": "Containment cycles are rejected (spec, containment rule 3). See deviations.md.",
+    "steps": {
+      "5": { "error": { "kind": "IllegalArgument" }, "notifications": [] },
+      "6": { "result": { "container": null, "feature": null }, "notifications": [] },
+      "7": { "error": { "kind": "IllegalArgument" }, "notifications": [] }
+    },
+    "final": {
+      "a": { "eClass": "Shelf", "container": null, "features": { "subShelves": [{ "ref": "b" }] } },
+      "b": { "eClass": "Shelf", "container": { "ref": "a", "feature": "subShelves" }, "features": { "subShelves": [{ "ref": "c" }] } },
+      "c": { "eClass": "Shelf", "container": { "ref": "b", "feature": "subShelves" }, "features": {} }
+    }
+  }
+]
