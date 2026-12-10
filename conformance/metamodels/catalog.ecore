@@ -37,6 +37,21 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="next" eType="#//Counter"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="inner" eType="#//Counter" containment="true"/>
   </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Calc">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="total" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" derived="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="fixed" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" changeable="false" derived="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="memo" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" transient="true" derived="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="hint" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" volatile="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" volatile="true" transient="true" derived="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="sizes" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" upperBound="-1" derived="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="link" eType="#//Note" derived="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="picks" eType="#//Note" upperBound="-1" derived="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="part" eType="#//Note" derived="true" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="parts" eType="#//Note" upperBound="-1" derived="true" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="found" eType="#//Note" upperBound="-1" volatile="true" transient="true" derived="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="plain" eType="#//Note" upperBound="-1" containment="true"/>
+  </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Sample">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="flag" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="count" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>

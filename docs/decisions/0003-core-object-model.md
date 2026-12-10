@@ -16,6 +16,8 @@ Phase 0 must settle feature IDs, slot storage, typed notifications, and containm
 - **Freezing.** Registering a package freezes it: its objects reject changes and its classes cache their computed feature tables.
 - **Notification order.** Inverse updates notify first, on the other objects, and the operation's own notification comes last. Removal from an old container or opposite comes before the addition to the new one. Batch operations of exactly one element notify as single `ADD` or `REMOVE`.
 - **Errors** are `SapwoodError` with a neutral `kind`, the one the conformance suite compares.
+- **Derived and volatile features (added in phase 1).** Recorded in `derived/*`: on Java EMF's dynamic objects, `derived` and `volatile` do not change how a feature behaves. It is stored, read, set, unset, contained, listed in contents and cross-references, and its proxies are resolved, like any other feature. Sapwood first refused to read a derived feature unless the class computed it. Now a class computes a derived feature by overriding `eDerivedGet`, as Ecore's metaobjects do, and a derived feature the class does not compute is stored in its slot. A computed feature still refuses writes. Values stay in slots and behavior stays on the class; `derived` alone no longer implies behavior.
+- **Not changeable.** Setting or unsetting a feature that is not changeable throws `IllegalArgument`, as recorded; it was `Unsupported` before.
 
 ## Consequences
 

@@ -264,6 +264,142 @@
       ]
     },
     {
+      "$id" : "//Calc",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Calc",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Calc/name",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "name",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Calc/total",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "total",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          },
+          "derived" : true
+        },
+        {
+          "$id" : "//Calc/fixed",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "fixed",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "changeable" : false,
+          "derived" : true
+        },
+        {
+          "$id" : "//Calc/memo",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "memo",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "transient" : true,
+          "derived" : true
+        },
+        {
+          "$id" : "//Calc/hint",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "hint",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "volatile" : true
+        },
+        {
+          "$id" : "//Calc/label",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "label",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "volatile" : true,
+          "transient" : true,
+          "derived" : true
+        },
+        {
+          "$id" : "//Calc/sizes",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "sizes",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          },
+          "derived" : true
+        },
+        {
+          "$id" : "//Calc/link",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "link",
+          "eType" : {
+            "$ref" : "//Note"
+          },
+          "derived" : true
+        },
+        {
+          "$id" : "//Calc/picks",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "picks",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Note"
+          },
+          "derived" : true
+        },
+        {
+          "$id" : "//Calc/part",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "part",
+          "eType" : {
+            "$ref" : "//Note"
+          },
+          "derived" : true,
+          "containment" : true
+        },
+        {
+          "$id" : "//Calc/parts",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "parts",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Note"
+          },
+          "derived" : true,
+          "containment" : true
+        },
+        {
+          "$id" : "//Calc/found",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "found",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Note"
+          },
+          "volatile" : true,
+          "transient" : true,
+          "derived" : true
+        },
+        {
+          "$id" : "//Calc/plain",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "plain",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Note"
+          },
+          "containment" : true
+        }
+      ]
+    },
+    {
       "$id" : "//Sample",
       "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
       "name" : "Sample",

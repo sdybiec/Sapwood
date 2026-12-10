@@ -1,0 +1,232 @@
+{
+  "id": "emfjson/derived-features",
+  "level": 1,
+  "description": "Derived and volatile features in emfjson: a derived attribute is never written, a derived reference is written and read like any other, and whether a feature is volatile plays no part. Transient features are not written.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Calc",
+      "as": "c"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n1"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n2"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n3"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n4"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "name",
+      "value": "nm"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "total",
+      "value": 3
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "memo",
+      "value": "m"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "sizes",
+      "value": 1
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "hint",
+      "value": "h"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "label",
+      "value": "l"
+    },
+    {
+      "op": "set",
+      "target": "n1",
+      "feature": "text",
+      "value": "one"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "plain",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "link",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "picks",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "found",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "part",
+      "value": {
+        "ref": "n2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "parts",
+      "value": {
+        "ref": "n3"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.json"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "c"
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "save",
+      "resource": "rA",
+      "options": {
+        "OPTION_SERIALIZE_DEFAULT_VALUE": true
+      }
+    },
+    {
+      "op": "unset",
+      "target": "c",
+      "feature": "total"
+    },
+    {
+      "op": "save",
+      "resource": "rA",
+      "options": {
+        "OPTION_SERIALIZE_DEFAULT_VALUE": true
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/b.json"
+    },
+    {
+      "op": "load",
+      "resource": "rB",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Calc",
+        "name": "n",
+        "hint": "h",
+        "link": {
+          "$ref": "//@plain.0"
+        },
+        "picks": [
+          {
+            "$ref": "//@plain.0"
+          }
+        ],
+        "part": {
+          "text": "p"
+        },
+        "parts": [
+          {
+            "text": "q"
+          }
+        ],
+        "plain": [
+          {
+            "text": "z"
+          }
+        ]
+      },
+      "names": {
+        "d": "/",
+        "z": "//@plain.0",
+        "p": "//@part",
+        "q": "//@parts.0"
+      }
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "hint"
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "link"
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "picks"
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "part"
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "parts"
+    },
+    {
+      "op": "container",
+      "target": "q"
+    },
+    {
+      "op": "save",
+      "resource": "rB"
+    }
+  ]
+}

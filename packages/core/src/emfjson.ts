@@ -293,7 +293,7 @@ class Writer {
       out[ID_KEY] = this.#resource.getID(object);
     }
     for (const feature of eClass.eAllStructuralFeatures) {
-      if (feature.transient || feature.derived || feature.name === null) {
+      if (!persisted(feature) || feature.name === null) {
         continue;
       }
       if (feature.isReference) {
@@ -514,9 +514,15 @@ class Reader {
   }
 }
 
-/** Features a document can hold: not transient, not derived, and not a container reference. */
+/**
+ * Features a document can hold: not transient, not a derived attribute, and not a container
+ * reference. A derived reference is held, as recorded; whether a feature is volatile plays no part.
+ */
 function persisted(feature: EStructuralFeature): boolean {
-  return !feature.transient && !feature.derived && !(feature.isReference && (feature as EReference).container);
+  if (feature.transient) {
+    return false;
+  }
+  return feature.isReference ? !(feature as EReference).container : !feature.derived;
 }
 
 /** An attribute value in its JSON form, as the conformance suite records emfjson-jackson writing it. */

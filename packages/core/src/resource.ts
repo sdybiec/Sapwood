@@ -796,7 +796,7 @@ function idOf(object: EObject): string | null {
 
 /** Whether proxies in this feature are resolved: references with `resolveProxies`, except container references. */
 function resolvable(feature: EStructuralFeature): feature is EReference {
-  if (!feature.isReference || feature.derived) {
+  if (!feature.isReference) {
     return false;
   }
   const reference = feature as EReference;

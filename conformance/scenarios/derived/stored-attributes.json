@@ -1,0 +1,223 @@
+{
+  "id": "derived/stored-attributes",
+  "level": 1,
+  "description": "Derived and volatile attributes of a class without behavior for them are stored: they are read, set, unset and listed like any other, with the same notifications. A feature that is not changeable refuses a set or unset, derived or not.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Calc",
+      "as": "c"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n1"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n2"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n3"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "total"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "total"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "total",
+      "value": 5
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "total"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "total"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "total",
+      "value": 5
+    },
+    {
+      "op": "unset",
+      "target": "c",
+      "feature": "total"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "total"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "total"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "memo",
+      "value": "m"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "memo"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "sizes",
+      "value": 1
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "sizes",
+      "value": 2
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "sizes"
+    },
+    {
+      "op": "remove",
+      "target": "c",
+      "feature": "sizes",
+      "value": 1
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "sizes"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "hint"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "hint"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "hint",
+      "value": "h"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "hint"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "hint"
+    },
+    {
+      "op": "unset",
+      "target": "c",
+      "feature": "hint"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "hint"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "label"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "label",
+      "value": "l"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "label"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "label"
+    },
+    {
+      "op": "unset",
+      "target": "c",
+      "feature": "label"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "label"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "fixed",
+      "value": "x"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "fixed"
+    },
+    {
+      "op": "unset",
+      "target": "c",
+      "feature": "fixed"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "fixed"
+    },
+    {
+      "op": "create",
+      "class": "Box",
+      "as": "b"
+    },
+    {
+      "op": "set",
+      "target": "b",
+      "feature": "code",
+      "value": "x"
+    },
+    {
+      "op": "unset",
+      "target": "b",
+      "feature": "code"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "code"
+    }
+  ]
+}
