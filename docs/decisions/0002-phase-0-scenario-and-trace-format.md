@@ -20,4 +20,4 @@ Phase 0 must prove the core design against traces recorded on Java EMF. The spec
 
 - Scenarios stay readable and need no fixture files, at the cost of a setup prefix of `create` steps.
 - The canonical tree is a temporary format. When emfjson lands in phase 1, scenarios gain `load` and `save` steps and the tree is retired or kept only for the bootstrap dump.
-- The dump shows how Java EMF stores a type: `eGenericType` is set only when the type has type arguments, and `eType` then reports as not set. How the two features follow each other when a metamodel is edited at run time needs its own scenarios before phase 1's bootstrap gate.
+- The dump shows how Java EMF stores a type: `eGenericType` is set only when the type has type arguments, and `eType` then reports as not set. The `generics/*` scenarios record how the two features follow each other when a metamodel is edited; the same question for `eSuperTypes` and `eExceptions` needs its own scenarios before phase 1's bootstrap gate.

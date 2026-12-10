@@ -22,3 +22,4 @@ Phase 0 must settle feature IDs, slot storage, typed notifications, and containm
 - Generated classes can subclass `BasicEObject` and use the same slot accessors; nothing is name-keyed at runtime.
 - Unfrozen metamodels recompute their feature tables on each call. That keeps editing simple and only costs while a metamodel is being built.
 - Containment cycles are rejected, unlike Java EMF (accepted deviation D1).
+- A class can take over setting one of its features through the `eCustomSet` hook when a change has to keep other features in step. `ETypedElement` and `EGenericType` use it: setting `eType` or `eGenericType` changes both, and each change sends its own notification, in the order recorded on Java EMF (`generics/*`). "One notification per state change" therefore means per feature changed, not per call.

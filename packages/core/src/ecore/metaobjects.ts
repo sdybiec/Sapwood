@@ -1,5 +1,15 @@
 import { ReadonlyEList, type EList } from "../elist.js";
-import { BasicEObject, type EObject } from "../eobject.js";
+import {
+  BasicEObject,
+  checkReferenceValue,
+  detachFromContainer,
+  internalSetContainer,
+  internalSlotsOf,
+  notify,
+  setSingle,
+  type EObject,
+} from "../eobject.js";
+import { EventType, NO_INDEX } from "../notification.js";
 import { createFromString, intrinsicDefault } from "./data-types.js";
 import * as F from "./feature-ids.js";
 
@@ -319,7 +329,59 @@ export class EAnnotation extends EModelElement {
 
 export class ETypeParameter extends ENamedElement {}
 
-export class EGenericType extends BasicEObject {}
+/**
+ * A type as it is used: a classifier or type parameter, with type arguments. Behavior follows
+ * the `generics/*` conformance scenarios.
+ */
+export class EGenericType extends BasicEObject {
+  get eClassifier(): EClassifier | null {
+    return (this.eSlot(F.EGENERIC_TYPE__ECLASSIFIER) ?? null) as EClassifier | null;
+  }
+
+  get eTypeParameter(): ETypeParameter | null {
+    return (this.eSlot(F.EGENERIC_TYPE__ETYPE_PARAMETER) ?? null) as ETypeParameter | null;
+  }
+
+  get hasTypeArguments(): boolean {
+    return this.eSlotItems(F.EGENERIC_TYPE__ETYPE_ARGUMENTS).length > 0;
+  }
+
+  /**
+   * The classifier this type erases to: its classifier, or `EJavaObject` for a wildcard or a
+   * type parameter. (A type parameter's bounds are not recorded yet and do not count.)
+   */
+  get eRawType(): EClassifier {
+    const classifier = this.eTypeParameter === null ? this.eClassifier : null;
+    return classifier ?? (this.eClass().ePackage?.getEClassifier("EJavaObject") as EClassifier);
+  }
+
+  protected override eDerivedGet(id: number, feature: EStructuralFeature): unknown {
+    return id === F.EGENERIC_TYPE__ERAW_TYPE ? this.eRawType : super.eDerivedGet(id, feature);
+  }
+
+  /**
+   * Changing the classifier or type parameter also reports the raw type, and updates the `eType`
+   * of the typed element that holds this as its generic type when the raw type changed.
+   */
+  protected override eCustomSet(id: number, feature: EStructuralFeature, value: unknown): boolean {
+    if (id !== F.EGENERIC_TYPE__ECLASSIFIER && id !== F.EGENERIC_TYPE__ETYPE_PARAMETER) {
+      return false;
+    }
+    if ((this.eSlot(id) ?? null) === value) {
+      return false;
+    }
+    const oldRaw = this.eRawType;
+    setSingle(this, id, feature, value);
+    const newRaw = this.eRawType;
+    const rawType = this.eClass().getEStructuralFeature(F.EGENERIC_TYPE__ERAW_TYPE) as EStructuralFeature;
+    notify(this, EventType.SET, rawType, oldRaw, newRaw, NO_INDEX, true, oldRaw === newRaw);
+    const holder = this.eContainer();
+    if (oldRaw !== newRaw && holder instanceof ETypedElement && holder.eGenericType === this) {
+      holder.eSyncType(newRaw);
+    }
+    return true;
+  }
+}
 
 // -----------------------------------------------------------------------------------------------
 // Typed elements
@@ -355,21 +417,99 @@ export class ETypedElement extends ENamedElement {
     return (this.eSlot(F.ETYPED_ELEMENT__ETYPE) ?? null) as EClassifier | null;
   }
 
-  /** The type with its type arguments, when it has any; otherwise null and `eType` says it all. */
+  /** The type as a generic type. Every element with a type has one; `eType` is its raw type. */
   get eGenericType(): EGenericType | null {
     return (this.eSlot(F.ETYPED_ELEMENT__EGENERIC_TYPE) ?? null) as EGenericType | null;
   }
 
   /**
-   * As recorded on Java EMF's Ecore package: an element whose generic type is set reports its
-   * `eType` as not set, so a type is stored once, in one feature or the other.
+   * As recorded on Java EMF: the generic type counts as set only when it says more than a
+   * classifier does (type arguments or a type parameter), and `eType` counts as set otherwise.
+   * A type is thus stored once, in one feature or the other.
    */
   override eIsSet(featureOrName: EStructuralFeature | string): boolean {
     const feature = typeof featureOrName === "string" ? this.eClass().getEStructuralFeature(featureOrName) : featureOrName;
-    if (feature !== null && feature.name === "eType" && this.eGenericType !== null) {
+    const id = feature === null ? -1 : this.eClass().getFeatureID(feature);
+    if (id !== F.ETYPED_ELEMENT__ETYPE && id !== F.ETYPED_ELEMENT__EGENERIC_TYPE) {
+      return super.eIsSet(featureOrName);
+    }
+    const generic = this.eGenericType;
+    const genericIsSet = generic !== null && (generic.hasTypeArguments || generic.eTypeParameter !== null);
+    return id === F.ETYPED_ELEMENT__EGENERIC_TYPE ? genericIsSet : this.eType !== null && !genericIsSet;
+  }
+
+  /**
+   * Keeps `eType` and `eGenericType` in step, with the notifications and their order as recorded
+   * on Java EMF (`generics/*`). Both always report `wasSet` as true.
+   */
+  protected override eCustomSet(id: number, feature: EStructuralFeature, value: unknown): boolean {
+    if (id !== F.ETYPED_ELEMENT__ETYPE && id !== F.ETYPED_ELEMENT__EGENERIC_TYPE) {
       return false;
     }
-    return super.eIsSet(featureOrName);
+    checkReferenceValue(feature, value);
+    const slots = internalSlotsOf(this);
+    const genericFeature = this.eClass().getEStructuralFeature(F.ETYPED_ELEMENT__EGENERIC_TYPE) as EReference;
+    const oldGeneric = this.eGenericType;
+    if (id === F.ETYPED_ELEMENT__ETYPE) {
+      // Setting the type always makes a fresh generic type for it, even when the type is the same.
+      const type = value as EClassifier | null;
+      const oldType = this.eType;
+      slots[F.ETYPED_ELEMENT__ETYPE] = type;
+      notify(this, EventType.SET, feature, oldType, type, NO_INDEX, true, oldType === type);
+      let generic: EGenericType | null = null;
+      if (type !== null) {
+        generic = new EGenericType(genericFeature.eType as EClass);
+        internalSlotsOf(generic)[F.EGENERIC_TYPE__ECLASSIFIER] = type;
+        internalSetContainer(generic, this, genericFeature);
+      }
+      if (oldGeneric !== null) {
+        internalSetContainer(oldGeneric, null, null);
+      }
+      slots[F.ETYPED_ELEMENT__EGENERIC_TYPE] = generic;
+      notify(this, EventType.SET, genericFeature, oldGeneric, generic, NO_INDEX, true, oldGeneric === generic);
+      return true;
+    }
+    const generic = value as EGenericType | null;
+    if (generic === oldGeneric) {
+      notify(this, EventType.SET, feature, oldGeneric, generic, NO_INDEX, true, true);
+      return true;
+    }
+    if (generic !== null) {
+      const holder = generic.eContainer();
+      if (holder instanceof ETypedElement && holder.eGenericType === generic) {
+        holder.eReleaseGenericType();
+      } else {
+        detachFromContainer(generic);
+      }
+      internalSetContainer(generic, this, genericFeature);
+    }
+    if (oldGeneric !== null) {
+      internalSetContainer(oldGeneric, null, null);
+    }
+    slots[F.ETYPED_ELEMENT__EGENERIC_TYPE] = generic;
+    notify(this, EventType.SET, feature, oldGeneric, generic, NO_INDEX, true);
+    this.eSyncType(generic?.eRawType ?? null);
+    return true;
+  }
+
+  /** Sets `eType` to follow the generic type, notifying only when it changes. Internal. */
+  eSyncType(type: EClassifier | null): void {
+    const oldType = this.eType;
+    if (oldType !== type) {
+      internalSlotsOf(this)[F.ETYPED_ELEMENT__ETYPE] = type;
+      notify(this, EventType.SET, this.eClass().getEStructuralFeature(F.ETYPED_ELEMENT__ETYPE) as EStructuralFeature, oldType, type, NO_INDEX, true);
+    }
+  }
+
+  /** Gives up the generic type because another element takes it: type first, then generic type. Internal. */
+  eReleaseGenericType(): void {
+    const generic = this.eGenericType;
+    this.eSyncType(null);
+    internalSlotsOf(this)[F.ETYPED_ELEMENT__EGENERIC_TYPE] = null;
+    if (generic !== null) {
+      internalSetContainer(generic, null, null);
+    }
+    notify(this, EventType.SET, this.eClass().getEStructuralFeature(F.ETYPED_ELEMENT__EGENERIC_TYPE) as EStructuralFeature, generic, null, NO_INDEX, true);
   }
 
   protected override eDerivedGet(id: number, feature: EStructuralFeature): unknown {

@@ -140,7 +140,9 @@ export function bootstrapEcore(spec: PackageSpec = ECORE_SPEC): EPackage {
   const setTyped = (object: BasicEObject, t: TypedSpec): void => {
     set(object, F.ENAMED_ELEMENT__NAME, t.name);
     if (t.type !== undefined) {
+      // Every typed element holds its type as a generic type too, as on Java EMF.
       set(object, F.ETYPED_ELEMENT__ETYPE, classifier(t.type));
+      contain(object, F.ETYPED_ELEMENT__EGENERIC_TYPE, "ETypedElement", "eGenericType", genericType({ classifier: t.type }));
     }
     if (t.genericType !== undefined) {
       // The generic type's classifier is also the element's eType (its erasure).

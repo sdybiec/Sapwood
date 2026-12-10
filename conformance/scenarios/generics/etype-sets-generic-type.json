@@ -1,0 +1,256 @@
+{
+  "id": "generics/etype-sets-generic-type",
+  "level": 1,
+  "description": "Setting a typed element's eType creates, replaces and removes its generic type.",
+  "steps": [
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAttribute",
+      "as": "a"
+    },
+    {
+      "op": "isSet",
+      "target": "a",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "a",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "a",
+      "feature": "eType"
+    },
+    {
+      "op": "get",
+      "target": "a",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "set",
+      "target": "a",
+      "feature": "eType",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "a",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "a",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "a",
+      "feature": "eType"
+    },
+    {
+      "op": "get",
+      "target": "a",
+      "feature": "eGenericType",
+      "as": "g1"
+    },
+    {
+      "op": "container",
+      "target": "g1"
+    },
+    {
+      "op": "get",
+      "target": "g1",
+      "feature": "eClassifier"
+    },
+    {
+      "op": "get",
+      "target": "g1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "isSet",
+      "target": "g1",
+      "feature": "eClassifier"
+    },
+    {
+      "op": "get",
+      "target": "g1",
+      "feature": "eTypeArguments"
+    },
+    {
+      "op": "set",
+      "target": "a",
+      "feature": "eType",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      }
+    },
+    {
+      "op": "set",
+      "target": "a",
+      "feature": "eType",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+      }
+    },
+    {
+      "op": "get",
+      "target": "a",
+      "feature": "eGenericType",
+      "as": "g2"
+    },
+    {
+      "op": "container",
+      "target": "g1"
+    },
+    {
+      "op": "get",
+      "target": "g1",
+      "feature": "eClassifier"
+    },
+    {
+      "op": "get",
+      "target": "g2",
+      "feature": "eClassifier"
+    },
+    {
+      "op": "set",
+      "target": "a",
+      "feature": "eType",
+      "value": null
+    },
+    {
+      "op": "isSet",
+      "target": "a",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "a",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "a",
+      "feature": "eType"
+    },
+    {
+      "op": "get",
+      "target": "a",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "container",
+      "target": "g2"
+    },
+    {
+      "op": "set",
+      "target": "a",
+      "feature": "eType",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+      }
+    },
+    {
+      "op": "get",
+      "target": "a",
+      "feature": "eGenericType",
+      "as": "g3"
+    },
+    {
+      "op": "unset",
+      "target": "a",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "a",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "a",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "a",
+      "feature": "eType"
+    },
+    {
+      "op": "get",
+      "target": "a",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EOperation",
+      "as": "op"
+    },
+    {
+      "op": "set",
+      "target": "op",
+      "feature": "eType",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+      }
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eGenericType",
+      "as": "g4"
+    },
+    {
+      "op": "get",
+      "target": "g4",
+      "feature": "eClassifier"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EParameter",
+      "as": "p"
+    },
+    {
+      "op": "set",
+      "target": "p",
+      "feature": "eType",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EClass"
+      }
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "eGenericType",
+      "as": "g5"
+    },
+    {
+      "op": "unset",
+      "target": "p",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "isSet",
+      "target": "p",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "p",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "eType"
+    }
+  ]
+}

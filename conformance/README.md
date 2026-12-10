@@ -53,7 +53,7 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | --- | --- | --- |
 | `create` | `class`, `as`, optional `package` (nsURI) | none |
 | `set`, `unset` | `target`, `feature`, `value` (for `set`) | none |
-| `get`, `isSet` | `target`, `feature` | the value; a boolean |
+| `get`, `isSet` | `target`, `feature`; `get` takes an optional `as` | the value; a boolean. `as` names the object read, if it has no name yet, so later steps can use it and its notifications are recorded |
 | `add` | `target`, `feature`, `value`, optional `index` | boolean (only without `index`) |
 | `addAll` | `target`, `feature`, `values`, optional `index` | boolean |
 | `setAt` | `target`, `feature`, `index`, `value` | the replaced element |
@@ -75,7 +75,7 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 
 `get` and the final state never resolve proxies; only `resolve` and `resolveAll` do. On Java EMF `resolve` is a resolving `eGet`; on Sapwood it is `await resourceSet.resolveFeature(...)`.
 
-Values: JSON strings, numbers and booleans for attributes, `{ "ref": "name" }` for objects, arrays for many-valued features, `null`.
+Values: JSON strings, numbers and booleans for attributes, `{ "ref": "name" }` for objects, arrays for many-valued features, `null`. `{ "uri": "nsURI#fragment" }` stands for an object of a registered metamodel, such as an Ecore data type. In results, an object with no name and no metamodel appears as `{ "unnamed": className }`.
 
 ## Trace format (phase 0)
 
@@ -106,4 +106,4 @@ Values: JSON strings, numbers and booleans for attributes, `{ "ref": "name" }` f
 
 ## Scenario families
 
-Bootstrap, Containment, Opposites, Lists, Unsettable and defaults, Notifications, Data types, XMI and emfjson, Proxies, Change model, Versions and migration, Sync. See the specification's Conformance testing section for examples in each.
+Bootstrap, Containment, Opposites, Lists, Unsettable and defaults, Generics, Notifications, Data types, XMI and emfjson, Proxies, Change model, Versions and migration, Sync. See the specification's Conformance testing section for examples in each.
