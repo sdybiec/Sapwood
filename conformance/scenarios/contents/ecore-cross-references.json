@@ -1,0 +1,169 @@
+{
+  "id": "contents/ecore-cross-references",
+  "level": 1,
+  "description": "eCrossReferences and eContents of metamodel objects, which have derived references.",
+  "steps": [
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EPackage",
+      "as": "p"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "k"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "c"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EReference",
+      "as": "ref"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAttribute",
+      "as": "att"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EOperation",
+      "as": "op"
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "eClassifiers",
+      "value": {
+        "ref": "k"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "eClassifiers",
+      "value": {
+        "ref": "c"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eSuperTypes",
+      "value": {
+        "ref": "k"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eStructuralFeatures",
+      "value": {
+        "ref": "ref"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eStructuralFeatures",
+      "value": {
+        "ref": "att"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eOperations",
+      "value": {
+        "ref": "op"
+      }
+    },
+    {
+      "op": "set",
+      "target": "ref",
+      "feature": "eType",
+      "value": {
+        "ref": "k"
+      }
+    },
+    {
+      "op": "set",
+      "target": "att",
+      "feature": "eType",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      }
+    },
+    {
+      "op": "add",
+      "target": "op",
+      "feature": "eExceptions",
+      "value": {
+        "ref": "k"
+      }
+    },
+    {
+      "op": "contents",
+      "target": "p"
+    },
+    {
+      "op": "contents",
+      "target": "c"
+    },
+    {
+      "op": "contents",
+      "target": "ref"
+    },
+    {
+      "op": "allContents",
+      "target": "p"
+    },
+    {
+      "op": "crossReferences",
+      "target": "p"
+    },
+    {
+      "op": "crossReferences",
+      "target": "c"
+    },
+    {
+      "op": "crossReferences",
+      "target": "k"
+    },
+    {
+      "op": "crossReferences",
+      "target": "ref"
+    },
+    {
+      "op": "crossReferences",
+      "target": "att"
+    },
+    {
+      "op": "crossReferences",
+      "target": "op"
+    },
+    {
+      "op": "get",
+      "target": "ref",
+      "feature": "eGenericType",
+      "as": "g"
+    },
+    {
+      "op": "crossReferences",
+      "target": "g"
+    },
+    {
+      "op": "contents",
+      "target": "g"
+    }
+  ]
+}

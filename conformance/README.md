@@ -62,6 +62,11 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | `move` | `target`, `feature`, `from`, `to` | the moved element |
 | `clear` | `target`, `feature` | none |
 | `container` | `target` | `{ "container", "feature" }` |
+| `contents`, `allContents`, `crossReferences` | `target` | the objects, without resolving proxies |
+| `addAdapter`, `addContentAdapter` | `target` or `resource`, `as` | none. Adds a recording adapter under that name, or the same adapter again if the name is in use. Notifications it receives carry `"adapter": name` |
+| `removeAdapter` | `target` or `resource`, `adapter` | boolean |
+| `adapterTargets` | `adapter` | the named objects, then resources, that have the adapter |
+| `setDeliver`, `deliver` | `target` or `resource`, `value` (for `setDeliver`) | none; a boolean |
 | `createResource` | `uri`, `as` | none |
 | `resourceAdd`, `resourceRemove` | `resource`, `value`, optional `index` (add) | boolean (add only without `index`) |
 | `resourceOf`, `fragment` | `target` | `{ "resource": name }` or null; the path fragment or null |

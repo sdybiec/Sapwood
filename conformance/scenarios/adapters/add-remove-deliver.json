@@ -1,0 +1,194 @@
+{
+  "id": "adapters/add-remove-deliver",
+  "level": 1,
+  "description": "Adding and removing adapters, the same adapter on several objects, and switching delivery off.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "addAdapter",
+      "target": "b1",
+      "as": "a1"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "title",
+      "value": "One"
+    },
+    {
+      "op": "addAdapter",
+      "target": "b1",
+      "as": "a2"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "pages",
+      "value": 10
+    },
+    {
+      "op": "addAdapter",
+      "target": "b1",
+      "as": "a1"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "pages",
+      "value": 11
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "a1"
+    },
+    {
+      "op": "addAdapter",
+      "target": "b2",
+      "as": "a1"
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "a1"
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "title",
+      "value": "Two"
+    },
+    {
+      "op": "removeAdapter",
+      "target": "b1",
+      "adapter": "a1"
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "a1"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "pages",
+      "value": 12
+    },
+    {
+      "op": "removeAdapter",
+      "target": "b1",
+      "adapter": "a1"
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "a1"
+    },
+    {
+      "op": "removeAdapter",
+      "target": "b1",
+      "adapter": "a1"
+    },
+    {
+      "op": "deliver",
+      "target": "b1"
+    },
+    {
+      "op": "setDeliver",
+      "target": "b1",
+      "value": false
+    },
+    {
+      "op": "deliver",
+      "target": "b1"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "pages",
+      "value": 13
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "pages"
+    },
+    {
+      "op": "removeAdapter",
+      "target": "b1",
+      "adapter": "a2"
+    },
+    {
+      "op": "addAdapter",
+      "target": "b1",
+      "as": "a2"
+    },
+    {
+      "op": "setDeliver",
+      "target": "b1",
+      "value": true
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "pages",
+      "value": 14
+    },
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.xmi"
+    },
+    {
+      "op": "addAdapter",
+      "resource": "rA",
+      "as": "ar"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "deliver",
+      "resource": "rA"
+    },
+    {
+      "op": "setDeliver",
+      "resource": "rA",
+      "value": false
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "setDeliver",
+      "resource": "rA",
+      "value": true
+    },
+    {
+      "op": "removeAdapter",
+      "resource": "rA",
+      "adapter": "ar"
+    },
+    {
+      "op": "resourceRemove",
+      "resource": "rA",
+      "value": {
+        "ref": "b2"
+      }
+    }
+  ]
+}

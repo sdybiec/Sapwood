@@ -62,7 +62,7 @@ describe("asynchronous proxy resolution", () => {
     const proxy = createProxy(eClass("Writer"), "mem:/writers#//@writers.0");
     book.eSet("author", proxy);
     const seen: Notification[] = [];
-    book.eAdapters().push({ notifyChanged: (n) => seen.push(n) });
+    book.eAdapters().add({ notifyChanged: (n) => seen.push(n) });
 
     const pending = set.resolveFeature(book, "author");
     expect(book.eGet("author")).toBe(proxy); // still the proxy while the load is in flight

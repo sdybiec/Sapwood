@@ -8,7 +8,8 @@ import { illegalArgument } from "./errors.js";
 export function freezePackage(pkg: EPackage): void {
   const visit = (object: EObject): void => {
     internalSetFrozen(object as BasicEObject);
-    for (const child of object.eContents()) {
+    // Every contained object, including generic types that eContents leaves out.
+    for (const child of (object as BasicEObject).eAllContained()) {
       visit(child);
     }
   };

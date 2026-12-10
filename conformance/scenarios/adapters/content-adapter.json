@@ -1,0 +1,424 @@
+{
+  "id": "adapters/content-adapter",
+  "level": 1,
+  "description": "A content adapter attaches itself to everything its target contains and follows additions and removals.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b3"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Cover",
+      "as": "c1"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "subShelves",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "s1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b1"
+        },
+        {
+          "ref": "b2"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "target": "s2",
+      "feature": "books",
+      "value": {
+        "ref": "b3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "writers",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "cover",
+      "value": {
+        "ref": "c1"
+      }
+    },
+    {
+      "op": "addContentAdapter",
+      "target": "lib",
+      "as": "ca"
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "set",
+      "target": "b3",
+      "feature": "title",
+      "value": "Three"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s3"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b4"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b5"
+    },
+    {
+      "op": "add",
+      "target": "s3",
+      "feature": "books",
+      "value": {
+        "ref": "b4"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s3"
+      }
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "add",
+      "target": "s3",
+      "feature": "books",
+      "value": {
+        "ref": "b5"
+      }
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "remove",
+      "target": "s3",
+      "feature": "books",
+      "value": {
+        "ref": "b4"
+      }
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "set",
+      "target": "b4",
+      "feature": "title",
+      "value": "Gone"
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b5"
+      }
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "author",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w2"
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "author",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "create",
+      "class": "Cover",
+      "as": "c2"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "cover",
+      "value": {
+        "ref": "c2"
+      }
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "unset",
+      "target": "b1",
+      "feature": "cover"
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "addAll",
+      "target": "s3",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b4"
+        },
+        {
+          "ref": "b1"
+        }
+      ]
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "clear",
+      "target": "s3",
+      "feature": "books"
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "move",
+      "target": "s1",
+      "feature": "books",
+      "from": 0,
+      "to": 1
+    },
+    {
+      "op": "createProxy",
+      "class": "Shelf",
+      "as": "ps",
+      "uri": "mem:/x.xmi#//@shelves.0"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "ps"
+      }
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "removeAdapter",
+      "target": "s1",
+      "adapter": "ca"
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "title",
+      "value": "Still"
+    },
+    {
+      "op": "removeAdapter",
+      "target": "lib",
+      "adapter": "ca"
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.xmi"
+    },
+    {
+      "op": "addContentAdapter",
+      "resource": "rA",
+      "as": "cr"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "cr"
+    },
+    {
+      "op": "resourceRemove",
+      "resource": "rA",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "cr"
+    },
+    {
+      "op": "addContentAdapter",
+      "target": "lib",
+      "as": "ca"
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "setDeliver",
+      "target": "s3",
+      "value": false
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b6"
+    },
+    {
+      "op": "add",
+      "target": "s3",
+      "feature": "books",
+      "value": {
+        "ref": "b6"
+      }
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "setDeliver",
+      "target": "s3",
+      "value": true
+    },
+    {
+      "op": "setDeliver",
+      "target": "s1",
+      "value": false
+    },
+    {
+      "op": "removeAdapter",
+      "target": "s1",
+      "adapter": "ca"
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "setDeliver",
+      "target": "s1",
+      "value": true
+    },
+    {
+      "op": "addContentAdapter",
+      "target": "s2",
+      "as": "ca"
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    },
+    {
+      "op": "removeAdapter",
+      "target": "lib",
+      "adapter": "ca"
+    },
+    {
+      "op": "adapterTargets",
+      "adapter": "ca"
+    }
+  ]
+}
