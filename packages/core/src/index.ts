@@ -56,4 +56,20 @@ export {
   ETypedElement,
   ETypeParameter,
 } from "./ecore/metaobjects.js";
-export { loadEmfJson, saveEmfJson, stringifyEmfJson, type EmfJsonSaveOptions, type JsonValue } from "./emfjson.js";
+export {
+  emfJsonFormat,
+  loadEmfJson,
+  parseEmfJson,
+  saveEmfJson,
+  stringifyEmfJson,
+  type EmfJsonSaveOptions,
+  type JsonValue,
+} from "./emfjson.js";
+export {
+  defaultResourceFormats,
+  MemoryURIHandler,
+  ResourceFormatRegistry,
+  URIConverter,
+  type ResourceFormat,
+  type URIHandler,
+} from "./storage.js";

@@ -15,12 +15,12 @@ Phase 0 already built much of this as a spike; see [phase-0.md](phase-0.md). Thi
 | Resource events (`LOADED`, `UNLOADED`, `IS_MODIFIED`), `isModified` | Partly | Loading and saving notify as Java EMF does (`emfjson/*`); the modified state is not tracked, and there is no unload |
 | `URI` class: resolve, deresolve, relative references | Partly | Internal helpers in `uri.ts`, recorded through `emfjson/save-cross-resource` and `emfjson/load-references`; no public class yet |
 | ID fragments (`iD` attribute) | Open | |
-| `URIHandler` and the in-memory handler; `load` and `save` on resources | Open | |
+| `URIHandler` and the in-memory handler; `load` and `save` on resources | Done | ADR 0007, `packages/core/test/storage.test.ts`. Sapwood's own design, so unit tests in place of scenarios |
 | emfjson reader and writer, with `load` and `save` scenario steps | Done for objects and references | `emfjson/*`, ADR 0006. `saveEmfJson` and `loadEmfJson`; oracle is emfjson-jackson 2.3.0 |
 | emfjson: IDs (`OPTION_USE_ID`, `_id`), volatile features, malformed documents on the oracle | Open | ADR 0006 lists what is not recorded |
 | Derived features that are stored (derived without volatile) | Open | Java EMF stores them; Sapwood rejects the read. Found while recording `emfjson/save-types` |
 | Data type conversion needed by emfjson (the full `EFactory` conversion is phase 2) | Done, except `EBigDecimal` and single precision for `EFloat` | `emfjson/save-values`, `emfjson/load-values`, ADR 0006 |
-| emfjson as text: a parser that keeps integers above 2^53 exact | Open | `stringifyEmfJson` writes them; reading goes through `JSON.parse` today |
+| emfjson as text: a parser that keeps integers above 2^53 exact | Done | `parseEmfJson`, ADR 0007 |
 | Bootstrap check by loading `Ecore.ecore` | Open | Depends on a reader; today the check is the package dump in `bootstrap/ecore-package` |
 | `eInvoke` and operations | Open | |
 | Test files covered by `npm run typecheck` | Open | |

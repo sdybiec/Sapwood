@@ -18,6 +18,13 @@ import { illegalArgument, indexOutOfBounds, SapwoodError, unsupported, wrongType
 import { AdapterList, EventType, NO_INDEX } from "./notification.js";
 import { namedChild, namedSegment, positionalSegment } from "./ecore/fragments.js";
 import { globalRegistry, PackageRegistry } from "./registry.js";
+import {
+  defaultResourceFormats,
+  ResourceFormatRegistry,
+  URIConverter,
+  type ResourceFormat,
+  type URIHandler,
+} from "./storage.js";
 import { splitFragment as splitURI } from "./uri.js";
 
 /** Feature ID of a resource's contents in its notifications, as in Java EMF. */
@@ -64,8 +71,8 @@ export function internalSaved(resource: Resource): void {
 
 /**
  * A document: an ordered list of root objects under a URI, with membership and path fragments.
- * `loadEmfJson` and `saveEmfJson` read and write its contents; `load` and `save` through a URI
- * handler come later in phase 1.
+ * `load` and `save` read and write it through the resource set's URI handlers, in the format
+ * registered for its URI.
  */
 export class Resource {
   readonly uri: string;
@@ -120,6 +127,41 @@ export class Resource {
   /** True once the resource has been given contents or a load has been tried, even one that failed. */
   get isLoaded(): boolean {
     return this.#loaded;
+  }
+
+  /**
+   * Reads the resource from where its URI is stored, through the resource set's URI handlers and
+   * the format registered for the URI. Does nothing when the resource is already loaded. Rejects
+   * when nothing serves or holds the URI, leaving the resource as it was, or when the format
+   * refuses the stored document, in which case the resource counts as loaded.
+   */
+  async load(): Promise<void> {
+    if (this.#loaded) {
+      return;
+    }
+    const { handler, format } = this.#storage();
+    const contents = await handler.read(this.uri);
+    if (!this.#loaded) {
+      format.read(this, contents);
+    }
+  }
+
+  /** Writes the resource to where its URI is stored, in the format registered for the URI. */
+  async save(): Promise<void> {
+    const { handler, format } = this.#storage();
+    await handler.write(this.uri, format.write(this));
+  }
+
+  #storage(): { handler: URIHandler; format: ResourceFormat } {
+    const handler = this.#resourceSet?.uriConverter.getURIHandler(this.uri) ?? null;
+    if (handler === null) {
+      throw unsupported(`no URI handler serves '${this.uri}'`);
+    }
+    const format = (this.#resourceSet?.resourceFormats ?? defaultResourceFormats).getFormat(this.uri);
+    if (format === null) {
+      throw unsupported(`no format is registered for '${this.uri}'`);
+    }
+    return { handler, format };
   }
 
   eAdapters(): AdapterList {
@@ -341,8 +383,9 @@ class ResourceContents implements EList<EObject> {
 // Resource sets and proxy resolution
 
 /**
- * Fills a resource that is not loaded yet, by adding its roots to `resource.contents`. A stand-in
- * for URI handlers and format readers until phase 1; rejecting means the resource cannot be loaded.
+ * Fills a resource that is not loaded yet, by adding its roots to `resource.contents`; rejecting
+ * means the resource cannot be loaded. A resource set's `loader` replaces loading through URI
+ * handlers and formats during resolution.
  */
 export type ResourceLoader = (resource: Resource) => Promise<void>;
 
@@ -356,7 +399,14 @@ export type ResourceLoader = (resource: Resource) => Promise<void>;
  */
 export class ResourceSet {
   readonly packageRegistry = new PackageRegistry(globalRegistry);
-  /** Loads resources on demand during resolution. Without one, only loaded resources resolve. */
+  /** Where resources are stored: the URI handlers `load`, `save` and resolution use. */
+  readonly uriConverter = new URIConverter();
+  /** The formats resources are read and written in, by file extension. */
+  readonly resourceFormats = new ResourceFormatRegistry(defaultResourceFormats);
+  /**
+   * Loads resources on demand during resolution, in place of `resource.load()`. Without one,
+   * resolution loads a resource when a URI handler serves its URI.
+   */
   loader: ResourceLoader | null = null;
   readonly #resources: Resource[] = [];
   readonly #loading = new Map<string, Promise<void>>();
@@ -547,13 +597,15 @@ export class ResourceSet {
 
   async #ensureLoaded(uri: string): Promise<void> {
     const existing = this.getResource(uri);
-    if (existing?.isLoaded === true || this.loader === null) {
+    const load =
+      this.loader ?? (this.uriConverter.getURIHandler(uri) !== null ? (r: Resource): Promise<void> => r.load() : null);
+    if (existing?.isLoaded === true || load === null) {
       return;
     }
     let loading = this.#loading.get(uri);
     if (loading === undefined) {
       const resource = existing ?? this.createResource(uri);
-      loading = this.loader(resource)
+      loading = load(resource)
         .then(() => markLoaded(resource))
         .catch((e: unknown) => {
           resource.errors.push({ message: e instanceof Error ? e.message : String(e), uri });
