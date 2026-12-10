@@ -1,0 +1,242 @@
+{
+  "id": "generics/proxy-types",
+  "level": 1,
+  "description": "Proxies held as super types and types: what resolving one side does to the other.",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.ecore"
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/b.ecore"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EPackage",
+      "as": "pa"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "c"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "name",
+      "value": "C"
+    },
+    {
+      "op": "add",
+      "target": "pa",
+      "feature": "eClassifiers",
+      "value": {
+        "ref": "c"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "pa"
+      }
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EPackage",
+      "as": "pb"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "t"
+    },
+    {
+      "op": "set",
+      "target": "t",
+      "feature": "name",
+      "value": "T"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "t2"
+    },
+    {
+      "op": "set",
+      "target": "t2",
+      "feature": "name",
+      "value": "T2"
+    },
+    {
+      "op": "addAll",
+      "target": "pb",
+      "feature": "eClassifiers",
+      "values": [
+        {
+          "ref": "t"
+        },
+        {
+          "ref": "t2"
+        }
+      ]
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rB",
+      "value": {
+        "ref": "pb"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "t"
+    },
+    {
+      "op": "createProxy",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "pt",
+      "uri": "mem:/b.ecore#//T"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eSuperTypes",
+      "value": {
+        "ref": "pt"
+      }
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "index": 0,
+      "as": "g"
+    },
+    {
+      "op": "get",
+      "target": "g",
+      "feature": "eClassifier"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAttribute",
+      "as": "a"
+    },
+    {
+      "op": "set",
+      "target": "a",
+      "feature": "name",
+      "value": "a"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eStructuralFeatures",
+      "value": {
+        "ref": "a"
+      }
+    },
+    {
+      "op": "createProxy",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "pt2",
+      "uri": "mem:/b.ecore#//T2"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EReference",
+      "as": "ref"
+    },
+    {
+      "op": "set",
+      "target": "ref",
+      "feature": "name",
+      "value": "ref"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eStructuralFeatures",
+      "value": {
+        "ref": "ref"
+      }
+    },
+    {
+      "op": "set",
+      "target": "ref",
+      "feature": "eType",
+      "value": {
+        "ref": "pt2"
+      }
+    },
+    {
+      "op": "get",
+      "target": "ref",
+      "feature": "eGenericType",
+      "as": "gr"
+    },
+    {
+      "op": "resolve",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "g",
+      "feature": "eClassifier"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "resolve",
+      "target": "g",
+      "feature": "eClassifier"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "resolve",
+      "target": "ref",
+      "feature": "eType"
+    },
+    {
+      "op": "get",
+      "target": "gr",
+      "feature": "eClassifier"
+    },
+    {
+      "op": "get",
+      "target": "ref",
+      "feature": "eType"
+    },
+    {
+      "op": "resolve",
+      "target": "gr",
+      "feature": "eClassifier"
+    },
+    {
+      "op": "get",
+      "target": "ref",
+      "feature": "eType"
+    }
+  ]
+}

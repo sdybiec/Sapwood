@@ -1,0 +1,2241 @@
+{
+  "scenario" : "generics/type-parameter-bounds",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "eClassifier",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gp"
+          },
+          "eventType" : "SET",
+          "feature" : "eTypeParameter",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "tp"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "gp"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gp"
+          },
+          "eventType" : "SET",
+          "feature" : "eTypeParameter",
+          "featureID" : 4,
+          "oldValue" : {
+            "ref" : "tp"
+          },
+          "newValue" : {
+            "ref" : "tp"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "a"
+          },
+          "eventType" : "SET",
+          "feature" : "eGenericType",
+          "featureID" : 9,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "gp"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "a"
+          },
+          "eventType" : "SET",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : null,
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gp"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "a"
+          },
+          "eventType" : "SET",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "tp"
+          },
+          "eventType" : "ADD",
+          "feature" : "eBounds",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "eClassifier",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gp"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "a"
+          },
+          "eventType" : "SET",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "tp"
+          },
+          "eventType" : "ADD",
+          "feature" : "eBounds",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b2"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "eClassifier",
+          "featureID" : 5,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//ELong"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//ELong"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "gp"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//ELong"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "a"
+          },
+          "eventType" : "SET",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//ELong"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//ELong"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "eClassifier",
+          "featureID" : 5,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "gp"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//ELong"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//ELong"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//ELong"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gp"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//ELong"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "a"
+          },
+          "eventType" : "SET",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//ELong"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "tp"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "eBounds",
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "b2"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gp"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "a"
+          },
+          "eventType" : "SET",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "tp"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "eBounds",
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "b1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "bk"
+          },
+          "eventType" : "SET",
+          "feature" : "eClassifier",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "bk"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gp"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : true
+        },
+        {
+          "notifier" : {
+            "ref" : "tp"
+          },
+          "eventType" : "ADD",
+          "feature" : "eBounds",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "bk"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "eClassifier",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EDate"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EDate"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "tp2"
+          },
+          "eventType" : "ADD",
+          "feature" : "eBounds",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b3"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gq"
+          },
+          "eventType" : "SET",
+          "feature" : "eTypeParameter",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "tp2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "gq"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EDate"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EDate"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "SET",
+          "feature" : "eGenericType",
+          "featureID" : 9,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "gq"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "SET",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : null,
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EDate"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EDate"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gs"
+          },
+          "eventType" : "SET",
+          "feature" : "eTypeParameter",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "tp3"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "gs"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eSuperTypes",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eGenericSuperTypes",
+          "featureID" : 22,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "gs"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "bk2"
+          },
+          "eventType" : "SET",
+          "feature" : "eClassifier",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "bk2"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gs"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "SET",
+          "feature" : "eSuperTypes",
+          "featureID" : 10,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+          },
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "tp3"
+          },
+          "eventType" : "ADD",
+          "feature" : "eBounds",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "bk2"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "k"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "k"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "bd"
+          },
+          "eventType" : "SET",
+          "feature" : "eClassifier",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "bd"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gs"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "k"
+          },
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : true
+        },
+        {
+          "notifier" : {
+            "ref" : "tp3"
+          },
+          "eventType" : "ADD",
+          "feature" : "eBounds",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "bd"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "k"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "k"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gr"
+          },
+          "eventType" : "SET",
+          "feature" : "eTypeParameter",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "tp4"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "gr"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gr"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "ref"
+          },
+          "eventType" : "SET",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : null,
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "ref"
+          },
+          "eventType" : "SET",
+          "feature" : "eGenericType",
+          "featureID" : 9,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "gr"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "bd2"
+          },
+          "eventType" : "SET",
+          "feature" : "eClassifier",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "bd2"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gr"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : true
+        },
+        {
+          "notifier" : {
+            "ref" : "tp4"
+          },
+          "eventType" : "ADD",
+          "feature" : "eBounds",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "bd2"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "bk3"
+          },
+          "eventType" : "SET",
+          "feature" : "eClassifier",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "bk3"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gr"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+          },
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "ref"
+          },
+          "eventType" : "SET",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+          },
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "tp4"
+          },
+          "eventType" : "ADD",
+          "feature" : "eBounds",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "bk3"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "k"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "k"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "go"
+          },
+          "eventType" : "SET",
+          "feature" : "eTypeParameter",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "tp5"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "go"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "op"
+          },
+          "eventType" : "SET",
+          "feature" : "eGenericType",
+          "featureID" : 9,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "go"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "op"
+          },
+          "eventType" : "SET",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : null,
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "bk4"
+          },
+          "eventType" : "SET",
+          "feature" : "eClassifier",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "bk4"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "go"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "op"
+          },
+          "eventType" : "SET",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "tp5"
+          },
+          "eventType" : "ADD",
+          "feature" : "eBounds",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "bk4"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "k"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gl"
+          },
+          "eventType" : "SET",
+          "feature" : "eTypeParameter",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "tp6"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "gl"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "bk5"
+          },
+          "eventType" : "SET",
+          "feature" : "eClassifier",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "bk5"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gl"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "newValue" : {
+            "ref" : "k"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "tp6"
+          },
+          "eventType" : "ADD",
+          "feature" : "eBounds",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "bk5"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "ref" : "k"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "gl"
+          },
+          "eventType" : "SET",
+          "feature" : "eTypeParameter",
+          "featureID" : 4,
+          "oldValue" : {
+            "ref" : "tp6"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "gl"
+          },
+          "eventType" : "SET",
+          "feature" : "eRawType",
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "k"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "tp6"
+          },
+          "eventType" : "ADD",
+          "feature" : "eBounds",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "tp" : {
+      "eClass" : "ETypeParameter",
+      "container" : null,
+      "features" : {
+        "eBounds" : [
+          {
+            "ref" : "bk"
+          }
+        ]
+      }
+    },
+    "b1" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "tp6",
+        "feature" : "eBounds"
+      },
+      "features" : {
+        "eRawType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+        },
+        "eClassifier" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+        }
+      }
+    },
+    "gp" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "a",
+        "feature" : "eGenericType"
+      },
+      "features" : {
+        "eRawType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+        },
+        "eTypeParameter" : {
+          "ref" : "tp"
+        }
+      }
+    },
+    "a" : {
+      "eClass" : "EAttribute",
+      "container" : null,
+      "features" : {
+        "eGenericType" : {
+          "ref" : "gp"
+        },
+        "eAttributeType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+        }
+      }
+    },
+    "b2" : {
+      "eClass" : "EGenericType",
+      "container" : null,
+      "features" : {
+        "eRawType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//ELong"
+        },
+        "eClassifier" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//ELong"
+        }
+      }
+    },
+    "k" : {
+      "eClass" : "EClass",
+      "container" : null,
+      "features" : { }
+    },
+    "bk" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "tp",
+        "feature" : "eBounds"
+      },
+      "features" : {
+        "eRawType" : {
+          "ref" : "k"
+        },
+        "eClassifier" : {
+          "ref" : "k"
+        }
+      }
+    },
+    "tp2" : {
+      "eClass" : "ETypeParameter",
+      "container" : null,
+      "features" : {
+        "eBounds" : [
+          {
+            "ref" : "b3"
+          }
+        ]
+      }
+    },
+    "b3" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "tp2",
+        "feature" : "eBounds"
+      },
+      "features" : {
+        "eRawType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EDate"
+        },
+        "eClassifier" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EDate"
+        }
+      }
+    },
+    "gq" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "b",
+        "feature" : "eGenericType"
+      },
+      "features" : {
+        "eRawType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EDate"
+        },
+        "eTypeParameter" : {
+          "ref" : "tp2"
+        }
+      }
+    },
+    "b" : {
+      "eClass" : "EAttribute",
+      "container" : null,
+      "features" : {
+        "eGenericType" : {
+          "ref" : "gq"
+        },
+        "eAttributeType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EDate"
+        }
+      }
+    },
+    "tp3" : {
+      "eClass" : "ETypeParameter",
+      "container" : null,
+      "features" : {
+        "eBounds" : [
+          {
+            "ref" : "bd"
+          },
+          {
+            "ref" : "bk2"
+          }
+        ]
+      }
+    },
+    "c" : {
+      "eClass" : "EClass",
+      "container" : null,
+      "features" : {
+        "eAllSuperTypes" : [
+          {
+            "ref" : "k"
+          }
+        ],
+        "eGenericSuperTypes" : [
+          {
+            "ref" : "gs"
+          }
+        ],
+        "eAllGenericSuperTypes" : [
+          {
+            "ref" : "gs"
+          }
+        ]
+      }
+    },
+    "gs" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eGenericSuperTypes"
+      },
+      "features" : {
+        "eRawType" : {
+          "ref" : "k"
+        },
+        "eTypeParameter" : {
+          "ref" : "tp3"
+        }
+      }
+    },
+    "bk2" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "tp3",
+        "feature" : "eBounds"
+      },
+      "features" : {
+        "eRawType" : {
+          "ref" : "k"
+        },
+        "eClassifier" : {
+          "ref" : "k"
+        }
+      }
+    },
+    "bd" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "tp3",
+        "feature" : "eBounds"
+      },
+      "features" : {
+        "eRawType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+        },
+        "eClassifier" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+        }
+      }
+    },
+    "tp4" : {
+      "eClass" : "ETypeParameter",
+      "container" : null,
+      "features" : {
+        "eBounds" : [
+          {
+            "ref" : "bk3"
+          },
+          {
+            "ref" : "bd2"
+          }
+        ]
+      }
+    },
+    "ref" : {
+      "eClass" : "EReference",
+      "container" : null,
+      "features" : {
+        "eGenericType" : {
+          "ref" : "gr"
+        },
+        "eReferenceType" : {
+          "ref" : "k"
+        }
+      }
+    },
+    "gr" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "ref",
+        "feature" : "eGenericType"
+      },
+      "features" : {
+        "eRawType" : {
+          "ref" : "k"
+        },
+        "eTypeParameter" : {
+          "ref" : "tp4"
+        }
+      }
+    },
+    "bd2" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "tp4",
+        "feature" : "eBounds"
+      },
+      "features" : {
+        "eRawType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+        },
+        "eClassifier" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+        }
+      }
+    },
+    "bk3" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "tp4",
+        "feature" : "eBounds"
+      },
+      "features" : {
+        "eRawType" : {
+          "ref" : "k"
+        },
+        "eClassifier" : {
+          "ref" : "k"
+        }
+      }
+    },
+    "tp5" : {
+      "eClass" : "ETypeParameter",
+      "container" : null,
+      "features" : {
+        "eBounds" : [
+          {
+            "ref" : "bk4"
+          }
+        ]
+      }
+    },
+    "op" : {
+      "eClass" : "EOperation",
+      "container" : null,
+      "features" : {
+        "eGenericType" : {
+          "ref" : "go"
+        }
+      }
+    },
+    "go" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "op",
+        "feature" : "eGenericType"
+      },
+      "features" : {
+        "eRawType" : {
+          "ref" : "k"
+        },
+        "eTypeParameter" : {
+          "ref" : "tp5"
+        }
+      }
+    },
+    "bk4" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "tp5",
+        "feature" : "eBounds"
+      },
+      "features" : {
+        "eRawType" : {
+          "ref" : "k"
+        },
+        "eClassifier" : {
+          "ref" : "k"
+        }
+      }
+    },
+    "tp6" : {
+      "eClass" : "ETypeParameter",
+      "container" : null,
+      "features" : {
+        "eBounds" : [
+          {
+            "ref" : "bk5"
+          },
+          {
+            "ref" : "b1"
+          }
+        ]
+      }
+    },
+    "gl" : {
+      "eClass" : "EGenericType",
+      "container" : null,
+      "features" : {
+        "eRawType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject"
+        }
+      }
+    },
+    "bk5" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "tp6",
+        "feature" : "eBounds"
+      },
+      "features" : {
+        "eRawType" : {
+          "ref" : "k"
+        },
+        "eClassifier" : {
+          "ref" : "k"
+        }
+      }
+    }
+  }
+}

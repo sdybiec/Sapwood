@@ -16,6 +16,7 @@ import {
 } from "./eobject.js";
 import { illegalArgument, indexOutOfBounds, SapwoodError, unsupported, wrongType } from "./errors.js";
 import { EventType, NO_INDEX, type Adapter } from "./notification.js";
+import { namedChild, namedSegment, positionalSegment } from "./ecore/fragments.js";
 import { globalRegistry, PackageRegistry } from "./registry.js";
 
 /** Feature ID of a resource's contents in its notifications, as in Java EMF. */
@@ -115,12 +116,7 @@ export class Resource {
       if (container === null || feature === null) {
         return null;
       }
-      if (feature.many) {
-        const index = (container.eGet(feature) as EList<EObject>).indexOf(current);
-        segments.unshift(`@${feature.name}.${index}`);
-      } else {
-        segments.unshift(`@${feature.name}`);
-      }
+      segments.unshift(namedSegment(container, current) ?? (positionalSegment(container, current) as string));
       current = container;
     }
     const root = this.#contents.size === 1 ? "" : String(this.#contents.indexOf(current));
@@ -143,7 +139,13 @@ export class Resource {
     let current: EObject = this.#contents.get(rootIndex);
     for (const segment of segments) {
       if (!segment.startsWith("@")) {
-        return null;
+        // Metamodel objects are addressed by name.
+        const named = namedChild(current, segment);
+        if (named === null) {
+          return null;
+        }
+        current = named;
+        continue;
       }
       const dot = segment.lastIndexOf(".");
       const name = dot < 0 ? segment.slice(1) : segment.slice(1, dot);
@@ -474,6 +476,7 @@ export class ResourceSet {
           const found = target(value);
           if (found !== null) {
             adopt(value, found);
+            object.eResolving(id, index, value, found);
             list.basicResolve(index, found);
           }
         }
@@ -486,6 +489,7 @@ export class ResourceSet {
       const found = target(value);
       if (found !== null) {
         adopt(value, found);
+        object.eResolving(id, NO_INDEX, value, found);
         slots[id] = found;
         notify(object, EventType.RESOLVE, feature, value, found, NO_INDEX, false, true);
       }

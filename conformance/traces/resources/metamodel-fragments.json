@@ -1,0 +1,1924 @@
+{
+  "scenario" : "resources/metamodel-fragments",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "p",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "My Class%1#x",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "SET",
+          "feature" : "ePackage",
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "p"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "eClassifiers",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "p"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an0"
+          },
+          "eventType" : "SET",
+          "feature" : "source",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "plain",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an0"
+          },
+          "eventType" : "SET",
+          "feature" : "eModelElement",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eAnnotations",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "an0"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/%plain%",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an1"
+          },
+          "eventType" : "SET",
+          "feature" : "source",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "a b",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an1"
+          },
+          "eventType" : "SET",
+          "feature" : "eModelElement",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eAnnotations",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "an1"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/%a%20b%",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an2"
+          },
+          "eventType" : "SET",
+          "feature" : "source",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "a%b",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an2"
+          },
+          "eventType" : "SET",
+          "feature" : "eModelElement",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eAnnotations",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "an2"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/%a%25b%",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an3"
+          },
+          "eventType" : "SET",
+          "feature" : "source",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "a#b",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an3"
+          },
+          "eventType" : "SET",
+          "feature" : "eModelElement",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eAnnotations",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "an3"
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/%a%23b%",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an4"
+          },
+          "eventType" : "SET",
+          "feature" : "source",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "a?b",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an4"
+          },
+          "eventType" : "SET",
+          "feature" : "eModelElement",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eAnnotations",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "an4"
+          },
+          "position" : 4,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/%a%3Fb%",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an5"
+          },
+          "eventType" : "SET",
+          "feature" : "source",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "a/b",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an5"
+          },
+          "eventType" : "SET",
+          "feature" : "eModelElement",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eAnnotations",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "an5"
+          },
+          "position" : 5,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/%a%2Fb%",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an6"
+          },
+          "eventType" : "SET",
+          "feature" : "source",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "a:b",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an6"
+          },
+          "eventType" : "SET",
+          "feature" : "eModelElement",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eAnnotations",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "an6"
+          },
+          "position" : 6,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/%a:b%",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an7"
+          },
+          "eventType" : "SET",
+          "feature" : "source",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "a&b=c",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an7"
+          },
+          "eventType" : "SET",
+          "feature" : "eModelElement",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eAnnotations",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "an7"
+          },
+          "position" : 7,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/%a&b=c%",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an8"
+          },
+          "eventType" : "SET",
+          "feature" : "source",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "a.1",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an8"
+          },
+          "eventType" : "SET",
+          "feature" : "eModelElement",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eAnnotations",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "an8"
+          },
+          "position" : 8,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/%a.1%",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an9"
+          },
+          "eventType" : "SET",
+          "feature" : "source",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "é",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an9"
+          },
+          "eventType" : "SET",
+          "feature" : "eModelElement",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eAnnotations",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "an9"
+          },
+          "position" : 9,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/%é%",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an10"
+          },
+          "eventType" : "SET",
+          "feature" : "source",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "a%2Fb",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an10"
+          },
+          "eventType" : "SET",
+          "feature" : "eModelElement",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eAnnotations",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "an10"
+          },
+          "position" : 10,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/%a%252Fb%",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an11"
+          },
+          "eventType" : "SET",
+          "feature" : "source",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an11"
+          },
+          "eventType" : "SET",
+          "feature" : "eModelElement",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eAnnotations",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "an11"
+          },
+          "position" : 11,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/%%",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an12"
+          },
+          "eventType" : "SET",
+          "feature" : "source",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "a@b",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an12"
+          },
+          "eventType" : "SET",
+          "feature" : "eModelElement",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eAnnotations",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "an12"
+          },
+          "position" : 12,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/%a@b%",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an13"
+          },
+          "eventType" : "SET",
+          "feature" : "source",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "a[b]",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "an13"
+          },
+          "eventType" : "SET",
+          "feature" : "eModelElement",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eAnnotations",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "an13"
+          },
+          "position" : 13,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/%a%5Bb%5D%",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "dup"
+          },
+          "eventType" : "SET",
+          "feature" : "source",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "plain",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "dup"
+          },
+          "eventType" : "SET",
+          "feature" : "eModelElement",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eAnnotations",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "dup"
+          },
+          "position" : 14,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/%plain%.1",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "nosrc"
+          },
+          "eventType" : "SET",
+          "feature" : "eModelElement",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eAnnotations",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "nosrc"
+          },
+          "position" : 15,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/%%%",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//My%20Class%251%23x",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c2"
+          },
+          "eventType" : "SET",
+          "feature" : "ePackage",
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "p"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "eClassifiers",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//%",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c3"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "a/b.c d",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c3"
+          },
+          "eventType" : "SET",
+          "feature" : "ePackage",
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "p"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "eClassifiers",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c3"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//a%2Fb.c%20d",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "f"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "f",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "f"
+          },
+          "eventType" : "SET",
+          "feature" : "eContainingClass",
+          "featureID" : 17,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eStructuralFeatures",
+          "featureID" : 21,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "f"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/f",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "f"
+          },
+          "eventType" : "SET",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : null,
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "f"
+          },
+          "eventType" : "SET",
+          "feature" : "eGenericType",
+          "featureID" : 9,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "EGenericType"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "ref" : "gf"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/f/@eGenericType",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "op1"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "f",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "op1"
+          },
+          "eventType" : "SET",
+          "feature" : "eContainingClass",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eOperations",
+          "featureID" : 11,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "op1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/f.1",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "op2"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "f",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "op2"
+          },
+          "eventType" : "SET",
+          "feature" : "eContainingClass",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "eOperations",
+          "featureID" : 11,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "op2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//My%20Class%251%23x/f.1",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "sub"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "sub",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "sub"
+          },
+          "eventType" : "SET",
+          "feature" : "eSuperPackage",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "p"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "eSubpackages",
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "sub"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//sub",
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "c"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "op1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "op2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "an0"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "dup"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "sub"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "c"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "p" : {
+      "eClass" : "EPackage",
+      "container" : null,
+      "features" : {
+        "name" : "p",
+        "eFactoryInstance" : {
+          "unnamed" : "EFactory"
+        },
+        "eClassifiers" : [
+          {
+            "ref" : "c"
+          },
+          {
+            "ref" : "c2"
+          },
+          {
+            "ref" : "c3"
+          }
+        ],
+        "eSubpackages" : [
+          {
+            "ref" : "sub"
+          }
+        ]
+      }
+    },
+    "c" : {
+      "eClass" : "EClass",
+      "container" : {
+        "ref" : "p",
+        "feature" : "eClassifiers"
+      },
+      "features" : {
+        "eAnnotations" : [
+          {
+            "ref" : "an0"
+          },
+          {
+            "ref" : "an1"
+          },
+          {
+            "ref" : "an2"
+          },
+          {
+            "ref" : "an3"
+          },
+          {
+            "ref" : "an4"
+          },
+          {
+            "ref" : "an5"
+          },
+          {
+            "ref" : "an6"
+          },
+          {
+            "ref" : "an7"
+          },
+          {
+            "ref" : "an8"
+          },
+          {
+            "ref" : "an9"
+          },
+          {
+            "ref" : "an10"
+          },
+          {
+            "ref" : "an11"
+          },
+          {
+            "ref" : "an12"
+          },
+          {
+            "ref" : "an13"
+          },
+          {
+            "ref" : "dup"
+          },
+          {
+            "ref" : "nosrc"
+          }
+        ],
+        "name" : "My Class%1#x",
+        "ePackage" : {
+          "ref" : "p"
+        },
+        "eOperations" : [
+          {
+            "ref" : "op1"
+          },
+          {
+            "ref" : "op2"
+          }
+        ],
+        "eAllAttributes" : [
+          {
+            "ref" : "f"
+          }
+        ],
+        "eAttributes" : [
+          {
+            "ref" : "f"
+          }
+        ],
+        "eAllOperations" : [
+          {
+            "ref" : "op1"
+          },
+          {
+            "ref" : "op2"
+          }
+        ],
+        "eAllStructuralFeatures" : [
+          {
+            "ref" : "f"
+          }
+        ],
+        "eStructuralFeatures" : [
+          {
+            "ref" : "f"
+          }
+        ]
+      }
+    },
+    "an0" : {
+      "eClass" : "EAnnotation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eAnnotations"
+      },
+      "features" : {
+        "source" : "plain",
+        "eModelElement" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "an1" : {
+      "eClass" : "EAnnotation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eAnnotations"
+      },
+      "features" : {
+        "source" : "a b",
+        "eModelElement" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "an2" : {
+      "eClass" : "EAnnotation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eAnnotations"
+      },
+      "features" : {
+        "source" : "a%b",
+        "eModelElement" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "an3" : {
+      "eClass" : "EAnnotation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eAnnotations"
+      },
+      "features" : {
+        "source" : "a#b",
+        "eModelElement" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "an4" : {
+      "eClass" : "EAnnotation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eAnnotations"
+      },
+      "features" : {
+        "source" : "a?b",
+        "eModelElement" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "an5" : {
+      "eClass" : "EAnnotation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eAnnotations"
+      },
+      "features" : {
+        "source" : "a/b",
+        "eModelElement" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "an6" : {
+      "eClass" : "EAnnotation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eAnnotations"
+      },
+      "features" : {
+        "source" : "a:b",
+        "eModelElement" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "an7" : {
+      "eClass" : "EAnnotation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eAnnotations"
+      },
+      "features" : {
+        "source" : "a&b=c",
+        "eModelElement" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "an8" : {
+      "eClass" : "EAnnotation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eAnnotations"
+      },
+      "features" : {
+        "source" : "a.1",
+        "eModelElement" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "an9" : {
+      "eClass" : "EAnnotation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eAnnotations"
+      },
+      "features" : {
+        "source" : "é",
+        "eModelElement" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "an10" : {
+      "eClass" : "EAnnotation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eAnnotations"
+      },
+      "features" : {
+        "source" : "a%2Fb",
+        "eModelElement" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "an11" : {
+      "eClass" : "EAnnotation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eAnnotations"
+      },
+      "features" : {
+        "source" : "",
+        "eModelElement" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "an12" : {
+      "eClass" : "EAnnotation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eAnnotations"
+      },
+      "features" : {
+        "source" : "a@b",
+        "eModelElement" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "an13" : {
+      "eClass" : "EAnnotation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eAnnotations"
+      },
+      "features" : {
+        "source" : "a[b]",
+        "eModelElement" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "dup" : {
+      "eClass" : "EAnnotation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eAnnotations"
+      },
+      "features" : {
+        "source" : "plain",
+        "eModelElement" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "nosrc" : {
+      "eClass" : "EAnnotation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eAnnotations"
+      },
+      "features" : {
+        "eModelElement" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "c2" : {
+      "eClass" : "EClass",
+      "container" : {
+        "ref" : "p",
+        "feature" : "eClassifiers"
+      },
+      "features" : {
+        "ePackage" : {
+          "ref" : "p"
+        }
+      }
+    },
+    "c3" : {
+      "eClass" : "EClass",
+      "container" : {
+        "ref" : "p",
+        "feature" : "eClassifiers"
+      },
+      "features" : {
+        "name" : "a/b.c d",
+        "ePackage" : {
+          "ref" : "p"
+        }
+      }
+    },
+    "f" : {
+      "eClass" : "EAttribute",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eStructuralFeatures"
+      },
+      "features" : {
+        "name" : "f",
+        "eType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+        },
+        "eContainingClass" : {
+          "ref" : "c"
+        },
+        "eAttributeType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+        }
+      }
+    },
+    "gf" : {
+      "eClass" : "EGenericType",
+      "container" : {
+        "ref" : "f",
+        "feature" : "eGenericType"
+      },
+      "features" : {
+        "eRawType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+        },
+        "eClassifier" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+        }
+      }
+    },
+    "op1" : {
+      "eClass" : "EOperation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eOperations"
+      },
+      "features" : {
+        "name" : "f",
+        "eContainingClass" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "op2" : {
+      "eClass" : "EOperation",
+      "container" : {
+        "ref" : "c",
+        "feature" : "eOperations"
+      },
+      "features" : {
+        "name" : "f",
+        "eContainingClass" : {
+          "ref" : "c"
+        }
+      }
+    },
+    "sub" : {
+      "eClass" : "EPackage",
+      "container" : {
+        "ref" : "p",
+        "feature" : "eSubpackages"
+      },
+      "features" : {
+        "name" : "sub",
+        "eFactoryInstance" : {
+          "unnamed" : "EFactory"
+        },
+        "eSuperPackage" : {
+          "ref" : "p"
+        }
+      }
+    }
+  },
+  "resources" : {
+    "rA" : {
+      "uri" : "mem:/a.ecore",
+      "contents" : [
+        {
+          "ref" : "p"
+        }
+      ]
+    }
+  }
+}

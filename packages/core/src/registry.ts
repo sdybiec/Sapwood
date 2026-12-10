@@ -1,6 +1,6 @@
 import { bootstrapEcore } from "./ecore/bootstrap.js";
-import { EAnnotation, ECORE_NS_URI, EPackage, type EReference } from "./ecore/metaobjects.js";
-import type { EList } from "./elist.js";
+import { namedChild, positionalChild } from "./ecore/fragments.js";
+import { ECORE_NS_URI, EPackage } from "./ecore/metaobjects.js";
 import { internalSetFrozen, type BasicEObject, type EObject } from "./eobject.js";
 import { illegalArgument } from "./errors.js";
 
@@ -58,8 +58,8 @@ export class PackageRegistry {
 /**
  * Resolves a fragment (`/`, `//Name`, `//Name/feature`) within a package. A segment `name.n`
  * selects the (n+1)th child with that name, as EMF writes for repeated names; `%source%` selects
- * an annotation by its source, with `/` written as `%2F`; `@feature` or `@feature.index` selects
- * an unnamed child, such as a generic type, by position.
+ * an annotation by its source; `@feature` or `@feature.index` selects a child, such as a generic
+ * type, by position. Escaping follows `ecore/fragments.ts`.
  */
 export function packageFragment(pkg: EPackage, fragment: string): EObject | null {
   if (fragment === "/" || fragment === "") {
@@ -80,33 +80,7 @@ export function packageFragment(pkg: EPackage, fragment: string): EObject | null
 }
 
 function childNamed(parent: EObject, segment: string): EObject | null {
-  if (segment.startsWith("%") && segment.endsWith("%") && segment.length > 1) {
-    const source = segment.slice(1, -1).replaceAll("%2F", "/");
-    return parent.eContents().find((child) => child instanceof EAnnotation && child.source === source) ?? null;
-  }
-  if (segment.startsWith("@")) {
-    const match = /^@([^.]+)(?:\.(\d+))?$/.exec(segment);
-    const feature = match === null ? null : parent.eClass().getEStructuralFeature(match[1] as string);
-    if (match === null || feature === null || !feature.isReference || !(feature as EReference).containment) {
-      return null;
-    }
-    const value = parent.eGet(feature);
-    if (feature.many) {
-      return match[2] === undefined ? null : ((value as EList<EObject>).toArray()[Number(match[2])] ?? null);
-    }
-    return match[2] === undefined ? ((value as EObject | null) ?? null) : null;
-  }
-  const named = (name: string): EObject[] =>
-    parent.eContents().filter((child) => child.eClass().getEStructuralFeature("name") !== null && child.eGet("name") === name);
-  const exact = named(segment);
-  if (exact.length > 0) {
-    return exact[0] as EObject;
-  }
-  const match = /^(.*)\.(\d+)$/.exec(segment);
-  if (match === null) {
-    return null;
-  }
-  return named(match[1] as string)[Number(match[2])] ?? null;
+  return segment.startsWith("@") ? positionalChild(parent, segment) : namedChild(parent, segment);
 }
 
 /** The Ecore package, built from itself at module load and frozen. */

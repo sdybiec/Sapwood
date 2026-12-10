@@ -1,0 +1,299 @@
+{
+  "id": "proxies/containment-proxy-remove",
+  "level": 1,
+  "description": "Removing an object from a containment list when its container is elsewhere, after a containment proxy resolved to an already contained object.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/b.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s0"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s0"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "top"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "sub1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "sub2"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "sub3"
+    },
+    {
+      "op": "addAll",
+      "target": "top",
+      "feature": "subShelves",
+      "values": [
+        {
+          "ref": "sub1"
+        },
+        {
+          "ref": "sub2"
+        },
+        {
+          "ref": "sub3"
+        }
+      ]
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "bx"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "by"
+    },
+    {
+      "op": "addAll",
+      "target": "top",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "bx"
+        },
+        {
+          "ref": "by"
+        }
+      ]
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rB",
+      "value": {
+        "ref": "top"
+      }
+    },
+    {
+      "op": "createProxy",
+      "class": "Shelf",
+      "as": "p1",
+      "uri": "mem:/b.xmi#//@subShelves.0"
+    },
+    {
+      "op": "createProxy",
+      "class": "Shelf",
+      "as": "p2",
+      "uri": "mem:/b.xmi#//@subShelves.1"
+    },
+    {
+      "op": "createProxy",
+      "class": "Shelf",
+      "as": "p3",
+      "uri": "mem:/b.xmi#//@subShelves.2"
+    },
+    {
+      "op": "createProxy",
+      "class": "Book",
+      "as": "pbx",
+      "uri": "mem:/b.xmi#//@books.0"
+    },
+    {
+      "op": "createProxy",
+      "class": "Book",
+      "as": "pby",
+      "uri": "mem:/b.xmi#//@books.1"
+    },
+    {
+      "op": "addAll",
+      "target": "lib",
+      "feature": "shelves",
+      "values": [
+        {
+          "ref": "p1"
+        },
+        {
+          "ref": "p2"
+        },
+        {
+          "ref": "p3"
+        }
+      ]
+    },
+    {
+      "op": "addAll",
+      "target": "s0",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "pbx"
+        },
+        {
+          "ref": "pby"
+        }
+      ]
+    },
+    {
+      "op": "resolve",
+      "target": "lib",
+      "feature": "shelves"
+    },
+    {
+      "op": "resolve",
+      "target": "s0",
+      "feature": "books"
+    },
+    {
+      "op": "remove",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "sub1"
+      }
+    },
+    {
+      "op": "container",
+      "target": "sub1"
+    },
+    {
+      "op": "get",
+      "target": "top",
+      "feature": "subShelves"
+    },
+    {
+      "op": "resourceOf",
+      "target": "sub1"
+    },
+    {
+      "op": "remove",
+      "target": "top",
+      "feature": "subShelves",
+      "value": {
+        "ref": "sub2"
+      }
+    },
+    {
+      "op": "container",
+      "target": "sub2"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "shelves"
+    },
+    {
+      "op": "resourceOf",
+      "target": "sub2"
+    },
+    {
+      "op": "remove",
+      "target": "s0",
+      "feature": "books",
+      "value": {
+        "ref": "bx"
+      }
+    },
+    {
+      "op": "container",
+      "target": "bx"
+    },
+    {
+      "op": "get",
+      "target": "bx",
+      "feature": "shelf"
+    },
+    {
+      "op": "get",
+      "target": "top",
+      "feature": "books"
+    },
+    {
+      "op": "remove",
+      "target": "top",
+      "feature": "books",
+      "value": {
+        "ref": "by"
+      }
+    },
+    {
+      "op": "container",
+      "target": "by"
+    },
+    {
+      "op": "get",
+      "target": "by",
+      "feature": "shelf"
+    },
+    {
+      "op": "get",
+      "target": "s0",
+      "feature": "books"
+    },
+    {
+      "op": "clear",
+      "target": "lib",
+      "feature": "shelves"
+    },
+    {
+      "op": "container",
+      "target": "sub3"
+    },
+    {
+      "op": "container",
+      "target": "s0"
+    },
+    {
+      "op": "get",
+      "target": "top",
+      "feature": "subShelves"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "sub3"
+      }
+    },
+    {
+      "op": "container",
+      "target": "sub3"
+    },
+    {
+      "op": "get",
+      "target": "top",
+      "feature": "subShelves"
+    }
+  ]
+}

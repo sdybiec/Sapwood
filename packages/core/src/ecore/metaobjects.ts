@@ -3,6 +3,7 @@ import {
   BasicEObject,
   checkReferenceValue,
   detachFromContainer,
+  holdingNotifications,
   internalIsFrozen,
   internalListOf,
   internalSetContainer,
@@ -46,6 +47,31 @@ export class EPackage extends ENamedElement {
 
   get eClassifiers(): EList<EClassifier> {
     return this.eSlotList(F.EPACKAGE__ECLASSIFIERS, this.#feature("eClassifiers"));
+  }
+
+  // As recorded on Java EMF (`resources/metamodel-fragments`), a package has a factory from the
+  // start. Sapwood makes it when `eFactoryInstance` is first read.
+  #ensureFactory(featureOrName: EStructuralFeature | string): void {
+    const feature = typeof featureOrName === "string" ? this.eClass().getEStructuralFeature(featureOrName) : featureOrName;
+    if (
+      feature !== null &&
+      this.eClass().getFeatureID(feature) === F.EPACKAGE__EFACTORY_INSTANCE &&
+      this.eSlot(F.EPACKAGE__EFACTORY_INSTANCE) === undefined
+    ) {
+      const factory = new EFactory(feature.eType as EClass);
+      internalSlotsOf(factory)[F.EFACTORY__EPACKAGE] = this;
+      internalSlotsOf(this)[F.EPACKAGE__EFACTORY_INSTANCE] = factory;
+    }
+  }
+
+  override eGet(featureOrName: EStructuralFeature | string): unknown {
+    this.#ensureFactory(featureOrName);
+    return super.eGet(featureOrName);
+  }
+
+  override eIsSet(featureOrName: EStructuralFeature | string): boolean {
+    this.#ensureFactory(featureOrName);
+    return super.eIsSet(featureOrName);
   }
 
   get eSubpackages(): EList<EPackage> {
@@ -98,6 +124,7 @@ export abstract class EClassifier extends ENamedElement {
 
 interface ClassCache {
   readonly allSuperTypes: readonly EClass[];
+  readonly allGenericSuperTypes: readonly EGenericType[];
   readonly allFeatures: readonly EStructuralFeature[];
   readonly ids: ReadonlyMap<EStructuralFeature, number>;
   readonly byName: ReadonlyMap<string, EStructuralFeature>;
@@ -121,9 +148,10 @@ export class EClass extends EClassifier {
   /** The two lists `eSuperTypes` and `eGenericSuperTypes`, which stay in step. Internal. */
   eTypeLists(): TypeLists {
     return typeLists(this, F.ECLASS__ESUPER_TYPES, F.ECLASS__EGENERIC_SUPER_TYPES, (generic) => {
-      // A super type is a class; a wildcard or type parameter stands for EObject.
-      const classifier = generic.eTypeParameter === null ? generic.eClassifier : null;
-      return classifier instanceof EClass ? classifier : (this.eClass().ePackage?.getEClassifier("EObject") as EClassifier);
+      // A super type is a class; anything else (a wildcard, an unbounded type parameter, a data
+      // type) stands for EObject.
+      const raw = generic.eRawType;
+      return raw instanceof EClass ? raw : (this.eClass().ePackage?.getEClassifier("EObject") as EClassifier);
     });
   }
 
@@ -132,6 +160,12 @@ export class EClass extends EClassifier {
       return this.eTypeLists().plainView;
     }
     return id === F.ECLASS__EGENERIC_SUPER_TYPES ? this.eTypeLists().genericView : super.eListView(id, feature, list);
+  }
+
+  override eResolving(id: number, index: number, proxy: BasicEObject, target: BasicEObject): void {
+    if (id === F.ECLASS__ESUPER_TYPES) {
+      this.eTypeLists().resolving(index, proxy, target);
+    }
   }
 
   override eReleaseContained(feature: EReference, child: BasicEObject): boolean {
@@ -159,7 +193,8 @@ export class EClass extends EClassifier {
 
   /**
    * Every supertype, transitively: depth first, each supertype's own supertypes before it, each
-   * class once at its first occurrence. Recorded in `bootstrap/inheritance-feature-ids`.
+   * class once at its first occurrence. Recorded in `bootstrap/inheritance-feature-ids`. A class
+   * that is its own supertype appears in the list (`generics/super-types-edges`).
    */
   get eAllSuperTypes(): readonly EClass[] {
     return this.#computed().allSuperTypes;
@@ -243,12 +278,12 @@ export class EClass extends EClassifier {
       case F.ECLASS__EID_ATTRIBUTE:
         return this.eIDAttribute;
       case F.ECLASS__EALL_OPERATIONS:
-        return new ReadonlyEList([...this.eAllSuperTypes, this].flatMap((c) => c.eSlotItems<EOperation>(F.ECLASS__EOPERATIONS)));
-      case F.ECLASS__EALL_GENERIC_SUPER_TYPES:
-        // The generic types behind eAllSuperTypes. Only one level is recorded on Java EMF so far.
         return new ReadonlyEList(
-          [...this.eAllSuperTypes, this].flatMap((c) => c.eSlotItems<EGenericType>(F.ECLASS__EGENERIC_SUPER_TYPES)),
+          [...this.eAllSuperTypes.filter((c) => c !== this), this].flatMap((c) => c.eSlotItems<EOperation>(F.ECLASS__EOPERATIONS)),
         );
+      case F.ECLASS__EALL_GENERIC_SUPER_TYPES:
+        // For each class in eAllSuperTypes, the generic type through which it is first reached.
+        return new ReadonlyEList(this.#computed().allGenericSuperTypes);
       default:
         return super.eDerivedGet(id, feature);
     }
@@ -274,20 +309,26 @@ export class EClass extends EClassifier {
       return this.#cache;
     }
     const allSuperTypes: EClass[] = [];
+    const allGenericSuperTypes: EGenericType[] = [];
     const visit = (eClass: EClass, path: Set<EClass>): void => {
-      for (const superType of eClass.#superTypeItems()) {
-        if (path.has(superType)) {
-          continue; // an inheritance cycle; validation reports it
+      const generics = eClass.eSlotItems<EGenericType>(F.ECLASS__EGENERIC_SUPER_TYPES);
+      eClass.#superTypeItems().forEach((superType, i) => {
+        // An inheritance cycle (validation reports it) is not followed, but the class is listed.
+        if (!path.has(superType)) {
+          visit(superType, new Set(path).add(superType));
         }
-        visit(superType, new Set(path).add(superType));
         if (!allSuperTypes.includes(superType)) {
           allSuperTypes.push(superType);
+          const generic = generics[i];
+          if (generic !== undefined) {
+            allGenericSuperTypes.push(generic);
+          }
         }
-      }
+      });
     };
     visit(this, new Set([this]));
     const allFeatures: EStructuralFeature[] = [];
-    for (const eClass of [...allSuperTypes, this]) {
+    for (const eClass of [...allSuperTypes.filter((c) => c !== this), this]) {
       allFeatures.push(...eClass.#featureItems());
     }
     const ids = new Map<EStructuralFeature, number>();
@@ -299,7 +340,7 @@ export class EClass extends EClassifier {
         byName.set(name, feature);
       }
     });
-    const cache: ClassCache = { allSuperTypes, allFeatures, ids, byName };
+    const cache: ClassCache = { allSuperTypes, allGenericSuperTypes, allFeatures, ids, byName };
     if (this.eFrozen) {
       this.#cache = cache;
     }
@@ -368,7 +409,149 @@ export class EAnnotation extends EModelElement {
   }
 }
 
-export class ETypeParameter extends ENamedElement {}
+/**
+ * A type parameter. Its bounds decide the raw type of the generic types that use it, so a change
+ * to the bounds is reported by those generic types first (`generics/type-parameter-bounds`).
+ */
+export class ETypeParameter extends ENamedElement {
+  #users: WeakRef<EGenericType>[] = [];
+  #boundsView: BoundsList | null = null;
+
+  /** The bounds, read without creating the list. Internal. */
+  eBoundItems(): readonly EGenericType[] {
+    return this.eSlotItems<EGenericType>(F.ETYPE_PARAMETER__EBOUNDS);
+  }
+
+  /** Records that a generic type has this as its type parameter. Internal. */
+  eAddUser(user: EGenericType): void {
+    this.#users.push(new WeakRef(user));
+  }
+
+  eRemoveUser(user: EGenericType): void {
+    this.#users = this.#users.filter((ref) => ref.deref() !== undefined && ref.deref() !== user);
+  }
+
+  /**
+   * Runs a change to the bounds, or to one bound. The generic types using this parameter then
+   * report their raw type, changed or not. With `hold`, they do so only if the change notified,
+   * and before its notifications. Internal.
+   */
+  eChangingBounds<T>(action: () => T, hold: boolean): T {
+    const before: [EGenericType, EClassifier][] = [];
+    for (const ref of this.#users) {
+      const user = ref.deref();
+      if (user !== undefined) {
+        before.push([user, user.eRawType]);
+      }
+    }
+    const report = (): void => before.forEach(([user, oldRaw]) => user.eReportRawType(oldRaw));
+    if (hold) {
+      return holdingNotifications(this, action, report);
+    }
+    const result = action();
+    report();
+    return result;
+  }
+
+  protected override eListView(id: number, feature: EStructuralFeature, list: EListImpl<unknown>): EList<unknown> {
+    if (id !== F.ETYPE_PARAMETER__EBOUNDS) {
+      return super.eListView(id, feature, list);
+    }
+    this.#boundsView ??= new BoundsList(this, list as EListImpl<EGenericType>);
+    return this.#boundsView;
+  }
+
+  override eReleaseContained(feature: EReference, child: BasicEObject): boolean {
+    const id = this.eClass().getFeatureID(feature);
+    if (id !== F.ETYPE_PARAMETER__EBOUNDS) {
+      return super.eReleaseContained(feature, child);
+    }
+    this.eChangingBounds(() => internalListOf(this, id, feature).basicRemove(child), true);
+    return true;
+  }
+}
+
+/** The bounds list as callers see it: every change goes through `eChangingBounds`. */
+class BoundsList implements EList<EGenericType> {
+  readonly #owner: ETypeParameter;
+  readonly #list: EListImpl<EGenericType>;
+
+  constructor(owner: ETypeParameter, list: EListImpl<EGenericType>) {
+    this.#owner = owner;
+    this.#list = list;
+  }
+
+  #change<T>(action: () => T): T {
+    return this.#owner.eChangingBounds(action, true);
+  }
+
+  get size(): number {
+    return this.#list.size;
+  }
+
+  get(index: number): EGenericType {
+    return this.#list.get(index);
+  }
+
+  contains(value: EGenericType): boolean {
+    return this.#list.contains(value);
+  }
+
+  indexOf(value: EGenericType): number {
+    return this.#list.indexOf(value);
+  }
+
+  toArray(): EGenericType[] {
+    return this.#list.toArray();
+  }
+
+  [Symbol.iterator](): Iterator<EGenericType> {
+    return this.#list[Symbol.iterator]();
+  }
+
+  add(value: EGenericType): boolean {
+    return this.#change(() => this.#list.add(value));
+  }
+
+  addAt(index: number, value: EGenericType): void {
+    this.#change(() => this.#list.addAt(index, value));
+  }
+
+  addAll(values: Iterable<EGenericType>): boolean {
+    return this.#change(() => this.#list.addAll(values));
+  }
+
+  addAllAt(index: number, values: Iterable<EGenericType>): boolean {
+    return this.#change(() => this.#list.addAllAt(index, values));
+  }
+
+  set(index: number, value: EGenericType): EGenericType {
+    return this.#change(() => this.#list.set(index, value));
+  }
+
+  remove(value: EGenericType): boolean {
+    return this.#change(() => this.#list.remove(value));
+  }
+
+  removeAt(index: number): EGenericType {
+    return this.#change(() => this.#list.removeAt(index));
+  }
+
+  removeAll(values: Iterable<EGenericType>): boolean {
+    return this.#change(() => this.#list.removeAll(values));
+  }
+
+  move(newPosition: number, oldPosition: number): EGenericType {
+    return this.#change(() => this.#list.move(newPosition, oldPosition));
+  }
+
+  clear(): void {
+    this.#change(() => this.#list.clear());
+  }
+}
+
+/** Type parameters whose bounds are being read, so a parameter bounded by itself ends. */
+const readingBounds = new Set<ETypeParameter>();
 
 /**
  * A type as it is used: a classifier or type parameter, with type arguments. Behavior follows
@@ -388,31 +571,51 @@ export class EGenericType extends BasicEObject {
   }
 
   /**
-   * The classifier this type erases to: its classifier, or `EJavaObject` for a wildcard or a
-   * type parameter. (A type parameter's bounds are not recorded yet and do not count.)
+   * Java EMF keeps the raw type beside the classifier, and resolving a proxy updates only one of
+   * the two (`generics/proxy-types`). To give the same answers, this records the raw type to
+   * report while `eClassifier` is a given object: the target after the classifier list resolved
+   * a proxy, or the proxy after `eClassifier` itself was resolved first.
+   */
+  #rawWhile: [classifier: EClassifier, raw: EClassifier] | null = null;
+
+  /**
+   * The classifier this type erases to, as recorded in `generics/type-parameter-bounds`. Without
+   * a type parameter, the classifier. With one, the raw type of its first bound that fits where
+   * this type is held: a data type in an attribute, a class in a reference or among super types,
+   * anything elsewhere. Failing that, `EObject` in a reference and `EJavaObject` elsewhere.
+   * (A wildcard held by a reference is not recorded; it follows the same rule.)
    */
   get eRawType(): EClassifier {
-    const classifier = this.eTypeParameter === null ? this.eClassifier : null;
-    return classifier ?? (this.eClass().ePackage?.getEClassifier("EJavaObject") as EClassifier);
-  }
-
-  protected override eDerivedGet(id: number, feature: EStructuralFeature): unknown {
-    return id === F.EGENERIC_TYPE__ERAW_TYPE ? this.eRawType : super.eDerivedGet(id, feature);
+    const parameter = this.eTypeParameter;
+    const classifier = this.eClassifier;
+    if (parameter === null && classifier !== null) {
+      return this.#rawWhile !== null && this.#rawWhile[0] === classifier ? this.#rawWhile[1] : classifier;
+    }
+    const holder = this.eContainer();
+    const wantsClass = holder instanceof EReference || holder instanceof EClass;
+    const wantsDataType = holder instanceof EAttribute;
+    if (parameter !== null && !readingBounds.has(parameter)) {
+      readingBounds.add(parameter);
+      try {
+        for (const bound of parameter.eBoundItems()) {
+          const raw = bound.eRawType;
+          if (wantsClass ? raw instanceof EClass : !wantsDataType || raw instanceof EDataType) {
+            return raw;
+          }
+        }
+      } finally {
+        readingBounds.delete(parameter);
+      }
+    }
+    const name = holder instanceof EReference ? "EObject" : "EJavaObject";
+    return this.eClass().ePackage?.getEClassifier(name) as EClassifier;
   }
 
   /**
-   * Changing the classifier or type parameter also reports the raw type, and updates the `eType`
-   * of the typed element that holds this as its generic type when the raw type changed.
+   * The raw type may have changed from `oldRaw`: reports it (a touch when it did not), and when
+   * it did, whatever holds this type follows. Internal.
    */
-  protected override eCustomSet(id: number, feature: EStructuralFeature, value: unknown): boolean {
-    if (id !== F.EGENERIC_TYPE__ECLASSIFIER && id !== F.EGENERIC_TYPE__ETYPE_PARAMETER) {
-      return false;
-    }
-    if ((this.eSlot(id) ?? null) === value) {
-      return false;
-    }
-    const oldRaw = this.eRawType;
-    setSingle(this, id, feature, value);
+  eReportRawType(oldRaw: EClassifier): void {
     const newRaw = this.eRawType;
     const rawType = this.eClass().getEStructuralFeature(F.EGENERIC_TYPE__ERAW_TYPE) as EStructuralFeature;
     notify(this, EventType.SET, rawType, oldRaw, newRaw, NO_INDEX, true, oldRaw === newRaw);
@@ -424,6 +627,59 @@ export class EGenericType extends BasicEObject {
       if (this.eContainmentFeature() === lists.genericFeature) {
         lists.sync(this);
       }
+    }
+  }
+
+  /**
+   * A proxy for this type's classifier was resolved in the classifier list: the raw type reports
+   * the resolution, while `eClassifier` keeps the proxy until it is resolved itself
+   * (`generics/proxy-types`). Internal.
+   */
+  eRawTypeResolved(proxy: EClassifier, target: EClassifier): void {
+    if (this.eTypeParameter === null && this.eClassifier === proxy) {
+      this.#rawWhile = [proxy, target];
+      const rawType = this.eClass().getEStructuralFeature(F.EGENERIC_TYPE__ERAW_TYPE) as EStructuralFeature;
+      notify(this, EventType.RESOLVE, rawType, proxy, target, NO_INDEX, false, true);
+    }
+  }
+
+  /** `eClassifier` is about to be resolved: the raw type stays what it was. */
+  override eResolving(id: number, _index: number, proxy: BasicEObject, target: BasicEObject): void {
+    if (id === F.EGENERIC_TYPE__ECLASSIFIER && this.eTypeParameter === null) {
+      this.#rawWhile = [target as EClassifier, this.eRawType];
+    }
+  }
+
+  protected override eDerivedGet(id: number, feature: EStructuralFeature): unknown {
+    return id === F.EGENERIC_TYPE__ERAW_TYPE ? this.eRawType : super.eDerivedGet(id, feature);
+  }
+
+  /**
+   * Changing the classifier or type parameter also reports the raw type, and when that changed,
+   * whatever holds this type follows.
+   */
+  protected override eCustomSet(id: number, feature: EStructuralFeature, value: unknown): boolean {
+    if (id !== F.EGENERIC_TYPE__ECLASSIFIER && id !== F.EGENERIC_TYPE__ETYPE_PARAMETER) {
+      return false;
+    }
+    if ((this.eSlot(id) ?? null) === value) {
+      return false;
+    }
+    const change = (): void => {
+      const oldRaw = this.eRawType;
+      if (id === F.EGENERIC_TYPE__ETYPE_PARAMETER) {
+        this.eTypeParameter?.eRemoveUser(this);
+        (value as ETypeParameter | null)?.eAddUser(this);
+      }
+      setSingle(this, id, feature, value);
+      this.eReportRawType(oldRaw);
+    };
+    // A bound's change is followed by the generic types that use its type parameter.
+    const bounded = this.eContainer();
+    if (bounded instanceof ETypeParameter) {
+      bounded.eChangingBounds(change, false);
+    } else {
+      change();
     }
     return true;
   }
@@ -521,8 +777,16 @@ export class ETypedElement extends ENamedElement {
       return true;
     }
     if (generic !== null) {
+      const oldRaw = generic.eRawType;
       detachFromContainer(generic);
       internalSetContainer(generic, this, genericFeature);
+      // Where a type is held can change what it erases to; that is reported first.
+      const newRaw = generic.eRawType;
+      if (oldRaw !== newRaw) {
+        const rawType = generic.eClass().getEStructuralFeature(F.EGENERIC_TYPE__ERAW_TYPE) as EStructuralFeature;
+        notify(generic, EventType.SET, rawType, oldRaw, newRaw, NO_INDEX, true);
+        this.eSyncType(newRaw);
+      }
     }
     if (oldGeneric !== null) {
       internalSetContainer(oldGeneric, null, null);
@@ -718,6 +982,12 @@ export class EOperation extends ETypedElement {
     return id === F.EOPERATION__EGENERIC_EXCEPTIONS ? this.eTypeLists().genericView : super.eListView(id, feature, list);
   }
 
+  override eResolving(id: number, index: number, proxy: BasicEObject, target: BasicEObject): void {
+    if (id === F.EOPERATION__EEXCEPTIONS) {
+      this.eTypeLists().resolving(index, proxy, target);
+    }
+  }
+
   override eReleaseContained(feature: EReference, child: BasicEObject): boolean {
     return this.eClass().getFeatureID(feature) === F.EOPERATION__EGENERIC_EXCEPTIONS
       ? this.eTypeLists().release(child as EGenericType)
@@ -822,10 +1092,10 @@ export class TypeLists {
   /** Inserts a generic type and its classifier: the classifier is reported first. */
   insert(index: number, generic: EGenericType): void {
     const wasSet = this.generic.size > 0;
+    internalSetContainer(generic, this.owner, this.genericFeature);
     const plain = this.plainOf(generic);
     this.plain.rawInsert(index, plain);
     notify(this.owner, EventType.ADD, this.plainFeature, null, plain, index, false);
-    internalSetContainer(generic, this.owner, this.genericFeature);
     this.generic.rawInsert(index, generic);
     notify(this.owner, EventType.ADD, this.genericFeature, null, generic, index, wasSet);
   }
@@ -869,6 +1139,16 @@ export class TypeLists {
       this.plain.rawInsert(index, plain);
       notify(this.owner, EventType.SET, this.plainFeature, old, plain, index, true);
     }
+  }
+
+  /** The classifier list is about to replace a proxy: the generic type's raw type reports it first. */
+  resolving(index: number, proxy: BasicEObject, target: BasicEObject): void {
+    this.generic.get(index).eRawTypeResolved(proxy as EClassifier, target as EClassifier);
+  }
+
+  /** Clearing empty lists, through either list, reports on the generic list, as recorded. */
+  clearEmpty(): void {
+    notify(this.owner, EventType.REMOVE_MANY, this.genericFeature, [], null, NO_INDEX, true);
   }
 
   /** A generic type leaves for another container: only the generic list reports it. */
@@ -1010,6 +1290,9 @@ class PlainTypeList extends TypeListView<EClassifier> {
     this.lists.checkValue(this.lists.plainFeature, value);
     const old = this.get(index);
     if (old !== value) {
+      if (this.contains(value)) {
+        throw illegalArgument("the list is unique and already contains the value");
+      }
       this.lists.generic.get(index).eSet("eClassifier", value);
     }
     return old;
@@ -1041,7 +1324,7 @@ class PlainTypeList extends TypeListView<EClassifier> {
   clear(): void {
     this.lists.checkWritable();
     if (this.size === 0) {
-      notify(this.lists.owner, EventType.REMOVE_MANY, this.lists.plainFeature, [], null, NO_INDEX, false);
+      this.lists.clearEmpty();
     } else if (this.size === 1) {
       this.lists.removeAt(0);
     } else {
@@ -1092,10 +1375,10 @@ class GenericTypeList extends TypeListView<EGenericType> {
     const wasSet = generic.size > 0;
     added.forEach((value, k) => {
       detachFromContainer(value);
+      internalSetContainer(value, owner, genericFeature);
       const classifier = this.lists.plainOf(value);
       plain.rawInsert(index + k, classifier);
       notify(owner, EventType.ADD, plainFeature, null, classifier, index + k, false);
-      internalSetContainer(value, owner, genericFeature);
     });
     generic.rawInsert(index, ...added);
     notify(owner, EventType.ADD_MANY, genericFeature, null, added, index, wasSet);
@@ -1109,6 +1392,9 @@ class GenericTypeList extends TypeListView<EGenericType> {
     const { owner, plain, plainFeature, generic, genericFeature } = this.lists;
     const old = generic.get(index);
     if (old === value) {
+      // As recorded: both lists report a touch, the classifier list first, with its position.
+      const same = plain.get(index);
+      notify(owner, EventType.SET, plainFeature, same, same, index, true, true);
       notify(owner, EventType.SET, genericFeature, old, value, index, true, true);
       return old;
     }
@@ -1116,6 +1402,7 @@ class GenericTypeList extends TypeListView<EGenericType> {
       throw illegalArgument("the list is unique and already contains the value");
     }
     detachFromContainer(value);
+    internalSetContainer(value, owner, genericFeature);
     const oldPlain = plain.rawRemoveAt(index);
     const newPlain = this.lists.plainOf(value);
     plain.rawInsert(index, newPlain);
@@ -1123,7 +1410,6 @@ class GenericTypeList extends TypeListView<EGenericType> {
     notify(owner, EventType.SET, plainFeature, oldPlain, newPlain, NO_INDEX, false, oldPlain === newPlain);
     generic.rawRemoveAt(index);
     internalSetContainer(old, null, null);
-    internalSetContainer(value, owner, genericFeature);
     generic.rawInsert(index, value);
     notify(owner, EventType.SET, genericFeature, old, value, index, true);
     return old;
@@ -1150,18 +1436,16 @@ class GenericTypeList extends TypeListView<EGenericType> {
     generic.rawInsert(newPosition, value);
     const touch = oldPosition === newPosition;
     notify(owner, EventType.MOVE, genericFeature, oldPosition, value, newPosition, true, touch);
-    if (!touch) {
-      const classifier = plain.rawRemoveAt(oldPosition);
-      plain.rawInsert(newPosition, classifier);
-      notify(owner, EventType.MOVE, plainFeature, oldPosition, classifier, newPosition, true);
-    }
+    const classifier = plain.rawRemoveAt(oldPosition);
+    plain.rawInsert(newPosition, classifier);
+    notify(owner, EventType.MOVE, plainFeature, oldPosition, classifier, newPosition, true, touch);
     return value;
   }
 
   clear(): void {
     this.lists.checkWritable();
     if (this.size === 0) {
-      notify(this.lists.owner, EventType.REMOVE_MANY, this.lists.genericFeature, [], null, NO_INDEX, false);
+      this.lists.clearEmpty();
     } else if (this.size === 1) {
       this.lists.removeAt(0);
     } else {
