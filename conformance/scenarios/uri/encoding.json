@@ -1,0 +1,2446 @@
+{
+ "id": "uri/encoding",
+ "level": 1,
+ "description": "Escaping and unescaping the parts of a URI, and creating a URI from text that needs escaping. The argument is ignoreEscaped, or encode for a platform resource URI.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "uri",
+   "value": "a b",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a b",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a b",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a b",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a b",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a b",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a b",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a b",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a b",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a b",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%20b",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%20b",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%20b",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%20b",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%20b",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%20b",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%20b",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%20b",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%20b",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%20b",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%b",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%b",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%b",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%b",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%b",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%b",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%b",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%b",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%b",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%b",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%2",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%2",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%2",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%2",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%2",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%2",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%2",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%2",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%2",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%2",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a?b",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a?b",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a?b",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a?b",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a?b",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a?b",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a?b",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a?b",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a?b",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a?b",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a#b",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a#b",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a#b",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a#b",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a#b",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a#b",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a#b",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a#b",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a#b",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a#b",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a:b",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a:b",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a:b",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a:b",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a:b",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a:b",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a:b",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a:b",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a:b",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a:b",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a@b",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a@b",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a@b",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a@b",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a@b",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a@b",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a@b",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a@b",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a@b",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a@b",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00e9",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00e9",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00e9",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00e9",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00e9",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00e9",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00e9",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00e9",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00e9",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00e9",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a;b=c&d",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a;b=c&d",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a;b=c&d",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a;b=c&d",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a;b=c&d",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a;b=c&d",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a;b=c&d",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a;b=c&d",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a;b=c&d",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a;b=c&d",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "[x]",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "[x]",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "[x]",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "[x]",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "[x]",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "[x]",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "[x]",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "[x]",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "[x]",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "[x]",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "~-_.!*'()",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "~-_.!*'()",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "~-_.!*'()",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "~-_.!*'()",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "~-_.!*'()",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "~-_.!*'()",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "~-_.!*'()",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "~-_.!*'()",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "~-_.!*'()",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "~-_.!*'()",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\\b",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\\b",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\\b",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\\b",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\\b",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\\b",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\\b",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\\b",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\\b",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\\b",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "<>\"{}|^`",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "<>\"{}|^`",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "<>\"{}|^`",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "<>\"{}|^`",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "<>\"{}|^`",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "<>\"{}|^`",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "<>\"{}|^`",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "<>\"{}|^`",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "<>\"{}|^`",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "<>\"{}|^`",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "%",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "%",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "%",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "%",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "%",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "%",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "%",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "%",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "%",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "%",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "100%",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "100%",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "100%",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "100%",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "100%",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "100%",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "100%",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "100%",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "100%",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "100%",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a+b",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a+b",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a+b",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a+b",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a+b",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a+b",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a+b",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a+b",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a+b",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a+b",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "$,=",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "$,=",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "$,=",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "$,=",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "$,=",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "$,=",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "$,=",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "$,=",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "$,=",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "$,=",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00fc \u00f1",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00fc \u00f1",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00fc \u00f1",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00fc \u00f1",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00fc \u00f1",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00fc \u00f1",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00fc \u00f1",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00fc \u00f1",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00fc \u00f1",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "\u00fc \u00f1",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\tb",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\tb",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\tb",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\tb",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\tb",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\tb",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\tb",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\tb",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\tb",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a\tb",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/a/b",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/a/b",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/a/b",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/a/b",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/a/b",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/a/b",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/a/b",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/a/b",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/a/b",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/a/b",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "//a",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "//a",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "//a",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "//a",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "//a",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "//a",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "//a",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "//a",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "//a",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "//a",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a//b",
+   "call": "encodeSegment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a//b",
+   "call": "encodeSegment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a//b",
+   "call": "encodeFragment",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a//b",
+   "call": "encodeFragment",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a//b",
+   "call": "encodeQuery",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a//b",
+   "call": "encodeQuery",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a//b",
+   "call": "encodeAuthority",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a//b",
+   "call": "encodeAuthority",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a//b",
+   "call": "encodeOpaquePart",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a//b",
+   "call": "encodeOpaquePart",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%20b",
+   "call": "decode"
+  },
+  {
+   "op": "uri",
+   "value": "a%2",
+   "call": "decode"
+  },
+  {
+   "op": "uri",
+   "value": "a%zz",
+   "call": "decode"
+  },
+  {
+   "op": "uri",
+   "value": "%41%42",
+   "call": "decode"
+  },
+  {
+   "op": "uri",
+   "value": "a+b",
+   "call": "decode"
+  },
+  {
+   "op": "uri",
+   "value": "%C3%A9",
+   "call": "decode"
+  },
+  {
+   "op": "uri",
+   "value": "a%",
+   "call": "decode"
+  },
+  {
+   "op": "uri",
+   "value": "a%09b",
+   "call": "decode"
+  },
+  {
+   "op": "uri",
+   "value": "%F0%9F%98%80",
+   "call": "decode"
+  },
+  {
+   "op": "uri",
+   "value": "%C3%A9%2",
+   "call": "decode"
+  },
+  {
+   "op": "uri",
+   "value": "%%20",
+   "call": "decode"
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "decode"
+  },
+  {
+   "op": "uri",
+   "value": "%c3%a9x",
+   "call": "decode"
+  },
+  {
+   "op": "uri",
+   "value": "a b",
+   "call": "decode"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a b#c d",
+   "call": "createEncoded",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a b#c d",
+   "call": "createEncoded",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a%20b",
+   "call": "createEncoded",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a%20b",
+   "call": "createEncoded",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a b?q r#f g",
+   "call": "createEncoded",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a b?q r#f g",
+   "call": "createEncoded",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a b/c#d#e",
+   "call": "createEncoded",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a b/c#d#e",
+   "call": "createEncoded",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:a b",
+   "call": "createEncoded",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:a b",
+   "call": "createEncoded",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:/a b",
+   "call": "createEncoded",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:/a b",
+   "call": "createEncoded",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%b",
+   "call": "createEncoded",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a%b",
+   "call": "createEncoded",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://us er@h o/x",
+   "call": "createEncoded",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://us er@h o/x",
+   "call": "createEncoded",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "#a b",
+   "call": "createEncoded",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "#a b",
+   "call": "createEncoded",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a?b c",
+   "call": "createEncoded",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a?b c",
+   "call": "createEncoded",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/\u00e9",
+   "call": "createEncoded",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/\u00e9",
+   "call": "createEncoded",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a#b#c",
+   "call": "createEncoded",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a#b#c",
+   "call": "createEncoded",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/p/a b.ecore",
+   "call": "createPlatformResource",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/p/a b.ecore",
+   "call": "createPlatformResource",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "p/f",
+   "call": "createPlatformResource",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "p/f",
+   "call": "createPlatformResource",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/p/a%20b",
+   "call": "createPlatformResource",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/p/a%20b",
+   "call": "createPlatformResource",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/p/a#b",
+   "call": "createPlatformResource",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/p/a#b",
+   "call": "createPlatformResource",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/p/a?b",
+   "call": "createPlatformResource",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/p/a?b",
+   "call": "createPlatformResource",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "createPlatformResource",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "createPlatformResource",
+   "args": [
+    true
+   ]
+  }
+ ]
+}

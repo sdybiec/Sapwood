@@ -71,4 +71,4 @@ The reader also takes what emfjson-jackson was recorded taking: a number as text
 - Not recorded, so not decided: an unsettable attribute with a default under `serializeDefaultValues`.
 - An object contained in one resource and reached through a container that is a root of another got the fragment `/-1` from Java EMF. That is not reproduced or recorded.
 - `uri.ts` holds the resolve and relativize helpers the format needs. They are internal until the `URI` class is designed.
-- The resource's modified state is reported but not tracked: it is always false.
+- The resource's modified state is tracked since ADR 0010; loading and saving set it to false.

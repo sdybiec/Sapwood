@@ -1,0 +1,3031 @@
+{
+  "scenario" : "uri/parts",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "result" : {
+        "text" : "",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : "",
+        "devicePath" : "",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "emptyPath",
+          "currentDocumentReference",
+          "empty",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "#",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : "",
+        "devicePath" : "",
+        "query" : null,
+        "fragment" : "",
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "emptyPath",
+          "fragment",
+          "currentDocumentReference",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "#frag",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : "",
+        "devicePath" : "",
+        "query" : null,
+        "fragment" : "frag",
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "emptyPath",
+          "fragment",
+          "currentDocumentReference",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "a",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a"
+        ],
+        "path" : "a",
+        "devicePath" : "a",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "a",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "a/b",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a",
+          "b"
+        ],
+        "path" : "a/b",
+        "devicePath" : "a/b",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "b",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "/a/b",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a",
+          "b"
+        ],
+        "path" : "/a/b",
+        "devicePath" : "/a/b",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "b",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "/",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : "/",
+        "devicePath" : "/",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "absolutePath",
+          "prefix"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "//host",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : "host",
+        "userInfo" : null,
+        "host" : "host",
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "authority"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "//host/",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : "host",
+        "userInfo" : null,
+        "host" : "host",
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : "/",
+        "devicePath" : "//host/",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath",
+          "prefix"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "//host/a/b",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : "host",
+        "userInfo" : null,
+        "host" : "host",
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a",
+          "b"
+        ],
+        "path" : "/a/b",
+        "devicePath" : "//host/a/b",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "b",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://host",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "host",
+        "userInfo" : null,
+        "host" : "host",
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://host/",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "host",
+        "userInfo" : null,
+        "host" : "host",
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : "/",
+        "devicePath" : "//host/",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath",
+          "prefix"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://host:80/a/b.c?q=1#f",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "host:80",
+        "userInfo" : null,
+        "host" : "host",
+        "port" : "80",
+        "device" : null,
+        "segments" : [
+          "a",
+          "b.c"
+        ],
+        "path" : "/a/b.c",
+        "devicePath" : "//host:80/a/b.c",
+        "query" : "q=1",
+        "fragment" : "f",
+        "lastSegment" : "b.c",
+        "fileExtension" : "c",
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath",
+          "query",
+          "fragment"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://user@host:8080/a",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "user@host:8080",
+        "userInfo" : "user",
+        "host" : "host",
+        "port" : "8080",
+        "device" : null,
+        "segments" : [
+          "a"
+        ],
+        "path" : "/a",
+        "devicePath" : "//user@host:8080/a",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "a",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://user:pw@host/a",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "user:pw@host",
+        "userInfo" : "user:pw",
+        "host" : "host",
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a"
+        ],
+        "path" : "/a",
+        "devicePath" : "//user:pw@host/a",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "a",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http:",
+        "scheme" : "http",
+        "opaquePart" : "",
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "opaquePart"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http:a/b",
+        "scheme" : "http",
+        "opaquePart" : "a/b",
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "opaquePart"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http:/a/b",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a",
+          "b"
+        ],
+        "path" : "/a/b",
+        "devicePath" : "/a/b",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "b",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "mailto:x@y.z",
+        "scheme" : "mailto",
+        "opaquePart" : "x@y.z",
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "opaquePart"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "mailto:x@y.z#f",
+        "scheme" : "mailto",
+        "opaquePart" : "x@y.z",
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : null,
+        "fragment" : "f",
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "opaquePart",
+          "fragment"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "mailto:x?q",
+        "scheme" : "mailto",
+        "opaquePart" : "x?q",
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "opaquePart"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "file:/c:/dir/file.txt",
+        "scheme" : "file",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : "c:",
+        "segments" : [
+          "dir",
+          "file.txt"
+        ],
+        "path" : "/dir/file.txt",
+        "devicePath" : "c:/dir/file.txt",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "file.txt",
+        "fileExtension" : "txt",
+        "flags" : [
+          "hierarchical",
+          "device",
+          "path",
+          "absolutePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "file:///c:/dir/",
+        "scheme" : "file",
+        "opaquePart" : null,
+        "authority" : "",
+        "userInfo" : null,
+        "host" : "",
+        "port" : null,
+        "device" : "c:",
+        "segments" : [
+          "dir",
+          ""
+        ],
+        "path" : "/dir/",
+        "devicePath" : "///c:/dir/",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "device",
+          "path",
+          "absolutePath",
+          "file",
+          "trailingPathSeparator",
+          "prefix"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "file:/dir/file",
+        "scheme" : "file",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "dir",
+          "file"
+        ],
+        "path" : "/dir/file",
+        "devicePath" : "/dir/file",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "file",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "path",
+          "absolutePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "file:c:/dir",
+        "scheme" : "file",
+        "opaquePart" : "c:/dir",
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "opaquePart"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "file://host/c:/dir",
+        "scheme" : "file",
+        "opaquePart" : null,
+        "authority" : "host",
+        "userInfo" : null,
+        "host" : "host",
+        "port" : null,
+        "device" : "c:",
+        "segments" : [
+          "dir"
+        ],
+        "path" : "/dir",
+        "devicePath" : "//host/c:/dir",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "dir",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "device",
+          "path",
+          "absolutePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "c:/dir/file",
+        "scheme" : "c",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "dir",
+          "file"
+        ],
+        "path" : "/dir/file",
+        "devicePath" : "/dir/file",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "file",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "c:dir",
+        "scheme" : "c",
+        "opaquePart" : "dir",
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "opaquePart"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "c:",
+        "scheme" : "c",
+        "opaquePart" : "",
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "opaquePart"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "file:/c:",
+        "scheme" : "file",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : "c:",
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "device",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "file:/c:/",
+        "scheme" : "file",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : "c:",
+        "segments" : [ ],
+        "path" : "/",
+        "devicePath" : "c:/",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "device",
+          "path",
+          "absolutePath",
+          "file",
+          "prefix"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "platform:/resource/p/f.ecore",
+        "scheme" : "platform",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "resource",
+          "p",
+          "f.ecore"
+        ],
+        "path" : "/resource/p/f.ecore",
+        "devicePath" : "/resource/p/f.ecore",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "f.ecore",
+        "fileExtension" : "ecore",
+        "flags" : [
+          "hierarchical",
+          "path",
+          "absolutePath",
+          "platform",
+          "platformResource"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "platform:/plugin/p/f",
+        "scheme" : "platform",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "plugin",
+          "p",
+          "f"
+        ],
+        "path" : "/plugin/p/f",
+        "devicePath" : "/plugin/p/f",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "f",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "path",
+          "absolutePath",
+          "platform",
+          "platformPlugin"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "platform:/resource",
+        "scheme" : "platform",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "resource"
+        ],
+        "path" : "/resource",
+        "devicePath" : "/resource",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "resource",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "platform:/other/p",
+        "scheme" : "platform",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "other",
+          "p"
+        ],
+        "path" : "/other/p",
+        "devicePath" : "/other/p",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "p",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "path",
+          "absolutePath",
+          "platform"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "jar:file:/a.jar!/b/c.txt",
+        "scheme" : "jar",
+        "opaquePart" : null,
+        "authority" : "file:/a.jar!",
+        "userInfo" : null,
+        "host" : "file",
+        "port" : "/a.jar!",
+        "device" : null,
+        "segments" : [
+          "b",
+          "c.txt"
+        ],
+        "path" : "/b/c.txt",
+        "devicePath" : "file:/a.jar!/b/c.txt",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "c.txt",
+        "fileExtension" : "txt",
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath",
+          "archive"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "archive:file:/a.zip!/x",
+        "scheme" : "archive",
+        "opaquePart" : null,
+        "authority" : "file:/a.zip!",
+        "userInfo" : null,
+        "host" : "file",
+        "port" : "/a.zip!",
+        "device" : null,
+        "segments" : [
+          "x"
+        ],
+        "path" : "/x",
+        "devicePath" : "file:/a.zip!/x",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "x",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath",
+          "archive"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "zip:a!/b",
+        "scheme" : "zip",
+        "opaquePart" : null,
+        "authority" : "a!",
+        "userInfo" : null,
+        "host" : "a!",
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "b"
+        ],
+        "path" : "/b",
+        "devicePath" : "a!/b",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "b",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath",
+          "archive"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "a.b/c.d.e",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a.b",
+          "c.d.e"
+        ],
+        "path" : "a.b/c.d.e",
+        "devicePath" : "a.b/c.d.e",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "c.d.e",
+        "fileExtension" : "e",
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "a/b/",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a",
+          "b",
+          ""
+        ],
+        "path" : "a/b/",
+        "devicePath" : "a/b/",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "file",
+          "trailingPathSeparator",
+          "prefix"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "a//b",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a",
+          "",
+          "b"
+        ],
+        "path" : "a//b",
+        "devicePath" : "a//b",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "b",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "./a",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          ".",
+          "a"
+        ],
+        "path" : "./a",
+        "devicePath" : "./a",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "a",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "../a",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "..",
+          "a"
+        ],
+        "path" : "../a",
+        "devicePath" : "../a",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "a",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "a/..",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a",
+          ".."
+        ],
+        "path" : "a/..",
+        "devicePath" : "a/..",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "..",
+        "fileExtension" : "",
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : ".",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "."
+        ],
+        "path" : ".",
+        "devicePath" : ".",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : ".",
+        "fileExtension" : "",
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "..",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          ".."
+        ],
+        "path" : "..",
+        "devicePath" : "..",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "..",
+        "fileExtension" : "",
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "?q",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : "",
+        "devicePath" : "",
+        "query" : "q",
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "emptyPath",
+          "query"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "a?q#f",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a"
+        ],
+        "path" : "a",
+        "devicePath" : "a",
+        "query" : "q",
+        "fragment" : "f",
+        "lastSegment" : "a",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "query",
+          "fragment"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "a#f#g",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a"
+        ],
+        "path" : "a",
+        "devicePath" : "a",
+        "query" : null,
+        "fragment" : "f#g",
+        "lastSegment" : "a",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "fragment",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://host/a b",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "host",
+        "userInfo" : null,
+        "host" : "host",
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a b"
+        ],
+        "path" : "/a b",
+        "devicePath" : "//host/a b",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "a b",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://host/%20",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "host",
+        "userInfo" : null,
+        "host" : "host",
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "%20"
+        ],
+        "path" : "/%20",
+        "devicePath" : "//host/%20",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "%20",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://Host/A",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "Host",
+        "userInfo" : null,
+        "host" : "Host",
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "A"
+        ],
+        "path" : "/A",
+        "devicePath" : "//Host/A",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "A",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "urn:isbn:123",
+        "scheme" : "urn",
+        "opaquePart" : "isbn:123",
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "opaquePart"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "mem:/a.json",
+        "scheme" : "mem",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a.json"
+        ],
+        "path" : "/a.json",
+        "devicePath" : "/a.json",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "a.json",
+        "fileExtension" : "json",
+        "flags" : [
+          "hierarchical",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "a:b:c",
+        "scheme" : "a",
+        "opaquePart" : "b:c",
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "opaquePart"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "/a/b;p=1",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a",
+          "b;p=1"
+        ],
+        "path" : "/a/b;p=1",
+        "devicePath" : "/a/b;p=1",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "b;p=1",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://host?q",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "host",
+        "userInfo" : null,
+        "host" : "host",
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : "q",
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "query"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://host#f",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "host",
+        "userInfo" : null,
+        "host" : "host",
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : null,
+        "fragment" : "f",
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "fragment"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "x-y.z+1://h/p",
+        "scheme" : "x-y.z+1",
+        "opaquePart" : null,
+        "authority" : "h",
+        "userInfo" : null,
+        "host" : "h",
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "p"
+        ],
+        "path" : "/p",
+        "devicePath" : "//h/p",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "p",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "1a:/b",
+        "scheme" : "1a",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "b"
+        ],
+        "path" : "/b",
+        "devicePath" : "/b",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "b",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : ":a",
+        "scheme" : "",
+        "opaquePart" : "a",
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "opaquePart"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "a/b:c",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a",
+          "b:c"
+        ],
+        "path" : "a/b:c",
+        "devicePath" : "a/b:c",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "b:c",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "//",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : "",
+        "userInfo" : null,
+        "host" : "",
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "authority"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "///a",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : "",
+        "userInfo" : null,
+        "host" : "",
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a"
+        ],
+        "path" : "/a",
+        "devicePath" : "///a",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "a",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http:///a",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "",
+        "userInfo" : null,
+        "host" : "",
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a"
+        ],
+        "path" : "/a",
+        "devicePath" : "///a",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "a",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "#a/b",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : "",
+        "devicePath" : "",
+        "query" : null,
+        "fragment" : "a/b",
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "emptyPath",
+          "fragment",
+          "currentDocumentReference",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "?",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : "",
+        "devicePath" : "",
+        "query" : "",
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "emptyPath",
+          "query"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "a?",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a"
+        ],
+        "path" : "a",
+        "devicePath" : "a",
+        "query" : "",
+        "fragment" : null,
+        "lastSegment" : "a",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "query"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "a#",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a"
+        ],
+        "path" : "a",
+        "devicePath" : "a",
+        "query" : null,
+        "fragment" : "",
+        "lastSegment" : "a",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "fragment",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "file.",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "file."
+        ],
+        "path" : "file.",
+        "devicePath" : "file.",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "file.",
+        "fileExtension" : "",
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : ".hidden",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          ".hidden"
+        ],
+        "path" : ".hidden",
+        "devicePath" : ".hidden",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : ".hidden",
+        "fileExtension" : "hidden",
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "a/.b.",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a",
+          ".b."
+        ],
+        "path" : "a/.b.",
+        "devicePath" : "a/.b.",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : ".b.",
+        "fileExtension" : "",
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://[::1]:80/a",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "[::1]:80",
+        "userInfo" : null,
+        "host" : "[",
+        "port" : ":1]:80",
+        "device" : null,
+        "segments" : [
+          "a"
+        ],
+        "path" : "/a",
+        "devicePath" : "//[::1]:80/a",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "a",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "a?b?c",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a"
+        ],
+        "path" : "a",
+        "devicePath" : "a",
+        "query" : "b?c",
+        "fragment" : null,
+        "lastSegment" : "a",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "query"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "a#?",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a"
+        ],
+        "path" : "a",
+        "devicePath" : "a",
+        "query" : null,
+        "fragment" : "?",
+        "lastSegment" : "a",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "fragment",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "/a?b/c#d/e",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a"
+        ],
+        "path" : "/a",
+        "devicePath" : "/a",
+        "query" : "b/c",
+        "fragment" : "d/e",
+        "lastSegment" : "a",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "absolutePath",
+          "query",
+          "fragment"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://host:/a",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "host:",
+        "userInfo" : null,
+        "host" : "host",
+        "port" : "",
+        "device" : null,
+        "segments" : [
+          "a"
+        ],
+        "path" : "/a",
+        "devicePath" : "//host:/a",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "a",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://@host/a",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "@host",
+        "userInfo" : "",
+        "host" : "host",
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a"
+        ],
+        "path" : "/a",
+        "devicePath" : "//@host/a",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "a",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "//host?q",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : "host",
+        "userInfo" : null,
+        "host" : "host",
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : "q",
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "authority",
+          "query"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "a/b/#f",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a",
+          "b",
+          ""
+        ],
+        "path" : "a/b/",
+        "devicePath" : "a/b/",
+        "query" : null,
+        "fragment" : "f",
+        "lastSegment" : "",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "relativePath",
+          "fragment",
+          "file",
+          "trailingPathSeparator"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "file:/a/b/?q",
+        "scheme" : "file",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a",
+          "b",
+          ""
+        ],
+        "path" : "/a/b/",
+        "devicePath" : "/a/b/",
+        "query" : "q",
+        "fragment" : null,
+        "lastSegment" : "",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "path",
+          "absolutePath",
+          "query",
+          "file",
+          "trailingPathSeparator"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http:/",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : "/",
+        "devicePath" : "/",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "path",
+          "absolutePath",
+          "prefix"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://host/a/",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "host",
+        "userInfo" : null,
+        "host" : "host",
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a",
+          ""
+        ],
+        "path" : "/a/",
+        "devicePath" : "//host/a/",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath",
+          "trailingPathSeparator",
+          "prefix"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "//host/a/",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : "host",
+        "userInfo" : null,
+        "host" : "host",
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a",
+          ""
+        ],
+        "path" : "/a/",
+        "devicePath" : "//host/a/",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath",
+          "trailingPathSeparator",
+          "prefix"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http:///",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "",
+        "userInfo" : null,
+        "host" : "",
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : "/",
+        "devicePath" : "///",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath",
+          "prefix"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "file:/",
+        "scheme" : "file",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : "/",
+        "devicePath" : "/",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "path",
+          "absolutePath",
+          "file",
+          "prefix"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "file:///",
+        "scheme" : "file",
+        "opaquePart" : null,
+        "authority" : "",
+        "userInfo" : null,
+        "host" : "",
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : "/",
+        "devicePath" : "///",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath",
+          "file",
+          "prefix"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://h/c:/x",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "h",
+        "userInfo" : null,
+        "host" : "h",
+        "port" : null,
+        "device" : "c:",
+        "segments" : [
+          "x"
+        ],
+        "path" : "/x",
+        "devicePath" : "//h/c:/x",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "x",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "device",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "/c:/x",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : "c:",
+        "segments" : [
+          "x"
+        ],
+        "path" : "/x",
+        "devicePath" : "c:/x",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "x",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "device",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "//h/c:/d",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : "h",
+        "userInfo" : null,
+        "host" : "h",
+        "port" : null,
+        "device" : "c:",
+        "segments" : [
+          "d"
+        ],
+        "path" : "/d",
+        "devicePath" : "//h/c:/d",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "d",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "authority",
+          "device",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "c:/",
+        "scheme" : "c",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : "/",
+        "devicePath" : "/",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "path",
+          "absolutePath",
+          "prefix"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "/a/",
+        "scheme" : null,
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a",
+          ""
+        ],
+        "path" : "/a/",
+        "devicePath" : "/a/",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "",
+        "fileExtension" : null,
+        "flags" : [
+          "relative",
+          "hierarchical",
+          "path",
+          "absolutePath",
+          "trailingPathSeparator",
+          "prefix"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://host//",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "host",
+        "userInfo" : null,
+        "host" : "host",
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "",
+          ""
+        ],
+        "path" : "//",
+        "devicePath" : "//host//",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath",
+          "trailingPathSeparator",
+          "prefix"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://host/?q",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "host",
+        "userInfo" : null,
+        "host" : "host",
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : "/",
+        "devicePath" : "//host/",
+        "query" : "q",
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath",
+          "query"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "file:/c:/d:/e",
+        "scheme" : "file",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : "c:",
+        "segments" : [
+          "d:",
+          "e"
+        ],
+        "path" : "/d:/e",
+        "devicePath" : "c:/d:/e",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "e",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "device",
+          "path",
+          "absolutePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://h/c:",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "h",
+        "userInfo" : null,
+        "host" : "h",
+        "port" : null,
+        "device" : "c:",
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "device"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://h//c:/x",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "h",
+        "userInfo" : null,
+        "host" : "h",
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "",
+          "c:",
+          "x"
+        ],
+        "path" : "//c:/x",
+        "devicePath" : "//h//c:/x",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "x",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "file:/c:d",
+        "scheme" : "file",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "c:d"
+        ],
+        "path" : "/c:d",
+        "devicePath" : "/c:d",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "c:d",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "path",
+          "absolutePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "file:/cd:/e",
+        "scheme" : "file",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : "cd:",
+        "segments" : [
+          "e"
+        ],
+        "path" : "/e",
+        "devicePath" : "cd:/e",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "e",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "device",
+          "path",
+          "absolutePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "file:/c:/..",
+        "scheme" : "file",
+        "opaquePart" : null,
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : "c:",
+        "segments" : [
+          ".."
+        ],
+        "path" : "/..",
+        "devicePath" : "c:/..",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "..",
+        "fileExtension" : "",
+        "flags" : [
+          "hierarchical",
+          "device",
+          "path",
+          "absolutePath",
+          "file"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "g:h",
+        "scheme" : "g",
+        "opaquePart" : "h",
+        "authority" : null,
+        "userInfo" : null,
+        "host" : null,
+        "port" : null,
+        "device" : null,
+        "segments" : [ ],
+        "path" : null,
+        "devicePath" : null,
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "opaquePart"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://h/a/b/../c",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "h",
+        "userInfo" : null,
+        "host" : "h",
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "a",
+          "b",
+          "..",
+          "c"
+        ],
+        "path" : "/a/b/../c",
+        "devicePath" : "//h/a/b/../c",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "c",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "http://h/./a",
+        "scheme" : "http",
+        "opaquePart" : null,
+        "authority" : "h",
+        "userInfo" : null,
+        "host" : "h",
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          ".",
+          "a"
+        ],
+        "path" : "/./a",
+        "devicePath" : "//h/./a",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "a",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "jar:file:/a.jar!/b!/c",
+        "scheme" : "jar",
+        "opaquePart" : null,
+        "authority" : "file:/a.jar!/b!",
+        "userInfo" : null,
+        "host" : "file",
+        "port" : "/a.jar!/b!",
+        "device" : null,
+        "segments" : [
+          "c"
+        ],
+        "path" : "/c",
+        "devicePath" : "file:/a.jar!/b!/c",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "c",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath",
+          "archive"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "jar:file:/a.jar!/",
+        "scheme" : "jar",
+        "opaquePart" : null,
+        "authority" : "file:/a.jar!",
+        "userInfo" : null,
+        "host" : "file",
+        "port" : "/a.jar!",
+        "device" : null,
+        "segments" : [ ],
+        "path" : "/",
+        "devicePath" : "file:/a.jar!/",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : null,
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath",
+          "archive",
+          "prefix"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "zip:a!/b?q#f",
+        "scheme" : "zip",
+        "opaquePart" : null,
+        "authority" : "a!",
+        "userInfo" : null,
+        "host" : "a!",
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "b"
+        ],
+        "path" : "/b",
+        "devicePath" : "a!/b",
+        "query" : "q",
+        "fragment" : "f",
+        "lastSegment" : "b",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath",
+          "query",
+          "fragment",
+          "archive"
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "text" : "jar:x!/y",
+        "scheme" : "jar",
+        "opaquePart" : null,
+        "authority" : "x!",
+        "userInfo" : null,
+        "host" : "x!",
+        "port" : null,
+        "device" : null,
+        "segments" : [
+          "y"
+        ],
+        "path" : "/y",
+        "devicePath" : "x!/y",
+        "query" : null,
+        "fragment" : null,
+        "lastSegment" : "y",
+        "fileExtension" : null,
+        "flags" : [
+          "hierarchical",
+          "authority",
+          "path",
+          "absolutePath",
+          "archive"
+        ]
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

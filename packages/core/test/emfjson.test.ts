@@ -174,7 +174,8 @@ describe("URI helpers", () => {
   it("resolves a reference against a base", () => {
     expect(resolveURI("dir/b.json", "mem:/a.json")).toBe("mem:/dir/b.json");
     expect(resolveURI("../a.json", "mem:/dir/b.json")).toBe("mem:/a.json");
-    expect(resolveURI("../up.json", "mem:/a.json")).toBe("mem:/up.json");
+    // A `..` above the root is kept, as Java EMF keeps it (conformance/scenarios/uri/resolve).
+    expect(resolveURI("../up.json", "mem:/a.json")).toBe("mem:/../up.json");
     expect(resolveURI("other:/c.json", "mem:/a.json")).toBe("other:/c.json");
     expect(resolveURI("/x/y.json", "http://host/a/b.json")).toBe("http://host/x/y.json");
     expect(resolveURI("", "mem:/a.json")).toBe("mem:/a.json");

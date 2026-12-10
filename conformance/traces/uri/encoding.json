@@ -1,0 +1,1247 @@
+{
+  "scenario" : "uri/encoding",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "result" : "a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%2520b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%2520b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%2520b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%2520b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%2520b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%25b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%25b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%25b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%25b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%25b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%25b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%25b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%25b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%25b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%25b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%252",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%252",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%252",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%252",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%252",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%252",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%252",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%252",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%252",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%252",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%2Fb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%2Fb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%2Fb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%2Fb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%3Fb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%3Fb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a?b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a?b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a?b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a?b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%3Fb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%3Fb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a?b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a?b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%23b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%23b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%23b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%23b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%23b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%23b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%23b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%23b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%23b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%23b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a:b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a:b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a:b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a:b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a:b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a:b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a:b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a:b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a:b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a:b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a@b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a@b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a@b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a@b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a@b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a@b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a@b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a@b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a@b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a@b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "é",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "é",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "é",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "é",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "é",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "é",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "é",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "é",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "é",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "é",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a;b=c&d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a;b=c&d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a;b=c&d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a;b=c&d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a;b=c&d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a;b=c&d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a;b=c&d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a;b=c&d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a;b=c&d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a;b=c&d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%5Bx%5D",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%5Bx%5D",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%5Bx%5D",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%5Bx%5D",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%5Bx%5D",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%5Bx%5D",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%5Bx%5D",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%5Bx%5D",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%5Bx%5D",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%5Bx%5D",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "~-_.!*'()",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "~-_.!*'()",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "~-_.!*'()",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "~-_.!*'()",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "~-_.!*'()",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "~-_.!*'()",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "~-_.!*'()",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "~-_.!*'()",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "~-_.!*'()",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "~-_.!*'()",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%5Cb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%5Cb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%5Cb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%5Cb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%5Cb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%5Cb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%5Cb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%5Cb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%5Cb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%5Cb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%3C%3E%22%7B%7D%7C%5E%60",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%3C%3E%22%7B%7D%7C%5E%60",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%3C%3E%22%7B%7D%7C%5E%60",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%3C%3E%22%7B%7D%7C%5E%60",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%3C%3E%22%7B%7D%7C%5E%60",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%3C%3E%22%7B%7D%7C%5E%60",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%3C%3E%22%7B%7D%7C%5E%60",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%3C%3E%22%7B%7D%7C%5E%60",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%3C%3E%22%7B%7D%7C%5E%60",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%3C%3E%22%7B%7D%7C%5E%60",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "100%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "100%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "100%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "100%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "100%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "100%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "100%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "100%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "100%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "100%25",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a+b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a+b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a+b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a+b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a+b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a+b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a+b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a+b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a+b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a+b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "$,=",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "$,=",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "$,=",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "$,=",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "$,=",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "$,=",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "$,=",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "$,=",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "$,=",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "$,=",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%2F",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%2F",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%2F",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%2F",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%2F",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%2F",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "ü%20ñ",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "ü%20ñ",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "ü%20ñ",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "ü%20ñ",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "ü%20ñ",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "ü%20ñ",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "ü%20ñ",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "ü%20ñ",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "ü%20ñ",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "ü%20ñ",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%09b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%09b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%09b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%09b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%09b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%09b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%09b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%09b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%09b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%09b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%2Fa%2Fb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%2Fa%2Fb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/a/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/a/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/a/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/a/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%2Fa%2Fb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%2Fa%2Fb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%2Fa/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%2Fa/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%2F%2Fa",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%2F%2Fa",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%2F%2Fa",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%2F%2Fa",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%2F/a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "%2F/a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%2F%2Fb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%2F%2Fb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a//b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a//b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a//b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a//b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%2F%2Fb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%2F%2Fb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a//b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a//b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%2",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%zz",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "AB",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a+b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "é",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a\tb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "😀",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "é%2",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "% ",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "éx",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://h/a%20b#c%20d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://h/a%20b#c%20d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://h/a%2520b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://h/a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://h/a%20b?q%20r#f%20g",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://h/a%20b?q%20r#f%20g",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%20b/c%23d#e",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%20b/c%23d#e",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "mailto:a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "mailto:a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "file:/c:/a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "file:/c:/a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%25b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%25b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://us%20er@h%20o/x",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://us%20er@h%20o/x",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "#a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "#a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a?b%20c",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a?b%20c",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://h/é",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://h/é",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%23b#c",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a%23b#c",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "platform:/resource/p/a b.ecore",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "platform:/resource/p/a%20b.ecore",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "platform:/resource/p/f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "platform:/resource/p/f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "platform:/resource/p/a%20b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "platform:/resource/p/a%2520b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "platform:/resource/p/a%23b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "platform:/resource/p/a%23b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "platform:/resource/p/a%3Fb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "platform:/resource/p/a%3Fb",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "platform:/resource/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "platform:/resource/",
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

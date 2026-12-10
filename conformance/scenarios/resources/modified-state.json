@@ -1,0 +1,637 @@
+{
+ "id": "resources/modified-state",
+ "level": 1,
+ "description": "A resource's modified state: set by hand, and tracked from changes to the objects it holds once tracking is on.",
+ "metamodel": "metamodels/catalog.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "rA",
+   "uri": "mem:/a.xmi"
+  },
+  {
+   "op": "createResource",
+   "as": "rB",
+   "uri": "mem:/b.xmi"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "isTrackingModification",
+   "resource": "rA"
+  },
+  {
+   "op": "create",
+   "class": "Box",
+   "as": "b"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "i1"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "i2"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "n1"
+  },
+  {
+   "op": "create",
+   "class": "Box",
+   "as": "c"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "main",
+   "value": {
+    "ref": "i1"
+   }
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "b"
+   }
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "size",
+   "value": 1
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": true
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": true
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "setTrackingModification",
+   "resource": "rA",
+   "value": true
+  },
+  {
+   "op": "setTrackingModification",
+   "resource": "rA",
+   "value": true
+  },
+  {
+   "op": "isTrackingModification",
+   "resource": "rA"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "size",
+   "value": 2
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "size",
+   "value": 3
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "size",
+   "value": 3
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "set",
+   "target": "i1",
+   "feature": "name",
+   "value": "x"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "add",
+   "target": "b",
+   "feature": "items",
+   "value": {
+    "ref": "i2"
+   }
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "set",
+   "target": "i2",
+   "feature": "name",
+   "value": "y"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "remove",
+   "target": "b",
+   "feature": "items",
+   "value": {
+    "ref": "i2"
+   }
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "set",
+   "target": "i2",
+   "feature": "name",
+   "value": "z"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "cache",
+   "value": "t"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "n1"
+   }
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "set",
+   "target": "n1",
+   "feature": "text",
+   "value": "a"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "add",
+   "target": "b",
+   "feature": "notes",
+   "value": {
+    "ref": "n1"
+   }
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "resourceRemove",
+   "resource": "rA",
+   "value": {
+    "ref": "n1"
+   }
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "set",
+   "target": "n1",
+   "feature": "text",
+   "value": "b"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "unset",
+   "target": "b",
+   "feature": "size"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "unset",
+   "target": "b",
+   "feature": "size"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "setDeliver",
+   "target": "b",
+   "value": false
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "size",
+   "value": 9
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setDeliver",
+   "target": "b",
+   "value": true
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rB",
+   "value": {
+    "ref": "c"
+   }
+  },
+  {
+   "op": "set",
+   "target": "c",
+   "feature": "pick",
+   "value": {
+    "ref": "i1"
+   }
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "isModified",
+   "resource": "rB"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "setTrackingModification",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "isTrackingModification",
+   "resource": "rA"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "size",
+   "value": 5
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": true
+  },
+  {
+   "op": "setTrackingModification",
+   "resource": "rA",
+   "value": true
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "setTrackingModification",
+   "resource": "rB",
+   "value": true
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rB",
+   "value": {
+    "ref": "b"
+   }
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "isModified",
+   "resource": "rB"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "setModified",
+   "resource": "rB",
+   "value": false
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "size",
+   "value": 7
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "isModified",
+   "resource": "rB"
+  },
+  {
+   "op": "setModified",
+   "resource": "rB",
+   "value": false
+  },
+  {
+   "op": "set",
+   "target": "i1",
+   "feature": "name",
+   "value": "q"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "isModified",
+   "resource": "rB"
+  },
+  {
+   "op": "adapterCount",
+   "target": "b"
+  },
+  {
+   "op": "adapterCount",
+   "target": "i1"
+  },
+  {
+   "op": "adapterCount",
+   "target": "i2"
+  },
+  {
+   "op": "setTrackingModification",
+   "resource": "rB",
+   "value": false
+  },
+  {
+   "op": "adapterCount",
+   "target": "b"
+  },
+  {
+   "op": "adapterCount",
+   "target": "i1"
+  },
+  {
+   "op": "createResource",
+   "as": "rC",
+   "uri": "mem:/c.xmi"
+  },
+  {
+   "op": "setTrackingModification",
+   "resource": "rC",
+   "value": true
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "n2"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "n3"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rC",
+   "value": {
+    "ref": "n2"
+   }
+  },
+  {
+   "op": "isModified",
+   "resource": "rC"
+  },
+  {
+   "op": "adapterCount",
+   "target": "n2"
+  },
+  {
+   "op": "setModified",
+   "resource": "rC",
+   "value": false
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rC",
+   "value": {
+    "ref": "n3"
+   },
+   "index": 0
+  },
+  {
+   "op": "isModified",
+   "resource": "rC"
+  },
+  {
+   "op": "setModified",
+   "resource": "rC",
+   "value": false
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rC",
+   "value": {
+    "ref": "n3"
+   }
+  },
+  {
+   "op": "isModified",
+   "resource": "rC"
+  },
+  {
+   "op": "resourceRemove",
+   "resource": "rC",
+   "value": {
+    "ref": "n1"
+   }
+  },
+  {
+   "op": "isModified",
+   "resource": "rC"
+  },
+  {
+   "op": "setDeliver",
+   "target": "n2",
+   "value": false
+  },
+  {
+   "op": "resourceRemove",
+   "resource": "rC",
+   "value": {
+    "ref": "n2"
+   }
+  },
+  {
+   "op": "isModified",
+   "resource": "rC"
+  },
+  {
+   "op": "adapterCount",
+   "target": "n2"
+  }
+ ]
+}

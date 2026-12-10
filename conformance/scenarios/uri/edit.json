@@ -1,0 +1,1874 @@
+{
+ "id": "uri/edit",
+ "level": 1,
+ "description": "Changing a URI: segments, file extension, fragment, query and prefix, and comparing two URIs. Every change gives a new URI.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "uri",
+   "value": "http://h/a/b.c",
+   "call": "appendSegment",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b.c",
+   "call": "appendSegments",
+   "args": [
+    [
+     "x",
+     "y"
+    ]
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b.c",
+   "call": "trimSegments",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b.c",
+   "call": "trimSegments",
+   "args": [
+    2
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b.c",
+   "call": "trimSegments",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b.c",
+   "call": "segment",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b/",
+   "call": "appendSegment",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b/",
+   "call": "appendSegments",
+   "args": [
+    [
+     "x",
+     "y"
+    ]
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b/",
+   "call": "trimSegments",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b/",
+   "call": "trimSegments",
+   "args": [
+    2
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b/",
+   "call": "trimSegments",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b/",
+   "call": "segment",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/",
+   "call": "appendSegment",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/",
+   "call": "appendSegments",
+   "args": [
+    [
+     "x",
+     "y"
+    ]
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/",
+   "call": "trimSegments",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/",
+   "call": "trimSegments",
+   "args": [
+    2
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/",
+   "call": "trimSegments",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/",
+   "call": "segment",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h",
+   "call": "appendSegment",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h",
+   "call": "appendSegments",
+   "args": [
+    [
+     "x",
+     "y"
+    ]
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h",
+   "call": "trimSegments",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h",
+   "call": "trimSegments",
+   "args": [
+    2
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h",
+   "call": "trimSegments",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h",
+   "call": "segment",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "appendSegment",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "appendSegments",
+   "args": [
+    [
+     "x",
+     "y"
+    ]
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "trimSegments",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "trimSegments",
+   "args": [
+    2
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "trimSegments",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "segment",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "appendSegment",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "appendSegments",
+   "args": [
+    [
+     "x",
+     "y"
+    ]
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "trimSegments",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "trimSegments",
+   "args": [
+    2
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "trimSegments",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "segment",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "appendSegment",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "appendSegments",
+   "args": [
+    [
+     "x",
+     "y"
+    ]
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "trimSegments",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "trimSegments",
+   "args": [
+    2
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "trimSegments",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "segment",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/",
+   "call": "appendSegment",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/",
+   "call": "appendSegments",
+   "args": [
+    [
+     "x",
+     "y"
+    ]
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/",
+   "call": "trimSegments",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/",
+   "call": "trimSegments",
+   "args": [
+    2
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/",
+   "call": "trimSegments",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/",
+   "call": "segment",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x",
+   "call": "appendSegment",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x",
+   "call": "appendSegments",
+   "args": [
+    [
+     "x",
+     "y"
+    ]
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x",
+   "call": "trimSegments",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x",
+   "call": "trimSegments",
+   "args": [
+    2
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x",
+   "call": "trimSegments",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x",
+   "call": "segment",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:/d",
+   "call": "appendSegment",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:/d",
+   "call": "appendSegments",
+   "args": [
+    [
+     "x",
+     "y"
+    ]
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:/d",
+   "call": "trimSegments",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:/d",
+   "call": "trimSegments",
+   "args": [
+    2
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:/d",
+   "call": "trimSegments",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:/d",
+   "call": "segment",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:",
+   "call": "appendSegment",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:",
+   "call": "appendSegments",
+   "args": [
+    [
+     "x",
+     "y"
+    ]
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:",
+   "call": "trimSegments",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:",
+   "call": "trimSegments",
+   "args": [
+    2
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:",
+   "call": "trimSegments",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:",
+   "call": "segment",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q#f",
+   "call": "appendSegment",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q#f",
+   "call": "appendSegments",
+   "args": [
+    [
+     "x",
+     "y"
+    ]
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q#f",
+   "call": "trimSegments",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q#f",
+   "call": "trimSegments",
+   "args": [
+    2
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q#f",
+   "call": "trimSegments",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q#f",
+   "call": "segment",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource/p",
+   "call": "appendSegment",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource/p",
+   "call": "appendSegments",
+   "args": [
+    [
+     "x",
+     "y"
+    ]
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource/p",
+   "call": "trimSegments",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource/p",
+   "call": "trimSegments",
+   "args": [
+    2
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource/p",
+   "call": "trimSegments",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource/p",
+   "call": "segment",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "appendSegment",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "appendSegment",
+   "args": [
+    "x/y"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "appendSegment",
+   "args": [
+    "x y"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "appendSegment",
+   "args": [
+    "x?"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "appendSegments",
+   "args": [
+    []
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "trimSegments",
+   "args": [
+    -1
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "segment",
+   "args": [
+    5
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "segment",
+   "args": [
+    -1
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x",
+   "call": "appendSegment",
+   "args": [
+    "x/y"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x",
+   "call": "appendQuery",
+   "args": [
+    "x#y"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a.b/",
+   "call": "trimFileExtension"
+  },
+  {
+   "op": "uri",
+   "value": "//h",
+   "call": "appendSegment",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/c:",
+   "call": "appendSegment",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b",
+   "call": "trimSegments",
+   "args": [
+    5
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b/c",
+   "call": "trimSegments",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "trimSegments",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/a",
+   "call": "trimSegments",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b.c",
+   "call": "trimFileExtension"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b.c",
+   "call": "appendFileExtension",
+   "args": [
+    "json"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b",
+   "call": "trimFileExtension"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b",
+   "call": "appendFileExtension",
+   "args": [
+    "json"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a.b/c",
+   "call": "trimFileExtension"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a.b/c",
+   "call": "appendFileExtension",
+   "args": [
+    "json"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b.c.d",
+   "call": "trimFileExtension"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b.c.d",
+   "call": "appendFileExtension",
+   "args": [
+    "json"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/.c",
+   "call": "trimFileExtension"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/.c",
+   "call": "appendFileExtension",
+   "args": [
+    "json"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/c.",
+   "call": "trimFileExtension"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/c.",
+   "call": "appendFileExtension",
+   "args": [
+    "json"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/",
+   "call": "trimFileExtension"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/",
+   "call": "appendFileExtension",
+   "args": [
+    "json"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h",
+   "call": "trimFileExtension"
+  },
+  {
+   "op": "uri",
+   "value": "http://h",
+   "call": "appendFileExtension",
+   "args": [
+    "json"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a.b",
+   "call": "trimFileExtension"
+  },
+  {
+   "op": "uri",
+   "value": "a.b",
+   "call": "appendFileExtension",
+   "args": [
+    "json"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "trimFileExtension"
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "appendFileExtension",
+   "args": [
+    "json"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x.y",
+   "call": "trimFileExtension"
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x.y",
+   "call": "appendFileExtension",
+   "args": [
+    "json"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a.b?q#f",
+   "call": "trimFileExtension"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a.b?q#f",
+   "call": "appendFileExtension",
+   "args": [
+    "json"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "trimFileExtension"
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "appendFileExtension",
+   "args": [
+    "json"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "appendFileExtension",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "appendFileExtension",
+   "args": [
+    "x/y"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "appendFileExtension",
+   "args": [
+    "x.y"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "appendFragment",
+   "args": [
+    "g"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "appendFragment",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "appendFragment",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "trimFragment"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "appendQuery",
+   "args": [
+    "r"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "appendQuery",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "appendQuery",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "trimQuery"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a#f",
+   "call": "appendFragment",
+   "args": [
+    "g"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a#f",
+   "call": "appendFragment",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a#f",
+   "call": "appendFragment",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a#f",
+   "call": "trimFragment"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a#f",
+   "call": "appendQuery",
+   "args": [
+    "r"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a#f",
+   "call": "appendQuery",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a#f",
+   "call": "appendQuery",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a#f",
+   "call": "trimQuery"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q",
+   "call": "appendFragment",
+   "args": [
+    "g"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q",
+   "call": "appendFragment",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q",
+   "call": "appendFragment",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q",
+   "call": "trimFragment"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q",
+   "call": "appendQuery",
+   "args": [
+    "r"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q",
+   "call": "appendQuery",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q",
+   "call": "appendQuery",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q",
+   "call": "trimQuery"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q#f",
+   "call": "appendFragment",
+   "args": [
+    "g"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q#f",
+   "call": "appendFragment",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q#f",
+   "call": "appendFragment",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q#f",
+   "call": "trimFragment"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q#f",
+   "call": "appendQuery",
+   "args": [
+    "r"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q#f",
+   "call": "appendQuery",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q#f",
+   "call": "appendQuery",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a?q#f",
+   "call": "trimQuery"
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "appendFragment",
+   "args": [
+    "g"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "appendFragment",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "appendFragment",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "trimFragment"
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "appendQuery",
+   "args": [
+    "r"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "appendQuery",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "appendQuery",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "trimQuery"
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "appendFragment",
+   "args": [
+    "g"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "appendFragment",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "appendFragment",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "trimFragment"
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "appendQuery",
+   "args": [
+    "r"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "appendQuery",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "appendQuery",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "trimQuery"
+  },
+  {
+   "op": "uri",
+   "value": "#f",
+   "call": "appendFragment",
+   "args": [
+    "g"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "#f",
+   "call": "appendFragment",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "#f",
+   "call": "appendFragment",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "#f",
+   "call": "trimFragment"
+  },
+  {
+   "op": "uri",
+   "value": "#f",
+   "call": "appendQuery",
+   "args": [
+    "r"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "#f",
+   "call": "appendQuery",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "#f",
+   "call": "appendQuery",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "#f",
+   "call": "trimQuery"
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x",
+   "call": "appendFragment",
+   "args": [
+    "g"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x",
+   "call": "appendFragment",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x",
+   "call": "appendFragment",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x",
+   "call": "trimFragment"
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x",
+   "call": "appendQuery",
+   "args": [
+    "r"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x",
+   "call": "appendQuery",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x",
+   "call": "appendQuery",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x",
+   "call": "trimQuery"
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x#f",
+   "call": "appendFragment",
+   "args": [
+    "g"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x#f",
+   "call": "appendFragment",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x#f",
+   "call": "appendFragment",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x#f",
+   "call": "trimFragment"
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x#f",
+   "call": "appendQuery",
+   "args": [
+    "r"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x#f",
+   "call": "appendQuery",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x#f",
+   "call": "appendQuery",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x#f",
+   "call": "trimQuery"
+  },
+  {
+   "op": "uri",
+   "value": "http://h",
+   "call": "appendFragment",
+   "args": [
+    "g"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h",
+   "call": "appendFragment",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h",
+   "call": "appendFragment",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h",
+   "call": "trimFragment"
+  },
+  {
+   "op": "uri",
+   "value": "http://h",
+   "call": "appendQuery",
+   "args": [
+    "r"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h",
+   "call": "appendQuery",
+   "args": [
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h",
+   "call": "appendQuery",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h",
+   "call": "trimQuery"
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "appendFragment",
+   "args": [
+    "x#y"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "appendFragment",
+   "args": [
+    "x y"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "appendFragment",
+   "args": [
+    "//@a.0/@b.1"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "appendQuery",
+   "args": [
+    "x#y"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "appendQuery",
+   "args": [
+    "x?y"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b/c",
+   "call": "replacePrefix",
+   "args": [
+    "http://h/a/",
+    "http://x/y/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b/c",
+   "call": "replacePrefix",
+   "args": [
+    "http://h/a",
+    "http://x/y/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b/c",
+   "call": "replacePrefix",
+   "args": [
+    "http://h/z/",
+    "http://x/y/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b/c?q#f",
+   "call": "replacePrefix",
+   "args": [
+    "http://h/a/",
+    "file:/d/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/",
+   "call": "replacePrefix",
+   "args": [
+    "http://h/a/",
+    "http://x/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource/p/f",
+   "call": "replacePrefix",
+   "args": [
+    "platform:/resource/",
+    "file:/ws/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b",
+   "call": "replacePrefix",
+   "args": [
+    "http://h/a/",
+    "x/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "replacePrefix",
+   "args": [
+    "a/",
+    "c/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b",
+   "call": "replacePrefix",
+   "args": [
+    "http://h/",
+    "http://x/y/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "equals",
+   "args": [
+    "http://h/a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "equals",
+   "args": [
+    "HTTP://h/a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "equals",
+   "args": [
+    "http://H/a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "equals",
+   "args": [
+    "http://h/A"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "equals",
+   "args": [
+    "http://h/a#"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "equals",
+   "args": [
+    "http://h/a?"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "equals",
+   "args": [
+    "./a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a b",
+   "call": "equals",
+   "args": [
+    "http://h/a%20b"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h",
+   "call": "equals",
+   "args": [
+    "http://h/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:/a",
+   "call": "equals",
+   "args": [
+    "file:/C:/a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource/p/f.ecore",
+   "call": "toPlatformString",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource/p/f.ecore",
+   "call": "toPlatformString",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource/p/a%20b",
+   "call": "toPlatformString",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource/p/a%20b",
+   "call": "toPlatformString",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/plugin/p/f",
+   "call": "toPlatformString",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/plugin/p/f",
+   "call": "toPlatformString",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "toPlatformString",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a",
+   "call": "toPlatformString",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource",
+   "call": "toPlatformString",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource",
+   "call": "toPlatformString",
+   "args": [
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource/",
+   "call": "toPlatformString",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource/",
+   "call": "toPlatformString",
+   "args": [
+    true
+   ]
+  }
+ ]
+}

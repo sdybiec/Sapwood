@@ -177,7 +177,7 @@ Resources and resource sets follow Java EMF, with one deliberate change: all inp
 
 ### URIs and fragments
 
-- `URI` implements EMF's URI rules (scheme, authority, segments, query, fragment, resolve, deresolve) and is checked against Java EMF's `URI` test cases.
+- `URI` implements EMF's URI rules (scheme, authority, segments, query, fragment, resolve, deresolve) and is checked against Java EMF's `URI` through the conformance suite: scenarios record what Java EMF's `URI` answers, and the class is implemented to those traces.
 - Object fragments use the resource's ID when it has one (`xmi:id`, or an `iD` attribute), otherwise EMF's path form (`//@classes.2/@features.0`). The same object gets the same fragment on both runtimes.
 - Every resource used for synchronization or offline editing must carry IDs. Path fragments change when a list is reordered, so they are unsafe identities once two parties edit concurrently.
 

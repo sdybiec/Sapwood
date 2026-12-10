@@ -27,4 +27,4 @@ Java EMF's input and output is synchronous, so this layer is Sapwood's own desig
 - `load` and `save` take no options yet. The emfjson options are reachable through `saveEmfJson`.
 - Only the in-memory handler exists. The specification's `http(s)`, Origin Private File System and IndexedDB handlers are not in the core's phase 1 scope.
 - A missing stored document leaves the resource unloaded. What Java EMF does to a resource whose load fails on input is not recorded.
-- The modified state is still not tracked, so `save` always writes.
+- `save` always writes, whether or not the resource is modified (ADR 0010 covers the modified state).
