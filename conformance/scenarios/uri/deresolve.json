@@ -1,0 +1,1371 @@
+{
+ "id": "uri/deresolve",
+ "level": 1,
+ "description": "Making a URI relative to a base. The extra arguments, where given, are preserveRootParents, anyRelPath and shorterRelPath.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/e"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/e"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d",
+   "call": "deresolve",
+   "args": [
+    "http://a/e/f"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d#f",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d?q",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "http://a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "http://x/b"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "https://a/b"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mem:/dir/b.json",
+   "call": "deresolve",
+   "args": [
+    "mem:/a.json"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mem:/a.json",
+   "call": "deresolve",
+   "args": [
+    "mem:/dir/b.json"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mem:/x/y/a",
+   "call": "deresolve",
+   "args": [
+    "mem:/x/z/w/b"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:/dir/a",
+   "call": "deresolve",
+   "args": [
+    "file:/c:/dir/b"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:/dir/a",
+   "call": "deresolve",
+   "args": [
+    "file:/d:/dir/b"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:/a",
+   "call": "deresolve",
+   "args": [
+    "file:/c:/dir/b"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource/p/a",
+   "call": "deresolve",
+   "args": [
+    "platform:/resource/p/b"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource/p/a",
+   "call": "deresolve",
+   "args": [
+    "platform:/resource/q/b"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource/p/a",
+   "call": "deresolve",
+   "args": [
+    "platform:/plugin/p/b"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x",
+   "call": "deresolve",
+   "args": [
+    "mailto:y"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "deresolve",
+   "args": [
+    "a/c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/a/b",
+   "call": "deresolve",
+   "args": [
+    "/a/c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c",
+   "call": "deresolve",
+   "args": [
+    "/a/c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c",
+   "call": "deresolve",
+   "args": [
+    "d"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "jar:file:/a.jar!/b/c",
+   "call": "deresolve",
+   "args": [
+    "jar:file:/a.jar!/b/d"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d/e/f",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/x"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b#f",
+   "call": "deresolve",
+   "args": [
+    "http://a/c/d#g"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b c",
+   "call": "deresolve",
+   "args": [
+    "http://a/d"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d/",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d/",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/k:h",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/x",
+   "call": "deresolve",
+   "args": [
+    "http://a/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/e",
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/e",
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/e",
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/e",
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/e",
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/e",
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/e/f",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/e/f",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/e/f",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/e/f",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/e/f",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/e/f",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d/e",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/x",
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d/e",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/x",
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d/e",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/x",
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d/e",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/x",
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d/e",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/x",
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d/e",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/x",
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/x/y",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d/e/f",
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/x/y",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d/e/f",
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/x/y",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d/e/f",
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/x/y",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d/e/f",
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/x/y",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d/e/f",
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/x/y",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d/e/f",
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/g",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/g",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/g",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/g",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/g",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/g",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d",
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c",
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c",
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c",
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c",
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c",
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c",
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a",
+   "call": "deresolve",
+   "args": [
+    "http://a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a",
+   "call": "deresolve",
+   "args": [
+    "http://a/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a",
+   "call": "deresolve",
+   "args": [
+    "http://a/b"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a",
+   "call": "deresolve",
+   "args": [
+    "http://a?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/",
+   "call": "deresolve",
+   "args": [
+    "http://a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/",
+   "call": "deresolve",
+   "args": [
+    "http://a/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/",
+   "call": "deresolve",
+   "args": [
+    "http://a/b"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/",
+   "call": "deresolve",
+   "args": [
+    "http://a?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "http://a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "http://a/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "http://a/b"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "http://a?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a?q",
+   "call": "deresolve",
+   "args": [
+    "http://a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a?q",
+   "call": "deresolve",
+   "args": [
+    "http://a/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a?q",
+   "call": "deresolve",
+   "args": [
+    "http://a/b"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a?q",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a?q",
+   "call": "deresolve",
+   "args": [
+    "http://a?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a#f",
+   "call": "deresolve",
+   "args": [
+    "http://a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a#f",
+   "call": "deresolve",
+   "args": [
+    "http://a/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a#f",
+   "call": "deresolve",
+   "args": [
+    "http://a/b"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a#f",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a#f",
+   "call": "deresolve",
+   "args": [
+    "http://a?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/",
+   "call": "deresolve",
+   "args": [
+    "http://a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/",
+   "call": "deresolve",
+   "args": [
+    "http://a/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/",
+   "call": "deresolve",
+   "args": [
+    "http://a/b"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/",
+   "call": "deresolve",
+   "args": [
+    "http://a?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b?q",
+   "call": "deresolve",
+   "args": [
+    "http://a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b?q",
+   "call": "deresolve",
+   "args": [
+    "http://a/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b?q",
+   "call": "deresolve",
+   "args": [
+    "http://a/b"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b?q",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b?q",
+   "call": "deresolve",
+   "args": [
+    "http://a?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/bbbbbbbb/c",
+   "call": "deresolve",
+   "args": [
+    "http://a/bbbbbbbb/d/e/f"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d/e/verylongname",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d/e/f/g"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/d/x",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d/e/f/g"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/bb/c",
+   "call": "deresolve",
+   "args": [
+    "http://a/bb/c/d"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c/",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/c/d/e"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:/a",
+   "call": "deresolve",
+   "args": [
+    "file:/c:/a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:",
+   "call": "deresolve",
+   "args": [
+    "file:/c:/a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:/a",
+   "call": "deresolve",
+   "args": [
+    "file:/c:"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/../b",
+   "call": "deresolve",
+   "args": [
+    "http://a/c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "http://a/../c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c",
+   "call": "deresolve",
+   "args": [
+    "http://a/../../b/d"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://A/b",
+   "call": "deresolve",
+   "args": [
+    "http://a/c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b?q",
+   "call": "deresolve",
+   "args": [
+    "http://a/b?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b?q#f",
+   "call": "deresolve",
+   "args": [
+    "http://a/b?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b?q",
+   "call": "deresolve",
+   "args": [
+    "http://a/b?r"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/?q",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/",
+   "call": "deresolve",
+   "args": [
+    "http://a/b/?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "http://a/../c",
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "http://a/../c",
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b",
+   "call": "deresolve",
+   "args": [
+    "http://a/../c",
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c",
+   "call": "deresolve",
+   "args": [
+    "http://a/../../b/d",
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c",
+   "call": "deresolve",
+   "args": [
+    "http://a/../../b/d",
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/b/c",
+   "call": "deresolve",
+   "args": [
+    "http://a/../../b/d",
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/../b",
+   "call": "deresolve",
+   "args": [
+    "http://a/c/d",
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/../b",
+   "call": "deresolve",
+   "args": [
+    "http://a/c/d",
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http://a/../b",
+   "call": "deresolve",
+   "args": [
+    "http://a/c/d",
+    false,
+    false,
+    true
+   ]
+  }
+ ]
+}

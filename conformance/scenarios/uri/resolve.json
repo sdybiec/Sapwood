@@ -1,0 +1,767 @@
+{
+ "id": "uri/resolve",
+ "level": 1,
+ "description": "Resolving a reference against a base, on the examples of RFC 3986 section 5.4 and on the kinds of URI the runtime meets. The second argument, where given, is preserveRootParents.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "uri",
+   "value": "g:h",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "./g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "g/",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "//g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "?y",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "g?y",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "#s",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "g#s",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "g?y#s",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": ";x",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "g;x",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "g;x?y#s",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": ".",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "./",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "..",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "../",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "../g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "../..",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "../../",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "../../g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "../../../g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "../../../../g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/./g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/../g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "g.",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": ".g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "g..",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "..g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "./../g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "./g/.",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "g/./h",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "g/../h",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "g;x=1/./y",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "g;x=1/../y",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "g?y/./x",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "g?y/../x",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "g#s/./x",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "g#s/../x",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "http:g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "../../../g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q",
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "../../../../g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q",
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/../g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q",
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "../../..",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q",
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "../../../",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q",
+    false
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "../../../g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q",
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "../g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q",
+    true
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b.json",
+   "call": "resolve",
+   "args": [
+    "mem:/a.json"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "dir/b.json#/0",
+   "call": "resolve",
+   "args": [
+    "mem:/x/a.json"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "../b",
+   "call": "resolve",
+   "args": [
+    "mem:/x/y/a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    "file:/c:/dir/a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/b",
+   "call": "resolve",
+   "args": [
+    "file:/c:/dir/a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "d:/b",
+   "call": "resolve",
+   "args": [
+    "file:/c:/dir/a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    "platform:/resource/p/a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    "a/c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    "/a/c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    ""
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    "mailto:x"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    "jar:file:/a.jar!/c/d"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    "http://h"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    "http://h/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "../b",
+   "call": "resolve",
+   "args": [
+    "http://h/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b?q",
+   "call": "resolve",
+   "args": [
+    "http://h/a?z#f"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "#f",
+   "call": "resolve",
+   "args": [
+    "http://h/a?z#g"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "resolve",
+   "args": [
+    "http://h/a?z#g"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "?",
+   "call": "resolve",
+   "args": [
+    "http://h/a?z"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "//x/y",
+   "call": "resolve",
+   "args": [
+    "http://h/a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    "http://h/a/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b/",
+   "call": "resolve",
+   "args": [
+    "http://h/a/c"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a b",
+   "call": "resolve",
+   "args": [
+    "http://h/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    "//h/a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    "c:/d/e"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/d:/b",
+   "call": "resolve",
+   "args": [
+    "file:/c:/dir/a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    "file:/c:"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    "file:/c:/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/b",
+   "call": "resolve",
+   "args": [
+    "http://h"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "?q",
+   "call": "resolve",
+   "args": [
+    "http://h"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "#f",
+   "call": "resolve",
+   "args": [
+    "http://h"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a/./b/../../c",
+   "call": "resolve",
+   "args": [
+    "http://h/x/y"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "a//b",
+   "call": "resolve",
+   "args": [
+    "http://h/x/y"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "..",
+   "call": "resolve",
+   "args": [
+    "http://h/x/"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    "http://h/x/../y"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "../b",
+   "call": "resolve",
+   "args": [
+    "http://h/../x/y"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "g",
+   "call": "resolve",
+   "args": [
+    "http://a/b/c/d;p?q#f"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    "http://h/x//y/z"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    "http://h/x/./y/z"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    "http://h//x"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "?q",
+   "call": "resolve",
+   "args": [
+    "http://h/x/./y/z"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "",
+   "call": "resolve",
+   "args": [
+    "http://h/x/../y"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "/x/../y",
+   "call": "resolve",
+   "args": [
+    "http://h/a"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "b",
+   "call": "resolve",
+   "args": [
+    "zip:a!/c/d"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": "../../b",
+   "call": "resolve",
+   "args": [
+    "jar:file:/a.jar!/c/d"
+   ]
+  }
+ ]
+}

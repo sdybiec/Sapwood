@@ -216,6 +216,9 @@ final class ScenarioRunner {
         resource.eAdapters().add(new Recorder());
         return null;
       }
+      case "uri" -> {
+        return uriCall(step);
+      }
       case "setId" -> {
         EObject target = target(step);
         String id = step.get("id").isNull() ? null : step.get("id").asText();
@@ -507,6 +510,157 @@ final class ScenarioRunner {
   private static void restore(JsonResource resource, JsonNode options) {
     if (options != null && options.isObject()) {
       resource.setObjectMapper(EMFModule.setupDefaultMapper());
+    }
+  }
+
+  private static String text(JsonNode node) {
+    return node == null || node.isNull() ? null : node.asText();
+  }
+
+  private JsonNode textNode(String value) {
+    return value == null ? mapper.nullNode() : mapper.getNodeFactory().textNode(value);
+  }
+
+  private JsonNode uriNode(URI uri) {
+    return uri == null ? mapper.nullNode() : mapper.getNodeFactory().textNode(uri.toString());
+  }
+
+  /** One call on Java EMF's URI: "call" names it, "value" is the URI text, "args" the arguments. */
+  private JsonNode uriCall(JsonNode step) {
+    String call = step.get("call").asText();
+    JsonNode args = step.path("args");
+    String value = text(step.get("value"));
+    switch (call) {
+      case "encodeSegment":
+        return textNode(URI.encodeSegment(value, args.get(0).asBoolean()));
+      case "encodeFragment":
+        return textNode(URI.encodeFragment(value, args.get(0).asBoolean()));
+      case "encodeQuery":
+        return textNode(URI.encodeQuery(value, args.get(0).asBoolean()));
+      case "encodeAuthority":
+        return textNode(URI.encodeAuthority(value, args.get(0).asBoolean()));
+      case "encodeOpaquePart":
+        return textNode(URI.encodeOpaquePart(value, args.get(0).asBoolean()));
+      case "decode":
+        return textNode(URI.decode(value));
+      case "createEncoded":
+        return uriNode(URI.createURI(value, args.get(0).asBoolean()));
+      case "createHierarchical": {
+        String[] segments = null;
+        if (args.get(3).isArray()) {
+          segments = new String[args.get(3).size()];
+          for (int i = 0; i < segments.length; i++) {
+            segments[i] = args.get(3).get(i).asText();
+          }
+        }
+        return uriNode(
+            URI.createHierarchicalURI(
+                text(args.get(0)), text(args.get(1)), text(args.get(2)), segments, text(args.get(4)), text(args.get(5))));
+      }
+      case "createGeneric":
+        return uriNode(URI.createGenericURI(text(args.get(0)), text(args.get(1)), text(args.get(2))));
+      case "createPlatformResource":
+        return uriNode(URI.createPlatformResourceURI(value, args.get(0).asBoolean()));
+      default:
+        break;
+    }
+    URI uri = URI.createURI(value);
+    switch (call) {
+      case "parts": {
+        ObjectNode out = mapper.createObjectNode();
+        out.put("text", uri.toString());
+        out.put("scheme", uri.scheme());
+        out.put("opaquePart", uri.opaquePart());
+        out.put("authority", uri.authority());
+        out.put("userInfo", uri.userInfo());
+        out.put("host", uri.host());
+        out.put("port", uri.port());
+        out.put("device", uri.device());
+        ArrayNode segments = out.putArray("segments");
+        uri.segmentsList().forEach(segments::add);
+        out.put("path", uri.path());
+        out.put("devicePath", uri.devicePath());
+        out.put("query", uri.query());
+        out.put("fragment", uri.fragment());
+        out.put("lastSegment", uri.lastSegment());
+        out.put("fileExtension", uri.fileExtension());
+        ArrayNode flags = out.putArray("flags");
+        Map<String, Boolean> all = new LinkedHashMap<>();
+        all.put("relative", uri.isRelative());
+        all.put("hierarchical", uri.isHierarchical());
+        all.put("authority", uri.hasAuthority());
+        all.put("opaquePart", uri.hasOpaquePart());
+        all.put("device", uri.hasDevice());
+        all.put("path", uri.hasPath());
+        all.put("absolutePath", uri.hasAbsolutePath());
+        all.put("relativePath", uri.hasRelativePath());
+        all.put("emptyPath", uri.hasEmptyPath());
+        all.put("query", uri.hasQuery());
+        all.put("fragment", uri.hasFragment());
+        all.put("currentDocumentReference", uri.isCurrentDocumentReference());
+        all.put("empty", uri.isEmpty());
+        all.put("file", uri.isFile());
+        all.put("platform", uri.isPlatform());
+        all.put("platformResource", uri.isPlatformResource());
+        all.put("platformPlugin", uri.isPlatformPlugin());
+        all.put("archive", uri.isArchive());
+        all.put("trailingPathSeparator", uri.hasTrailingPathSeparator());
+        all.put("prefix", uri.isPrefix());
+        all.forEach(
+            (name, set) -> {
+              if (set) {
+                flags.add(name);
+              }
+            });
+        return out;
+      }
+      case "resolve":
+        return uriNode(
+            args.size() > 1
+                ? uri.resolve(URI.createURI(args.get(0).asText()), args.get(1).asBoolean())
+                : uri.resolve(URI.createURI(args.get(0).asText())));
+      case "deresolve":
+        return uriNode(
+            args.size() > 1
+                ? uri.deresolve(
+                    URI.createURI(args.get(0).asText()),
+                    args.get(1).asBoolean(),
+                    args.get(2).asBoolean(),
+                    args.get(3).asBoolean())
+                : uri.deresolve(URI.createURI(args.get(0).asText())));
+      case "appendSegment":
+        return uriNode(uri.appendSegment(args.get(0).asText()));
+      case "appendSegments": {
+        String[] segments = new String[args.get(0).size()];
+        for (int i = 0; i < segments.length; i++) {
+          segments[i] = args.get(0).get(i).asText();
+        }
+        return uriNode(uri.appendSegments(segments));
+      }
+      case "trimSegments":
+        return uriNode(uri.trimSegments(args.get(0).asInt()));
+      case "segment":
+        return textNode(uri.segment(args.get(0).asInt()));
+      case "appendFragment":
+        return uriNode(uri.appendFragment(text(args.get(0))));
+      case "trimFragment":
+        return uriNode(uri.trimFragment());
+      case "appendQuery":
+        return uriNode(uri.appendQuery(text(args.get(0))));
+      case "trimQuery":
+        return uriNode(uri.trimQuery());
+      case "appendFileExtension":
+        return uriNode(uri.appendFileExtension(args.get(0).asText()));
+      case "trimFileExtension":
+        return uriNode(uri.trimFileExtension());
+      case "replacePrefix":
+        return uriNode(uri.replacePrefix(URI.createURI(args.get(0).asText()), URI.createURI(args.get(1).asText())));
+      case "toPlatformString":
+        return textNode(uri.toPlatformString(args.get(0).asBoolean()));
+      case "equals":
+        return mapper.getNodeFactory().booleanNode(uri.equals(URI.createURI(args.get(0).asText())));
+      default:
+        throw new HarnessError("unknown URI call " + call);
     }
   }
 

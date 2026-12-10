@@ -25,7 +25,7 @@ Java EMF resolves a proxy inside `eGet`, loading the target resource synchronous
 ## Consequences
 
 - The spec's original `await resolve(proxy)` could not replace "in place" as written. The spec now says: `resolve(proxy)` returns the target; `resolveFeature` and `resolveAll` replace in place.
-- URIs are plain strings and proxy URIs must be absolute. The `URI` class and relative references are phase 1 work.
+- URIs are plain strings and proxy URIs must be absolute. The `URI` class arrived in phase 1 (ADR 0009); resources do not use it for their own URI yet.
 
 ## ID fragments (added in phase 1)
 

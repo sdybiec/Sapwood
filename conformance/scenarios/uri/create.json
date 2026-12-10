@@ -1,0 +1,490 @@
+{
+ "id": "uri/create",
+ "level": 1,
+ "description": "Building a URI from its parts, and which parts are refused.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "http",
+    "host",
+    null,
+    [
+     "a",
+     "b"
+    ],
+    "q",
+    "f"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "http",
+    "host",
+    null,
+    [],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "http",
+    "host",
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    null,
+    null,
+    null,
+    [
+     "a",
+     "b"
+    ],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    null,
+    "host",
+    null,
+    [
+     "a"
+    ],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "file",
+    null,
+    "c:",
+    [
+     "dir",
+     "f"
+    ],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "file",
+    "host",
+    "c:",
+    [
+     "d"
+    ],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    null,
+    null,
+    "c:",
+    [
+     "d"
+    ],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "http",
+    null,
+    null,
+    [
+     "a"
+    ],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "http",
+    null,
+    null,
+    [],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "http",
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "ht tp",
+    "host",
+    null,
+    [
+     "a"
+    ],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "1x",
+    "host",
+    null,
+    [
+     "a"
+    ],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "http",
+    "ho/st",
+    null,
+    [
+     "a"
+    ],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "http",
+    "host",
+    "c",
+    [
+     "a"
+    ],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "http",
+    "host",
+    null,
+    [
+     "a/b"
+    ],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "http",
+    "host",
+    null,
+    [
+     "a?b"
+    ],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "http",
+    "host",
+    null,
+    [
+     "a#b"
+    ],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "http",
+    "host",
+    null,
+    [
+     "a"
+    ],
+    "q#r",
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "http",
+    "host",
+    null,
+    [
+     "a"
+    ],
+    null,
+    "f#g"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "jar",
+    "host",
+    null,
+    [
+     "a"
+    ],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "http",
+    "hh",
+    null,
+    [
+     ""
+    ],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "http",
+    "hh",
+    null,
+    [
+     "a",
+     ""
+    ],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "http",
+    "hh",
+    null,
+    [
+     ".",
+     ".."
+    ],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createHierarchical",
+   "args": [
+    "mailto",
+    "host",
+    null,
+    [
+     "a"
+    ],
+    null,
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createGeneric",
+   "args": [
+    "mailto",
+    "x@y.z",
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createGeneric",
+   "args": [
+    "mailto",
+    "x@y.z",
+    "f"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createGeneric",
+   "args": [
+    "urn",
+    "isbn:123",
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createGeneric",
+   "args": [
+    null,
+    "x",
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createGeneric",
+   "args": [
+    "mailto",
+    "",
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createGeneric",
+   "args": [
+    "mailto",
+    "/x",
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createGeneric",
+   "args": [
+    "mailto",
+    "x/y",
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createGeneric",
+   "args": [
+    "mailto",
+    "x#y",
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createGeneric",
+   "args": [
+    "jar",
+    "file:/a!/b",
+    null
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createGeneric",
+   "args": [
+    "mailto",
+    "x",
+    "f#g"
+   ]
+  },
+  {
+   "op": "uri",
+   "value": null,
+   "call": "createGeneric",
+   "args": [
+    "ma ilto",
+    "x",
+    null
+   ]
+  }
+ ]
+}

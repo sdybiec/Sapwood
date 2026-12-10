@@ -1,0 +1,548 @@
+{
+ "id": "uri/parts",
+ "level": 1,
+ "description": "What Java EMF's URI makes of a text: its parts, the values derived from them, and the questions it answers (listed in \"flags\" when true).",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "uri",
+   "value": "",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "#",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "#frag",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "a",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "a/b",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "/a/b",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "/",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "//host",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "//host/",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "//host/a/b",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://host",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://host/",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://host:80/a/b.c?q=1#f",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://user@host:8080/a",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://user:pw@host/a",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http:",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http:a/b",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http:/a/b",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x@y.z",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x@y.z#f",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "mailto:x?q",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:/dir/file.txt",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "file:///c:/dir/",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "file:/dir/file",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "file:c:/dir",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "file://host/c:/dir",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "c:/dir/file",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "c:dir",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "C:",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:/",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource/p/f.ecore",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "platform:/plugin/p/f",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "platform:/resource",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "platform:/other/p",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "jar:file:/a.jar!/b/c.txt",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "archive:file:/a.zip!/x",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "zip:a!/b",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "jar:a",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "a.b/c.d.e",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "a/b/",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "a//b",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "./a",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "../a",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "a/..",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": ".",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "..",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "?q",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "a?q#f",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "a#f#g",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://host/a b",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://host/%20",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "HTTP://Host/A",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "urn:isbn:123",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "mem:/a.json",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "a:b:c",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "/a/b;p=1",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://host?q",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://host#f",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "x-y.z+1://h/p",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "1a:/b",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": ":a",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "a/b:c",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "//",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "///a",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http:///a",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "#a/b",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "?",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "a?",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "a#",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "file.",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": ".hidden",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "a/.b.",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://[::1]:80/a",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "a?b?c",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "a#?",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "/a?b/c#d/e",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://host:/a",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://@host/a",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "//host?q",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "a/b/#f",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "file:/a/b/?q",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http:/",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://host/a/",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "//host/a/",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http:///",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "file:/",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "file:///",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/c:/x",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "/c:/x",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "//h/c:/d",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "c:/",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "/a/",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://host//",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://host/?q",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:/d:/e",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/c:",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://h//c:/x",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:d",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "file:/cd:/e",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "file:/c:/..",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "g:h",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/a/b/../c",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "http://h/./a",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "jar:file:/a.jar!/b!/c",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "jar:file:/a.jar!/",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "zip:a!/b?q#f",
+   "call": "parts"
+  },
+  {
+   "op": "uri",
+   "value": "JAR:x!/y",
+   "call": "parts"
+  }
+ ]
+}

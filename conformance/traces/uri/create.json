@@ -1,0 +1,175 @@
+{
+  "scenario" : "uri/create",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "result" : "http://host/a/b?q#f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://host/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://host/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/a/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//host/a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "file:/c:/dir/f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "file://host/c:/d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/c:/d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http:/a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http:/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http:/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "ht tp://host/a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "1x://host/a",
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://host/a#f#g",
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://hh/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://hh/a/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://hh/./..",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "mailto://host/a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "mailto:x@y.z",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "mailto:x@y.z#f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "urn:isbn:123",
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : "mailto:x/y",
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : "mailto:x#f#g",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "ma ilto:x",
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

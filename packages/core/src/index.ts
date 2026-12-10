@@ -77,3 +77,4 @@ export {
   type StoredContents,
   type URIHandler,
 } from "./storage.js";
+export { URI } from "./uri.js";

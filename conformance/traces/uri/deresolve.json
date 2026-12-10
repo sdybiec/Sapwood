@@ -1,0 +1,609 @@
+{
+  "scenario" : "uri/deresolve",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "result" : "d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "c/d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b/c/d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "#f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "d?q",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : ".",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b/c",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "..",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//a/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://a/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/dir/b.json",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/a.json",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/x/y/a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/c:/dir/a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/resource/p/a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/resource/p/a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "mailto:x",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "a/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/a/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://a/b/c",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "http://a/b/c",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "c",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "c/d/e/f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b#f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b c",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "../d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "d/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "k:h",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/x",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b/c/d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "../../e/f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "../../e/f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/e/f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/e/f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "../../e/f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/e/f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "c/d/e",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "c/d/e",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b/c/d/e",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "c/d/e",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "c/d/e",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "c/d/e",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "../../../../x/y",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "../../../../x/y",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/x/y",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/x/y",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "../../../../x/y",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/x/y",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "../../b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "../../b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "../../b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "../../g",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "../../g",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/g",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/g",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "../../g",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/g",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b/c/d",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "..",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "..",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "..",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//a",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//a",
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//a?q",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//a?q",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//a?q",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "#f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//a#f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//a#f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//a#f",
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b/",
+      "notifications" : [ ]
+    },
+    {
+      "result" : ".",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "?q",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b?q",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b?q",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b?q",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "?q",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/bbbbbbbb/c",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "../verylongname",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "../../x",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b/c",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/bb/c",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "..",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/c:",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/../b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b/c",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//A/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "#f",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b?q",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "?q",
+      "notifications" : [ ]
+    },
+    {
+      "result" : ".",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "../b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "../../../b/c",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "c",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "c",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "../../b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/../b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "/../b",
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

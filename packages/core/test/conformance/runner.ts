@@ -16,6 +16,7 @@ import {
   Resource,
   ResourceSet,
   SapwoodError,
+  URI,
   type Adapter,
   type EAttribute,
   type EClass,
@@ -161,6 +162,8 @@ export class ScenarioRunner {
       case "resolveAll":
         await this.#resourceSet.resolveAll(step["resource"] !== undefined ? this.#resource(step) : undefined);
         return undefined;
+      case "uri":
+        return uriCall(step);
       case "createResource": {
         const resource = this.#resourceSet.createResource(step["uri"] as string, { useUUIDs: step["uuids"] === true });
         const name = step["as"] as string;
@@ -495,3 +498,128 @@ export function sortedNotifications(notifications: readonly unknown[]): unknown[
 }
 
 export { PackageRegistry };
+
+function uriCall(step: Step): unknown {
+  const call = step.call as string;
+  const args = (step.args ?? []) as unknown[];
+  const value = step.value as string;
+  const text = (uri: URI | null): string | null => (uri === null ? null : uri.toString());
+  switch (call) {
+    case "encodeSegment":
+      return URI.encodeSegment(value, args[0] as boolean);
+    case "encodeFragment":
+      return URI.encodeFragment(value, args[0] as boolean);
+    case "encodeQuery":
+      return URI.encodeQuery(value, args[0] as boolean);
+    case "encodeAuthority":
+      return URI.encodeAuthority(value, args[0] as boolean);
+    case "encodeOpaquePart":
+      return URI.encodeOpaquePart(value, args[0] as boolean);
+    case "decode":
+      return URI.decode(value);
+    case "createEncoded":
+      return text(URI.createURI(value, args[0] as boolean));
+    case "createHierarchical":
+      return text(
+        URI.createHierarchicalURI(
+          args[0] as string | null,
+          args[1] as string | null,
+          args[2] as string | null,
+          args[3] as string[] | null,
+          args[4] as string | null,
+          args[5] as string | null,
+        ),
+      );
+    case "createGeneric":
+      return text(URI.createGenericURI(args[0] as string, args[1] as string, args[2] as string | null));
+    case "createPlatformResource":
+      return text(URI.createPlatformResourceURI(value, args[0] as boolean));
+    default:
+      break;
+  }
+  const uri = URI.createURI(value);
+  switch (call) {
+    case "parts": {
+      const flags: Record<string, boolean> = {
+        relative: uri.isRelative(),
+        hierarchical: uri.isHierarchical(),
+        authority: uri.hasAuthority(),
+        opaquePart: uri.hasOpaquePart(),
+        device: uri.hasDevice(),
+        path: uri.hasPath(),
+        absolutePath: uri.hasAbsolutePath(),
+        relativePath: uri.hasRelativePath(),
+        emptyPath: uri.hasEmptyPath(),
+        query: uri.hasQuery(),
+        fragment: uri.hasFragment(),
+        currentDocumentReference: uri.isCurrentDocumentReference(),
+        empty: uri.isEmpty(),
+        file: uri.isFile(),
+        platform: uri.isPlatform(),
+        platformResource: uri.isPlatformResource(),
+        platformPlugin: uri.isPlatformPlugin(),
+        archive: uri.isArchive(),
+        trailingPathSeparator: uri.hasTrailingPathSeparator(),
+        prefix: uri.isPrefix(),
+      };
+      return {
+        text: uri.toString(),
+        scheme: uri.scheme,
+        opaquePart: uri.opaquePart,
+        authority: uri.authority,
+        userInfo: uri.userInfo,
+        host: uri.host,
+        port: uri.port,
+        device: uri.device,
+        segments: [...uri.segments],
+        path: uri.path,
+        devicePath: uri.devicePath,
+        query: uri.query,
+        fragment: uri.fragment,
+        lastSegment: uri.lastSegment,
+        fileExtension: uri.fileExtension,
+        flags: Object.keys(flags).filter((name) => flags[name]),
+      };
+    }
+    case "resolve":
+      return text(
+        args.length > 1
+          ? uri.resolve(URI.createURI(args[0] as string), args[1] as boolean)
+          : uri.resolve(URI.createURI(args[0] as string)),
+      );
+    case "deresolve":
+      return text(
+        args.length > 1
+          ? uri.deresolve(URI.createURI(args[0] as string), args[1] as boolean, args[2] as boolean, args[3] as boolean)
+          : uri.deresolve(URI.createURI(args[0] as string)),
+      );
+    case "appendSegment":
+      return text(uri.appendSegment(args[0] as string));
+    case "appendSegments":
+      return text(uri.appendSegments(args[0] as string[]));
+    case "trimSegments":
+      return text(uri.trimSegments(args[0] as number));
+    case "segment":
+      return uri.segment(args[0] as number);
+    case "appendFragment":
+      return text(uri.appendFragment(args[0] as string | null));
+    case "trimFragment":
+      return text(uri.trimFragment());
+    case "appendQuery":
+      return text(uri.appendQuery(args[0] as string | null));
+    case "trimQuery":
+      return text(uri.trimQuery());
+    case "appendFileExtension":
+      return text(uri.appendFileExtension(args[0] as string));
+    case "trimFileExtension":
+      return text(uri.trimFileExtension());
+    case "replacePrefix":
+      return text(uri.replacePrefix(URI.createURI(args[0] as string), URI.createURI(args[1] as string)));
+    case "toPlatformString":
+      return uri.toPlatformString(args[0] as boolean);
+    case "equals":
+      return uri.equals(URI.createURI(args[0] as string));
+    default:
+      throw new Error(`unknown URI call ${call}`);
+  }
+}
