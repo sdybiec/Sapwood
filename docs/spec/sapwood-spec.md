@@ -171,8 +171,9 @@ Resources and resource sets follow Java EMF, with one deliberate change: all inp
 ### Resources and resource sets
 
 - `Resource` holds root objects in `contents`, tracks `isModified`, and offers `load(options)` and `save(options)` returning promises.
-- `ResourceSet` holds resources, a package registry (falling back to the global one), a resource factory registry keyed by file extension and content type, and a `URIConverter`.
-- A `URIHandler` interface abstracts storage. Version 1 ships handlers for `http(s)`, the browser's Origin Private File System, IndexedDB and in-memory; Bindery engines plug in through the same interface.
+- `ResourceSet` holds resources, a package registry (falling back to the global one), a resource format registry keyed by content type and file extension (falling back to a default one that holds emfjson for `application/json` and `json`), and a `URIConverter`. A format is looked up by the content type the storage reports, then by the URI's file extension, then by the `*` entry.
+- A `ResourceFormat` turns stored bytes into a resource's contents and back, and does no input or output itself. One `Resource` class serves every format; this replaces Java EMF's resource factories, which create a resource subclass per format.
+- A `URIHandler` interface abstracts storage: asynchronous `read`, `write`, `exists` and `delete` over bytes. `read` returns the bytes with the content type the storage reports, when it reports one, and `write` is given the format's content type. The `URIConverter` holds the handlers a resource set tries, in order. Version 1 ships handlers for `http(s)`, the browser's Origin Private File System, IndexedDB and in-memory; Bindery engines plug in through the same interface.
 
 ### URIs and fragments
 

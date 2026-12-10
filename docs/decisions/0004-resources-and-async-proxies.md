@@ -25,5 +25,16 @@ Java EMF resolves a proxy inside `eGet`, loading the target resource synchronous
 ## Consequences
 
 - The spec's original `await resolve(proxy)` could not replace "in place" as written. The spec now says: `resolve(proxy)` returns the target; `resolveFeature` and `resolveAll` replace in place.
-- URIs are plain strings and proxy URIs must be absolute. The `URI` class, relative references and ID fragments are phase 1 work.
+- URIs are plain strings and proxy URIs must be absolute. The `URI` class and relative references are phase 1 work.
+
+## ID fragments (added in phase 1)
+
+Recorded in `resources/id-fragments` and `emfjson/id-fragments`; XMI and emfjson resources behave the same.
+
+- An object whose class has an ID attribute that counts as set uses the ID's text as its fragment, unescaped (`a b/c#d`, and the empty string for an empty ID). When the attribute is not set, which includes an `EInt` ID at its default 0, the object uses its path.
+- Objects below an object with an ID still use full paths from the root.
+- A fragment that starts with `/` is always a path, even when an object has that text as its ID. Any other fragment is an ID: the first match wins, roots first and then depth first; no match is null.
+- Paths still reach objects that have IDs.
+- emfjson writes the ID attribute like any other and uses the ID as `$ref` (`a.json#two`); on load a `$ref` may name an ID defined later in the document.
+- Lookup by ID walks the resource; there is no ID index yet. Generated IDs (`xmi:id`, emfjson's `_id`) are not recorded.
 - After a containment proxy resolves to an object that already has a container, a containment list can hold an object whose container is elsewhere, as in Java EMF. Removing an object from any containment list that holds it clears its container, even when the container is another object, which then still lists it. This is Java EMF's behavior, recorded in `proxies/containment-proxy-remove`.

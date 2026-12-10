@@ -170,6 +170,100 @@
       ]
     },
     {
+      "$id" : "//Tag",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Tag",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Tag/key",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "key",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "iD" : true
+        },
+        {
+          "$id" : "//Tag/label",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "label",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Tag/parts",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "parts",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Tag"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//Tag/see",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "see",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Tag"
+          }
+        },
+        {
+          "$id" : "//Tag/notes",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "notes",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Note"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//Tag/best",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "best",
+          "eType" : {
+            "$ref" : "//Note"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Counter",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Counter",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Counter/number",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "number",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          },
+          "iD" : true
+        },
+        {
+          "$id" : "//Counter/next",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "next",
+          "eType" : {
+            "$ref" : "//Counter"
+          }
+        },
+        {
+          "$id" : "//Counter/inner",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "inner",
+          "eType" : {
+            "$ref" : "//Counter"
+          },
+          "containment" : true
+        }
+      ]
+    },
+    {
       "$id" : "//Sample",
       "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
       "name" : "Sample",

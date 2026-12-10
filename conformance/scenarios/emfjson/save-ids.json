@@ -1,0 +1,167 @@
+{
+  "id": "emfjson/save-ids",
+  "level": 1,
+  "description": "Saving objects with an ID attribute: the attribute is written like any other, and references use the ID as the fragment.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.json"
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/b.json"
+    },
+    {
+      "op": "create",
+      "class": "Tag",
+      "as": "t1"
+    },
+    {
+      "op": "create",
+      "class": "Tag",
+      "as": "t2"
+    },
+    {
+      "op": "create",
+      "class": "Tag",
+      "as": "t3"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n1"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "t1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "t1",
+      "feature": "parts",
+      "value": {
+        "ref": "t2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "t2",
+      "feature": "parts",
+      "value": {
+        "ref": "t3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "t3",
+      "feature": "notes",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "t1",
+      "feature": "key",
+      "value": "one"
+    },
+    {
+      "op": "set",
+      "target": "t2",
+      "feature": "key",
+      "value": "two"
+    },
+    {
+      "op": "add",
+      "target": "t1",
+      "feature": "see",
+      "value": {
+        "ref": "t2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "t1",
+      "feature": "see",
+      "value": {
+        "ref": "t3"
+      }
+    },
+    {
+      "op": "set",
+      "target": "t1",
+      "feature": "best",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "t3",
+      "feature": "see",
+      "value": {
+        "ref": "t1"
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "create",
+      "class": "Tag",
+      "as": "u1"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rB",
+      "value": {
+        "ref": "u1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "u1",
+      "feature": "see",
+      "value": {
+        "ref": "t2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "u1",
+      "feature": "see",
+      "value": {
+        "ref": "t3"
+      }
+    },
+    {
+      "op": "set",
+      "target": "u1",
+      "feature": "key",
+      "value": "a b/c#d"
+    },
+    {
+      "op": "add",
+      "target": "t1",
+      "feature": "see",
+      "value": {
+        "ref": "u1"
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rB"
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    }
+  ]
+}

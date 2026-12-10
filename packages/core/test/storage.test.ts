@@ -1,0 +1,238 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import {
+  create,
+  EventType,
+  globalRegistry,
+  MemoryURIHandler,
+  PackageRegistry,
+  parseEmfJson,
+  ResourceSet,
+  SapwoodError,
+  stringifyEmfJson,
+  type EClass,
+  type EList,
+  type EObject,
+  type Notification,
+  type Resource,
+} from "../src/index.js";
+import { loadTree, type TreeNode } from "./conformance/tree.js";
+
+// Storage is Sapwood's own design (docs/decisions/0007): Java EMF's input and output is
+// synchronous and is not what the conformance suite records. What a load or save puts in the
+// document and which notifications it sends are recorded, in the emfjson scenarios.
+
+const path = fileURLToPath(new URL("../../../conformance/metamodels/catalog.json", import.meta.url));
+const catalog = loadTree(JSON.parse(readFileSync(path, "utf8")) as TreeNode, new PackageRegistry(globalRegistry));
+const NS = "http://sapwood.example/conformance/catalog/1.0.0#//";
+const eClass = (name: string): EClass => catalog.getEClassifier(name) as EClass;
+
+function newSet(handler: MemoryURIHandler): ResourceSet {
+  const set = new ResourceSet();
+  set.packageRegistry.register(catalog);
+  set.uriConverter.handlers.push(handler);
+  return set;
+}
+
+async function kindOf(action: () => Promise<unknown>): Promise<string> {
+  try {
+    await action();
+  } catch (e) {
+    return e instanceof SapwoodError ? e.kind : String(e);
+  }
+  return "no error";
+}
+
+const text = (bytes: Uint8Array): string => new TextDecoder().decode(bytes);
+
+describe("Resource.save and Resource.load", () => {
+  it("round-trips a resource through a URI handler, keeping a large long exact", async () => {
+    const store = new MemoryURIHandler();
+    const a = newSet(store).createResource("mem:/a.json");
+    const sample = create(eClass("Sample"));
+    sample.eSet("big", 9223372036854775807n);
+    sample.eSet("letter", "é");
+    a.contents.add(sample);
+    await a.save();
+    expect(text((await store.read("mem:/a.json")).contents)).toBe(`{"eClass":"${NS}Sample","big":9223372036854775807,"letter":"é"}`);
+
+    const b = newSet(store).createResource("mem:/a.json");
+    await b.load();
+    expect(b.contents.get(0).eGet("big")).toBe(9223372036854775807n);
+    expect(b.contents.get(0).eGet("letter")).toBe("é");
+  });
+
+  it("sends the recorded notifications and loads only once", async () => {
+    const store = new MemoryURIHandler();
+    await store.write("mem:/a.json", new TextEncoder().encode(`{"eClass":"${NS}Box","size":3}`));
+    const r = newSet(store).createResource("mem:/a.json");
+    const seen: Notification[] = [];
+    r.eAdapters().add({ notifyChanged: (n) => seen.push(n) });
+    await r.load();
+    expect(seen.map((n) => [n.eventType, n.featureID])).toEqual([
+      [EventType.ADD, 2],
+      [EventType.SET, 4],
+      [EventType.SET, 3],
+    ]);
+    await store.write("mem:/a.json", new TextEncoder().encode("[]"));
+    await r.load();
+    expect(r.contents.size).toBe(1);
+    expect(seen.length).toBe(3);
+  });
+
+  it("rejects when nothing serves the URI, when nothing is stored, and when no format fits", async () => {
+    const store = new MemoryURIHandler();
+    const set = newSet(store);
+    expect(await kindOf(() => set.createResource("file:/a.json").load())).toBe("Unsupported");
+    expect(await kindOf(() => set.createResource("mem:/a.bin").save())).toBe("Unsupported");
+    const missing = set.createResource("mem:/missing.json");
+    expect(await kindOf(() => missing.load())).toBe("IllegalArgument");
+    expect(missing.isLoaded).toBe(false);
+  });
+
+  it("counts a resource as loaded when the stored text is refused", async () => {
+    const store = new MemoryURIHandler();
+    await store.write("mem:/bad.json", new TextEncoder().encode("{not json"));
+    const r = newSet(store).createResource("mem:/bad.json");
+    expect(await kindOf(() => r.load())).toBe("IllegalArgument");
+    expect(r.isLoaded).toBe(true);
+    expect(r.contents.size).toBe(0);
+  });
+
+  it("uses a format registered on the resource set", async () => {
+    const store = new MemoryURIHandler();
+    const set = newSet(store);
+    set.resourceFormats.register("*", {
+      read: (resource) => void resource.contents.add(create(eClass("Note"))),
+      write: () => Uint8Array.from([1, 2]),
+    });
+    const r = set.createResource("mem:/a.note");
+    await r.save();
+    expect((await store.read("mem:/a.note")).contents).toEqual(Uint8Array.from([1, 2]));
+    const again = newSet(store);
+    again.resourceFormats.register("note", { read: (resource) => void resource.contents.add(create(eClass("Note"))), write: () => new Uint8Array() });
+    const loaded = again.createResource("mem:/a.note");
+    await loaded.load();
+    expect(loaded.contents.get(0).eClass().name).toBe("Note");
+  });
+});
+
+describe("formats by content type", () => {
+  const note = {
+    contentType: "application/x-note",
+    read: (resource: Resource) => void resource.contents.add(create(eClass("Note"))),
+    write: () => Uint8Array.from([7]),
+  };
+
+  it("picks the format by the stored content type before the extension", async () => {
+    const store = new MemoryURIHandler();
+    await store.write("mem:/a.json", Uint8Array.from([7]), "Application/X-Note; charset=utf-8");
+    const set = newSet(store);
+    set.resourceFormats.registerContentType("application/x-note", note);
+    const r = set.createResource("mem:/a.json");
+    await r.load();
+    expect(r.contents.get(0).eClass().name).toBe("Note");
+    expect(r.contentType).toBe("Application/X-Note; charset=utf-8");
+  });
+
+  it("loads emfjson from a URI without an extension", async () => {
+    const store = new MemoryURIHandler();
+    await store.write("mem:/models/42", new TextEncoder().encode(`{"eClass":"${NS}Box","size":3}`), "application/json");
+    const r = newSet(store).createResource("mem:/models/42");
+    await r.load();
+    expect(r.contents.get(0).eGet(eClass("Box").getEStructuralFeature("size")!)).toBe(3);
+    await r.save();
+    expect((await store.read("mem:/models/42")).contentType).toBe("application/json");
+  });
+
+  it("falls back to the extension when the content type is unknown or absent", async () => {
+    const store = new MemoryURIHandler();
+    await store.write("mem:/a.json", new TextEncoder().encode("[]"), "application/octet-stream");
+    await store.write("mem:/b.json", new TextEncoder().encode("[]"));
+    const set = newSet(store);
+    for (const uri of ["mem:/a.json", "mem:/b.json"]) {
+      const r = set.createResource(uri);
+      await r.load();
+      expect(r.isLoaded).toBe(true);
+    }
+  });
+
+  it("saves with the format's content type, chosen by the resource's content type", async () => {
+    const store = new MemoryURIHandler();
+    const set = newSet(store);
+    set.resourceFormats.registerContentType("application/x-note", note);
+    const r = set.createResource("mem:/plain");
+    await expect(r.save()).rejects.toThrow(SapwoodError);
+    r.contentType = "application/x-note";
+    await r.save();
+    expect(await store.read("mem:/plain")).toEqual({ contents: Uint8Array.from([7]), contentType: "application/x-note" });
+    const json = set.createResource("mem:/b.json");
+    await json.save();
+    expect((await store.read("mem:/b.json")).contentType).toBe("application/json");
+  });
+});
+
+describe("resolution through URI handlers", () => {
+  it("loads the target's resource from storage and replaces the proxy", async () => {
+    const store = new MemoryURIHandler();
+    const writer = newSet(store);
+    const b = writer.createResource("mem:/dir/b.json");
+    const note = create(eClass("Note"));
+    note.eSet("text", "hello");
+    b.contents.add(note);
+    const a = writer.createResource("mem:/a.json");
+    const box = create(eClass("Box"));
+    box.eSet("pick", note);
+    a.contents.add(box);
+    await a.save();
+    await b.save();
+    expect(text((await store.read("mem:/a.json")).contents)).toBe(`{"eClass":"${NS}Box","pick":{"eClass":"${NS}Note","$ref":"dir/b.json#/"}}`);
+
+    const reader = newSet(store);
+    const loaded = reader.createResource("mem:/a.json");
+    await loaded.load();
+    const holder = loaded.contents.get(0);
+    expect((holder.eGet("pick") as EObject).eIsProxy()).toBe(true);
+    const pick = (await reader.resolveFeature(holder, "pick")) as EObject;
+    expect(pick.eIsProxy()).toBe(false);
+    expect(pick.eGet("text")).toBe("hello");
+    expect(reader.getResource("mem:/dir/b.json")?.contents.get(0)).toBe(pick);
+  });
+
+  it("leaves a proxy in place and reports it when its resource is not stored", async () => {
+    const store = new MemoryURIHandler();
+    await store.write("mem:/a.json", new TextEncoder().encode(`{"eClass":"${NS}Box","notes":[{"eClass":"${NS}Note","$ref":"gone.json#/"}]}`));
+    const set = newSet(store);
+    const r = set.createResource("mem:/a.json");
+    await r.load();
+    await set.resolveAll();
+    expect((r.contents.get(0).eGet("notes") as EList<EObject>).get(0).eIsProxy()).toBe(true);
+    expect(r.errors.some((e) => e.uri === "mem:/gone.json#/")).toBe(true);
+  });
+});
+
+describe("parseEmfJson", () => {
+  it("reads what JSON.parse reads", () => {
+    const source = ` {"a":[1,-2.5,1e3,true,false,null,"x\\n\\u00e9\\"",{}],"b":{"c":[]},"__proto__":1} `;
+    expect(parseEmfJson(source)).toEqual(JSON.parse(source));
+    expect(Object.keys(parseEmfJson(source) as object)).toEqual(["a", "b", "__proto__"]);
+  });
+
+  it("keeps integers beyond the safe range exact and leaves the rest as numbers", () => {
+    expect(parseEmfJson("[9007199254740991,9007199254740993,-9223372036854775808,1e30,0.1]")).toEqual([
+      9007199254740991,
+      9007199254740993n,
+      -9223372036854775808n,
+      1e30,
+      0.1,
+    ]);
+    expect(stringifyEmfJson(parseEmfJson("[9007199254740993]"))).toBe("[9007199254740993]");
+  });
+
+  for (const bad of ["", "{", "[1,]", "{'a':1}", "01", "1 2", '"a\nb"', "nul", '{"a" 1}', "NaN"]) {
+    it(`refuses ${JSON.stringify(bad)}`, () => {
+      expect(() => parseEmfJson(bad)).toThrow(SapwoodError);
+    });
+  }
+});

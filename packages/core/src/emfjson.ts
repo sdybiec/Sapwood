@@ -15,6 +15,7 @@ import { illegalArgument } from "./errors.js";
 import { create, createProxy } from "./factory.js";
 import { globalRegistry, type PackageRegistry } from "./registry.js";
 import { internalBeginLoad, internalEndLoad, internalSaved, type Resource } from "./resource.js";
+import { defaultResourceFormats, type ResourceFormat } from "./storage.js";
 import { relativizeURI, resolveURI, splitFragment } from "./uri.js";
 
 /**
@@ -92,6 +93,168 @@ export function stringifyEmfJson(document: JsonValue): string {
     return `{${members.join(",")}}`;
   }
   return JSON.stringify(document);
+}
+
+/**
+ * Reads JSON text as a document. An integer too large for a JavaScript number to hold exactly
+ * becomes a `bigint`, so `ELong` and `EBigInteger` values survive; everything else is as
+ * `JSON.parse` returns it. Throws `IllegalArgument` for text that is not JSON.
+ */
+export function parseEmfJson(text: string): JsonValue {
+  return new Parser(text).document();
+}
+
+/**
+ * emfjson as a resource format: UTF-8 JSON text. Registered for the `application/json` content
+ * type and the `json` extension.
+ */
+export const emfJsonFormat: ResourceFormat = {
+  contentType: "application/json",
+  read(resource, contents) {
+    let document: JsonValue;
+    try {
+      document = parseEmfJson(new TextDecoder("utf-8", { fatal: true }).decode(contents));
+    } catch (e) {
+      // Text that cannot be read is a failed load like any other: the resource counts as loaded.
+      internalBeginLoad(resource);
+      internalEndLoad(resource);
+      throw e instanceof TypeError ? illegalArgument("the document is not UTF-8 text") : e;
+    }
+    loadEmfJson(resource, document);
+  },
+  write(resource) {
+    return new TextEncoder().encode(stringifyEmfJson(saveEmfJson(resource)));
+  },
+};
+
+defaultResourceFormats.registerContentType("application/json", emfJsonFormat);
+defaultResourceFormats.register("json", emfJsonFormat);
+
+/** A strict JSON parser (RFC 8259) that keeps large integers exact. */
+class Parser {
+  readonly #text: string;
+  #at = 0;
+
+  constructor(text: string) {
+    this.#text = text;
+  }
+
+  document(): JsonValue {
+    const value = this.#value();
+    this.#space();
+    if (this.#at < this.#text.length) {
+      this.#fail();
+    }
+    return value;
+  }
+
+  #fail(): never {
+    throw illegalArgument(`the document is not JSON: unexpected input at position ${this.#at}`);
+  }
+
+  #space(): void {
+    while (" \t\n\r".includes(this.#text.charAt(this.#at)) && this.#at < this.#text.length) {
+      this.#at++;
+    }
+  }
+
+  #take(expected: string): void {
+    if (!this.#text.startsWith(expected, this.#at)) {
+      this.#fail();
+    }
+    this.#at += expected.length;
+  }
+
+  #value(): JsonValue {
+    this.#space();
+    const c = this.#text.charAt(this.#at);
+    switch (c) {
+      case "{":
+        return this.#object();
+      case "[":
+        return this.#array();
+      case '"':
+        return this.#string();
+      case "t":
+        this.#take("true");
+        return true;
+      case "f":
+        this.#take("false");
+        return false;
+      case "n":
+        this.#take("null");
+        return null;
+      default:
+        return this.#number();
+    }
+  }
+
+  #object(): JsonValue {
+    const out: JsonObject = {};
+    this.#take("{");
+    this.#space();
+    if (this.#text.charAt(this.#at) === "}") {
+      this.#at++;
+      return out;
+    }
+    for (;;) {
+      this.#space();
+      const key = this.#string();
+      this.#space();
+      this.#take(":");
+      // Defined as an own property, so a key such as __proto__ is data like any other.
+      Object.defineProperty(out, key, { value: this.#value(), enumerable: true, writable: true, configurable: true });
+      this.#space();
+      if (this.#text.charAt(this.#at) === "}") {
+        this.#at++;
+        return out;
+      }
+      this.#take(",");
+    }
+  }
+
+  #array(): JsonValue {
+    const out: JsonValue[] = [];
+    this.#take("[");
+    this.#space();
+    if (this.#text.charAt(this.#at) === "]") {
+      this.#at++;
+      return out;
+    }
+    for (;;) {
+      out.push(this.#value());
+      this.#space();
+      if (this.#text.charAt(this.#at) === "]") {
+        this.#at++;
+        return out;
+      }
+      this.#take(",");
+    }
+  }
+
+  #string(): string {
+    const match = /"(?:[^"\\\u0000-\u001f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"/y;
+    match.lastIndex = this.#at;
+    const found = match.exec(this.#text);
+    if (found === null) {
+      this.#fail();
+    }
+    this.#at = match.lastIndex;
+    return JSON.parse(found[0]) as string;
+  }
+
+  #number(): number | bigint {
+    const match = /-?(?:0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?/y;
+    match.lastIndex = this.#at;
+    const found = match.exec(this.#text);
+    if (found === null) {
+      this.#fail();
+    }
+    this.#at = match.lastIndex;
+    const value = Number(found[0]);
+    const integer = found[1] === undefined && found[2] === undefined;
+    return integer && !Number.isSafeInteger(value) ? BigInt(found[0]) : value;
+  }
 }
 
 class Writer {

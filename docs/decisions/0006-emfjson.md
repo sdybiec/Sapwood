@@ -10,7 +10,7 @@ The specification makes emfjson the default format for sync and local persistenc
 
 **Oracle.** The Java conformance harness uses `org.eclipse.emfcloud:emfjson-jackson` 2.3.0 as a library. A scenario resource whose URI ends in `.json` is an emfjson-jackson resource. Two scenario steps use it: `save` returns the document it writes, and `load` reads a document and names objects in it by fragment. Only traces of scenarios with these steps name emfjson-jackson in their `oracle` line, so the other traces did not change. As with Java EMF, its source is not read; only its behavior through the suite.
 
-**API.** `saveEmfJson(resource, options?)` returns a JSON value and `loadEmfJson(resource, document)` fills a resource. Both are synchronous and do no input or output. `Resource.load` and `save` through a `URIHandler` (specification, Resources) come later in phase 1 and will call these.
+**API.** `saveEmfJson(resource, options?)` returns a JSON value and `loadEmfJson(resource, document)` fills a resource. Both are synchronous and do no input or output. `Resource.load` and `save` call them through the emfjson resource format (ADR 0007).
 
 **Format, as recorded.**
 
@@ -53,7 +53,7 @@ Recorded in `emfjson/save-values` and `emfjson/load-values`:
 
 The reader also takes what emfjson-jackson was recorded taking: a number as text (`"12"`), an integral number for a float and the reverse (`3.0` for an `EInt`), a date as epoch milliseconds or with a fraction or a `Z` (the fraction is ignored), and an enum list as literals. An unknown enum literal, an enum's name where its literal differs, a string of two characters for an `EChar` and a date without a time are refused with `IllegalArgument`.
 
-**Big integers.** A JSON number above 2^53 does not survive `JSON.parse` or `JSON.stringify`. `saveEmfJson` therefore returns `bigint` for `ELong` and `EBigInteger`, `stringifyEmfJson` writes the document as text with them as plain numbers, and the reader takes a `bigint`, a number or digits in a string. A parser that keeps large numbers exact is not written yet, so a document read with `JSON.parse` is exact only up to 2^53. The suite's traces are plain JSON, so its scenarios stay within that range; the unit tests cover the rest.
+**Big integers.** A JSON number above 2^53 does not survive `JSON.parse` or `JSON.stringify`. `saveEmfJson` therefore returns `bigint` for `ELong` and `EBigInteger`, `stringifyEmfJson` writes the document as text with them as plain numbers, and the reader takes a `bigint`, a number or digits in a string. `parseEmfJson` reads text with large integers kept exact (ADR 0007); a document read with `JSON.parse` is exact only up to 2^53. The suite's traces are plain JSON, so its scenarios stay within that range; the unit tests cover the rest.
 
 **Dates are UTC.** emfjson-jackson writes and reads dates in the JVM's time zone with no zone in the text, so the same document means different instants on machines in different zones. Sapwood always uses UTC, which is what emfjson-jackson does on a machine set to UTC. The recorder pins the JVM to UTC so traces do not depend on where they are recorded. Milliseconds are lost on save, as in emfjson-jackson.
 

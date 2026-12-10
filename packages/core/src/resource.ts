@@ -18,6 +18,13 @@ import { illegalArgument, indexOutOfBounds, SapwoodError, unsupported, wrongType
 import { AdapterList, EventType, NO_INDEX } from "./notification.js";
 import { namedChild, namedSegment, positionalSegment } from "./ecore/fragments.js";
 import { globalRegistry, PackageRegistry } from "./registry.js";
+import {
+  defaultResourceFormats,
+  ResourceFormatRegistry,
+  URIConverter,
+  type ResourceFormat,
+  type URIHandler,
+} from "./storage.js";
 import { splitFragment as splitURI } from "./uri.js";
 
 /** Feature ID of a resource's contents in its notifications, as in Java EMF. */
@@ -64,8 +71,8 @@ export function internalSaved(resource: Resource): void {
 
 /**
  * A document: an ordered list of root objects under a URI, with membership and path fragments.
- * `loadEmfJson` and `saveEmfJson` read and write its contents; `load` and `save` through a URI
- * handler come later in phase 1.
+ * `load` and `save` read and write it through the resource set's URI handlers, in the format
+ * registered for its URI.
  */
 export class Resource {
   readonly uri: string;
@@ -76,6 +83,11 @@ export class Resource {
   readonly #adapters = new AdapterList(this);
   #deliver = true;
   #loaded = false;
+  /**
+   * The content type of the stored document: what the handler reported on the last load, or what
+   * the application sets. When set, it picks the format on save ahead of the URI's extension.
+   */
+  contentType: string | null = null;
 
   static {
     removeRoot = (resource, root) => resource.#contents.remove(root);
@@ -122,6 +134,54 @@ export class Resource {
     return this.#loaded;
   }
 
+  /**
+   * Reads the resource from where its URI is stored, through the resource set's URI handlers and
+   * the format registered for the content type the handler reports, else for the URI. Does nothing when the resource is already loaded. Rejects
+   * when nothing serves or holds the URI, leaving the resource as it was, or when the format
+   * refuses the stored document, in which case the resource counts as loaded.
+   */
+  async load(): Promise<void> {
+    if (this.#loaded) {
+      return;
+    }
+    const handler = this.#handler();
+    const stored = await handler.read(this.uri);
+    if (this.#loaded) {
+      return;
+    }
+    const contentType = stored.contentType ?? null;
+    const format = this.#format(contentType);
+    this.contentType = contentType;
+    format.read(this, stored.contents);
+  }
+
+  /**
+   * Writes the resource to where its URI is stored, in the format registered for its
+   * {@link contentType}, else for the URI. The handler is given the format's content type.
+   */
+  async save(): Promise<void> {
+    const handler = this.#handler();
+    const format = this.#format(this.contentType);
+    await handler.write(this.uri, format.write(this), format.contentType ?? this.contentType);
+  }
+
+  #handler(): URIHandler {
+    const handler = this.#resourceSet?.uriConverter.getURIHandler(this.uri) ?? null;
+    if (handler === null) {
+      throw unsupported(`no URI handler serves '${this.uri}'`);
+    }
+    return handler;
+  }
+
+  #format(contentType: string | null): ResourceFormat {
+    const formats = this.#resourceSet?.resourceFormats ?? defaultResourceFormats;
+    const format = formats.getFormat(this.uri, contentType);
+    if (format === null) {
+      throw unsupported(`no format is registered for '${this.uri}'`);
+    }
+    return format;
+  }
+
   eAdapters(): AdapterList {
     return this.#adapters;
   }
@@ -135,8 +195,9 @@ export class Resource {
   }
 
   /**
-   * The object's path fragment in this resource, such as `//@shelves.0/@books.1`, or null when
-   * the object is not in it. A root is `/` when it is the only one, otherwise `/index`.
+   * The object's fragment in this resource, or null when the object is not in it: the value of
+   * its ID attribute when its class has one and it is set, otherwise its path, such as
+   * `//@shelves.0/@books.1`. In a path a root is `/` when it is the only one, otherwise `/index`.
    */
   getURIFragment(object: EObject): string | null {
     const segments: string[] = [];
@@ -150,16 +211,32 @@ export class Resource {
       segments.unshift(namedSegment(container, current) ?? (positionalSegment(container, current) as string));
       current = container;
     }
+    const id = idOf(object);
+    if (id !== null) {
+      return id;
+    }
     const root = this.#contents.size === 1 ? "" : String(this.#contents.indexOf(current));
     return ["", root, ...segments].join("/");
   }
 
   /**
-   * The object at a path fragment, or null. Throws `IllegalArgument` when a segment names a
-   * feature the object's class does not have. ID fragments arrive in phase 1.
+   * The object at a fragment, or null. A fragment that starts with `/` is a path; it throws
+   * `IllegalArgument` when a segment names a feature the object's class does not have. Any other
+   * fragment is an ID: the first object in the resource, roots first and then depth first, whose
+   * ID attribute is set to it.
    */
   getEObject(fragment: string): EObject | null {
     if (!fragment.startsWith("/")) {
+      for (const root of this.#contents) {
+        if (idOf(root) === fragment) {
+          return root;
+        }
+        for (const object of root.eAllContents()) {
+          if (idOf(object) === fragment) {
+            return object;
+          }
+        }
+      }
       return null;
     }
     const [, rootSegment = "", ...segments] = fragment.split("/");
@@ -341,8 +418,9 @@ class ResourceContents implements EList<EObject> {
 // Resource sets and proxy resolution
 
 /**
- * Fills a resource that is not loaded yet, by adding its roots to `resource.contents`. A stand-in
- * for URI handlers and format readers until phase 1; rejecting means the resource cannot be loaded.
+ * Fills a resource that is not loaded yet, by adding its roots to `resource.contents`; rejecting
+ * means the resource cannot be loaded. A resource set's `loader` replaces loading through URI
+ * handlers and formats during resolution.
  */
 export type ResourceLoader = (resource: Resource) => Promise<void>;
 
@@ -356,7 +434,14 @@ export type ResourceLoader = (resource: Resource) => Promise<void>;
  */
 export class ResourceSet {
   readonly packageRegistry = new PackageRegistry(globalRegistry);
-  /** Loads resources on demand during resolution. Without one, only loaded resources resolve. */
+  /** Where resources are stored: the URI handlers `load`, `save` and resolution use. */
+  readonly uriConverter = new URIConverter();
+  /** The formats resources are read and written in, by file extension. */
+  readonly resourceFormats = new ResourceFormatRegistry(defaultResourceFormats);
+  /**
+   * Loads resources on demand during resolution, in place of `resource.load()`. Without one,
+   * resolution loads a resource when a URI handler serves its URI.
+   */
   loader: ResourceLoader | null = null;
   readonly #resources: Resource[] = [];
   readonly #loading = new Map<string, Promise<void>>();
@@ -547,13 +632,15 @@ export class ResourceSet {
 
   async #ensureLoaded(uri: string): Promise<void> {
     const existing = this.getResource(uri);
-    if (existing?.isLoaded === true || this.loader === null) {
+    const load =
+      this.loader ?? (this.uriConverter.getURIHandler(uri) !== null ? (r: Resource): Promise<void> => r.load() : null);
+    if (existing?.isLoaded === true || load === null) {
       return;
     }
     let loading = this.#loading.get(uri);
     if (loading === undefined) {
       const resource = existing ?? this.createResource(uri);
-      loading = this.loader(resource)
+      loading = load(resource)
         .then(() => markLoaded(resource))
         .catch((e: unknown) => {
           resource.errors.push({ message: e instanceof Error ? e.message : String(e), uri });
@@ -563,6 +650,12 @@ export class ResourceSet {
     }
     await loading;
   }
+}
+
+/** The object's ID: the value of its class's ID attribute as text, when that attribute is set. */
+function idOf(object: EObject): string | null {
+  const attribute = object.eClass().eIDAttribute;
+  return attribute !== null && object.eIsSet(attribute) ? String(object.eGet(attribute)) : null;
 }
 
 /** Whether proxies in this feature are resolved: references with `resolveProxies`, except container references. */

@@ -1,0 +1,245 @@
+{
+  "scenario" : "emfjson/load-ids",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0, emfjson-jackson 2.3.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Tag"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "t2"
+        },
+        {
+          "ref" : "t3"
+        },
+        {
+          "ref" : "t4"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "n1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "t1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : "two",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//@parts.0/@parts.0",
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Tag",
+          "key" : "one",
+          "parts" : [
+            {
+              "key" : "two",
+              "parts" : [
+                {
+                  "see" : [
+                    {
+                      "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Tag",
+                      "$ref" : "one"
+                    }
+                  ],
+                  "notes" : [
+                    { }
+                  ]
+                },
+                {
+                  "key" : "late"
+                }
+              ]
+            }
+          ],
+          "see" : [
+            {
+              "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Tag",
+              "$ref" : "two"
+            },
+            {
+              "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Tag",
+              "$ref" : "//@parts.0/@parts.0"
+            },
+            {
+              "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Tag",
+              "$ref" : "late"
+            }
+          ],
+          "best" : {
+            "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+            "$ref" : "//@parts.0/@parts.0/@notes.0"
+          }
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "t1" : {
+      "eClass" : "Tag",
+      "container" : null,
+      "features" : {
+        "key" : "one",
+        "parts" : [
+          {
+            "ref" : "t2"
+          }
+        ],
+        "see" : [
+          {
+            "ref" : "t2"
+          },
+          {
+            "ref" : "t3"
+          },
+          {
+            "ref" : "t4"
+          }
+        ],
+        "best" : {
+          "ref" : "n1"
+        }
+      }
+    },
+    "t2" : {
+      "eClass" : "Tag",
+      "container" : {
+        "ref" : "t1",
+        "feature" : "parts"
+      },
+      "features" : {
+        "key" : "two",
+        "parts" : [
+          {
+            "ref" : "t3"
+          },
+          {
+            "ref" : "t4"
+          }
+        ]
+      }
+    },
+    "t3" : {
+      "eClass" : "Tag",
+      "container" : {
+        "ref" : "t2",
+        "feature" : "parts"
+      },
+      "features" : {
+        "see" : [
+          {
+            "ref" : "t1"
+          }
+        ],
+        "notes" : [
+          {
+            "ref" : "n1"
+          }
+        ]
+      }
+    },
+    "n1" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "t3",
+        "feature" : "notes"
+      },
+      "features" : { }
+    },
+    "t4" : {
+      "eClass" : "Tag",
+      "container" : {
+        "ref" : "t2",
+        "feature" : "parts"
+      },
+      "features" : {
+        "key" : "late"
+      }
+    }
+  },
+  "resources" : {
+    "rA" : {
+      "uri" : "mem:/a.json",
+      "contents" : [
+        {
+          "ref" : "t1"
+        }
+      ]
+    }
+  }
+}
