@@ -103,7 +103,7 @@ The core is a reflective Ecore implementation in which the Ecore metamodel is an
 ### Metamodel bootstrap
 
 - The Ecore package (`EPackage`, `EClass`, `EAttribute`, `EReference`, `EDataType`, `EEnum`, `EEnumLiteral`, `EOperation`, `EParameter`, `EAnnotation`, `EGenericType`, `ETypeParameter`, `EFactory`) is built at module load and frozen. Its nsURI is `http://www.eclipse.org/emf/2002/Ecore`.
-- `EClass.eClass() === EClass` holds, and the bootstrap is verified by loading Java EMF's `Ecore.ecore` and comparing it with the built-in package.
+- `EClass.eClass() === EClass` holds, and the bootstrap is verified by loading Java EMF's `Ecore.ecore` and comparing it with the built-in package. The two are equal apart from the differences Java EMF itself has between the file and its built-in package: the file's GenModel annotations and the order of its classifiers. Until the `xmi` package exists, the file is read as the emfjson document emfjson-jackson writes for it, which also loses the order of annotation details.
 - A package registry maps nsURI to `EPackage`. Packages load from `.ecore` (XMI or emfjson) at runtime or register from generated code.
 - After registration a package is frozen: its classes compute feature IDs, `eAllStructuralFeatures`, `eAllSuperTypes` and operation lookup tables once. Editing a metamodel means editing an unfrozen copy and registering a new version.
 
@@ -384,7 +384,7 @@ Recorded traces let the TypeScript suite run in CI without a JVM. The reference 
 
 | Family | Examples |
 | --- | --- |
-| Bootstrap | `Ecore.ecore` loads and equals the built-in package; feature IDs match Java |
+| Bootstrap | `Ecore.ecore` loads and equals the built-in package, apart from its GenModel annotations and classifier order; feature IDs match Java |
 | Containment | Move between containers; move between resources; cycle rejected; remove clears container |
 | Opposites | Set one end, single and many; replace an end; opposite plus containment |
 | Lists | Duplicates in unique lists; move; out-of-range index; `ADD_MANY` and `REMOVE_MANY` |
