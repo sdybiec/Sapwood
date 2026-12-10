@@ -45,6 +45,26 @@
           "eType" : {
             "$ref" : "//Book"
           }
+        },
+        {
+          "$id" : "//Library/pinned",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "pinned",
+          "eType" : {
+            "$ref" : "//Book"
+          },
+          "resolveProxies" : false
+        },
+        {
+          "$id" : "//Library/archive",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "archive",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Shelf"
+          },
+          "containment" : true,
+          "resolveProxies" : false
         }
       ]
     },

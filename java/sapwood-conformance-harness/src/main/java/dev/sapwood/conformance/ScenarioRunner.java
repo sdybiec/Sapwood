@@ -20,7 +20,14 @@ import org.eclipse.emf.ecore.EDataType;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EStructuralFeature;
+import org.eclipse.emf.common.util.URI;
+import org.eclipse.emf.ecore.InternalEObject;
+import org.eclipse.emf.ecore.resource.Resource;
+import org.eclipse.emf.ecore.resource.ResourceSet;
+import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
 import org.eclipse.emf.ecore.util.EcoreUtil;
+import org.eclipse.emf.ecore.util.InternalEList;
+import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
 
 /**
  * Runs one scenario script on Java EMF and returns its trace. The script format is described in
@@ -33,11 +40,18 @@ final class ScenarioRunner {
   private final Map<String, EObject> objects = new LinkedHashMap<>();
   private final Map<EObject, String> names = new IdentityHashMap<>();
   private final List<ObjectNode> notifications = new ArrayList<>();
+  private final Map<String, Resource> resources = new LinkedHashMap<>();
+  private final Map<Resource, String> resourceNames = new IdentityHashMap<>();
+  private final ResourceSet resourceSet = new ResourceSetImpl();
   private EPackage metamodel;
 
   ScenarioRunner(ObjectMapper mapper, Metamodels metamodels) {
     this.mapper = mapper;
     this.metamodels = metamodels;
+    resourceSet
+        .getResourceFactoryRegistry()
+        .getExtensionToFactoryMap()
+        .put("*", new XMIResourceFactoryImpl());
   }
 
   ObjectNode run(JsonNode scenario) {
@@ -66,6 +80,15 @@ final class ScenarioRunner {
       steps.add(recorded);
     }
     trace.set("final", finalState());
+    if (!resources.isEmpty()) {
+      ObjectNode all = trace.putObject("resources");
+      resources.forEach(
+          (name, resource) -> {
+            ObjectNode node = all.putObject(name);
+            node.put("uri", resource.getURI().toString());
+            node.set("contents", encode(resource.getContents()));
+          });
+    }
     return trace;
   }
 
@@ -95,8 +118,70 @@ final class ScenarioRunner {
         return null;
       }
       case "get" -> {
+        // Reads never resolve proxies unless the step says so; "resolve" is the resolving read.
         EObject target = target(step);
-        return encode(target.eGet(feature(target, step)));
+        return encode(raw(target, feature(target, step)));
+      }
+      case "resolve" -> {
+        EObject target = target(step);
+        Object value = target.eGet(feature(target, step), true);
+        if (value instanceof Collection<?> collection) {
+          collection.forEach(e -> {});
+        }
+        return encode(raw(target, feature(target, step)));
+      }
+      case "resolveAll" -> {
+        if (step.has("resource")) {
+          EcoreUtil.resolveAll(resource(step));
+        } else {
+          EcoreUtil.resolveAll(resourceSet);
+        }
+        return null;
+      }
+      case "createProxy" -> {
+        EObject object = EcoreUtil.create(eClass(step));
+        ((InternalEObject) object).eSetProxyURI(URI.createURI(step.get("uri").asText()));
+        String name = step.get("as").asText();
+        objects.put(name, object);
+        names.put(object, name);
+        object.eAdapters().add(new Recorder());
+        return null;
+      }
+      case "isProxy" -> {
+        return mapper.getNodeFactory().booleanNode(target(step).eIsProxy());
+      }
+      case "createResource" -> {
+        Resource resource = resourceSet.createResource(URI.createURI(step.get("uri").asText()));
+        String name = step.get("as").asText();
+        resources.put(name, resource);
+        resourceNames.put(resource, name);
+        resource.eAdapters().add(new Recorder());
+        return null;
+      }
+      case "resourceAdd" -> {
+        EObject value = object(step.get("value").get("ref").asText());
+        if (step.has("index")) {
+          resource(step).getContents().add(step.get("index").asInt(), value);
+          return null;
+        }
+        return mapper.getNodeFactory().booleanNode(resource(step).getContents().add(value));
+      }
+      case "resourceRemove" -> {
+        EObject value = object(step.get("value").get("ref").asText());
+        return mapper.getNodeFactory().booleanNode(resource(step).getContents().remove(value));
+      }
+      case "resourceOf" -> {
+        return encodeResource(target(step).eResource());
+      }
+      case "fragment" -> {
+        EObject target = target(step);
+        Resource resource = target.eResource();
+        return resource == null
+            ? mapper.nullNode()
+            : mapper.getNodeFactory().textNode(resource.getURIFragment(target));
+      }
+      case "objectAt" -> {
+        return encode(resource(step).getEObject(step.get("fragment").asText()));
       }
       case "isSet" -> {
         EObject target = target(step);
@@ -206,6 +291,29 @@ final class ScenarioRunner {
     return eClass;
   }
 
+  private Resource resource(JsonNode step) {
+    Resource resource = resources.get(step.get("resource").asText());
+    if (resource == null) {
+      throw new HarnessError("unknown resource " + step.get("resource"));
+    }
+    return resource;
+  }
+
+  /** The feature's value without resolving proxies. */
+  private static Object raw(EObject target, EStructuralFeature feature) {
+    Object value = target.eGet(feature, false);
+    return value instanceof InternalEList<?> list ? list.basicList() : value;
+  }
+
+  private JsonNode encodeResource(Resource resource) {
+    if (resource == null) {
+      return mapper.nullNode();
+    }
+    ObjectNode node = mapper.createObjectNode();
+    node.put("resource", resourceNames.get(resource));
+    return node;
+  }
+
   private EObject target(JsonNode step) {
     return object(step.get("target").asText());
   }
@@ -259,6 +367,9 @@ final class ScenarioRunner {
     if (value == null) {
       return mapper.nullNode();
     }
+    if (value instanceof Resource resource) {
+      return encodeResource(resource);
+    }
     if (value instanceof EObject object) {
       ObjectNode ref = mapper.createObjectNode();
       String name = names.get(object);
@@ -304,13 +415,19 @@ final class ScenarioRunner {
   private final class Recorder extends AdapterImpl {
     @Override
     public void notifyChanged(Notification n) {
-      EObject notifier = (EObject) n.getNotifier();
-      EStructuralFeature feature = (EStructuralFeature) n.getFeature();
       ObjectNode node = mapper.createObjectNode();
-      node.set("notifier", encode(notifier));
+      node.set("notifier", encode(n.getNotifier()));
       node.put("eventType", eventType(n.getEventType()));
-      node.put("feature", feature == null ? null : feature.getName());
-      node.put("featureID", feature == null ? -1 : notifier.eClass().getFeatureID(feature));
+      if (n.getNotifier() instanceof Resource) {
+        node.putNull("feature");
+        node.put("featureID", n.getFeatureID(Resource.class));
+      } else {
+        EStructuralFeature feature = (EStructuralFeature) n.getFeature();
+        node.put("feature", feature == null ? null : feature.getName());
+        node.put(
+            "featureID",
+            feature == null ? -1 : ((EObject) n.getNotifier()).eClass().getFeatureID(feature));
+      }
       node.set("oldValue", encode(n.getOldValue()));
       node.set("newValue", encode(n.getNewValue()));
       node.put("position", n.getPosition());
@@ -368,10 +485,13 @@ final class ScenarioRunner {
             container.set("ref", encode(object.eContainer()).get("ref"));
             container.put("feature", object.eContainingFeature().getName());
           }
+          if (object.eIsProxy()) {
+            node.put("proxy", ((InternalEObject) object).eProxyURI().toString());
+          }
           ObjectNode features = node.putObject("features");
           for (EStructuralFeature feature : object.eClass().getEAllStructuralFeatures()) {
             if (object.eIsSet(feature)) {
-              features.set(feature.getName(), encode(object.eGet(feature)));
+              features.set(feature.getName(), encode(raw(object, feature)));
             }
           }
         });

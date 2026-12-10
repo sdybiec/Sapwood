@@ -1,0 +1,191 @@
+{
+  "scenario" : "proxies/unloaded-reference",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "SET",
+          "feature" : "featured",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "pb"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "ref" : "pb"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "pw"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "author",
+          "featureID" : 8,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "pw"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "ADD",
+          "feature" : "related",
+          "featureID" : 13,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "pb"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "pb"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "pb"
+          },
+          "eventType" : "SET",
+          "feature" : "title",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "on the proxy",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "on the proxy",
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "lib" : {
+      "eClass" : "Library",
+      "container" : null,
+      "features" : {
+        "featured" : {
+          "ref" : "pb"
+        }
+      }
+    },
+    "b1" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : {
+        "author" : {
+          "ref" : "pw"
+        },
+        "related" : [
+          {
+            "ref" : "pb"
+          }
+        ]
+      }
+    },
+    "pb" : {
+      "eClass" : "Book",
+      "container" : null,
+      "proxy" : "mem:/b.xmi#//@shelves.0/@books.0",
+      "features" : {
+        "title" : "on the proxy"
+      }
+    },
+    "pw" : {
+      "eClass" : "Writer",
+      "container" : null,
+      "proxy" : "mem:/b.xmi#//@writers.0",
+      "features" : {
+        "books" : [
+          {
+            "ref" : "b1"
+          }
+        ]
+      }
+    }
+  }
+}

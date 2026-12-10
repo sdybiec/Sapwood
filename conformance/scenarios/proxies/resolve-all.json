@@ -1,0 +1,198 @@
+{
+  "id": "proxies/resolve-all",
+  "level": 1,
+  "description": "resolveAll on a resource resolves every proxy it holds, in content order.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b3"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "s1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b1"
+        },
+        {
+          "ref": "b3"
+        }
+      ]
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/b.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib2"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "add",
+      "target": "lib2",
+      "feature": "shelves",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s2",
+      "feature": "books",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib2",
+      "feature": "writers",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rB",
+      "value": {
+        "ref": "lib2"
+      }
+    },
+    {
+      "op": "createProxy",
+      "class": "Book",
+      "as": "pb1",
+      "uri": "mem:/b.xmi#//@shelves.0/@books.0"
+    },
+    {
+      "op": "createProxy",
+      "class": "Book",
+      "as": "pb2",
+      "uri": "mem:/b.xmi#//@shelves.0/@books.0"
+    },
+    {
+      "op": "createProxy",
+      "class": "Book",
+      "as": "pb3",
+      "uri": "mem:/b.xmi#//@shelves.0/@books.0"
+    },
+    {
+      "op": "createProxy",
+      "class": "Writer",
+      "as": "pw",
+      "uri": "mem:/b.xmi#//@writers.0"
+    },
+    {
+      "op": "createProxy",
+      "class": "Book",
+      "as": "pbad",
+      "uri": "mem:/b.xmi#//@shelves.9"
+    },
+    {
+      "op": "addAll",
+      "target": "b3",
+      "feature": "related",
+      "values": [
+        {
+          "ref": "pb3"
+        },
+        {
+          "ref": "pbad"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "author",
+      "value": {
+        "ref": "pw"
+      }
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "related",
+      "value": {
+        "ref": "pb2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "lib",
+      "feature": "featured",
+      "value": {
+        "ref": "pb1"
+      }
+    },
+    {
+      "op": "resolveAll",
+      "resource": "rA"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "featured"
+    },
+    {
+      "op": "get",
+      "target": "b3",
+      "feature": "related"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "id": "proxies/resolve-opposite",
+  "level": 1,
+  "description": "Resolving a proxy held in a reference with an opposite.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/b.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib2"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "add",
+      "target": "lib2",
+      "feature": "shelves",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s2",
+      "feature": "books",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib2",
+      "feature": "writers",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rB",
+      "value": {
+        "ref": "lib2"
+      }
+    },
+    {
+      "op": "createProxy",
+      "class": "Writer",
+      "as": "pw",
+      "uri": "mem:/b.xmi#//@writers.0"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "author",
+      "value": {
+        "ref": "pw"
+      }
+    },
+    {
+      "op": "get",
+      "target": "pw",
+      "feature": "books"
+    },
+    {
+      "op": "resolve",
+      "target": "b1",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "pw",
+      "feature": "books"
+    },
+    {
+      "op": "createProxy",
+      "class": "Book",
+      "as": "pb",
+      "uri": "mem:/b.xmi#//@shelves.0/@books.0"
+    },
+    {
+      "op": "add",
+      "target": "w1",
+      "feature": "coauthored",
+      "value": {
+        "ref": "pb"
+      }
+    },
+    {
+      "op": "get",
+      "target": "pb",
+      "feature": "coauthors"
+    },
+    {
+      "op": "resolve",
+      "target": "w1",
+      "feature": "coauthored"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "coauthors"
+    },
+    {
+      "op": "get",
+      "target": "pb",
+      "feature": "coauthors"
+    }
+  ]
+}

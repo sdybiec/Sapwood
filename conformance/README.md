@@ -62,8 +62,18 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | `move` | `target`, `feature`, `from`, `to` | the moved element |
 | `clear` | `target`, `feature` | none |
 | `container` | `target` | `{ "container", "feature" }` |
+| `createResource` | `uri`, `as` | none |
+| `resourceAdd`, `resourceRemove` | `resource`, `value`, optional `index` (add) | boolean (add only without `index`) |
+| `resourceOf`, `fragment` | `target` | `{ "resource": name }` or null; the path fragment or null |
+| `objectAt` | `resource`, `fragment` | the object or null |
+| `createProxy` | `class`, `uri`, `as` | none |
+| `isProxy` | `target` | boolean |
+| `resolve` | `target`, `feature` | the feature's value after resolving the proxies it holds |
+| `resolveAll` | optional `resource` | none |
 | `featureIds` | `class`, optional `package` | feature names in feature ID order |
 | `dumpPackage` | `nsURI`, optional `exclude` (feature names) | the package as a canonical tree |
+
+`get` and the final state never resolve proxies; only `resolve` and `resolveAll` do. On Java EMF `resolve` is a resolving `eGet`; on Sapwood it is `await resourceSet.resolveFeature(...)`.
 
 Values: JSON strings, numbers and booleans for attributes, `{ "ref": "name" }` for objects, arrays for many-valued features, `null`.
 
@@ -83,7 +93,8 @@ Values: JSON strings, numbers and booleans for attributes, `{ "ref": "name" }` f
 
 - Every step records the notifications delivered during it, to adapters on every named object, in delivery order. `featureID` is the feature's ID in the notifier's class. `position` is `-1` for `NO_INDEX`.
 - A step that throws records `"error": { "kind": ... }` instead of a result. Kinds are neutral: `IndexOutOfBounds`, `IllegalArgument`, `WrongType`, `Unsupported`, `IllegalState`.
-- `final` lists every named object's class, container and the value of each feature for which `eIsSet` is true.
+- `final` lists every named object's class, container and the value of each feature for which `eIsSet` is true, plus its proxy URI if it is a proxy.
+- Resources notify too: their notifier is `{ "resource": name }`, `feature` is null and `featureID` is Java EMF's resource feature ID. `resources` lists each resource's URI and final contents.
 
 ### Canonical tree
 

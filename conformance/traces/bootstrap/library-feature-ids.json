@@ -7,7 +7,9 @@
         "name",
         "shelves",
         "writers",
-        "featured"
+        "featured",
+        "pinned",
+        "archive"
       ],
       "notifications" : [ ]
     },

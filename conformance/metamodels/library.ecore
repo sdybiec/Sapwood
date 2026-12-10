@@ -9,6 +9,10 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="writers" upperBound="-1"
         eType="#//Writer" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="featured" eType="#//Book"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="pinned" eType="#//Book"
+        resolveProxies="false"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="archive" upperBound="-1"
+        eType="#//Shelf" containment="true" resolveProxies="false"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Named" abstract="true">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="label" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>

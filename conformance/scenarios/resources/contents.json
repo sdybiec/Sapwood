@@ -1,0 +1,153 @@
+{
+  "id": "resources/contents",
+  "level": 1,
+  "description": "Resource contents: membership follows containment, and an object lives in one place.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/1.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "r2",
+      "uri": "mem:/2.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "resourceOf",
+      "target": "lib"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r1",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "resourceOf",
+      "target": "lib"
+    },
+    {
+      "op": "resourceOf",
+      "target": "b1"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r1",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r2",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "resourceOf",
+      "target": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib2"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r2",
+      "value": {
+        "ref": "lib2"
+      },
+      "index": 0
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r1",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "container",
+      "target": "s1"
+    },
+    {
+      "op": "resourceOf",
+      "target": "s1"
+    },
+    {
+      "op": "resourceOf",
+      "target": "b1"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "shelves"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "resourceOf",
+      "target": "s1"
+    },
+    {
+      "op": "resourceRemove",
+      "resource": "r2",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "resourceOf",
+      "target": "b1"
+    },
+    {
+      "op": "resourceRemove",
+      "resource": "r2",
+      "value": {
+        "ref": "lib"
+      }
+    }
+  ]
+}
