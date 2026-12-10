@@ -20,6 +20,7 @@ import {
   type Adapter,
   type EAttribute,
   type EClass,
+  type EOperation,
   type EList,
   type EObject,
   type EStructuralFeature,
@@ -336,6 +337,36 @@ export class ScenarioRunner {
       case "container": {
         const target = this.#target(step);
         return { container: this.#encode(target.eContainer()), feature: target.eContainingFeature()?.name ?? null };
+      }
+      case "operations": {
+        const eClass = this.#eClass(step);
+        const all = eClass.eAllOperations;
+        return {
+          count: eClass.operationCount,
+          all: all.map((operation) => ({
+            operation: operationLabel(operation),
+            id: eClass.getOperationID(operation),
+            ownId: operation.operationID,
+            override: ((found) => (found === null ? null : operationLabel(found)))(eClass.getOverride(operation)),
+            isOverrideOf: all.filter((other) => operation.isOverrideOf(other)).map(operationLabel),
+          })),
+          byId: Array.from({ length: eClass.operationCount + 2 }, (_, i) =>
+            ((found) => (found === null ? null : operationLabel(found)))(eClass.getEOperation(i - 1)),
+          ),
+        };
+      }
+      case "invoke": {
+        const named = step["target"] as string | { uri?: string; factory?: string };
+        const target =
+          typeof named === "string"
+            ? this.#target(step)
+            : named.factory !== undefined
+              ? (this.#registry.getEPackage(named.factory)?.eGet("eFactoryInstance") as EObject)
+              : (this.#decode(named) as EObject);
+        const operation = this.#decode({ uri: step["operation"] }) as EOperation;
+        const args = ((step["args"] as unknown[] | undefined) ?? []).map((arg) => this.#decode(arg));
+        const result = target.eInvoke(operation, step["nullArgs"] === true ? null : args);
+        return this.#encode(result);
       }
       case "featureIds":
         return this.#eClass(step).eAllStructuralFeatures.map((f) => f.name);
@@ -745,4 +776,10 @@ function comparable(tree: unknown, step: Step): unknown {
     result.eClassifiers = [...result.eClassifiers].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   }
   return result;
+}
+
+/** An operation as "Class.name(Type, Type)". */
+function operationLabel(operation: EOperation): string {
+  const types = [...operation.eParameters].map((parameter) => parameter.eType?.name ?? "?");
+  return `${operation.eContainingClass?.name ?? "?"}.${operation.name}(${types.join(", ")})`;
 }

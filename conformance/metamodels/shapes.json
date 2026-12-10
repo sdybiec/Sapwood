@@ -1,0 +1,262 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "shapes",
+  "nsURI" : "http://sapwood.example/conformance/shapes/1.0.0",
+  "nsPrefix" : "shapes",
+  "eClassifiers" : [
+    {
+      "$id" : "//Named",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Named",
+      "abstract" : true,
+      "interface" : true,
+      "eOperations" : [
+        {
+          "$id" : "//Named/label",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+          "name" : "label",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Shape",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Shape",
+      "abstract" : true,
+      "eOperations" : [
+        {
+          "$id" : "//Shape/area",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+          "name" : "area",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EDouble"
+          }
+        },
+        {
+          "$id" : "//Shape/scale",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+          "name" : "scale",
+          "eParameters" : [
+            {
+              "$id" : "//Shape/scale/factor",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+              "name" : "factor",
+              "eType" : {
+                "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EDouble"
+              }
+            }
+          ]
+        },
+        {
+          "$id" : "//Shape/describe",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+          "name" : "describe",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "eParameters" : [
+            {
+              "$id" : "//Shape/describe/prefix",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+              "name" : "prefix",
+              "eType" : {
+                "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+              }
+            },
+            {
+              "$id" : "//Shape/describe/times",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+              "name" : "times",
+              "eType" : {
+                "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+              }
+            }
+          ]
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Shape/size",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "size",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EDouble"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Circle",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Circle",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Shape"
+        }
+      ],
+      "eOperations" : [
+        {
+          "$id" : "//Circle/area",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+          "name" : "area",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EDouble"
+          }
+        },
+        {
+          "$id" : "//Circle/describe",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+          "name" : "describe",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "eParameters" : [
+            {
+              "$id" : "//Circle/describe/prefix",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+              "name" : "prefix",
+              "eType" : {
+                "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+              }
+            }
+          ]
+        },
+        {
+          "$id" : "//Circle/grow",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+          "name" : "grow",
+          "eParameters" : [
+            {
+              "$id" : "//Circle/grow/by",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+              "name" : "by",
+              "eType" : {
+                "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EDouble"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "$id" : "//Square",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Square",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Shape"
+        },
+        {
+          "$ref" : "//Named"
+        }
+      ],
+      "eOperations" : [
+        {
+          "$id" : "//Square/label",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+          "name" : "label",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Square/describe",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+          "name" : "describe",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "eParameters" : [
+            {
+              "$id" : "//Square/describe/prefix",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+              "name" : "prefix",
+              "eType" : {
+                "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+              }
+            },
+            {
+              "$id" : "//Square/describe/times",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+              "name" : "times",
+              "eType" : {
+                "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "$id" : "//Badge",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Badge",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Named"
+        },
+        {
+          "$ref" : "//Shape"
+        }
+      ]
+    },
+    {
+      "$id" : "//Disc",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Disc",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Circle"
+        }
+      ],
+      "eOperations" : [
+        {
+          "$id" : "//Disc/area",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+          "name" : "area",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EDouble"
+          }
+        },
+        {
+          "$id" : "//Disc/grow",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+          "name" : "grow",
+          "eParameters" : [
+            {
+              "$id" : "//Disc/grow/by",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+              "name" : "by",
+              "eType" : {
+                "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "$id" : "//Kind",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+      "name" : "Kind",
+      "eLiterals" : [
+        {
+          "$id" : "//Kind/ROUND",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "ROUND"
+        },
+        {
+          "$id" : "//Kind/FLAT",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "FLAT",
+          "value" : 5,
+          "literal" : "flat"
+        }
+      ]
+    }
+  ]
+}

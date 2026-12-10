@@ -23,10 +23,10 @@ Phase 0 already built much of this as a spike; see [phase-0.md](phase-0.md). Thi
 | Data type conversion needed by emfjson (the full `EFactory` conversion is phase 2) | Done, except `EBigDecimal` and single precision for `EFloat` | `emfjson/save-values`, `emfjson/load-values`, ADR 0006 |
 | emfjson as text: a parser that keeps integers above 2^53 exact | Done | `parseEmfJson`, ADR 0007 |
 | Bootstrap check by loading `Ecore.ecore` | Done | `bootstrap/ecore-file`, through emfjson (`fixtures/Ecore.json`); ADR 0012 lists how the file differs from the built-in package on Java EMF |
-| `eInvoke` and operations | Open | |
+| `eInvoke` and operations | Done | `operations/*`; ADR 0013. Bodies come from subclasses (`eDerivedInvoke`), later from generated code |
 | Test files covered by `npm run typecheck` | Open | |
 
-All scenarios pass: 104 scenarios, all recorded on Java EMF 2.44.0; the nineteen `emfjson` ones also on emfjson-jackson 2.3.0.
+All scenarios pass: 107 scenarios, all recorded on Java EMF 2.44.0; the nineteen `emfjson` ones also on emfjson-jackson 2.3.0.
 
 ## Decisions waiting
 

@@ -1,0 +1,171 @@
+{
+  "scenario" : "operations/invoke-dynamic",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "SET",
+          "feature" : "size",
+          "featureID" : 0,
+          "oldValue" : 0.0,
+          "newValue" : 2.0,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "error" : {
+        "kind" : "Unsupported"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "Unsupported"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "Unsupported"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "Unsupported"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "Unsupported"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "Unsupported"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "Unsupported"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "Unsupported"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "Unsupported"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : 2.0,
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : 2.0,
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "Unsupported"
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "c" : {
+      "eClass" : "Circle",
+      "container" : null,
+      "features" : {
+        "size" : 2.0
+      }
+    },
+    "q" : {
+      "eClass" : "Square",
+      "container" : null,
+      "features" : { }
+    }
+  }
+}

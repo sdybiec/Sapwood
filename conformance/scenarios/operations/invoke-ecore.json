@@ -1,0 +1,884 @@
+{
+ "id": "operations/invoke-ecore",
+ "level": 1,
+ "description": "eInvoke on metamodel objects: Ecore's own operations, and what Java EMF does with an operation of another class.",
+ "metamodel": "metamodels/shapes.ecore",
+ "steps": [
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/isSuperTypeOf",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/isSuperTypeOf",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/isSuperTypeOf",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/getFeatureCount",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/getEStructuralFeature.1",
+   "args": [
+    "size"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/getEStructuralFeature.1",
+   "args": [
+    "nope"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/getEStructuralFeature",
+   "args": [
+    0
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/getEStructuralFeature",
+   "args": [
+    7
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/getEStructuralFeature",
+   "args": [
+    -1
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/getFeatureID",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape/size"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/getFeatureID",
+   "args": [
+    {
+     "uri": "http://www.eclipse.org/emf/2002/Ecore#//ENamedElement/name"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/getOperationCount",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/getEOperation",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/getEOperation",
+   "args": [
+    99
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/getOperationID",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape/scale"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/getOperationID",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Square/label"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/getOverride",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape/area"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/getOverride",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape/scale"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/getFeatureType",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape/size"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClassifier/isInstance",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClassifier/isInstance",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://www.eclipse.org/emf/2002/Ecore#//EClass"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClassifier/isInstance",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClassifier/getClassifierID",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Kind"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClassifier/getClassifierID",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClassifier/isInstance",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClassifier/isInstance",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClassifier/isInstance",
+   "args": [
+    3
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle/area"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EOperation/getOperationID",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle/area"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EOperation/isOverrideOf",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape/area"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape/area"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EOperation/isOverrideOf",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle/area"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape/size"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EStructuralFeature/getFeatureID",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape/size"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EStructuralFeature/getContainerClass",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#/"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EPackage/getEClassifier",
+   "args": [
+    "Square"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#/"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EPackage/getEClassifier",
+   "args": [
+    "Nope"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://www.eclipse.org/emf/2002/Ecore#/"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EPackage/getEClassifier",
+   "args": [
+    "EClass"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EModelElement/getEAnnotation",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://www.eclipse.org/emf/2002/Ecore#//EClass"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EModelElement/getEAnnotation",
+   "args": [
+    "http:///org/eclipse/emf/ecore/util/ExtendedMetaData"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Kind"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EEnum/getEEnumLiteral",
+   "args": [
+    "FLAT"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Kind"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EEnum/getEEnumLiteral",
+   "args": [
+    "flat"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Kind"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EEnum/getEEnumLiteral.1",
+   "args": [
+    5
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Kind"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EEnum/getEEnumLiteral.1",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Kind"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EEnum/getEEnumLiteralByLiteral",
+   "args": [
+    "flat"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Kind"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EEnum/getEEnumLiteralByLiteral",
+   "args": [
+    "FLAT"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Kind"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EEnum/getEEnumLiteralByLiteral",
+   "args": [
+    "ROUND"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "factory": "http://sapwood.example/conformance/shapes/1.0.0"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EFactory/create",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "factory": "http://sapwood.example/conformance/shapes/1.0.0"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EFactory/create",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "factory": "http://sapwood.example/conformance/shapes/1.0.0"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EFactory/createFromString",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Kind"
+    },
+    "flat"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "factory": "http://sapwood.example/conformance/shapes/1.0.0"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EFactory/createFromString",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Kind"
+    },
+    "nope"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "factory": "http://sapwood.example/conformance/shapes/1.0.0"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EFactory/convertToString",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Kind"
+    },
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Kind/FLAT"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "factory": "http://sapwood.example/conformance/shapes/1.0.0"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EFactory/createFromString",
+   "args": [
+    {
+     "uri": "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+    },
+    "3"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape/size/@eGenericType"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EGenericType/isInstance",
+   "args": [
+    1.5
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape/size/@eGenericType"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EGenericType/isInstance",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eClass",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eContainer",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eIsProxy",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eContainingFeature",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eContainmentFeature",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eContents",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eGet",
+   "args": [
+    {
+     "uri": "http://www.eclipse.org/emf/2002/Ecore#//ENamedElement/name"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eGet.1",
+   "args": [
+    {
+     "uri": "http://www.eclipse.org/emf/2002/Ecore#//ENamedElement/name"
+    },
+    true
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eIsSet",
+   "args": [
+    {
+     "uri": "http://www.eclipse.org/emf/2002/Ecore#//ENamedElement/name"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eResource",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://sapwood.example/conformance/shapes/1.0.0#//Circle/area",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EEnum/getEEnumLiteral",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/getFeatureCount",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/isSuperTypeOf",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/isSuperTypeOf",
+   "args": [
+    "text"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/getFeatureCount",
+   "args": [],
+   "nullArgs": true
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#/"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EModelElement/getEAnnotation",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#/"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eClass",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#/"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eIsProxy",
+   "args": [
+    "Square"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "uri": "http://sapwood.example/conformance/shapes/1.0.0#/"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClassifier/isInstance",
+   "args": [
+    "Square"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "factory": "http://sapwood.example/conformance/shapes/1.0.0"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EModelElement/getEAnnotation",
+   "args": [
+    "x"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "factory": "http://sapwood.example/conformance/shapes/1.0.0"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eIsProxy",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "factory": "http://sapwood.example/conformance/shapes/1.0.0"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EFactory/create",
+   "args": [
+    {
+     "uri": "http://www.eclipse.org/emf/2002/Ecore#//EClass"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "factory": "http://www.eclipse.org/emf/2002/Ecore"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EFactory/create",
+   "args": [
+    {
+     "uri": "http://www.eclipse.org/emf/2002/Ecore#//EClass"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "factory": "http://www.eclipse.org/emf/2002/Ecore"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EFactory/create",
+   "args": [
+    {
+     "uri": "http://www.eclipse.org/emf/2002/Ecore#//EModelElement"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "factory": "http://www.eclipse.org/emf/2002/Ecore"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EFactory/createFromString",
+   "args": [
+    {
+     "uri": "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+    },
+    "3"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "factory": "http://www.eclipse.org/emf/2002/Ecore"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EFactory/createFromString",
+   "args": [
+    {
+     "uri": "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+    },
+    "x"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "factory": "http://www.eclipse.org/emf/2002/Ecore"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EFactory/convertToString",
+   "args": [
+    {
+     "uri": "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+    },
+    3
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "factory": "http://www.eclipse.org/emf/2002/Ecore"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EFactory/createFromString",
+   "args": [
+    {
+     "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+    },
+    null
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "factory": "http://www.eclipse.org/emf/2002/Ecore"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EFactory/convertToString",
+   "args": [
+    {
+     "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+    },
+    null
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": {
+    "factory": "http://www.eclipse.org/emf/2002/Ecore"
+   },
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EFactory/createFromString",
+   "args": [
+    {
+     "uri": "http://www.eclipse.org/emf/2002/Ecore#//EClass"
+    },
+    "x"
+   ]
+  }
+ ]
+}

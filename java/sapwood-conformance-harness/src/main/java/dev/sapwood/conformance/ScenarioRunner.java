@@ -19,7 +19,9 @@ import org.eclipse.emf.common.util.Enumerator;
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EDataType;
+import org.eclipse.emf.ecore.EClassifier;
 import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EStructuralFeature;
 import org.eclipse.emf.common.util.URI;
@@ -458,6 +460,60 @@ final class ScenarioRunner {
                 ? mapper.nullNode()
                 : mapper.getNodeFactory().textNode(containing.getName()));
         return result;
+      }
+      case "operations" -> {
+        // Everything Ecore's API says about a class's operations and their IDs.
+        EClass eClass = eClass(step);
+        ObjectNode result = mapper.createObjectNode();
+        result.put("count", eClass.getOperationCount());
+        ArrayNode all = result.putArray("all");
+        for (EOperation operation : eClass.getEAllOperations()) {
+          ObjectNode node = all.addObject();
+          node.put("operation", operationLabel(operation));
+          node.put("id", eClass.getOperationID(operation));
+          node.put("ownId", operation.getOperationID());
+          EOperation override = eClass.getOverride(operation);
+          node.set("override", override == null ? mapper.nullNode() : mapper.getNodeFactory().textNode(operationLabel(override)));
+          ArrayNode overrides = node.putArray("isOverrideOf");
+          for (EOperation other : eClass.getEAllOperations()) {
+            if (operation.isOverrideOf(other)) {
+              overrides.add(operationLabel(other));
+            }
+          }
+        }
+        ArrayNode byId = result.putArray("byId");
+        for (int id = -1; id <= eClass.getOperationCount(); id++) {
+          EOperation operation = eClass.getEOperation(id);
+          byId.add(operation == null ? null : operationLabel(operation));
+        }
+        return result;
+      }
+      case "invoke" -> {
+        JsonNode targetNode = step.get("target");
+        EObject target =
+            !targetNode.isObject()
+                ? target(step)
+                : targetNode.has("factory")
+                    ? metamodels.byNsURI(targetNode.get("factory").asText()).getEFactoryInstance()
+                    : metamodelObject(targetNode.get("uri").asText());
+        EOperation operation = (EOperation) metamodelObject(step.get("operation").asText());
+        EList<Object> arguments = new org.eclipse.emf.common.util.BasicEList<>();
+        JsonNode args = step.path("args");
+        for (int i = 0; i < args.size(); i++) {
+          arguments.add(argument(args.get(i), i < operation.getEParameters().size() ? operation.getEParameters().get(i).getEType() : null));
+        }
+        Object result;
+        try {
+          result = target.eInvoke(operation, step.path("nullArgs").asBoolean(false) ? null : arguments);
+        } catch (java.lang.reflect.InvocationTargetException e) {
+          throw new InvocationFailure(e.getCause());
+        }
+        if (result instanceof java.util.Iterator<?> iterator) {
+          List<Object> list = new ArrayList<>();
+          iterator.forEachRemaining(list::add);
+          result = list;
+        }
+        return encode(result);
       }
       case "featureIds" -> {
         ArrayNode result = mapper.createArrayNode();
@@ -1081,7 +1137,60 @@ final class ScenarioRunner {
   }
 
   /** Maps Java exceptions to the neutral error kinds the suite compares. */
+  /** An operation as "Class.name(Type, Type)". */
+  private static String operationLabel(EOperation operation) {
+    StringBuilder label = new StringBuilder();
+    label.append(operation.getEContainingClass() == null ? "?" : operation.getEContainingClass().getName());
+    label.append('.').append(operation.getName()).append('(');
+    for (int i = 0; i < operation.getEParameters().size(); i++) {
+      EClassifier type = operation.getEParameters().get(i).getEType();
+      label.append(i == 0 ? "" : ", ").append(type == null ? "?" : type.getName());
+    }
+    return label.append(')').toString();
+  }
+
+  /** An argument of an invocation, as the Java type its parameter takes. */
+  private Object argument(JsonNode value, EClassifier type) {
+    if (value == null || value.isNull()) {
+      return null;
+    }
+    if (value.isObject() && value.has("ref")) {
+      return object(value.get("ref").asText());
+    }
+    if (value.isObject() && value.has("uri")) {
+      return metamodelObject(value.get("uri").asText());
+    }
+    if (value.isObject() && value.has("resource")) {
+      return resources.get(value.get("resource").asText());
+    }
+    if (value.isBoolean()) {
+      return value.asBoolean();
+    }
+    if (value.isNumber()) {
+      Class<?> wanted = type == null ? null : type.getInstanceClass();
+      if (wanted == double.class || wanted == Double.class) {
+        return value.asDouble();
+      }
+      if (wanted == long.class || wanted == Long.class) {
+        return value.asLong();
+      }
+      return value.isIntegralNumber() ? (Object) value.asInt() : (Object) value.asDouble();
+    }
+    return value.asText();
+  }
+
+  /** What an invoked operation threw, wrapped by Java EMF in an InvocationTargetException. */
+  private static final class InvocationFailure extends RuntimeException {
+    InvocationFailure(Throwable cause) {
+      super(cause);
+    }
+  }
+
   private static String errorKind(RuntimeException e) {
+    if (e instanceof InvocationFailure failure) {
+      return "InvocationTarget:"
+          + (failure.getCause() instanceof RuntimeException cause ? errorKind(cause) : failure.getCause().getClass().getSimpleName());
+    }
     if (e instanceof IndexOutOfBoundsException) {
       return "IndexOutOfBounds";
     }
