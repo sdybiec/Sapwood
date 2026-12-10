@@ -56,4 +56,4 @@ export {
   ETypedElement,
   ETypeParameter,
 } from "./ecore/metaobjects.js";
-export { loadEmfJson, saveEmfJson, type EmfJsonSaveOptions, type JsonValue } from "./emfjson.js";
+export { loadEmfJson, saveEmfJson, stringifyEmfJson, type EmfJsonSaveOptions, type JsonValue } from "./emfjson.js";

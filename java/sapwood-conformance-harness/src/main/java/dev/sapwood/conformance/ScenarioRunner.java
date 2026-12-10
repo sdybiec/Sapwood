@@ -207,7 +207,8 @@ final class ScenarioRunner {
         try {
           resource.load(new java.io.ByteArrayInputStream(mapper.writeValueAsBytes(step.get("json"))), null);
         } catch (java.io.IOException e) {
-          throw new IllegalStateException(e);
+          // A document the reader cannot take, such as a value of the wrong form.
+          throw new IllegalArgumentException(e);
         }
         // "names" maps a name to the fragment of a loaded object, so later steps can use it.
         if (step.hasNonNull("names")) {
@@ -529,6 +530,12 @@ final class ScenarioRunner {
     if (value.isObject() && value.has("uri")) {
       return metamodelObject(value.get("uri").asText());
     }
+    if (value.isObject() && value.has("date")) {
+      return new java.util.Date(value.get("date").asLong());
+    }
+    if (value.isObject() && value.has("bytes")) {
+      return java.util.HexFormat.of().parseHex(value.get("bytes").asText());
+    }
     EDataType type = ((EAttribute) feature).getEAttributeType();
     return EcoreUtil.createFromString(type, value.asText());
   }
@@ -590,6 +597,19 @@ final class ScenarioRunner {
     }
     if (value instanceof Integer || value instanceof Short || value instanceof Byte) {
       return mapper.getNodeFactory().numberNode(((Number) value).intValue());
+    }
+    if (value instanceof Double || value instanceof Float) {
+      double number = ((Number) value).doubleValue();
+      // JSON has no NaN or infinities; those are written as text.
+      return Double.isFinite(number)
+          ? mapper.getNodeFactory().numberNode(number)
+          : mapper.getNodeFactory().textNode(String.valueOf(number));
+    }
+    if (value instanceof java.util.Date date) {
+      return mapper.createObjectNode().put("date", date.getTime());
+    }
+    if (value instanceof byte[] bytes) {
+      return mapper.createObjectNode().put("bytes", java.util.HexFormat.of().formatHex(bytes));
     }
     if (value instanceof Enumerator e) {
       return mapper.getNodeFactory().textNode(e.getLiteral());

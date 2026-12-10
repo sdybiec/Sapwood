@@ -9,6 +9,7 @@ import {
   createProxy,
   loadEmfJson,
   saveEmfJson,
+  stringifyEmfJson,
   type JsonValue,
   eventTypeName,
   PackageRegistry,
@@ -16,6 +17,7 @@ import {
   ResourceSet,
   SapwoodError,
   type Adapter,
+  type EAttribute,
   type EClass,
   type EList,
   type EObject,
@@ -169,13 +171,16 @@ export class ScenarioRunner {
       }
       case "save": {
         const options = step["options"] as Record<string, boolean> | undefined;
+        // The trace holds the document as plain JSON, where a long is a number.
+        const plain = (document: JsonValue): unknown =>
+          JSON.parse(stringifyEmfJson(document));
         return {
-          json: saveEmfJson(this.#resource(step), {
+          json: plain(saveEmfJson(this.#resource(step), {
             ...(options?.["OPTION_SERIALIZE_TYPE"] !== undefined ? { serializeTypes: options["OPTION_SERIALIZE_TYPE"] } : {}),
             ...(options?.["OPTION_SERIALIZE_DEFAULT_VALUE"] !== undefined
               ? { serializeDefaultValues: options["OPTION_SERIALIZE_DEFAULT_VALUE"] }
               : {}),
-          }),
+          })),
         };
       }
       case "load": {
@@ -212,7 +217,7 @@ export class ScenarioRunner {
       case "objectAt":
         return this.#encode(this.#resource(step).getEObject(step["fragment"] as string));
       case "set":
-        this.#target(step).eSet(this.#feature(step), this.#decode(step["value"]));
+        this.#target(step).eSet(this.#feature(step), this.#decode(step["value"], this.#feature(step)));
         return undefined;
       case "unset":
         this.#target(step).eUnset(this.#feature(step));
@@ -235,24 +240,24 @@ export class ScenarioRunner {
       case "add": {
         const list = this.#list(step);
         if (step["index"] !== undefined) {
-          list.addAt(step["index"] as number, this.#decode(step["value"]));
+          list.addAt(step["index"] as number, this.#decode(step["value"], this.#feature(step)));
           return undefined;
         }
-        return list.add(this.#decode(step["value"]));
+        return list.add(this.#decode(step["value"], this.#feature(step)));
       }
       case "addAll": {
         const list = this.#list(step);
-        const values = (step["values"] as unknown[]).map((v) => this.#decode(v));
+        const values = (step["values"] as unknown[]).map((v) => this.#decode(v, this.#feature(step)));
         return step["index"] !== undefined ? list.addAllAt(step["index"] as number, values) : list.addAll(values);
       }
       case "setAt":
-        return this.#encode(this.#list(step).set(step["index"] as number, this.#decode(step["value"])));
+        return this.#encode(this.#list(step).set(step["index"] as number, this.#decode(step["value"], this.#feature(step))));
       case "remove":
-        return this.#list(step).remove(this.#decode(step["value"]));
+        return this.#list(step).remove(this.#decode(step["value"], this.#feature(step)));
       case "removeAt":
         return this.#encode(this.#list(step).removeAt(step["index"] as number));
       case "removeAll":
-        return this.#list(step).removeAll((step["values"] as unknown[]).map((v) => this.#decode(v)));
+        return this.#list(step).removeAll((step["values"] as unknown[]).map((v) => this.#decode(v, this.#feature(step))));
       case "move":
         return this.#encode(this.#list(step).move(step["to"] as number, step["from"] as number));
       case "clear":
@@ -330,9 +335,19 @@ export class ScenarioRunner {
     return this.#target(step).eGet(this.#feature(step)) as EList<unknown>;
   }
 
-  #decode(value: unknown): unknown {
+  /** A scenario value; `feature` gives the attribute type a string literal is converted to. */
+  #decode(value: unknown, feature?: EStructuralFeature): unknown {
     if (Array.isArray(value)) {
-      return value.map((v) => this.#decode(v));
+      return value.map((v) => this.#decode(v, feature));
+    }
+    if (value !== null && typeof value === "object" && "date" in value) {
+      return new Date((value as { date: number }).date);
+    }
+    if (value !== null && typeof value === "object" && "bytes" in value) {
+      return Uint8Array.from((value as { bytes: string }).bytes.match(/../g) ?? [], (pair) => Number.parseInt(pair, 16));
+    }
+    if (typeof value === "string" && feature !== undefined && !feature.isReference) {
+      return (feature as EAttribute).eAttributeType?.createFromString(value) ?? value;
     }
     if (value !== null && typeof value === "object" && "ref" in value) {
       return this.#object((value as { ref: string }).ref);
@@ -368,6 +383,9 @@ export class ScenarioRunner {
       }
       return { unnamed: value.eClass().name, ...(value.eIsProxy() ? { proxy: value.eProxyURI() } : {}) };
     }
+    if (value instanceof Uint8Array) {
+      return { bytes: [...value].map((b) => b.toString(16).padStart(2, "0")).join("") };
+    }
     if (Array.isArray(value)) {
       return value.map((v) => this.#encode(v));
     }
@@ -375,6 +393,12 @@ export class ScenarioRunner {
       return [...(value as Iterable<unknown>)].map((v) => this.#encode(v));
     }
     if (typeof value === "bigint") {
+      return String(value);
+    }
+    if (value instanceof Date) {
+      return { date: value.getTime() };
+    }
+    if (typeof value === "number" && !Number.isFinite(value)) {
       return String(value);
     }
     return value;

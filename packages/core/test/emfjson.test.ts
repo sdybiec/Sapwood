@@ -9,6 +9,7 @@ import {
   ResourceSet,
   saveEmfJson,
   SapwoodError,
+  stringifyEmfJson,
   type EClass,
   type EList,
   type EObject,
@@ -106,6 +107,67 @@ describe("emfjson writer", () => {
     expect(saveEmfJson(a)).toEqual({ eClass: `${NS}Box`, pick: { eClass: `${NS}Note`, $ref: "../b.json#/" } });
     expect((box.eGet("pick") as EObject).eIsProxy()).toBe(true);
   });
+});
+
+describe("emfjson attribute values, where emfjson-jackson does not read back what it writes", () => {
+  const sample = (r: Resource): EObject => r.contents.get(0);
+  const literal = (name: string): EObject =>
+    (catalog.getEClassifier("Level") as unknown as { eLiterals: EList<EObject> }).eLiterals
+      .toArray()
+      .find((l) => l.eGet("name") === name) as EObject;
+
+  it("reads a byte array from the hex text it is written as", () => {
+    const r = resource();
+    loadEmfJson(r, { eClass: `${NS}Sample`, data: "00FF10" });
+    expect(sample(r).eGet("data")).toEqual(Uint8Array.from([0, 255, 16]));
+    expect(saveEmfJson(r)).toEqual({ eClass: `${NS}Sample`, data: "00FF10" });
+  });
+
+  it("writes an enum list as literals, the form emfjson-jackson reads", () => {
+    const r = resource();
+    const s = create(catalog.getEClassifier("Sample") as EClass);
+    r.contents.add(s);
+    (s.eGet("levels") as EList<EObject>).addAll([literal("MID"), literal("HIGH")]);
+    expect(saveEmfJson(r)).toEqual({ eClass: `${NS}Sample`, levels: ["MID", "high!"] });
+  });
+
+  it("reads an enum list written as references to the literals, the form emfjson-jackson writes", () => {
+    const r = resource();
+    const ref = (name: string): JsonValue => ({
+      eClass: "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+      $ref: `${NS}Level/${name}`,
+    });
+    loadEmfJson(r, { eClass: `${NS}Sample`, levels: [ref("MID"), ref("HIGH")] });
+    expect((sample(r).eGet("levels") as EList<EObject>).toArray()).toEqual([literal("MID"), literal("HIGH")]);
+  });
+
+  it("keeps a long beyond the range of a JavaScript number", () => {
+    const r = resource();
+    loadEmfJson(r, { eClass: `${NS}Sample`, big: "9223372036854775807", huge: 12345678901234567890123n });
+    expect(sample(r).eGet("big")).toBe(9223372036854775807n);
+    expect(stringifyEmfJson(saveEmfJson(r))).toBe(
+      `{"eClass":"${NS}Sample","big":9223372036854775807,"huge":12345678901234567890123}`,
+    );
+  });
+
+  it("writes and reads a date as UTC, whatever the machine's time zone", () => {
+    const r = resource();
+    loadEmfJson(r, { eClass: `${NS}Sample`, when: "2020-09-13T12:26:40" });
+    expect((sample(r).eGet("when") as Date).getTime()).toBe(1600000000000);
+    expect(saveEmfJson(r)).toEqual({ eClass: `${NS}Sample`, when: "2020-09-13T12:26:40" });
+  });
+
+  const refused: [string, JsonValue][] = [
+    ["a fraction for an integer", { count: 1.5 }],
+    ["text for a number", { ratio: "many" }],
+    ["a number for a boolean", { flag: 1 }],
+    ["odd hex for a byte array", { data: "0F1" }],
+  ];
+  for (const [name, body] of refused) {
+    it(`refuses ${name}`, () => {
+      expect(kindOf(() => loadEmfJson(resource(), { eClass: `${NS}Sample`, ...(body as object) }))).toBe("IllegalArgument");
+    });
+  }
 });
 
 describe("URI helpers", () => {

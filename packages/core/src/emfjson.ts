@@ -1,5 +1,14 @@
 import { namedSegment, positionalSegment } from "./ecore/fragments.js";
-import { EClass, type EReference, type EStructuralFeature } from "./ecore/metaobjects.js";
+import { valueKind } from "./ecore/data-types.js";
+import {
+  EClass,
+  EEnumLiteral,
+  type EAttribute,
+  type EDataType,
+  type EEnum,
+  type EReference,
+  type EStructuralFeature,
+} from "./ecore/metaobjects.js";
 import type { EList } from "./elist.js";
 import { BasicEObject, internalDirectResourceOf, type EObject } from "./eobject.js";
 import { illegalArgument } from "./errors.js";
@@ -14,8 +23,13 @@ import { relativizeURI, resolveURI, splitFragment } from "./uri.js";
  * recordings. See docs/decisions/0006.
  */
 
-/** A JSON value as `JSON.parse` returns it. */
-export type JsonValue = null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };
+/**
+ * A value in an emfjson document: a JSON value as `JSON.parse` returns it, or a `bigint`.
+ * emfjson writes `ELong` and `EBigInteger` values as JSON numbers of any size, which a JavaScript
+ * number cannot hold, so the writer produces a `bigint` for them. `JSON.stringify` refuses
+ * `bigint`; use {@link stringifyEmfJson} to write the document as text.
+ */
+export type JsonValue = null | boolean | number | bigint | string | JsonValue[] | { [key: string]: JsonValue };
 
 type JsonObject = { [key: string]: JsonValue };
 
@@ -65,6 +79,21 @@ export function loadEmfJson(resource: Resource, document: JsonValue): void {
   }
 }
 
+/** Writes a document as JSON text, with `bigint` values as plain JSON numbers. */
+export function stringifyEmfJson(document: JsonValue): string {
+  if (typeof document === "bigint") {
+    return document.toString();
+  }
+  if (Array.isArray(document)) {
+    return `[${document.map(stringifyEmfJson).join(",")}]`;
+  }
+  if (typeof document === "object" && document !== null) {
+    const members = Object.entries(document).map(([key, value]) => `${JSON.stringify(key)}:${stringifyEmfJson(value)}`);
+    return `{${members.join(",")}}`;
+  }
+  return JSON.stringify(document);
+}
+
 class Writer {
   readonly #resource: Resource;
   readonly #types: boolean;
@@ -94,9 +123,9 @@ class Writer {
         }
       } else if (object.eIsSet(feature)) {
         const value = object.eGet(feature);
-        out[feature.name] = (feature.many ? (value as EList<unknown>).toArray() : value) as JsonValue;
+        out[feature.name] = feature.many ? (value as EList<unknown>).toArray().map(toJson) : toJson(value);
       } else if (this.#defaults && !feature.many && feature.defaultValue != null) {
-        out[feature.name] = feature.defaultValue as JsonValue;
+        out[feature.name] = toJson(feature.defaultValue);
       }
     }
     return out;
@@ -182,8 +211,9 @@ class Reader {
       }
       const entries = this.#entries(feature, property);
       if (!feature.isReference) {
+        const type = (feature as EAttribute).eAttributeType;
         for (const entry of entries) {
-          put(object, feature, entry);
+          put(object, feature, type === null ? entry : this.#value(type, entry, feature));
         }
       } else if ((feature as EReference).containment) {
         const reference = feature as EReference;
@@ -236,6 +266,50 @@ class Reader {
     return createProxy(eClass, `${resolveURI(resourceURI, this.#resource.uri)}#${fragment}`);
   }
 
+  /** An attribute value from its JSON form, in the forms the conformance suite records being read. */
+  #value(type: EDataType, entry: JsonValue, feature: EStructuralFeature): unknown {
+    const refuse = (): never => {
+      throw illegalArgument(`'${stringifyEmfJson(entry)}' is not a value for attribute '${feature.name}'`);
+    };
+    const numeric = (): number | bigint =>
+      typeof entry === "number" || typeof entry === "bigint" ? entry : typeof entry === "string" && entry.trim() !== "" ? Number(entry) : refuse();
+    switch (valueKind(type)) {
+      case "enum": {
+        // An enum is written by its literal. emfjson-jackson writes the elements of an enum
+        // list as references to the literals, which is accepted here too.
+        const literals = (type as EEnum).eLiterals.toArray();
+        const ref = isObject(entry) ? entry[REF_KEY] : undefined;
+        const found =
+          typeof ref === "string" ? this.#registry.getEObject(ref) : literals.find((l) => l.literal === entry);
+        return found instanceof EEnumLiteral && literals.includes(found) ? found : refuse();
+      }
+      case "integer": {
+        const value = Number(numeric());
+        return Number.isInteger(value) ? value : refuse();
+      }
+      case "float": {
+        const value = Number(numeric());
+        return Number.isNaN(value) && entry !== "NaN" ? refuse() : value;
+      }
+      case "bigint":
+        try {
+          return typeof entry === "string" ? BigInt(entry) : BigInt(numeric());
+        } catch {
+          return refuse();
+        }
+      case "boolean":
+        return typeof entry === "boolean" ? entry : refuse();
+      case "char":
+        return typeof entry === "string" && [...entry].length === 1 ? entry : refuse();
+      case "date":
+        return dateFrom(entry) ?? refuse();
+      case "bytes":
+        return bytesFrom(entry) ?? refuse();
+      default:
+        return entry;
+    }
+  }
+
   #classOf(value: JsonObject): EClass | null {
     const uri = value[CLASS_KEY];
     if (uri === undefined) {
@@ -252,6 +326,44 @@ class Reader {
 /** Features a document can hold: not transient, not derived, and not a container reference. */
 function persisted(feature: EStructuralFeature): boolean {
   return !feature.transient && !feature.derived && !(feature.isReference && (feature as EReference).container);
+}
+
+/** An attribute value in its JSON form, as the conformance suite records emfjson-jackson writing it. */
+function toJson(value: unknown): JsonValue {
+  if (value instanceof EEnumLiteral) {
+    return value.literal;
+  }
+  if (value instanceof Date) {
+    // Seconds precision with no zone; always UTC here. See docs/decisions/0006.
+    return value.toISOString().slice(0, 19);
+  }
+  if (value instanceof Uint8Array) {
+    return [...value].map((byte) => byte.toString(16).padStart(2, "0").toUpperCase()).join("");
+  }
+  if (typeof value === "number" && !Number.isFinite(value)) {
+    return String(value);
+  }
+  return value as JsonValue;
+}
+
+/** A date from epoch milliseconds or `yyyy-MM-ddTHH:mm:ss`, read as UTC; a fraction is ignored. */
+function dateFrom(entry: JsonValue): Date | null {
+  if (typeof entry === "number") {
+    return new Date(entry);
+  }
+  const match = typeof entry === "string" ? /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)(\.\d+)?Z?$/.exec(entry) : null;
+  if (match === null) {
+    return null;
+  }
+  const [, year, month, day, hour, minute, second] = match.map(Number) as number[];
+  return new Date(Date.UTC(year as number, (month as number) - 1, day, hour, minute, second));
+}
+
+function bytesFrom(entry: JsonValue): Uint8Array | null {
+  if (typeof entry !== "string" || !/^([0-9a-fA-F]{2})*$/.test(entry)) {
+    return null;
+  }
+  return Uint8Array.from(entry.match(/../g) ?? [], (pair) => Number.parseInt(pair, 16));
 }
 
 function put(object: EObject, feature: EStructuralFeature, value: unknown): void {
