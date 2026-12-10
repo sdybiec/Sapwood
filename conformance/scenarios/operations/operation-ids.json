@@ -1,0 +1,32 @@
+{
+ "id": "operations/operation-ids",
+ "level": 1,
+ "description": "Operation IDs, lookup by ID and overrides, with single and multiple inheritance.",
+ "metamodel": "metamodels/shapes.ecore",
+ "steps": [
+  {
+   "op": "operations",
+   "class": "Named"
+  },
+  {
+   "op": "operations",
+   "class": "Shape"
+  },
+  {
+   "op": "operations",
+   "class": "Circle"
+  },
+  {
+   "op": "operations",
+   "class": "Square"
+  },
+  {
+   "op": "operations",
+   "class": "Badge"
+  },
+  {
+   "op": "operations",
+   "class": "Disc"
+  }
+ ]
+}

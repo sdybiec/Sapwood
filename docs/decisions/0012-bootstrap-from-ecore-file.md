@@ -25,7 +25,7 @@ Sapwood's built-in package follows Java EMF's built-in package, as `bootstrap/ec
 
 ## Consequences
 
-- The specification's sentence, and the Bootstrap row of its scenario table, say the file "equals" the built-in package. That holds only with the three differences set aside; the wording should say so.
+- The specification's sentence, and the Bootstrap row of its scenario table, say the file "equals" the built-in package. That holds only with the three differences set aside. The specification was reworded to say so, at the user's decision (2026-12-10).
 - A map whose keys or values are objects is refused with `Unsupported`. What emfjson-jackson writes for one is not recorded.
 - A document Sapwood writes keeps the order of a map's entries; one that emfjson-jackson has written may not.
 - When the `xmi` package arrives, the same scenario can read `Ecore.ecore` itself, and the third difference goes away.

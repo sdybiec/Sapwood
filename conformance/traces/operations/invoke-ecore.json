@@ -1,0 +1,411 @@
+{
+  "scenario" : "operations/invoke-ecore",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : 1,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://sapwood.example/conformance/shapes/1.0.0#//Shape/size"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://sapwood.example/conformance/shapes/1.0.0#//Shape/size"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : 0,
+      "notifications" : [ ]
+    },
+    {
+      "result" : -1,
+      "notifications" : [ ]
+    },
+    {
+      "result" : 6,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://sapwood.example/conformance/shapes/1.0.0#//Shape/scale"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : 1,
+      "notifications" : [ ]
+    },
+    {
+      "result" : -1,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://sapwood.example/conformance/shapes/1.0.0#//Circle/area"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://sapwood.example/conformance/shapes/1.0.0#//Shape/size/@eGenericType"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : 2,
+      "notifications" : [ ]
+    },
+    {
+      "result" : 6,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : 3,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : 0,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://sapwood.example/conformance/shapes/1.0.0#//Square"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EClass"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://sapwood.example/conformance/shapes/1.0.0#//Kind/FLAT"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://sapwood.example/conformance/shapes/1.0.0#//Kind/FLAT"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://sapwood.example/conformance/shapes/1.0.0#//Kind/FLAT"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://sapwood.example/conformance/shapes/1.0.0#//Kind/ROUND"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "unnamed" : "Circle"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://sapwood.example/conformance/shapes/1.0.0#//Kind/FLAT"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : "flat",
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IndexOutOfBounds"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IndexOutOfBounds"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IndexOutOfBounds"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : 1,
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IndexOutOfBounds"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IndexOutOfBounds"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "WrongType"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "WrongType"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//ENamedElement/name/@eGenericType"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : 2,
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "WrongType"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : 1,
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IndexOutOfBounds"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "WrongType"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : 1,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://sapwood.example/conformance/shapes/1.0.0#//Square"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://sapwood.example/conformance/shapes/1.0.0#//Square"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "unnamed" : "Circle"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "unnamed" : "EClass"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : 3,
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : "3",
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "WrongType"
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

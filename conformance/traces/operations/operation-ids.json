@@ -1,0 +1,365 @@
+{
+  "scenario" : "operations/operation-ids",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "result" : {
+        "count" : 1,
+        "all" : [
+          {
+            "operation" : "Named.label()",
+            "id" : 0,
+            "ownId" : 0,
+            "override" : null,
+            "isOverrideOf" : [
+              "Named.label()"
+            ]
+          }
+        ],
+        "byId" : [
+          null,
+          "Named.label()",
+          null
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "count" : 3,
+        "all" : [
+          {
+            "operation" : "Shape.area()",
+            "id" : 0,
+            "ownId" : 0,
+            "override" : null,
+            "isOverrideOf" : [
+              "Shape.area()"
+            ]
+          },
+          {
+            "operation" : "Shape.scale(EDouble)",
+            "id" : 1,
+            "ownId" : 1,
+            "override" : null,
+            "isOverrideOf" : [
+              "Shape.scale(EDouble)"
+            ]
+          },
+          {
+            "operation" : "Shape.describe(EString, EInt)",
+            "id" : 2,
+            "ownId" : 2,
+            "override" : null,
+            "isOverrideOf" : [
+              "Shape.describe(EString, EInt)"
+            ]
+          }
+        ],
+        "byId" : [
+          null,
+          "Shape.area()",
+          "Shape.scale(EDouble)",
+          "Shape.describe(EString, EInt)",
+          null
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "count" : 6,
+        "all" : [
+          {
+            "operation" : "Shape.area()",
+            "id" : 0,
+            "ownId" : 0,
+            "override" : "Circle.area()",
+            "isOverrideOf" : [
+              "Shape.area()"
+            ]
+          },
+          {
+            "operation" : "Shape.scale(EDouble)",
+            "id" : 1,
+            "ownId" : 1,
+            "override" : null,
+            "isOverrideOf" : [
+              "Shape.scale(EDouble)"
+            ]
+          },
+          {
+            "operation" : "Shape.describe(EString, EInt)",
+            "id" : 2,
+            "ownId" : 2,
+            "override" : null,
+            "isOverrideOf" : [
+              "Shape.describe(EString, EInt)"
+            ]
+          },
+          {
+            "operation" : "Circle.area()",
+            "id" : 3,
+            "ownId" : 3,
+            "override" : null,
+            "isOverrideOf" : [
+              "Shape.area()",
+              "Circle.area()"
+            ]
+          },
+          {
+            "operation" : "Circle.describe(EString)",
+            "id" : 4,
+            "ownId" : 4,
+            "override" : null,
+            "isOverrideOf" : [
+              "Circle.describe(EString)"
+            ]
+          },
+          {
+            "operation" : "Circle.grow(EDouble)",
+            "id" : 5,
+            "ownId" : 5,
+            "override" : null,
+            "isOverrideOf" : [
+              "Circle.grow(EDouble)"
+            ]
+          }
+        ],
+        "byId" : [
+          null,
+          "Shape.area()",
+          "Shape.scale(EDouble)",
+          "Shape.describe(EString, EInt)",
+          "Circle.area()",
+          "Circle.describe(EString)",
+          "Circle.grow(EDouble)",
+          null
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "count" : 6,
+        "all" : [
+          {
+            "operation" : "Shape.area()",
+            "id" : 0,
+            "ownId" : 0,
+            "override" : null,
+            "isOverrideOf" : [
+              "Shape.area()"
+            ]
+          },
+          {
+            "operation" : "Shape.scale(EDouble)",
+            "id" : 1,
+            "ownId" : 1,
+            "override" : null,
+            "isOverrideOf" : [
+              "Shape.scale(EDouble)"
+            ]
+          },
+          {
+            "operation" : "Shape.describe(EString, EInt)",
+            "id" : 2,
+            "ownId" : 2,
+            "override" : "Square.describe(EString, EInt)",
+            "isOverrideOf" : [
+              "Shape.describe(EString, EInt)"
+            ]
+          },
+          {
+            "operation" : "Named.label()",
+            "id" : 3,
+            "ownId" : 0,
+            "override" : "Square.label()",
+            "isOverrideOf" : [
+              "Named.label()"
+            ]
+          },
+          {
+            "operation" : "Square.label()",
+            "id" : 4,
+            "ownId" : 4,
+            "override" : null,
+            "isOverrideOf" : [
+              "Named.label()",
+              "Square.label()"
+            ]
+          },
+          {
+            "operation" : "Square.describe(EString, EInt)",
+            "id" : 5,
+            "ownId" : 5,
+            "override" : null,
+            "isOverrideOf" : [
+              "Shape.describe(EString, EInt)",
+              "Square.describe(EString, EInt)"
+            ]
+          }
+        ],
+        "byId" : [
+          null,
+          "Shape.area()",
+          "Shape.scale(EDouble)",
+          "Shape.describe(EString, EInt)",
+          "Named.label()",
+          "Square.label()",
+          "Square.describe(EString, EInt)",
+          null
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "count" : 4,
+        "all" : [
+          {
+            "operation" : "Named.label()",
+            "id" : 0,
+            "ownId" : 0,
+            "override" : null,
+            "isOverrideOf" : [
+              "Named.label()"
+            ]
+          },
+          {
+            "operation" : "Shape.area()",
+            "id" : 1,
+            "ownId" : 0,
+            "override" : null,
+            "isOverrideOf" : [
+              "Shape.area()"
+            ]
+          },
+          {
+            "operation" : "Shape.scale(EDouble)",
+            "id" : 2,
+            "ownId" : 1,
+            "override" : null,
+            "isOverrideOf" : [
+              "Shape.scale(EDouble)"
+            ]
+          },
+          {
+            "operation" : "Shape.describe(EString, EInt)",
+            "id" : 3,
+            "ownId" : 2,
+            "override" : null,
+            "isOverrideOf" : [
+              "Shape.describe(EString, EInt)"
+            ]
+          }
+        ],
+        "byId" : [
+          null,
+          "Named.label()",
+          "Shape.area()",
+          "Shape.scale(EDouble)",
+          "Shape.describe(EString, EInt)",
+          null
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "count" : 8,
+        "all" : [
+          {
+            "operation" : "Shape.area()",
+            "id" : 0,
+            "ownId" : 0,
+            "override" : "Disc.area()",
+            "isOverrideOf" : [
+              "Shape.area()"
+            ]
+          },
+          {
+            "operation" : "Shape.scale(EDouble)",
+            "id" : 1,
+            "ownId" : 1,
+            "override" : null,
+            "isOverrideOf" : [
+              "Shape.scale(EDouble)"
+            ]
+          },
+          {
+            "operation" : "Shape.describe(EString, EInt)",
+            "id" : 2,
+            "ownId" : 2,
+            "override" : null,
+            "isOverrideOf" : [
+              "Shape.describe(EString, EInt)"
+            ]
+          },
+          {
+            "operation" : "Circle.area()",
+            "id" : 3,
+            "ownId" : 3,
+            "override" : "Disc.area()",
+            "isOverrideOf" : [
+              "Shape.area()",
+              "Circle.area()"
+            ]
+          },
+          {
+            "operation" : "Circle.describe(EString)",
+            "id" : 4,
+            "ownId" : 4,
+            "override" : null,
+            "isOverrideOf" : [
+              "Circle.describe(EString)"
+            ]
+          },
+          {
+            "operation" : "Circle.grow(EDouble)",
+            "id" : 5,
+            "ownId" : 5,
+            "override" : null,
+            "isOverrideOf" : [
+              "Circle.grow(EDouble)"
+            ]
+          },
+          {
+            "operation" : "Disc.area()",
+            "id" : 6,
+            "ownId" : 6,
+            "override" : null,
+            "isOverrideOf" : [
+              "Shape.area()",
+              "Circle.area()",
+              "Disc.area()"
+            ]
+          },
+          {
+            "operation" : "Disc.grow(EInt)",
+            "id" : 7,
+            "ownId" : 7,
+            "override" : null,
+            "isOverrideOf" : [
+              "Disc.grow(EInt)"
+            ]
+          }
+        ],
+        "byId" : [
+          null,
+          "Shape.area()",
+          "Shape.scale(EDouble)",
+          "Shape.describe(EString, EInt)",
+          "Circle.area()",
+          "Circle.describe(EString)",
+          "Circle.grow(EDouble)",
+          "Disc.area()",
+          "Disc.grow(EInt)",
+          null
+        ]
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

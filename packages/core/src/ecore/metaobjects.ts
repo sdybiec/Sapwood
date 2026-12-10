@@ -14,7 +14,7 @@ import {
 } from "../eobject.js";
 import { illegalArgument, indexOutOfBounds, unsupported, wrongType } from "../errors.js";
 import { EventType, NO_INDEX } from "../notification.js";
-import { createFromString, intrinsicDefault } from "./data-types.js";
+import { createFromString, intrinsicDefault, valueKind } from "./data-types.js";
 import * as F from "./feature-ids.js";
 
 /** The namespace URI of the Ecore package. */
@@ -25,7 +25,25 @@ export const ECORE_NS_URI = "http://www.eclipse.org/emf/2002/Ecore";
 // reading a feature never recurses into the metamodel. Derived features are computed here, on the
 // class, and cached once the package is frozen.
 
-export class EModelElement extends BasicEObject {}
+export class EModelElement extends BasicEObject {
+  get eAnnotations(): EList<EAnnotation> {
+    return this.eGet("eAnnotations") as EList<EAnnotation>;
+  }
+
+  /** The first annotation with this source, or null. */
+  getEAnnotation(source: string | null): EAnnotation | null {
+    for (const annotation of this.eSlotItems<EAnnotation>(F.EMODEL_ELEMENT__EANNOTATIONS)) {
+      if (annotation.source === source) {
+        return annotation;
+      }
+    }
+    return null;
+  }
+
+  override eInvoke(operation: EOperation, args?: readonly unknown[] | null): unknown {
+    return invokeEcore(this, operation, args ?? []);
+  }
+}
 
 export class ENamedElement extends EModelElement {
   get name(): string | null {
@@ -110,6 +128,12 @@ export abstract class EClassifier extends ENamedElement {
   /** Whether `value` is an instance of this classifier. */
   abstract isInstance(value: unknown): boolean;
 
+  /** This classifier's position among its package's classifiers, or -1 outside a package. */
+  get classifierID(): number {
+    const pkg = this.ePackage;
+    return pkg === null ? -1 : [...pkg.eClassifiers].indexOf(this);
+  }
+
   protected override eDerivedGet(id: number, feature: EStructuralFeature): unknown {
     switch (id) {
       case F.ECLASSIFIER__DEFAULT_VALUE:
@@ -128,6 +152,8 @@ interface ClassCache {
   readonly allFeatures: readonly EStructuralFeature[];
   readonly ids: ReadonlyMap<EStructuralFeature, number>;
   readonly byName: ReadonlyMap<string, EStructuralFeature>;
+  readonly allOperations: readonly EOperation[];
+  readonly operationIds: ReadonlyMap<EOperation, number>;
 }
 
 export class EClass extends EClassifier {
@@ -245,6 +271,44 @@ export class EClass extends EClassifier {
     return this.#computed().byName.get(nameOrID) ?? null;
   }
 
+  /**
+   * The supertypes' operations in {@link eAllSuperTypes} order, then this class's own.
+   * Index = operation ID (`operations/operation-ids`).
+   */
+  get eAllOperations(): readonly EOperation[] {
+    return this.#computed().allOperations;
+  }
+
+  get operationCount(): number {
+    return this.eAllOperations.length;
+  }
+
+  /** The operation's ID in this class, or -1. */
+  getOperationID(operation: EOperation): number {
+    return this.#computed().operationIds.get(operation) ?? -1;
+  }
+
+  getEOperation(id: number): EOperation | null {
+    return this.eAllOperations[id] ?? null;
+  }
+
+  /** The most specific other operation of this class that overrides `operation`, or null. */
+  getOverride(operation: EOperation): EOperation | null {
+    const all = this.eAllOperations;
+    for (let i = all.length - 1; i >= 0; i--) {
+      const candidate = all[i] as EOperation;
+      if (candidate !== operation && candidate.isOverrideOf(operation)) {
+        return candidate;
+      }
+    }
+    return null;
+  }
+
+  /** The generic type of a feature as this class sees it. */
+  getFeatureType(feature: EStructuralFeature): EGenericType | null {
+    return feature.eGenericType;
+  }
+
   isSuperTypeOf(other: EClass): boolean {
     return other === this || other.eAllSuperTypes.includes(this);
   }
@@ -278,9 +342,7 @@ export class EClass extends EClassifier {
       case F.ECLASS__EID_ATTRIBUTE:
         return this.eIDAttribute;
       case F.ECLASS__EALL_OPERATIONS:
-        return new ReadonlyEList(
-          [...this.eAllSuperTypes.filter((c) => c !== this), this].flatMap((c) => c.eSlotItems<EOperation>(F.ECLASS__EOPERATIONS)),
-        );
+        return new ReadonlyEList(this.eAllOperations);
       case F.ECLASS__EALL_GENERIC_SUPER_TYPES:
         // For each class in eAllSuperTypes, the generic type through which it is first reached.
         return new ReadonlyEList(this.#computed().allGenericSuperTypes);
@@ -340,7 +402,13 @@ export class EClass extends EClassifier {
         byName.set(name, feature);
       }
     });
-    const cache: ClassCache = { allSuperTypes, allGenericSuperTypes, allFeatures, ids, byName };
+    const allOperations: EOperation[] = [];
+    for (const eClass of [...allSuperTypes.filter((c) => c !== this), this]) {
+      allOperations.push(...eClass.eSlotItems<EOperation>(F.ECLASS__EOPERATIONS));
+    }
+    const operationIds = new Map<EOperation, number>();
+    allOperations.forEach((operation, i) => operationIds.set(operation, i));
+    const cache: ClassCache = { allSuperTypes, allGenericSuperTypes, allFeatures, ids, byName, allOperations, operationIds };
     if (this.eFrozen) {
       this.#cache = cache;
     }
@@ -371,8 +439,24 @@ export class EDataType extends EClassifier {
   }
 
   isInstance(value: unknown): boolean {
-    // Phase 0: data type instance checks arrive with the data type scenarios (phase 2).
-    return value !== undefined;
+    switch (valueKind(this)) {
+      case "integer":
+        return typeof value === "number" && Number.isInteger(value);
+      case "float":
+        return typeof value === "number";
+      case "bigint":
+        return typeof value === "bigint";
+      case "boolean":
+        return typeof value === "boolean";
+      case "char":
+        return typeof value === "string" && value.length === 1;
+      case "date":
+        return value instanceof Date;
+      case "bytes":
+        return value instanceof Uint8Array;
+      default:
+        return this.instanceClassName === "java.lang.String" ? typeof value === "string" : value !== undefined && value !== null;
+    }
   }
 }
 
@@ -383,6 +467,20 @@ export class EEnum extends EDataType {
 
   override isInstance(value: unknown): boolean {
     return value instanceof EEnumLiteral && value.eEnum === this;
+  }
+
+  /** The literal with this name or, given a number, this value; or null. */
+  getEEnumLiteral(nameOrValue: string | number): EEnumLiteral | null {
+    for (const literal of this.eSlotItems<EEnumLiteral>(F.EENUM__ELITERALS)) {
+      if (typeof nameOrValue === "number" ? literal.value === nameOrValue : literal.name === nameOrValue) {
+        return literal;
+      }
+    }
+    return null;
+  }
+
+  getEEnumLiteralByLiteral(text: string): EEnumLiteral | null {
+    return this.eSlotItems<EEnumLiteral>(F.EENUM__ELITERALS).find((literal) => literal.literal === text) ?? null;
   }
 }
 
@@ -401,7 +499,57 @@ export class EEnumLiteral extends ENamedElement {
   }
 }
 
-export class EFactory extends EModelElement {}
+export class EFactory extends EModelElement {
+  get ePackage(): EPackage | null {
+    return (this.eSlot(F.EFACTORY__EPACKAGE) ?? null) as EPackage | null;
+  }
+
+  /** Creates an instance of a class of this factory's package. */
+  create(eClass: EClass): EObject {
+    if (eClass.ePackage !== this.ePackage) {
+      throw illegalArgument(`class '${eClass.name}' is not a class of this factory's package`);
+    }
+    return factoryHooks.create(eClass);
+  }
+
+  /** Reads a value of a data type of this factory's package from its text. */
+  createFromString(dataType: EDataType, literal: string | null): unknown {
+    this.#check(dataType);
+    if (literal === null) {
+      return null;
+    }
+    const value = dataType.createFromString(literal);
+    if (!dataType.isInstance(value)) {
+      throw illegalArgument(`'${literal}' is not a value of '${dataType.name}'`);
+    }
+    return value;
+  }
+
+  /** Writes a value of a data type of this factory's package as text. */
+  convertToString(dataType: EDataType, value: unknown): string | null {
+    this.#check(dataType);
+    if (value === null || value === undefined) {
+      return null;
+    }
+    return value instanceof EEnumLiteral ? value.literal : String(value);
+  }
+
+  #check(dataType: EDataType): void {
+    if (!(dataType instanceof EDataType)) {
+      throw wrongType("not a data type");
+    }
+    if (dataType.ePackage !== this.ePackage) {
+      throw illegalArgument(`data type '${dataType.name}' is not a data type of this factory's package`);
+    }
+  }
+}
+
+/** Set by the factory module, which this module cannot import. Internal. */
+export const factoryHooks: { create: (eClass: EClass) => EObject } = {
+  create: () => {
+    throw unsupported("no factory");
+  },
+};
 
 export class EAnnotation extends EModelElement {
   get source(): string | null {
@@ -566,6 +714,15 @@ export class EGenericType extends BasicEObject {
 
   get eTypeParameter(): ETypeParameter | null {
     return (this.eSlot(F.EGENERIC_TYPE__ETYPE_PARAMETER) ?? null) as ETypeParameter | null;
+  }
+
+  /** Whether `value` is an instance of this type's raw type. */
+  isInstance(value: unknown): boolean {
+    return this.eRawType?.isInstance(value) ?? false;
+  }
+
+  override eInvoke(operation: EOperation, args?: readonly unknown[] | null): unknown {
+    return invokeEcore(this, operation, args ?? []);
   }
 
   get hasTypeArguments(): boolean {
@@ -878,6 +1035,11 @@ export abstract class EStructuralFeature extends ETypedElement {
     return container instanceof EClass ? container : null;
   }
 
+  /** This feature's ID in its containing class, or -1. */
+  get featureID(): number {
+    return this.eContainingClass?.getFeatureID(this) ?? -1;
+  }
+
   /** True for references, false for attributes. */
   abstract get isReference(): boolean;
 
@@ -979,6 +1141,35 @@ export class EOperation extends ETypedElement {
   get eContainingClass(): EClass | null {
     const container = this.eContainer();
     return container instanceof EClass ? container : null;
+  }
+
+  get eParameters(): EList<EParameter> {
+    return this.eGet("eParameters") as EList<EParameter>;
+  }
+
+  /** The parameters, read without creating the list. Internal. */
+  eParameterItems(): readonly EParameter[] {
+    return this.eSlotItems<EParameter>(F.EOPERATION__EPARAMETERS);
+  }
+
+  /** This operation's ID in its containing class, or -1. */
+  get operationID(): number {
+    return this.eContainingClass?.getOperationID(this) ?? -1;
+  }
+
+  /**
+   * Whether this operation overrides `other`: the same name and parameter types, declared by
+   * `other`'s class or a subtype of it. An operation overrides itself.
+   */
+  isOverrideOf(other: EOperation): boolean {
+    const mine = this.eContainingClass;
+    const theirs = other.eContainingClass;
+    if (mine === null || theirs === null || !theirs.isSuperTypeOf(mine) || this.name !== other.name) {
+      return false;
+    }
+    const a = this.eParameterItems();
+    const b = other.eParameterItems();
+    return a.length === b.length && a.every((parameter, i) => parameter.eType === (b[i] as EParameter).eType);
   }
 
   /** The two lists `eExceptions` and `eGenericExceptions`, which stay in step. Internal. */
@@ -1463,5 +1654,107 @@ class GenericTypeList extends TypeListView<EGenericType> {
     } else {
       this.lists.removeMany([...this.toArray().keys()], false);
     }
+  }
+}
+
+// -----------------------------------------------------------------------------------------------
+// eInvoke on Ecore's own objects (`operations/invoke-ecore`)
+
+/**
+ * Invokes one of Ecore's operations on a metaobject, as Java EMF does:
+ *
+ * - An operation that Ecore does not declare is refused.
+ * - The operation is found by its ID in the class that declares it, whatever class that is. For an
+ *   operation of the object's own class this is the operation itself. For one of another Ecore
+ *   class, such as `EObject`, it is whichever operation of the object's class has that number.
+ * - Missing arguments are `IndexOutOfBounds`, arguments of the wrong kind `WrongType`, and extra
+ *   arguments are ignored.
+ */
+function invokeEcore(self: BasicEObject, operation: EOperation, args: readonly unknown[]): unknown {
+  const eClass = self.eClass();
+  const declaring = operation.eContainingClass;
+  if (declaring === null || declaring.ePackage !== eClass.ePackage) {
+    throw illegalArgument(`operation '${operation.name}' cannot be invoked on a '${eClass.name}'`);
+  }
+  const found = eClass.getEOperation(operation.operationID);
+  if (found === null) {
+    // Java EMF: a NullPointerException.
+    throw illegalArgument(`class '${eClass.name}' has no operation with ID ${operation.operationID}`);
+  }
+  const arg = <T>(index: number, check: (value: unknown) => boolean): T => {
+    if (index >= args.length) {
+      throw indexOutOfBounds(index, args.length);
+    }
+    const value = args[index];
+    if (!check(value)) {
+      throw value === null || value === undefined
+        ? illegalArgument(`argument ${index} of '${found.name}' is null`) // Java EMF: a NullPointerException.
+        : wrongType(`argument ${index} of '${found.name}' has the wrong type`);
+    }
+    return value as T;
+  };
+  const text = (value: unknown): boolean => typeof value === "string";
+  const integer = (value: unknown): boolean => typeof value === "number" && Number.isInteger(value);
+  const any = (): boolean => true;
+  const is =
+    (ctor: abstract new (...ctorArgs: never[]) => unknown) =>
+    (value: unknown): boolean =>
+      value instanceof ctor;
+  const parameters = found.eParameterItems().map((parameter) => parameter.eType?.name);
+  const key = `${found.eContainingClass?.name}.${found.name}(${parameters.join(",")})`;
+  switch (key) {
+    case "EModelElement.getEAnnotation(EString)":
+      return (self as EModelElement).getEAnnotation(arg(0, (value) => value === null || text(value)));
+    case "EPackage.getEClassifier(EString)":
+      return (self as EPackage).getEClassifier(arg<string>(0, text));
+    case "EClassifier.isInstance(EJavaObject)":
+      return (self as EClassifier).isInstance(arg(0, any));
+    case "EClassifier.getClassifierID()":
+      return (self as EClassifier).classifierID;
+    case "EClass.isSuperTypeOf(EClass)":
+      return (self as EClass).isSuperTypeOf(arg(0, is(EClass)));
+    case "EClass.getFeatureCount()":
+      return (self as EClass).featureCount;
+    case "EClass.getEStructuralFeature(EInt)":
+      return (self as EClass).getEStructuralFeature(arg<number>(0, integer));
+    case "EClass.getEStructuralFeature(EString)":
+      return (self as EClass).getEStructuralFeature(arg<string>(0, text));
+    case "EClass.getFeatureID(EStructuralFeature)":
+      return (self as EClass).getFeatureID(arg(0, is(EStructuralFeature)));
+    case "EClass.getOperationCount()":
+      return (self as EClass).operationCount;
+    case "EClass.getEOperation(EInt)":
+      return (self as EClass).getEOperation(arg<number>(0, integer));
+    case "EClass.getOperationID(EOperation)":
+      return (self as EClass).getOperationID(arg(0, is(EOperation)));
+    case "EClass.getOverride(EOperation)":
+      return (self as EClass).getOverride(arg(0, is(EOperation)));
+    case "EClass.getFeatureType(EStructuralFeature)":
+      return (self as EClass).getFeatureType(arg(0, is(EStructuralFeature)));
+    case "EEnum.getEEnumLiteral(EString)":
+      return (self as EEnum).getEEnumLiteral(arg<string>(0, text));
+    case "EEnum.getEEnumLiteral(EInt)":
+      return (self as EEnum).getEEnumLiteral(arg<number>(0, integer));
+    case "EEnum.getEEnumLiteralByLiteral(EString)":
+      return (self as EEnum).getEEnumLiteralByLiteral(arg<string>(0, text));
+    case "EFactory.create(EClass)":
+      return (self as EFactory).create(arg(0, is(EClass)));
+    case "EFactory.createFromString(EDataType,EString)":
+      return (self as EFactory).createFromString(arg(0, is(EDataType)), arg(1, (value) => value === null || text(value)));
+    case "EFactory.convertToString(EDataType,EJavaObject)":
+      return (self as EFactory).convertToString(arg(0, is(EDataType)), arg(1, any));
+    case "EOperation.getOperationID()":
+      return (self as EOperation).operationID;
+    case "EOperation.isOverrideOf(EOperation)":
+      return (self as EOperation).isOverrideOf(arg(0, is(EOperation)));
+    case "EStructuralFeature.getFeatureID()":
+      return (self as EStructuralFeature).featureID;
+    case "EStructuralFeature.getContainerClass()":
+      // A Java class on Java EMF, and null there too for a feature of a dynamic class.
+      return null;
+    case "EGenericType.isInstance(EJavaObject)":
+      return (self as EGenericType).isInstance(arg(0, any));
+    default:
+      throw unsupported(`operation '${key}' has no behavior`);
   }
 }

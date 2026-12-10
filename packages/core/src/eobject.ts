@@ -1,4 +1,4 @@
-import type { EClass, EReference, EStructuralFeature } from "./ecore/metaobjects.js";
+import type { EClass, EOperation, EReference, EStructuralFeature } from "./ecore/metaobjects.js";
 import { EListImpl, type EList } from "./elist.js";
 import { illegalArgument, unsupported, wrongType } from "./errors.js";
 import { AdapterList, EventType, NO_INDEX, type Adapter, type Notification } from "./notification.js";
@@ -34,6 +34,12 @@ export interface EObject {
   eIsProxy(): boolean;
   /** The URI of the object this proxy stands in for, or null. */
   eProxyURI(): string | null;
+  /**
+   * Invokes an operation of this object's class. An operation of another class is an
+   * `IllegalArgument`; one the class has no behavior for is `Unsupported`, as on Java EMF's
+   * dynamic objects. An error the behavior throws is thrown as it is, not wrapped.
+   */
+  eInvoke(operation: EOperation, args?: readonly unknown[] | null): unknown;
   eAdapters(): AdapterList;
   eDeliver(): boolean;
   eSetDeliver(deliver: boolean): void;
@@ -288,6 +294,14 @@ export class BasicEObject implements EObject {
     return this.#proxyURI;
   }
 
+  eInvoke(operation: EOperation, args?: readonly unknown[] | null): unknown {
+    const id = this.eClass().getOperationID(operation);
+    if (id < 0) {
+      throw illegalArgument(`operation '${operation.name}' is not an operation of class '${this.eClass().name}'`);
+    }
+    return this.eDerivedInvoke(id, operation, args ?? []);
+  }
+
   eAdapters(): AdapterList {
     this.#adapters ??= new AdapterList(this);
     return this.#adapters;
@@ -308,6 +322,14 @@ export class BasicEObject implements EObject {
 
   // ---------------------------------------------------------------------------------------------
   // Behavior hooks for subclasses (Ecore's metaobjects, later generated classes)
+
+  /**
+   * Runs an operation, by its ID in this object's class. Behavior lives on the class: a subclass
+   * overrides this for the operations it implements and calls `super` for the rest.
+   */
+  protected eDerivedInvoke(_id: number, operation: EOperation, _args: readonly unknown[]): unknown {
+    throw unsupported(`operation '${operation.name}' has no behavior`);
+  }
 
   /**
    * Computes a derived feature, or returns {@link NOT_COMPUTED} when the class has no behavior

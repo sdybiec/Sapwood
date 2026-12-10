@@ -79,6 +79,8 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | `resolve` | `target`, `feature` | the feature's value after resolving the proxies it holds |
 | `resolveAll` | optional `resource` | none |
 | `featureIds` | `class`, optional `package` | feature names in feature ID order |
+| `operations` | `class`, optional `package` | `{ "count", "all": [{ "operation", "id", "ownId", "override", "isOverrideOf" }], "byId" }`: each of the class's operations as `Class.name(Type, Type)` with its ID in the class and in its own class, what overrides it and what it overrides; `byId` looks up IDs -1 to `count` |
+| `invoke` | `target` (a name, `{ "uri" }` for a metamodel object or `{ "factory": nsURI }`), `operation` (URI), `args`, optional `nullArgs` | what `eInvoke` returns. An error an operation throws is recorded by its own kind |
 | `dumpPackage` | `nsURI`, optional `exclude` (feature names) | the package as a canonical tree |
 | `uri` | `value` (the URI text, or the text to escape), `call`, optional `args` | what Java EMF's `URI` answers: a text, a boolean, null, or for `parts` every part and the true questions under `flags` |
 | `setModified`, `setTrackingModification` | `resource`, `value` | none |

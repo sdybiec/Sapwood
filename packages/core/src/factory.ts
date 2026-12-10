@@ -1,5 +1,5 @@
 import { ECORE_CONSTRUCTORS } from "./ecore/bootstrap.js";
-import { ECORE_NS_URI, type EClass } from "./ecore/metaobjects.js";
+import { ECORE_NS_URI, factoryHooks, type EClass } from "./ecore/metaobjects.js";
 import { BasicEObject, internalSetProxyURI, type EObject } from "./eobject.js";
 import { illegalArgument } from "./errors.js";
 
@@ -29,3 +29,5 @@ export function createProxy(eClass: EClass, uri: string): EObject {
   internalSetProxyURI(proxy as BasicEObject, uri);
   return proxy;
 }
+
+factoryHooks.create = create;

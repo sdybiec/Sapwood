@@ -1,0 +1,191 @@
+{
+ "id": "operations/invoke-dynamic",
+ "level": 1,
+ "description": "eInvoke on dynamic objects: their own operations and those of EObject.",
+ "metamodel": "metamodels/shapes.ecore",
+ "steps": [
+  {
+   "op": "create",
+   "class": "Circle",
+   "as": "c"
+  },
+  {
+   "op": "create",
+   "class": "Square",
+   "as": "q"
+  },
+  {
+   "op": "set",
+   "target": "c",
+   "feature": "size",
+   "value": 2.0
+  },
+  {
+   "op": "invoke",
+   "target": "c",
+   "operation": "http://sapwood.example/conformance/shapes/1.0.0#//Circle/area",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": "c",
+   "operation": "http://sapwood.example/conformance/shapes/1.0.0#//Shape/area",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": "c",
+   "operation": "http://sapwood.example/conformance/shapes/1.0.0#//Shape/scale",
+   "args": [
+    2.0
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": "c",
+   "operation": "http://sapwood.example/conformance/shapes/1.0.0#//Circle/grow",
+   "args": [
+    1.0
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": "c",
+   "operation": "http://sapwood.example/conformance/shapes/1.0.0#//Shape/describe",
+   "args": [
+    "a",
+    2
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": "c",
+   "operation": "http://sapwood.example/conformance/shapes/1.0.0#//Circle/describe",
+   "args": [
+    "a"
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": "q",
+   "operation": "http://sapwood.example/conformance/shapes/1.0.0#//Circle/grow",
+   "args": [
+    1.0
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": "q",
+   "operation": "http://sapwood.example/conformance/shapes/1.0.0#//Named/label",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": "q",
+   "operation": "http://sapwood.example/conformance/shapes/1.0.0#//Square/label",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": "c",
+   "operation": "http://sapwood.example/conformance/shapes/1.0.0#//Circle/area",
+   "args": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": "c",
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eClass",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": "c",
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eIsProxy",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": "c",
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eContainer",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": "c",
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eContents",
+   "args": []
+  },
+  {
+   "op": "invoke",
+   "target": "c",
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eGet",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape/size"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": "c",
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eIsSet",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape/size"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": "c",
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eSet",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape/size"
+    },
+    5.0
+   ]
+  },
+  {
+   "op": "get",
+   "target": "c",
+   "feature": "size"
+  },
+  {
+   "op": "invoke",
+   "target": "c",
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EObject/eUnset",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Shape/size"
+    }
+   ]
+  },
+  {
+   "op": "invoke",
+   "target": "c",
+   "operation": "http://www.eclipse.org/emf/2002/Ecore#//EClass/isSuperTypeOf",
+   "args": [
+    {
+     "uri": "http://sapwood.example/conformance/shapes/1.0.0#//Circle"
+    }
+   ]
+  },
+  {
+   "op": "get",
+   "target": "c",
+   "feature": "size"
+  },
+  {
+   "op": "invoke",
+   "target": "c",
+   "operation": "http://sapwood.example/conformance/shapes/1.0.0#//Circle/area",
+   "args": [],
+   "nullArgs": true
+  }
+ ]
+}
