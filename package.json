@@ -1,0 +1,22 @@
+{
+  "name": "sapwood",
+  "private": true,
+  "description": "One model. Every platform. Cross-platform EMF: Ecore models shared by Java and TypeScript through one change protocol.",
+  "license": "EPL-2.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "@sapwood/core",
+  "version": "0.0.0",
+  "description": "Sapwood for TypeScript: a clean-room Ecore runtime. One model. Every platform.",
+  "license": "EPL-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "emf",
+    "ecore",
+    "modeling",
+    "model-driven",
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sdybiec/Sapwood.git",
+    "directory": "packages/core"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  }
+}

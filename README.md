@@ -1,0 +1,69 @@
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/svg/sapwood-lockup-dark.svg">
+    <img src="docs/brand/svg/sapwood-lockup.svg" alt="Sapwood" height="64">
+  </picture>
+</h1>
+
+**One model. Every platform.**
+
+Sapwood makes EMF a cross-platform modeling architecture rather than a Java-specific runtime dependency. Ecore defines the model, a portable protocol defines changes, and Java and TypeScript provide interoperable implementations of the required semantics. That keeps most of EMF's value while opening it to browser-based, mobile and offline-first applications.
+
+> **Status:** design and phase 0 (spike). Nothing is published yet. The specification is in [`docs/spec/sapwood-spec.md`](docs/spec/sapwood-spec.md).
+
+## The three layers
+
+| Layer | Defined by | Role |
+| --- | --- | --- |
+| Model | Ecore metamodels, versioned with [Cambium](https://github.com/sdybiec/EMF-Model-Evolution) | What the data is. Unchanged from EMF. |
+| Changes | The Sapwood Protocol | How models change, travel and merge between implementations. |
+| Semantics | Sapwood for TypeScript (this repository's main product) and Sapwood for Java | The same required semantics, proven by one shared conformance suite. |
+
+## Packages
+
+Sapwood for TypeScript is a clean-room implementation of Ecore: a small core with no runtime dependencies, plus optional add-ons.
+
+| Package | Contents | Runs on | Status |
+| --- | --- | --- | --- |
+| [`@sapwood/core`](packages/core) | Ecore bootstrap, EObject, EList, notifications, resources, URIs, emfjson | Browser, Node.js, workers | Phase 0 |
+| `@sapwood/xmi` | XMI reader and writer | Browser, Node.js | Planned |
+| `@sapwood/change` | Change recorder, Sapwood Protocol change format, transactions | Browser, Node.js | Planned |
+| `@sapwood/edit` | Editing domain, commands, command stack, validation | Browser, Node.js | Planned |
+| `@sapwood/sync` | Sync client, local cache, pending queue | Browser | Planned |
+| `@sapwood/react`, `@sapwood/signals` | UI bindings | Browser | Planned |
+| `@sapwood/codegen` | Generator CLI and build plugins | Node.js | Planned |
+| `@sapwood/modelhub` | EMF.cloud Model Hub adapter | Node.js, Theia | Planned |
+
+The Java side lives in [`java/`](java): Sapwood for Java (the protocol adapter over Java EMF) and the reference server that the conformance suite runs against. It is test infrastructure for now and is not published.
+
+## Repository layout
+
+```
+packages/      TypeScript packages (npm workspaces)
+java/          Sapwood for Java and the reference server (Maven)
+conformance/   Scenarios, recorded traces and the harness contract
+docs/spec/     The specification
+docs/brand/    Logo kit and usage rules
+```
+
+## Building
+
+Requires Node.js 22 or newer.
+
+```bash
+npm install
+npm run build
+npm test
+```
+
+## Working on Sapwood
+
+Read [`CLAUDE.md`](CLAUDE.md) before contributing, especially the clean-room rules: no code may be ported or translated from Java EMF or from other Ecore implementations.
+
+## The family
+
+Sapwood belongs to the same family as Bindery (EMF persistence), Vellum (offline repository), Tessera (model partitioning) and Cambium (model evolution). In a tree, the cambium grows new sapwood each year.
+
+## License
+
+[Eclipse Public License 2.0](LICENSE), the same license as EMF.

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.DS_Store
+
+# Java
+java/**/target/
+*.class
+.idea/
+*.iml
+.classpath
+.project
+.settings/
