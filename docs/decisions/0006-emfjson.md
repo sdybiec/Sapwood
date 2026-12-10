@@ -38,9 +38,35 @@ The specification makes emfjson the default format for sync and local persistenc
 | `$ref` with a resource part and no `eClass` | Dropped silently | Proxy of the reference's type |
 | Containment `$ref` | Proxy with a relative URI | Proxy with an absolute URI |
 
+## Attribute values
+
+Recorded in `emfjson/save-values` and `emfjson/load-values`:
+
+| Data type | In memory (specification) | In the document |
+| --- | --- | --- |
+| `EBoolean`, `EInt`, `EShort`, `EByte`, `EDouble`, `EFloat` and their object forms | boolean, number | JSON boolean or number; `NaN` and the infinities as the strings `"NaN"`, `"Infinity"`, `"-Infinity"` |
+| `ELong`, `EBigInteger` | bigint | JSON number of any size |
+| `EChar` | one-character string | string |
+| `EDate` | `Date` | `"yyyy-MM-ddTHH:mm:ss"`: seconds precision, no zone |
+| `EByteArray` | `Uint8Array` | hex text in upper case |
+| An enum | `EEnumLiteral` | the literal (not the name) |
+
+The reader also takes what emfjson-jackson was recorded taking: a number as text (`"12"`), an integral number for a float and the reverse (`3.0` for an `EInt`), a date as epoch milliseconds or with a fraction or a `Z` (the fraction is ignored), and an enum list as literals. An unknown enum literal, an enum's name where its literal differs, a string of two characters for an `EChar` and a date without a time are refused with `IllegalArgument`.
+
+**Big integers.** A JSON number above 2^53 does not survive `JSON.parse` or `JSON.stringify`. `saveEmfJson` therefore returns `bigint` for `ELong` and `EBigInteger`, `stringifyEmfJson` writes the document as text with them as plain numbers, and the reader takes a `bigint`, a number or digits in a string. A parser that keeps large numbers exact is not written yet, so a document read with `JSON.parse` is exact only up to 2^53. The suite's traces are plain JSON, so its scenarios stay within that range; the unit tests cover the rest.
+
+**Dates are UTC.** emfjson-jackson writes and reads dates in the JVM's time zone with no zone in the text, so the same document means different instants on machines in different zones. Sapwood always uses UTC, which is what emfjson-jackson does on a machine set to UTC. The recorder pins the JVM to UTC so traces do not depend on where they are recorded. Milliseconds are lost on save, as in emfjson-jackson.
+
+**Where emfjson-jackson does not read back what it writes.**
+
+- *Enum lists.* It writes each element as a reference to the `EEnumLiteral` and then fails to load that document; it loads a list of literals. Sapwood writes literals, which both sides read, and also reads the reference form. This is the one place Sapwood's output differs from the recorded output, so enum lists are loaded but not saved in the suite.
+- *Byte arrays.* It writes hex text and fails to load it. Sapwood writes the same text and reads it.
+
 ## Consequences
 
-- Attribute values pass through as JSON strings, numbers and booleans. Conversion for the other data types (`ELong`, `EDate`, enums and the rest) is the next emfjson step and needs its own scenarios.
+- `EFloat` values are held as JavaScript numbers without rounding to single precision, so `1.1` reads back as `1.1` where Java EMF holds `1.100000023841858`. The scenarios use values both hold exactly; single precision belongs to the data type scenarios in phase 2. `EBigDecimal` has no in-memory type yet (specification, Data type conversion) and passes through unconverted.
+- With `serializeDefaultValues`, emfjson-jackson's date format was not recorded: the harness builds a plain mapper for options, which writes dates as epoch milliseconds.
+
 - Not recorded, so not decided: emfjson-jackson's `OPTION_USE_ID` and the `_id` property the specification mentions; volatile features; an unsettable attribute with a default under `serializeDefaultValues`; a derived feature that is stored. A derived attribute was seen not to be written, and Sapwood skips derived features, but the suite cannot hold that case until Sapwood stores derived features that are not volatile.
 - An object contained in one resource and reached through a container that is a root of another got the fragment `/-1` from Java EMF. That is not reproduced or recorded.
 - `uri.ts` holds the resolve and relativize helpers the format needs. They are internal until the `URI` class is designed.

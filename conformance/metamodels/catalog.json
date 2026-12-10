@@ -168,6 +168,230 @@
           "changeable" : false
         }
       ]
+    },
+    {
+      "$id" : "//Sample",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Sample",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Sample/flag",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "flag",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//Sample/count",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "count",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          }
+        },
+        {
+          "$id" : "//Sample/small",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "small",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EShort"
+          }
+        },
+        {
+          "$id" : "//Sample/tiny",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "tiny",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EByte"
+          }
+        },
+        {
+          "$id" : "//Sample/big",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "big",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//ELong"
+          }
+        },
+        {
+          "$id" : "//Sample/ratio",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "ratio",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EDouble"
+          }
+        },
+        {
+          "$id" : "//Sample/part",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "part",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EFloat"
+          }
+        },
+        {
+          "$id" : "//Sample/letter",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "letter",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EChar"
+          }
+        },
+        {
+          "$id" : "//Sample/when",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "when",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EDate"
+          }
+        },
+        {
+          "$id" : "//Sample/data",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "data",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EByteArray"
+          }
+        },
+        {
+          "$id" : "//Sample/huge",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "huge",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"
+          }
+        },
+        {
+          "$id" : "//Sample/boxedInt",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "boxedInt",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EIntegerObject"
+          }
+        },
+        {
+          "$id" : "//Sample/boxedFlag",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "boxedFlag",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBooleanObject"
+          }
+        },
+        {
+          "$id" : "//Sample/boxedBig",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "boxedBig",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//ELongObject"
+          }
+        },
+        {
+          "$id" : "//Sample/boxedRatio",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "boxedRatio",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EDoubleObject"
+          }
+        },
+        {
+          "$id" : "//Sample/counts",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "counts",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          }
+        },
+        {
+          "$id" : "//Sample/bigs",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "bigs",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//ELong"
+          }
+        },
+        {
+          "$id" : "//Sample/whens",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "whens",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EDate"
+          }
+        },
+        {
+          "$id" : "//Sample/ratios",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "ratios",
+          "unique" : false,
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EDouble"
+          }
+        },
+        {
+          "$id" : "//Sample/level",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "level",
+          "eType" : {
+            "$ref" : "//Level"
+          }
+        },
+        {
+          "$id" : "//Sample/levels",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "levels",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Level"
+          }
+        },
+        {
+          "$id" : "//Sample/start",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "start",
+          "eType" : {
+            "$ref" : "//Level"
+          },
+          "defaultValueLiteral" : "high!"
+        },
+        {
+          "$id" : "//Sample/limit",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "limit",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//ELong"
+          },
+          "defaultValueLiteral" : "7"
+        }
+      ]
+    },
+    {
+      "$id" : "//Level",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+      "name" : "Level",
+      "eLiterals" : [
+        {
+          "$id" : "//Level/LOW",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "LOW"
+        },
+        {
+          "$id" : "//Level/MID",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "MID",
+          "value" : 1
+        },
+        {
+          "$id" : "//Level/HIGH",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "HIGH",
+          "value" : 5,
+          "literal" : "high!"
+        }
+      ]
     }
   ]
 }

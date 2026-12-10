@@ -1,0 +1,1219 @@
+{
+  "scenario" : "emfjson/save-values",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0, emfjson-jackson 2.3.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "flag",
+          "featureID" : 0,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "count",
+          "featureID" : 1,
+          "oldValue" : 0,
+          "newValue" : -7,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "small",
+          "featureID" : 2,
+          "oldValue" : 0,
+          "newValue" : 300,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "tiny",
+          "featureID" : 3,
+          "oldValue" : 0,
+          "newValue" : -5,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "big",
+          "featureID" : 4,
+          "oldValue" : "0",
+          "newValue" : "9007199254740991",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "ratio",
+          "featureID" : 5,
+          "oldValue" : 0.0,
+          "newValue" : 1.5,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "part",
+          "featureID" : 6,
+          "oldValue" : 0.0,
+          "newValue" : 0.25,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "letter",
+          "featureID" : 7,
+          "oldValue" : "\u0000",
+          "newValue" : "x",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "huge",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : "-9007199254740991",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Sample",
+          "flag" : true,
+          "count" : -7,
+          "small" : 300,
+          "tiny" : -5,
+          "big" : 9007199254740991,
+          "ratio" : 1.5,
+          "part" : 0.25,
+          "letter" : "x",
+          "huge" : -9007199254740991
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "boxedInt",
+          "featureID" : 11,
+          "oldValue" : null,
+          "newValue" : 3,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "boxedFlag",
+          "featureID" : 12,
+          "oldValue" : null,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "boxedBig",
+          "featureID" : 13,
+          "oldValue" : null,
+          "newValue" : "-4",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "boxedRatio",
+          "featureID" : 14,
+          "oldValue" : null,
+          "newValue" : 2.5,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "counts",
+          "featureID" : 15,
+          "oldValue" : null,
+          "newValue" : [
+            1,
+            2
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "bigs",
+          "featureID" : 16,
+          "oldValue" : null,
+          "newValue" : [
+            "5",
+            "6"
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "ratios",
+          "featureID" : 18,
+          "oldValue" : null,
+          "newValue" : [
+            0.5,
+            0.5,
+            100.0
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Sample",
+          "flag" : true,
+          "count" : -7,
+          "small" : 300,
+          "tiny" : -5,
+          "big" : 9007199254740991,
+          "ratio" : 1.5,
+          "part" : 0.25,
+          "letter" : "x",
+          "huge" : -9007199254740991,
+          "boxedInt" : 3,
+          "boxedFlag" : false,
+          "boxedBig" : -4,
+          "boxedRatio" : 2.5,
+          "counts" : [
+            1,
+            2
+          ],
+          "bigs" : [
+            5,
+            6
+          ],
+          "ratios" : [
+            0.5,
+            0.5,
+            100.0
+          ]
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "when",
+          "featureID" : 8,
+          "oldValue" : null,
+          "newValue" : {
+            "date" : 1600000000000
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "whens",
+          "featureID" : 17,
+          "oldValue" : null,
+          "newValue" : [
+            {
+              "date" : 0
+            },
+            {
+              "date" : -1000
+            },
+            {
+              "date" : 1600000000123
+            }
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Sample",
+          "flag" : true,
+          "count" : -7,
+          "small" : 300,
+          "tiny" : -5,
+          "big" : 9007199254740991,
+          "ratio" : 1.5,
+          "part" : 0.25,
+          "letter" : "x",
+          "when" : "2020-09-13T12:26:40",
+          "huge" : -9007199254740991,
+          "boxedInt" : 3,
+          "boxedFlag" : false,
+          "boxedBig" : -4,
+          "boxedRatio" : 2.5,
+          "counts" : [
+            1,
+            2
+          ],
+          "bigs" : [
+            5,
+            6
+          ],
+          "whens" : [
+            "1970-01-01T00:00:00",
+            "1969-12-31T23:59:59",
+            "2020-09-13T12:26:40"
+          ],
+          "ratios" : [
+            0.5,
+            0.5,
+            100.0
+          ]
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "data",
+          "featureID" : 9,
+          "oldValue" : null,
+          "newValue" : {
+            "bytes" : "00ff10"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Sample",
+          "flag" : true,
+          "count" : -7,
+          "small" : 300,
+          "tiny" : -5,
+          "big" : 9007199254740991,
+          "ratio" : 1.5,
+          "part" : 0.25,
+          "letter" : "x",
+          "when" : "2020-09-13T12:26:40",
+          "data" : "00FF10",
+          "huge" : -9007199254740991,
+          "boxedInt" : 3,
+          "boxedFlag" : false,
+          "boxedBig" : -4,
+          "boxedRatio" : 2.5,
+          "counts" : [
+            1,
+            2
+          ],
+          "bigs" : [
+            5,
+            6
+          ],
+          "whens" : [
+            "1970-01-01T00:00:00",
+            "1969-12-31T23:59:59",
+            "2020-09-13T12:26:40"
+          ],
+          "ratios" : [
+            0.5,
+            0.5,
+            100.0
+          ]
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "data",
+          "featureID" : 9,
+          "oldValue" : {
+            "bytes" : "00ff10"
+          },
+          "newValue" : {
+            "bytes" : ""
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Sample",
+          "flag" : true,
+          "count" : -7,
+          "small" : 300,
+          "tiny" : -5,
+          "big" : 9007199254740991,
+          "ratio" : 1.5,
+          "part" : 0.25,
+          "letter" : "x",
+          "when" : "2020-09-13T12:26:40",
+          "data" : "",
+          "huge" : -9007199254740991,
+          "boxedInt" : 3,
+          "boxedFlag" : false,
+          "boxedBig" : -4,
+          "boxedRatio" : 2.5,
+          "counts" : [
+            1,
+            2
+          ],
+          "bigs" : [
+            5,
+            6
+          ],
+          "whens" : [
+            "1970-01-01T00:00:00",
+            "1969-12-31T23:59:59",
+            "2020-09-13T12:26:40"
+          ],
+          "ratios" : [
+            0.5,
+            0.5,
+            100.0
+          ]
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "data",
+          "featureID" : 9,
+          "oldValue" : {
+            "bytes" : ""
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "level",
+          "featureID" : 19,
+          "oldValue" : {
+            "uri" : "http://sapwood.example/conformance/catalog/1.0.0#//Level/LOW"
+          },
+          "newValue" : {
+            "uri" : "http://sapwood.example/conformance/catalog/1.0.0#//Level/HIGH"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "start",
+          "featureID" : 21,
+          "oldValue" : {
+            "uri" : "http://sapwood.example/conformance/catalog/1.0.0#//Level/HIGH"
+          },
+          "newValue" : {
+            "uri" : "http://sapwood.example/conformance/catalog/1.0.0#//Level/LOW"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "limit",
+          "featureID" : 22,
+          "oldValue" : "7",
+          "newValue" : "8",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Sample",
+          "flag" : true,
+          "count" : -7,
+          "small" : 300,
+          "tiny" : -5,
+          "big" : 9007199254740991,
+          "ratio" : 1.5,
+          "part" : 0.25,
+          "letter" : "x",
+          "when" : "2020-09-13T12:26:40",
+          "huge" : -9007199254740991,
+          "boxedInt" : 3,
+          "boxedFlag" : false,
+          "boxedBig" : -4,
+          "boxedRatio" : 2.5,
+          "counts" : [
+            1,
+            2
+          ],
+          "bigs" : [
+            5,
+            6
+          ],
+          "whens" : [
+            "1970-01-01T00:00:00",
+            "1969-12-31T23:59:59",
+            "2020-09-13T12:26:40"
+          ],
+          "ratios" : [
+            0.5,
+            0.5,
+            100.0
+          ],
+          "level" : "high!",
+          "start" : "LOW",
+          "limit" : 8
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "level",
+          "featureID" : 19,
+          "oldValue" : {
+            "uri" : "http://sapwood.example/conformance/catalog/1.0.0#//Level/HIGH"
+          },
+          "newValue" : {
+            "uri" : "http://sapwood.example/conformance/catalog/1.0.0#//Level/LOW"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "start",
+          "featureID" : 21,
+          "oldValue" : {
+            "uri" : "http://sapwood.example/conformance/catalog/1.0.0#//Level/LOW"
+          },
+          "newValue" : {
+            "uri" : "http://sapwood.example/conformance/catalog/1.0.0#//Level/HIGH"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "limit",
+          "featureID" : 22,
+          "oldValue" : "8",
+          "newValue" : "7",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "count",
+          "featureID" : 1,
+          "oldValue" : -7,
+          "newValue" : 0,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "flag",
+          "featureID" : 0,
+          "oldValue" : true,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "letter",
+          "featureID" : 7,
+          "oldValue" : "x",
+          "newValue" : "é",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Sample",
+          "small" : 300,
+          "tiny" : -5,
+          "big" : 9007199254740991,
+          "ratio" : 1.5,
+          "part" : 0.25,
+          "letter" : "é",
+          "when" : "2020-09-13T12:26:40",
+          "huge" : -9007199254740991,
+          "boxedInt" : 3,
+          "boxedFlag" : false,
+          "boxedBig" : -4,
+          "boxedRatio" : 2.5,
+          "counts" : [
+            1,
+            2
+          ],
+          "bigs" : [
+            5,
+            6
+          ],
+          "whens" : [
+            "1970-01-01T00:00:00",
+            "1969-12-31T23:59:59",
+            "2020-09-13T12:26:40"
+          ],
+          "ratios" : [
+            0.5,
+            0.5,
+            100.0
+          ]
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "ratio",
+          "featureID" : 5,
+          "oldValue" : 1.5,
+          "newValue" : "NaN",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "boxedRatio",
+          "featureID" : 14,
+          "oldValue" : 2.5,
+          "newValue" : "-Infinity",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "part",
+          "featureID" : 6,
+          "oldValue" : 0.25,
+          "newValue" : "Infinity",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "ADD",
+          "feature" : "ratios",
+          "featureID" : 18,
+          "oldValue" : null,
+          "newValue" : 1.0E21,
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Sample",
+          "small" : 300,
+          "tiny" : -5,
+          "big" : 9007199254740991,
+          "ratio" : "NaN",
+          "part" : "Infinity",
+          "letter" : "é",
+          "when" : "2020-09-13T12:26:40",
+          "huge" : -9007199254740991,
+          "boxedInt" : 3,
+          "boxedFlag" : false,
+          "boxedBig" : -4,
+          "boxedRatio" : "-Infinity",
+          "counts" : [
+            1,
+            2
+          ],
+          "bigs" : [
+            5,
+            6
+          ],
+          "whens" : [
+            "1970-01-01T00:00:00",
+            "1969-12-31T23:59:59",
+            "2020-09-13T12:26:40"
+          ],
+          "ratios" : [
+            0.5,
+            0.5,
+            100.0,
+            1.0E21
+          ]
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "boxedInt",
+          "featureID" : 11,
+          "oldValue" : 3,
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "boxedFlag",
+          "featureID" : 12,
+          "oldValue" : false,
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/catalog/1.0.0#//Sample",
+          "small" : 300,
+          "tiny" : -5,
+          "big" : 9007199254740991,
+          "ratio" : "NaN",
+          "part" : "Infinity",
+          "letter" : "é",
+          "when" : "2020-09-13T12:26:40",
+          "huge" : -9007199254740991,
+          "boxedBig" : -4,
+          "boxedRatio" : "-Infinity",
+          "counts" : [
+            1,
+            2
+          ],
+          "bigs" : [
+            5,
+            6
+          ],
+          "whens" : [
+            "1970-01-01T00:00:00",
+            "1969-12-31T23:59:59",
+            "2020-09-13T12:26:40"
+          ],
+          "ratios" : [
+            0.5,
+            0.5,
+            100.0,
+            1.0E21
+          ]
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "s" : {
+      "eClass" : "Sample",
+      "container" : null,
+      "features" : {
+        "small" : 300,
+        "tiny" : -5,
+        "big" : "9007199254740991",
+        "ratio" : "NaN",
+        "part" : "Infinity",
+        "letter" : "é",
+        "when" : {
+          "date" : 1600000000000
+        },
+        "huge" : "-9007199254740991",
+        "boxedBig" : "-4",
+        "boxedRatio" : "-Infinity",
+        "counts" : [
+          1,
+          2
+        ],
+        "bigs" : [
+          "5",
+          "6"
+        ],
+        "whens" : [
+          {
+            "date" : 0
+          },
+          {
+            "date" : -1000
+          },
+          {
+            "date" : 1600000000123
+          }
+        ],
+        "ratios" : [
+          0.5,
+          0.5,
+          100.0,
+          1.0E21
+        ]
+      }
+    }
+  },
+  "resources" : {
+    "rA" : {
+      "uri" : "mem:/a.json",
+      "contents" : [
+        {
+          "ref" : "s"
+        }
+      ]
+    }
+  }
+}

@@ -19,12 +19,13 @@ Phase 0 already built much of this as a spike; see [phase-0.md](phase-0.md). Thi
 | emfjson reader and writer, with `load` and `save` scenario steps | Done for objects and references | `emfjson/*`, ADR 0006. `saveEmfJson` and `loadEmfJson`; oracle is emfjson-jackson 2.3.0 |
 | emfjson: IDs (`OPTION_USE_ID`, `_id`), volatile features, malformed documents on the oracle | Open | ADR 0006 lists what is not recorded |
 | Derived features that are stored (derived without volatile) | Open | Java EMF stores them; Sapwood rejects the read. Found while recording `emfjson/save-types` |
-| Data type conversion needed by emfjson (the full `EFactory` conversion is phase 2) | Open | Today attribute values pass through as JSON strings, numbers and booleans. Needs enum values in the scenario format |
+| Data type conversion needed by emfjson (the full `EFactory` conversion is phase 2) | Done, except `EBigDecimal` and single precision for `EFloat` | `emfjson/save-values`, `emfjson/load-values`, ADR 0006 |
+| emfjson as text: a parser that keeps integers above 2^53 exact | Open | `stringifyEmfJson` writes them; reading goes through `JSON.parse` today |
 | Bootstrap check by loading `Ecore.ecore` | Open | Depends on a reader; today the check is the package dump in `bootstrap/ecore-package` |
 | `eInvoke` and operations | Open | |
 | Test files covered by `npm run typecheck` | Open | |
 
-All scenarios pass: 78 scenarios, all recorded on Java EMF 2.44.0; the eight `emfjson` ones also on emfjson-jackson 2.3.0.
+All scenarios pass: 80 scenarios, all recorded on Java EMF 2.44.0; the ten `emfjson` ones also on emfjson-jackson 2.3.0.
 
 ## Decisions waiting
 

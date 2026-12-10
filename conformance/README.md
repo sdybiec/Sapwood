@@ -84,7 +84,7 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 
 `get` and the final state never resolve proxies; only `resolve` and `resolveAll` do. On Java EMF `resolve` is a resolving `eGet`; on Sapwood it is `await resourceSet.resolveFeature(...)`.
 
-Values: JSON strings, numbers and booleans for attributes, `{ "ref": "name" }` for objects, arrays for many-valued features, `null`. `{ "uri": "nsURI#fragment" }` stands for an object of a registered metamodel, such as an Ecore data type. In results, an object with no name and no metamodel appears as `{ "unnamed": className }`, with `"proxy": uri` when it is a proxy.
+Values: JSON strings, numbers and booleans for attributes, `{ "ref": "name" }` for objects, arrays for many-valued features, `null`. `{ "uri": "nsURI#fragment" }` stands for an object of a registered metamodel, such as an Ecore data type or an enum literal. For attributes of other types: a string is a literal the runtime converts with the attribute's data type (`"5"` for an `ELong`, `"NaN"` for an `EDouble`), and is how a long, a big integer and a non-finite number appear in results; `{ "date": epochMilliseconds }` is a date; `{ "bytes": hex }` is a byte array. In results, an object with no name and no metamodel appears as `{ "unnamed": className }`, with `"proxy": uri` when it is a proxy.
 
 A step may carry `"unordered": true` when Java EMF's notification order within it changes from run to run (so far only several generic types sharing one type parameter). The recorder writes such a step's notifications sorted, and the comparison sorts both sides.
 

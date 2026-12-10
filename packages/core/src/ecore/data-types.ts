@@ -63,6 +63,35 @@ export function createFromString(dataType: EDataType, literal: string | null): u
   return literal;
 }
 
+/** How a data type's values are held in memory, by its instance class name. */
+export type ValueKind = "enum" | "integer" | "float" | "bigint" | "boolean" | "char" | "date" | "bytes" | "other";
+
+export function valueKind(dataType: EDataType): ValueKind {
+  if (isEnum(dataType)) {
+    return "enum";
+  }
+  const name = dataType.instanceClassName ?? "";
+  if (INTEGERS.has(name)) {
+    return "integer";
+  }
+  if (FLOATS.has(name)) {
+    return "float";
+  }
+  if (BIGINTS.has(name)) {
+    return "bigint";
+  }
+  if (BOOLEANS.has(name)) {
+    return "boolean";
+  }
+  if (CHARS.has(name)) {
+    return "char";
+  }
+  if (name === "java.util.Date") {
+    return "date";
+  }
+  return name === "byte[]" ? "bytes" : "other";
+}
+
 function isEnum(dataType: EDataType): dataType is EEnum {
   return "eLiterals" in dataType;
 }

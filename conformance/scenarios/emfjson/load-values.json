@@ -1,0 +1,345 @@
+{
+  "id": "emfjson/load-values",
+  "level": 1,
+  "description": "Loading attribute values of the built-in data types and of an enum, the other forms the reader accepts, and values it refuses.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.json"
+    },
+    {
+      "op": "load",
+      "resource": "rA",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Sample",
+        "flag": true,
+        "count": -7,
+        "small": 300,
+        "tiny": -5,
+        "big": 9007199254740991,
+        "ratio": 1.5,
+        "part": 0.25,
+        "letter": "x",
+        "when": "2020-09-13T12:26:40",
+        "huge": 12345678901234,
+        "boxedInt": 3,
+        "boxedFlag": false,
+        "boxedBig": -4,
+        "boxedRatio": 2.5,
+        "counts": [
+          1,
+          2
+        ],
+        "bigs": [
+          5,
+          6
+        ],
+        "whens": [
+          "1970-01-01T00:00:00",
+          "1969-12-31T23:59:59"
+        ],
+        "ratios": [
+          0.5,
+          0.5,
+          100.0
+        ],
+        "level": "high!",
+        "start": "LOW",
+        "limit": 8
+      },
+      "names": {
+        "s": "/"
+      }
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "flag"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "count"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "small"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "tiny"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "big"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "ratio"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "part"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "letter"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "when"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "huge"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "boxedInt"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "boxedFlag"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "boxedBig"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "boxedRatio"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "counts"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "bigs"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "whens"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "ratios"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "level"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "start"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "limit"
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/rB.json"
+    },
+    {
+      "op": "load",
+      "resource": "rB",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Sample",
+        "when": "2020-09-13T12:26:40.123",
+        "whens": [
+          "2020-09-13T12:26:40Z",
+          1600000000123
+        ]
+      },
+      "names": {
+        "rBo": "/"
+      }
+    },
+    {
+      "op": "get",
+      "target": "rBo",
+      "feature": "when"
+    },
+    {
+      "op": "get",
+      "target": "rBo",
+      "feature": "whens"
+    },
+    {
+      "op": "save",
+      "resource": "rB"
+    },
+    {
+      "op": "createResource",
+      "as": "rC",
+      "uri": "mem:/rC.json"
+    },
+    {
+      "op": "load",
+      "resource": "rC",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Sample",
+        "ratio": 2,
+        "count": 3.0,
+        "big": "12",
+        "boxedRatio": "Infinity",
+        "ratios": [
+          "NaN",
+          1
+        ]
+      },
+      "names": {
+        "rCo": "/"
+      }
+    },
+    {
+      "op": "get",
+      "target": "rCo",
+      "feature": "ratio"
+    },
+    {
+      "op": "get",
+      "target": "rCo",
+      "feature": "count"
+    },
+    {
+      "op": "get",
+      "target": "rCo",
+      "feature": "big"
+    },
+    {
+      "op": "get",
+      "target": "rCo",
+      "feature": "boxedRatio"
+    },
+    {
+      "op": "get",
+      "target": "rCo",
+      "feature": "ratios"
+    },
+    {
+      "op": "save",
+      "resource": "rC"
+    },
+    {
+      "op": "createResource",
+      "as": "rD",
+      "uri": "mem:/rD.json"
+    },
+    {
+      "op": "load",
+      "resource": "rD",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Sample",
+        "level": "HIGH"
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rD"
+    },
+    {
+      "op": "createResource",
+      "as": "rE",
+      "uri": "mem:/rE.json"
+    },
+    {
+      "op": "load",
+      "resource": "rE",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Sample",
+        "level": "nope"
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rE"
+    },
+    {
+      "op": "createResource",
+      "as": "rF",
+      "uri": "mem:/rF.json"
+    },
+    {
+      "op": "load",
+      "resource": "rF",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Sample",
+        "letter": "xy"
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rF"
+    },
+    {
+      "op": "createResource",
+      "as": "rG",
+      "uri": "mem:/rG.json"
+    },
+    {
+      "op": "load",
+      "resource": "rG",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Sample",
+        "when": "2020-09-13"
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rG"
+    },
+    {
+      "op": "createResource",
+      "as": "rH",
+      "uri": "mem:/rH.json"
+    },
+    {
+      "op": "load",
+      "resource": "rH",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Sample",
+        "levels": [
+          "MID",
+          "high!",
+          "MID"
+        ]
+      },
+      "names": {
+        "rHo": "/"
+      }
+    },
+    {
+      "op": "get",
+      "target": "rHo",
+      "feature": "levels"
+    }
+  ]
+}
