@@ -521,7 +521,7 @@ export class ScenarioRunner {
       ) {
         return { uri: `${root.nsURI}#${fragmentOf(value)}` };
       }
-      return { unnamed: value.eClass().name, ...(value.eIsProxy() ? { proxy: value.eProxyURI() } : {}) };
+      return { unnamed: value.eClass().name, ...(value.eIsProxy() ? { proxy: value.eProxyURI()?.toString() } : {}) };
     }
     if (value instanceof Uint8Array) {
       return { bytes: [...value].map((b) => b.toString(16).padStart(2, "0")).join("") };
@@ -578,7 +578,7 @@ export class ScenarioRunner {
           container === null
             ? null
             : { ref: this.#names.get(container) ?? null, feature: object.eContainingFeature()?.name ?? null },
-        ...(object.eIsProxy() ? { proxy: object.eProxyURI() } : {}),
+        ...(object.eIsProxy() ? { proxy: object.eProxyURI()?.toString() } : {}),
         features,
       };
     }

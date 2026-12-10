@@ -243,7 +243,7 @@ describe("resolution through URI handlers", () => {
     await r.load();
     await set.resolveAll();
     expect((r.contents.get(0).eGet("notes") as EList<EObject>).get(0).eIsProxy()).toBe(true);
-    expect(r.errors.some((e) => e.uri === "mem:/gone.json#/")).toBe(true);
+    expect(r.errors.some((e) => e.uri?.toString() === "mem:/gone.json#/")).toBe(true);
   });
 });
 

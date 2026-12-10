@@ -16,7 +16,7 @@ import { create, createProxy } from "./factory.js";
 import { globalRegistry, type PackageRegistry } from "./registry.js";
 import { internalBeginLoad, internalBeginSave, internalEndLoad, internalSaved, type Resource } from "./resource.js";
 import { defaultResourceFormats, type ResourceFormat } from "./storage.js";
-import { relativizeURI, resolveURI, splitFragment } from "./uri.js";
+import { relativizeURI, resolveURI, splitFragment, type URI } from "./uri.js";
 
 /**
  * emfjson: the JSON format written by emfjson-jackson. The conformance suite's `emfjson`
@@ -339,7 +339,7 @@ class Writer {
   #uriOf(target: EObject): string {
     let uri: string;
     if (target.eIsProxy()) {
-      uri = target.eProxyURI() as string;
+      uri = (target.eProxyURI() as URI).toString();
     } else {
       const resource = target.eResource();
       // An object in no resource is addressed by its path from its root, with no resource part.

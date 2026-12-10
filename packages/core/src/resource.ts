@@ -50,7 +50,7 @@ export const RESOURCE__IS_LOADED = 4;
 export interface ResourceDiagnostic {
   readonly message: string;
   /** The URI that could not be loaded or resolved, when there is one. */
-  readonly uri?: string;
+  readonly uri?: URI;
 }
 
 let removeRoot: (resource: Resource, root: BasicEObject) => void;
@@ -843,7 +843,7 @@ export class ResourceSet {
     if (uri === null) {
       return proxy;
     }
-    await this.#ensureLoaded(splitURI(uri)[0]);
+    await this.#ensureLoaded(uri.trimFragment().toString());
     return this.getEObject(uri) ?? proxy;
   }
 
@@ -919,7 +919,7 @@ export class ResourceSet {
       for (const value of heldValues(object, feature)) {
         const uri = value.eProxyURI();
         if (uri !== null) {
-          uris.add(splitURI(uri)[0]);
+          uris.add(uri.trimFragment().toString());
         }
       }
     }
@@ -930,7 +930,7 @@ export class ResourceSet {
   #replace(object: BasicEObject, feature: EStructuralFeature, brought?: BasicEObject[]): void {
     const id = object.eClass().getFeatureID(feature);
     const target = (proxy: BasicEObject): BasicEObject | null => {
-      const uri = proxy.eProxyURI() as string;
+      const uri = proxy.eProxyURI() as URI;
       const found = this.getEObject(uri);
       if (found === null || found === proxy) {
         this.#reportUnresolved(object, uri);
@@ -975,9 +975,9 @@ export class ResourceSet {
     }
   }
 
-  #reportUnresolved(holder: BasicEObject, uri: string): void {
+  #reportUnresolved(holder: BasicEObject, uri: URI): void {
     const errors = holder.eResource()?.errors;
-    if (errors !== undefined && !errors.some((e) => e.uri === uri)) {
+    if (errors !== undefined && !errors.some((e) => e.uri !== undefined && e.uri.equals(uri))) {
       errors.push({ message: `unresolved reference '${uri}'`, uri });
     }
   }
@@ -995,7 +995,7 @@ export class ResourceSet {
       loading = load(resource)
         .then(() => markLoaded(resource))
         .catch((e: unknown) => {
-          resource.errors.push({ message: e instanceof Error ? e.message : String(e), uri });
+          resource.errors.push({ message: e instanceof Error ? e.message : String(e), uri: URI.createURI(uri) });
         })
         .finally(() => this.#loading.delete(uri));
       this.#loading.set(uri, loading);

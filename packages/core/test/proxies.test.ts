@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
   create,
+  URI,
   createProxy,
   EventType,
   globalRegistry,
@@ -105,7 +106,7 @@ describe("asynchronous proxy resolution", () => {
 
     expect(book.eGet("author")).toBe(missing);
     expect((book.eGet("related") as EList<EObject>).toArray()).toEqual([badFragment]);
-    expect(holder.errors.map((e) => e.uri)).toEqual(["mem:/nowhere#/", "mem:/writers#//@shelves.3"]);
+    expect(holder.errors.map((e) => e.uri?.toString())).toEqual(["mem:/nowhere#/", "mem:/writers#//@shelves.3"]);
     expect(set.getResource("mem:/nowhere")?.errors[0]?.message).toBe("cannot open mem:/nowhere");
   });
 
@@ -167,5 +168,16 @@ describe("asynchronous proxy resolution", () => {
     expect(outer.eContainer()).toBe(root);
     expect(outer.eResource()?.uri.toString()).toBe("mem:/outer");
     expect(inner.eResource()?.uri.toString()).toBe("mem:/inner");
+  });
+
+  it("holds a proxy's URI as a URI, given one or its text", () => {
+    const byText = createProxy(eClass("Writer"), "mem:/writers#//@writers.0");
+    const uri = byText.eProxyURI();
+    expect(uri).toBeInstanceOf(URI);
+    expect(uri?.fragment).toBe("//@writers.0");
+    expect(uri?.trimFragment().toString()).toBe("mem:/writers");
+    const byURI = createProxy(eClass("Writer"), URI.createURI("mem:/writers#//@writers.0"));
+    expect(byURI.eProxyURI()?.equals(uri)).toBe(true);
+    expect(create(eClass("Writer")).eProxyURI()).toBeNull();
   });
 });
