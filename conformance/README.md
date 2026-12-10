@@ -86,6 +86,8 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | `setModified`, `setTrackingModification` | `resource`, `value` | none |
 | `isModified`, `isTrackingModification` | `resource` | boolean |
 | `unload` | `resource` | none |
+| `setUri`, `resourceUri` | `resource`, and `uri` to set | sets the resource's URI; `resourceUri` gives it as text |
+| `findResource` | `uri` | `{ "resource": name }` for the resource the set has under that URI, or null. Never loads or creates |
 | `comparePackage` | `resource`, `nsURI`, optional `ignoreAnnotations` (sources), `classifiersByName`, `detailsByKey` | `{ "equal": boolean, "differences": [...] }`: whether the package the resource holds has the same canonical tree as the registered one, with at most ten differences as text |
 | `isLoaded` | `resource` | boolean |
 | `adapterCount` | `target` | how many adapters the object has, the recorder included |

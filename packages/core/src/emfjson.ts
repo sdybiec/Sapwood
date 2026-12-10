@@ -346,10 +346,10 @@ class Writer {
       uri = resource === null ? `#/${detachedPath(target)}` : `${resource.uri}#${resource.getURIFragment(target) as string}`;
     }
     const [resourceURI, fragment] = splitFragment(uri);
-    if (resourceURI === this.#resource.uri) {
+    if (resourceURI === this.#resource.uri.toString()) {
       return fragment;
     }
-    return `${relativizeURI(resourceURI, this.#resource.uri)}#${fragment}`;
+    return `${relativizeURI(resourceURI, this.#resource.uri.toString())}#${fragment}`;
   }
 }
 
@@ -480,7 +480,7 @@ class Reader {
       throw illegalArgument(`reference '${reference.name}' has no type`);
     }
     const [resourceURI, fragment] = ref.includes("#") ? splitFragment(ref) : ["", ref];
-    return createProxy(eClass, `${resolveURI(resourceURI, this.#resource.uri)}#${fragment}`);
+    return createProxy(eClass, `${resolveURI(resourceURI, this.#resource.uri.toString())}#${fragment}`);
   }
 
   /** An attribute value from its JSON form, in the forms the conformance suite records being read. */

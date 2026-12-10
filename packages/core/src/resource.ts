@@ -27,8 +27,10 @@ import {
   type ResourceFormat,
   type URIHandler,
 } from "./storage.js";
-import { splitFragment as splitURI } from "./uri.js";
+import { splitFragment as splitURI, URI } from "./uri.js";
 
+/** Feature ID of a resource's URI in its notifications, as in Java EMF. */
+export const RESOURCE__URI = 1;
 /** Feature ID of a resource's contents in its notifications, as in Java EMF. */
 export const RESOURCE__CONTENTS = 2;
 /** Feature ID of a resource's modified state in its notifications, as in Java EMF. */
@@ -154,7 +156,7 @@ export function internalSaved(resource: Resource): void {
  * registered for its URI.
  */
 export class Resource {
-  readonly uri: string;
+  #uri: URI;
   readonly #errors: ResourceDiagnostic[] = [];
   readonly #warnings: ResourceDiagnostic[] = [];
   // Java EMF creates these two lists when they are first asked for, and only clears, and
@@ -327,8 +329,24 @@ export class Resource {
     internalOnRemoveRoot(removeRoot);
   }
 
-  constructor(uri: string, resourceSet: ResourceSet | null = null, options: ResourceOptions = {}) {
-    this.uri = uri;
+  /**
+   * Where the resource is stored and what references to its objects start with. Assigning a
+   * URI, or its text, notifies as a `SET` (a touch when it is the same URI). It moves nothing in
+   * storage and does not mark the resource modified; the resource set finds the resource by its
+   * current URI, and references and proxies made afterwards use it (`resources/set-uri`).
+   */
+  get uri(): URI {
+    return this.#uri;
+  }
+
+  set uri(value: URI | string) {
+    const old = this.#uri;
+    this.#uri = toURI(value);
+    this.#notify(EventType.SET, RESOURCE__URI, old, this.#uri, NO_INDEX, true, old.equals(this.#uri));
+  }
+
+  constructor(uri: URI | string, resourceSet: ResourceSet | null = null, options: ResourceOptions = {}) {
+    this.#uri = toURI(uri);
     this.#resourceSet = resourceSet;
     this.useUUIDs = options.useUUIDs ?? false;
     if (this.useUUIDs) {
@@ -783,7 +801,7 @@ export class ResourceSet {
     return this.#resources;
   }
 
-  createResource(uri: string, options: ResourceOptions = {}): Resource {
+  createResource(uri: URI | string, options: ResourceOptions = {}): Resource {
     if (this.getResource(uri) !== null) {
       throw illegalArgument(`the resource set already has a resource '${uri}'`);
     }
@@ -793,13 +811,14 @@ export class ResourceSet {
   }
 
   /** The resource with this URI, if the set has it. Never loads. */
-  getResource(uri: string): Resource | null {
-    return this.#resources.find((r) => r.uri === uri) ?? null;
+  getResource(uri: URI | string): Resource | null {
+    const text = uri.toString();
+    return this.#resources.find((r) => r.uri.toString() === text) ?? null;
   }
 
   /** The object a URI (`resource#fragment`) points to, if its resource is loaded. Never loads. */
-  getEObject(uri: string): EObject | null {
-    const [resourceURI, fragment] = splitURI(uri);
+  getEObject(uri: URI | string): EObject | null {
+    const [resourceURI, fragment] = splitURI(uri.toString());
     const resource = this.getResource(resourceURI);
     if (resource === null || !resource.isLoaded) {
       return null;
@@ -1009,3 +1028,7 @@ function heldValues(object: BasicEObject, feature: EStructuralFeature): BasicEOb
   return value instanceof BasicEObject ? [value] : [];
 }
 
+
+function toURI(uri: URI | string): URI {
+  return typeof uri === "string" ? URI.createURI(uri) : uri;
+}

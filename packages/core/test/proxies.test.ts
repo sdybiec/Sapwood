@@ -30,9 +30,9 @@ function setUp(): { set: ResourceSet; book: EObject; holder: Resource; loads: st
   const loads: string[] = [];
   let writer: EObject | null = null;
   set.loader = async (resource) => {
-    loads.push(resource.uri);
+    loads.push(resource.uri.toString());
     await tick();
-    if (resource.uri !== "mem:/writers") {
+    if (resource.uri.toString() !== "mem:/writers") {
       throw new Error(`cannot open ${resource.uri}`);
     }
     const root = create(eClass("Library"));
@@ -124,8 +124,8 @@ describe("asynchronous proxy resolution", () => {
     set.loader = async (resource) => {
       await tick();
       const book = create(eClass("Book"));
-      made.set(resource.uri, book);
-      if (resource.uri === "mem:/b") {
+      made.set(resource.uri.toString(), book);
+      if (resource.uri.toString() === "mem:/b") {
         (book.eGet("related") as EList<EObject>).add(createProxy(eClass("Book"), "mem:/c#/"));
       }
       resource.contents.add(book);
@@ -136,7 +136,7 @@ describe("asynchronous proxy resolution", () => {
 
     await set.resolveAll();
 
-    expect(set.resources.map((r) => r.uri)).toEqual(["mem:/a", "mem:/b", "mem:/c"]);
+    expect(set.resources.map((r) => r.uri.toString())).toEqual(["mem:/a", "mem:/b", "mem:/c"]);
     expect((first.eGet("related") as EList<EObject>).get(0)).toBe(made.get("mem:/b"));
     expect((made.get("mem:/b")!.eGet("related") as EList<EObject>).get(0)).toBe(made.get("mem:/c"));
   });
@@ -147,10 +147,10 @@ describe("asynchronous proxy resolution", () => {
     set.loader = async (resource) => {
       await tick();
       const shelf = create(eClass("Shelf"));
-      if (resource.uri === "mem:/outer") {
+      if (resource.uri.toString() === "mem:/outer") {
         (shelf.eGet("subShelves") as EList<EObject>).add(createProxy(eClass("Shelf"), "mem:/inner#/"));
       }
-      built.set(resource.uri, shelf);
+      built.set(resource.uri.toString(), shelf);
       resource.contents.add(shelf);
     };
     const root = create(eClass("Library"));
@@ -165,7 +165,7 @@ describe("asynchronous proxy resolution", () => {
     expect((outer.eGet("subShelves") as EList<EObject>).toArray()).toEqual([inner]);
     expect(inner.eContainer()).toBe(outer);
     expect(outer.eContainer()).toBe(root);
-    expect(outer.eResource()?.uri).toBe("mem:/outer");
-    expect(inner.eResource()?.uri).toBe("mem:/inner");
+    expect(outer.eResource()?.uri.toString()).toBe("mem:/outer");
+    expect(inner.eResource()?.uri.toString()).toBe("mem:/inner");
   });
 });
