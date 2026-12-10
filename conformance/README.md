@@ -77,6 +77,8 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 
 Values: JSON strings, numbers and booleans for attributes, `{ "ref": "name" }` for objects, arrays for many-valued features, `null`. `{ "uri": "nsURI#fragment" }` stands for an object of a registered metamodel, such as an Ecore data type. In results, an object with no name and no metamodel appears as `{ "unnamed": className }`.
 
+A step may carry `"unordered": true` when Java EMF's notification order within it changes from run to run (so far only several generic types sharing one type parameter). The recorder writes such a step's notifications sorted, and the comparison sorts both sides.
+
 ## Trace format (phase 0)
 
 ```json

@@ -414,6 +414,8 @@ export class EAnnotation extends EModelElement {
  * to the bounds is reported by those generic types first (`generics/type-parameter-bounds`).
  */
 export class ETypeParameter extends ENamedElement {
+  // In the order they took this parameter. Java EMF's order among them changes from run to run
+  // (`generics/shared-type-parameter`), so any order conforms.
   #users: WeakRef<EGenericType>[] = [];
   #boundsView: BoundsList | null = null;
 
@@ -571,30 +573,40 @@ export class EGenericType extends BasicEObject {
   }
 
   /**
-   * Java EMF keeps the raw type beside the classifier, and resolving a proxy updates only one of
-   * the two (`generics/proxy-types`). To give the same answers, this records the raw type to
-   * report while `eClassifier` is a given object: the target after the classifier list resolved
-   * a proxy, or the proxy after `eClassifier` itself was resolved first.
+   * The raw type is kept, as in Java EMF, and worked out again only when this type's classifier
+   * or type parameter is set, when the parameter's bounds change, and when a typed element takes
+   * this as its generic type. Joining or leaving a super type or exception list, or leaving a
+   * typed element, keeps it (`generics/raw-type-by-holder`, `generics/raw-type-in-type-lists`).
    */
-  #rawWhile: [classifier: EClassifier, raw: EClassifier] | null = null;
+  #raw: EClassifier | null = null;
+
+  /** The classifier this type erases to. */
+  get eRawType(): EClassifier {
+    return (this.#raw ??= this.#erasure());
+  }
+
+  /** Works the raw type out again and returns it. Internal. */
+  eRefreshRawType(): EClassifier {
+    return (this.#raw = this.#erasure());
+  }
 
   /**
-   * The classifier this type erases to, as recorded in `generics/type-parameter-bounds`. Without
-   * a type parameter, the classifier. With one, the raw type of its first bound that fits where
-   * this type is held: a data type in an attribute, a class in a reference or among super types,
-   * anything elsewhere. Failing that, `EObject` in a reference and `EJavaObject` elsewhere.
-   * (A wildcard held by a reference is not recorded; it follows the same rule.)
+   * As recorded in `generics/type-parameter-bounds`. Without a type parameter: the classifier,
+   * or `EJavaObject` for a wildcard. With one: the raw type of its first bound that fits where
+   * this type is held, which is a data type in an attribute, a class in a reference or among
+   * super types, and anything elsewhere. Failing that, `EObject` in a reference and `EJavaObject`
+   * elsewhere.
    */
-  get eRawType(): EClassifier {
+  #erasure(): EClassifier {
+    const ecore = this.eClass().ePackage as EPackage;
     const parameter = this.eTypeParameter;
-    const classifier = this.eClassifier;
-    if (parameter === null && classifier !== null) {
-      return this.#rawWhile !== null && this.#rawWhile[0] === classifier ? this.#rawWhile[1] : classifier;
+    if (parameter === null) {
+      return this.eClassifier ?? (ecore.getEClassifier("EJavaObject") as EClassifier);
     }
     const holder = this.eContainer();
     const wantsClass = holder instanceof EReference || holder instanceof EClass;
     const wantsDataType = holder instanceof EAttribute;
-    if (parameter !== null && !readingBounds.has(parameter)) {
+    if (!readingBounds.has(parameter)) {
       readingBounds.add(parameter);
       try {
         for (const bound of parameter.eBoundItems()) {
@@ -607,8 +619,7 @@ export class EGenericType extends BasicEObject {
         readingBounds.delete(parameter);
       }
     }
-    const name = holder instanceof EReference ? "EObject" : "EJavaObject";
-    return this.eClass().ePackage?.getEClassifier(name) as EClassifier;
+    return ecore.getEClassifier(holder instanceof EReference ? "EObject" : "EJavaObject") as EClassifier;
   }
 
   /**
@@ -616,7 +627,7 @@ export class EGenericType extends BasicEObject {
    * it did, whatever holds this type follows. Internal.
    */
   eReportRawType(oldRaw: EClassifier): void {
-    const newRaw = this.eRawType;
+    const newRaw = this.eRefreshRawType();
     const rawType = this.eClass().getEStructuralFeature(F.EGENERIC_TYPE__ERAW_TYPE) as EStructuralFeature;
     notify(this, EventType.SET, rawType, oldRaw, newRaw, NO_INDEX, true, oldRaw === newRaw);
     const holder = this.eContainer();
@@ -637,16 +648,16 @@ export class EGenericType extends BasicEObject {
    */
   eRawTypeResolved(proxy: EClassifier, target: EClassifier): void {
     if (this.eTypeParameter === null && this.eClassifier === proxy) {
-      this.#rawWhile = [proxy, target];
+      this.#raw = target;
       const rawType = this.eClass().getEStructuralFeature(F.EGENERIC_TYPE__ERAW_TYPE) as EStructuralFeature;
       notify(this, EventType.RESOLVE, rawType, proxy, target, NO_INDEX, false, true);
     }
   }
 
-  /** `eClassifier` is about to be resolved: the raw type stays what it was. */
-  override eResolving(id: number, _index: number, proxy: BasicEObject, target: BasicEObject): void {
-    if (id === F.EGENERIC_TYPE__ECLASSIFIER && this.eTypeParameter === null) {
-      this.#rawWhile = [target as EClassifier, this.eRawType];
+  /** `eClassifier` is about to be resolved: the raw type stays what it was, the proxy. */
+  override eResolving(id: number): void {
+    if (id === F.EGENERIC_TYPE__ECLASSIFIER) {
+      void this.eRawType;
     }
   }
 
@@ -781,7 +792,7 @@ export class ETypedElement extends ENamedElement {
       detachFromContainer(generic);
       internalSetContainer(generic, this, genericFeature);
       // Where a type is held can change what it erases to; that is reported first.
-      const newRaw = generic.eRawType;
+      const newRaw = generic.eRefreshRawType();
       if (oldRaw !== newRaw) {
         const rawType = generic.eClass().getEStructuralFeature(F.EGENERIC_TYPE__ERAW_TYPE) as EStructuralFeature;
         notify(generic, EventType.SET, rawType, oldRaw, newRaw, NO_INDEX, true);
@@ -1406,8 +1417,9 @@ class GenericTypeList extends TypeListView<EGenericType> {
     const oldPlain = plain.rawRemoveAt(index);
     const newPlain = this.lists.plainOf(value);
     plain.rawInsert(index, newPlain);
-    // As recorded: this SET carries no position and reports wasSet as false.
-    notify(owner, EventType.SET, plainFeature, oldPlain, newPlain, NO_INDEX, false, oldPlain === newPlain);
+    // As recorded: this SET carries no position, reports wasSet as false, and is not a touch
+    // even when both generic types stand for the same classifier.
+    notify(owner, EventType.SET, plainFeature, oldPlain, newPlain, NO_INDEX, false);
     generic.rawRemoveAt(index);
     internalSetContainer(old, null, null);
     generic.rawInsert(index, value);

@@ -73,7 +73,7 @@ export class ScenarioRunner {
         }
         recorded.error = { kind: e.kind };
       }
-      recorded.notifications = this.#notifications;
+      recorded.notifications = step.unordered === true ? sortedNotifications(this.#notifications) : this.#notifications;
       steps.push(recorded);
     }
     const trace: Trace = { steps, final: this.#finalState() };
@@ -323,6 +323,16 @@ export class ScenarioRunner {
     }
     return result;
   }
+}
+
+/** For a step whose notification order Java EMF does not fix: both sides are compared sorted. */
+export function sortedNotifications(notifications: readonly unknown[]): unknown[] {
+  const key = (n: unknown): string => JSON.stringify(n, (_k, v: unknown) =>
+    v !== null && typeof v === "object" && !Array.isArray(v)
+      ? Object.fromEntries(Object.entries(v as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : 1)))
+      : v,
+  );
+  return [...notifications].sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));
 }
 
 export { PackageRegistry };
