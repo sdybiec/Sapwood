@@ -71,5 +71,6 @@ export {
   ResourceFormatRegistry,
   URIConverter,
   type ResourceFormat,
+  type StoredContents,
   type URIHandler,
 } from "./storage.js";

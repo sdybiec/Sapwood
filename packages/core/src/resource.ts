@@ -83,6 +83,11 @@ export class Resource {
   readonly #adapters = new AdapterList(this);
   #deliver = true;
   #loaded = false;
+  /**
+   * The content type of the stored document: what the handler reported on the last load, or what
+   * the application sets. When set, it picks the format on save ahead of the URI's extension.
+   */
+  contentType: string | null = null;
 
   static {
     removeRoot = (resource, root) => resource.#contents.remove(root);
@@ -131,7 +136,7 @@ export class Resource {
 
   /**
    * Reads the resource from where its URI is stored, through the resource set's URI handlers and
-   * the format registered for the URI. Does nothing when the resource is already loaded. Rejects
+   * the format registered for the content type the handler reports, else for the URI. Does nothing when the resource is already loaded. Rejects
    * when nothing serves or holds the URI, leaving the resource as it was, or when the format
    * refuses the stored document, in which case the resource counts as loaded.
    */
@@ -139,29 +144,42 @@ export class Resource {
     if (this.#loaded) {
       return;
     }
-    const { handler, format } = this.#storage();
-    const contents = await handler.read(this.uri);
-    if (!this.#loaded) {
-      format.read(this, contents);
+    const handler = this.#handler();
+    const stored = await handler.read(this.uri);
+    if (this.#loaded) {
+      return;
     }
+    const contentType = stored.contentType ?? null;
+    const format = this.#format(contentType);
+    this.contentType = contentType;
+    format.read(this, stored.contents);
   }
 
-  /** Writes the resource to where its URI is stored, in the format registered for the URI. */
+  /**
+   * Writes the resource to where its URI is stored, in the format registered for its
+   * {@link contentType}, else for the URI. The handler is given the format's content type.
+   */
   async save(): Promise<void> {
-    const { handler, format } = this.#storage();
-    await handler.write(this.uri, format.write(this));
+    const handler = this.#handler();
+    const format = this.#format(this.contentType);
+    await handler.write(this.uri, format.write(this), format.contentType ?? this.contentType);
   }
 
-  #storage(): { handler: URIHandler; format: ResourceFormat } {
+  #handler(): URIHandler {
     const handler = this.#resourceSet?.uriConverter.getURIHandler(this.uri) ?? null;
     if (handler === null) {
       throw unsupported(`no URI handler serves '${this.uri}'`);
     }
-    const format = (this.#resourceSet?.resourceFormats ?? defaultResourceFormats).getFormat(this.uri);
+    return handler;
+  }
+
+  #format(contentType: string | null): ResourceFormat {
+    const formats = this.#resourceSet?.resourceFormats ?? defaultResourceFormats;
+    const format = formats.getFormat(this.uri, contentType);
     if (format === null) {
       throw unsupported(`no format is registered for '${this.uri}'`);
     }
-    return { handler, format };
+    return format;
   }
 
   eAdapters(): AdapterList {

@@ -104,8 +104,12 @@ export function parseEmfJson(text: string): JsonValue {
   return new Parser(text).document();
 }
 
-/** emfjson as a resource format: UTF-8 JSON text. Registered for the `json` extension. */
+/**
+ * emfjson as a resource format: UTF-8 JSON text. Registered for the `application/json` content
+ * type and the `json` extension.
+ */
 export const emfJsonFormat: ResourceFormat = {
+  contentType: "application/json",
   read(resource, contents) {
     let document: JsonValue;
     try {
@@ -123,6 +127,7 @@ export const emfJsonFormat: ResourceFormat = {
   },
 };
 
+defaultResourceFormats.registerContentType("application/json", emfJsonFormat);
 defaultResourceFormats.register("json", emfJsonFormat);
 
 /** A strict JSON parser (RFC 8259) that keeps large integers exact. */

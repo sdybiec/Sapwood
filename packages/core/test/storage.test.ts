@@ -15,6 +15,7 @@ import {
   type EList,
   type EObject,
   type Notification,
+  type Resource,
 } from "../src/index.js";
 import { loadTree, type TreeNode } from "./conformance/tree.js";
 
@@ -54,7 +55,7 @@ describe("Resource.save and Resource.load", () => {
     sample.eSet("letter", "é");
     a.contents.add(sample);
     await a.save();
-    expect(text(await store.read("mem:/a.json"))).toBe(`{"eClass":"${NS}Sample","big":9223372036854775807,"letter":"é"}`);
+    expect(text((await store.read("mem:/a.json")).contents)).toBe(`{"eClass":"${NS}Sample","big":9223372036854775807,"letter":"é"}`);
 
     const b = newSet(store).createResource("mem:/a.json");
     await b.load();
@@ -108,12 +109,67 @@ describe("Resource.save and Resource.load", () => {
     });
     const r = set.createResource("mem:/a.note");
     await r.save();
-    expect(await store.read("mem:/a.note")).toEqual(Uint8Array.from([1, 2]));
+    expect((await store.read("mem:/a.note")).contents).toEqual(Uint8Array.from([1, 2]));
     const again = newSet(store);
     again.resourceFormats.register("note", { read: (resource) => void resource.contents.add(create(eClass("Note"))), write: () => new Uint8Array() });
     const loaded = again.createResource("mem:/a.note");
     await loaded.load();
     expect(loaded.contents.get(0).eClass().name).toBe("Note");
+  });
+});
+
+describe("formats by content type", () => {
+  const note = {
+    contentType: "application/x-note",
+    read: (resource: Resource) => void resource.contents.add(create(eClass("Note"))),
+    write: () => Uint8Array.from([7]),
+  };
+
+  it("picks the format by the stored content type before the extension", async () => {
+    const store = new MemoryURIHandler();
+    await store.write("mem:/a.json", Uint8Array.from([7]), "Application/X-Note; charset=utf-8");
+    const set = newSet(store);
+    set.resourceFormats.registerContentType("application/x-note", note);
+    const r = set.createResource("mem:/a.json");
+    await r.load();
+    expect(r.contents.get(0).eClass().name).toBe("Note");
+    expect(r.contentType).toBe("Application/X-Note; charset=utf-8");
+  });
+
+  it("loads emfjson from a URI without an extension", async () => {
+    const store = new MemoryURIHandler();
+    await store.write("mem:/models/42", new TextEncoder().encode(`{"eClass":"${NS}Box","size":3}`), "application/json");
+    const r = newSet(store).createResource("mem:/models/42");
+    await r.load();
+    expect(r.contents.get(0).eGet(eClass("Box").getEStructuralFeature("size")!)).toBe(3);
+    await r.save();
+    expect((await store.read("mem:/models/42")).contentType).toBe("application/json");
+  });
+
+  it("falls back to the extension when the content type is unknown or absent", async () => {
+    const store = new MemoryURIHandler();
+    await store.write("mem:/a.json", new TextEncoder().encode("[]"), "application/octet-stream");
+    await store.write("mem:/b.json", new TextEncoder().encode("[]"));
+    const set = newSet(store);
+    for (const uri of ["mem:/a.json", "mem:/b.json"]) {
+      const r = set.createResource(uri);
+      await r.load();
+      expect(r.isLoaded).toBe(true);
+    }
+  });
+
+  it("saves with the format's content type, chosen by the resource's content type", async () => {
+    const store = new MemoryURIHandler();
+    const set = newSet(store);
+    set.resourceFormats.registerContentType("application/x-note", note);
+    const r = set.createResource("mem:/plain");
+    await expect(r.save()).rejects.toThrow(SapwoodError);
+    r.contentType = "application/x-note";
+    await r.save();
+    expect(await store.read("mem:/plain")).toEqual({ contents: Uint8Array.from([7]), contentType: "application/x-note" });
+    const json = set.createResource("mem:/b.json");
+    await json.save();
+    expect((await store.read("mem:/b.json")).contentType).toBe("application/json");
   });
 });
 
@@ -131,7 +187,7 @@ describe("resolution through URI handlers", () => {
     a.contents.add(box);
     await a.save();
     await b.save();
-    expect(text(await store.read("mem:/a.json"))).toBe(`{"eClass":"${NS}Box","pick":{"eClass":"${NS}Note","$ref":"dir/b.json#/"}}`);
+    expect(text((await store.read("mem:/a.json")).contents)).toBe(`{"eClass":"${NS}Box","pick":{"eClass":"${NS}Note","$ref":"dir/b.json#/"}}`);
 
     const reader = newSet(store);
     const loaded = reader.createResource("mem:/a.json");

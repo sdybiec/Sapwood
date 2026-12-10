@@ -12,18 +12,29 @@ import { splitFragment } from "./uri.js";
 export interface URIHandler {
   /** Whether this handler serves the URI, usually decided by its scheme. */
   canHandle(uri: string): boolean;
-  /** The stored bytes. Rejects when nothing is stored under the URI. */
-  read(uri: string): Promise<Uint8Array>;
-  write(uri: string, contents: Uint8Array): Promise<void>;
+  /** The stored bytes and their content type. Rejects when nothing is stored under the URI. */
+  read(uri: string): Promise<StoredContents>;
+  /** Stores the bytes, with their content type when the format has one. */
+  write(uri: string, contents: Uint8Array, contentType?: string | null): Promise<void>;
   exists(uri: string): Promise<boolean>;
   /** Removes what is stored under the URI; does nothing when there is nothing. */
   delete(uri: string): Promise<void>;
 }
 
+/** What a handler holds under a URI. */
+export interface StoredContents {
+  readonly contents: Uint8Array;
+  /**
+   * The media type the storage reports, such as `application/json`, with or without parameters;
+   * null or absent when it reports none.
+   */
+  readonly contentType?: string | null;
+}
+
 /** Keeps contents in memory, for tests and for documents that are never stored elsewhere. */
 export class MemoryURIHandler implements URIHandler {
   readonly #prefix: string;
-  readonly #files = new Map<string, Uint8Array>();
+  readonly #files = new Map<string, { contents: Uint8Array; contentType: string | null }>();
 
   /** Serves every URI of one scheme; `mem` unless another is given. */
   constructor(scheme = "mem") {
@@ -34,15 +45,15 @@ export class MemoryURIHandler implements URIHandler {
     return uri.startsWith(this.#prefix);
   }
 
-  read(uri: string): Promise<Uint8Array> {
-    const contents = this.#files.get(uri);
-    return contents === undefined
+  read(uri: string): Promise<StoredContents> {
+    const stored = this.#files.get(uri);
+    return stored === undefined
       ? Promise.reject(illegalArgument(`nothing is stored under '${uri}'`))
-      : Promise.resolve(contents.slice());
+      : Promise.resolve({ contents: stored.contents.slice(), contentType: stored.contentType });
   }
 
-  write(uri: string, contents: Uint8Array): Promise<void> {
-    this.#files.set(uri, contents.slice());
+  write(uri: string, contents: Uint8Array, contentType: string | null = null): Promise<void> {
+    this.#files.set(uri, { contents: contents.slice(), contentType });
     return Promise.resolve();
   }
 
@@ -72,14 +83,18 @@ export interface ResourceFormat {
   /** Fills the resource from stored bytes. Called for a resource that is not loaded. */
   read(resource: Resource, contents: Uint8Array): void;
   write(resource: Resource): Uint8Array;
+  /** The content type of what `write` produces, passed to the handler; absent when it has none. */
+  readonly contentType?: string;
 }
 
 /**
- * Maps file extensions to formats; `*` is the format for every other URI. A registry can
- * delegate to a parent, as a resource set's registry falls back to {@link defaultResourceFormats}.
+ * Maps content types and file extensions to formats. A content type wins over an extension, and
+ * `*` is the format for everything else. A registry can delegate to a parent, as a resource
+ * set's registry falls back to {@link defaultResourceFormats}.
  */
 export class ResourceFormatRegistry {
   readonly #byExtension = new Map<string, ResourceFormat>();
+  readonly #byContentType = new Map<string, ResourceFormat>();
   readonly #parent: ResourceFormatRegistry | null;
 
   constructor(parent: ResourceFormatRegistry | null = null) {
@@ -91,13 +106,32 @@ export class ResourceFormatRegistry {
     this.#byExtension.set(extension.toLowerCase(), format);
   }
 
-  /** The format for a URI: by the extension of its last path segment, else the `*` format. */
-  getFormat(uri: string): ResourceFormat | null {
+  /**
+   * Registers a format for a content type, such as `application/json`. Parameters and letter
+   * case are ignored, here and in lookups.
+   */
+  registerContentType(contentType: string, format: ResourceFormat): void {
+    this.#byContentType.set(mediaType(contentType), format);
+  }
+
+  /**
+   * The format for stored contents: by content type when one is given and registered, else by
+   * the extension of the URI's last path segment, else the `*` format.
+   */
+  getFormat(uri: string, contentType: string | null = null): ResourceFormat | null {
+    const byType = contentType === null ? null : this.#lookupContentType(mediaType(contentType));
+    if (byType !== null) {
+      return byType;
+    }
     const [path] = splitFragment(uri);
     const name = (path.split("?")[0] as string).split("/").pop() as string;
     const dot = name.lastIndexOf(".");
     const extension = dot < 0 ? null : name.slice(dot + 1).toLowerCase();
     return this.#lookup(extension) ?? this.#lookup("*");
+  }
+
+  #lookupContentType(type: string): ResourceFormat | null {
+    return this.#byContentType.get(type) ?? (this.#parent === null ? null : this.#parent.#lookupContentType(type));
   }
 
   #lookup(extension: string | null): ResourceFormat | null {
@@ -108,5 +142,10 @@ export class ResourceFormatRegistry {
   }
 }
 
-/** The formats every resource set starts with. Holds emfjson for `json`. */
+/** A content type without its parameters, in lower case: `Text/X; charset=utf-8` is `text/x`. */
+function mediaType(contentType: string): string {
+  return (contentType.split(";")[0] as string).trim().toLowerCase();
+}
+
+/** The formats every resource set starts with. Holds emfjson for `application/json` and `json`. */
 export const defaultResourceFormats = new ResourceFormatRegistry();
