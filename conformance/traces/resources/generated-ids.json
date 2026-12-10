@@ -1,0 +1,956 @@
+{
+  "scenario" : "resources/generated-ids",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "ADD",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "k1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "k1"
+          },
+          "eventType" : "ADD",
+          "feature" : "steps",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "ADD",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "t1"
+          },
+          "eventType" : "SET",
+          "feature" : "key",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "k",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rB"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rB"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b2"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rP"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rP"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b3"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "<id:1>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:1>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:2>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:2>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:3>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:3>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:4>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:4>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:5>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:5>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "n1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "n1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "ADD",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n3"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "<id:6>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:6>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : {
+            "ref" : "k1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "ADD",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "k1"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "<id:2>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:2>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:3>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:3>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : {
+            "ref" : "k1"
+          },
+          "newValue" : null,
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "ADD",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "k1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:2>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:2>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:3>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:3>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : {
+            "ref" : "k1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "ADD",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "k1"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "<id:2>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:2>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:3>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:3>",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : "mine",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "mine",
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "n2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : {
+            "ref" : "n2"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "ADD",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n2"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "mine",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "mine",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//@items.2",
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "t1"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "<id:7>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:7>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "t1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "REMOVE",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "b"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "<id:1>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:1>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:2>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:2>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : {
+            "ref" : "n3"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "ADD",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n3"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//@items.0",
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : {
+            "ref" : "n3"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "ADD",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n3"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "<id:6>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:6>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "ADD",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n4"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : {
+            "ref" : "n4"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "ADD",
+          "feature" : "items",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n4"
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "<id:8>",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "<id:8>",
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "b" : {
+      "eClass" : "Box",
+      "container" : null,
+      "features" : {
+        "items" : [
+          {
+            "ref" : "k1"
+          },
+          {
+            "ref" : "n2"
+          },
+          {
+            "ref" : "n3"
+          },
+          {
+            "ref" : "n4"
+          }
+        ]
+      }
+    },
+    "b2" : {
+      "eClass" : "Box",
+      "container" : null,
+      "features" : { }
+    },
+    "k1" : {
+      "eClass" : "Task",
+      "container" : {
+        "ref" : "b",
+        "feature" : "items"
+      },
+      "features" : {
+        "steps" : [
+          {
+            "ref" : "n1"
+          }
+        ]
+      }
+    },
+    "n1" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "k1",
+        "feature" : "steps"
+      },
+      "features" : { }
+    },
+    "n2" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "b",
+        "feature" : "items"
+      },
+      "features" : { }
+    },
+    "n3" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "b",
+        "feature" : "items"
+      },
+      "features" : { }
+    },
+    "t1" : {
+      "eClass" : "Tag",
+      "container" : null,
+      "features" : {
+        "key" : "k"
+      }
+    },
+    "b3" : {
+      "eClass" : "Box",
+      "container" : null,
+      "features" : { }
+    },
+    "n4" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "b",
+        "feature" : "items"
+      },
+      "features" : { }
+    }
+  },
+  "resources" : {
+    "rA" : {
+      "uri" : "mem:/a.xmi",
+      "contents" : [
+        {
+          "ref" : "t1"
+        },
+        {
+          "ref" : "b"
+        }
+      ]
+    },
+    "rB" : {
+      "uri" : "mem:/b.xmi",
+      "contents" : [
+        {
+          "ref" : "b2"
+        }
+      ]
+    },
+    "rP" : {
+      "uri" : "mem:/p.xmi",
+      "contents" : [
+        {
+          "ref" : "b3"
+        }
+      ]
+    }
+  }
+}

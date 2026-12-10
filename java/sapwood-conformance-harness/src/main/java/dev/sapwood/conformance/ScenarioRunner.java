@@ -30,10 +30,13 @@ import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
 import org.eclipse.emf.ecore.util.EContentAdapter;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.eclipse.emf.ecore.util.InternalEList;
+import org.eclipse.emf.ecore.xmi.XMLResource;
 import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
+import org.eclipse.emf.ecore.xmi.impl.XMIResourceImpl;
 import org.eclipse.emfcloud.jackson.module.EMFModule;
 import org.eclipse.emfcloud.jackson.resource.JsonResource;
 import org.eclipse.emfcloud.jackson.resource.JsonResourceFactory;
+import org.eclipse.emfcloud.jackson.resource.JsonUuidResource;
 
 /**
  * Runs one scenario script on Java EMF and returns its trace. The script format is described in
@@ -190,12 +193,45 @@ final class ScenarioRunner {
         return mapper.getNodeFactory().booleanNode(target(step).eIsProxy());
       }
       case "createResource" -> {
-        Resource resource = resourceSet.createResource(URI.createURI(step.get("uri").asText()));
+        URI uri = URI.createURI(step.get("uri").asText());
+        Resource resource;
+        if (step.path("uuids").asBoolean()) {
+          // A resource that gives every object a generated ID.
+          resource =
+              "json".equals(uri.fileExtension())
+                  ? new JsonUuidResource(uri, EMFModule.setupDefaultMapper())
+                  : new XMIResourceImpl(uri) {
+                    @Override
+                    protected boolean useUUIDs() {
+                      return true;
+                    }
+                  };
+          resourceSet.getResources().add(resource);
+        } else {
+          resource = resourceSet.createResource(uri);
+        }
         String name = step.get("as").asText();
         resources.put(name, resource);
         resourceNames.put(resource, name);
         resource.eAdapters().add(new Recorder());
         return null;
+      }
+      case "setId" -> {
+        EObject target = target(step);
+        String id = step.get("id").isNull() ? null : step.get("id").asText();
+        Resource resource = resource(step);
+        if (resource instanceof JsonResource json) {
+          json.setID(target, id);
+        } else {
+          ((XMLResource) resource).setID(target, id);
+        }
+        return null;
+      }
+      case "idOf" -> {
+        EObject target = target(step);
+        Resource resource = resource(step);
+        String id = resource instanceof JsonResource json ? json.getID(target) : ((XMLResource) resource).getID(target);
+        return generated(id);
       }
       case "save" -> {
         ObjectNode result = mapper.createObjectNode();
@@ -205,10 +241,13 @@ final class ScenarioRunner {
       case "load" -> {
         JsonResource resource = jsonResource(step);
         try {
+          configure(resource, step.get("options"));
           resource.load(new java.io.ByteArrayInputStream(mapper.writeValueAsBytes(step.get("json"))), null);
         } catch (java.io.IOException e) {
           // A document the reader cannot take, such as a value of the wrong form.
           throw new IllegalArgumentException(e);
+        } finally {
+          restore(resource, step.get("options"));
         }
         // "names" maps a name to the fragment of a loaded object, so later steps can use it.
         if (step.hasNonNull("names")) {
@@ -245,12 +284,21 @@ final class ScenarioRunner {
       case "fragment" -> {
         EObject target = target(step);
         Resource resource = target.eResource();
-        return resource == null
-            ? mapper.nullNode()
-            : mapper.getNodeFactory().textNode(resource.getURIFragment(target));
+        return resource == null ? mapper.nullNode() : generated(resource.getURIFragment(target));
       }
       case "objectAt" -> {
-        return encode(resource(step).getEObject(step.get("fragment").asText()));
+        // "fragment" is text, or { "idOf": name } for the ID that object has in the resource now.
+        Resource resource = resource(step);
+        JsonNode fragment = step.get("fragment");
+        if (fragment.isObject()) {
+          EObject named = objects.get(fragment.get("idOf").asText());
+          String id = resource instanceof JsonResource json ? json.getID(named) : ((XMLResource) resource).getID(named);
+          if (id == null) {
+            throw new HarnessError(fragment.get("idOf") + " has no ID in " + step.get("resource"));
+          }
+          return encode(resource.getEObject(id));
+        }
+        return encode(resource.getEObject(fragment.asText()));
       }
       case "isSet" -> {
         EObject target = target(step);
@@ -430,6 +478,20 @@ final class ScenarioRunner {
 
   /** What emfjson-jackson writes for the resource, with its defaults or the given module features. */
   private JsonNode saveJson(JsonResource resource, JsonNode options) {
+    configure(resource, options);
+    java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+    try {
+      resource.save(out, null);
+      return standIns(mapper.readTree(out.toByteArray()));
+    } catch (java.io.IOException e) {
+      throw new IllegalStateException(e);
+    } finally {
+      restore(resource, options);
+    }
+  }
+
+  /** Gives the resource a mapper with the given module features, for one save or load. */
+  private static void configure(JsonResource resource, JsonNode options) {
     if (options != null && options.isObject()) {
       EMFModule module = new EMFModule();
       options
@@ -440,17 +502,53 @@ final class ScenarioRunner {
       configured.registerModule(module);
       resource.setObjectMapper(configured);
     }
-    java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
-    try {
-      resource.save(out, null);
-      return mapper.readTree(out.toByteArray());
-    } catch (java.io.IOException e) {
-      throw new IllegalStateException(e);
-    } finally {
-      if (options != null && options.isObject()) {
-        resource.setObjectMapper(EMFModule.setupDefaultMapper());
-      }
+  }
+
+  private static void restore(JsonResource resource, JsonNode options) {
+    if (options != null && options.isObject()) {
+      resource.setObjectMapper(EMFModule.setupDefaultMapper());
     }
+  }
+
+  /** Generated IDs seen so far, in order: a trace names each by its position, as "<id:1>". */
+  private final List<String> generatedIds = new ArrayList<>();
+
+  private static final java.util.regex.Pattern GENERATED_ID =
+      java.util.regex.Pattern.compile("(^|#)(_[A-Za-z0-9_-]{22})$");
+
+  /** A fragment or ID as text, with a generated ID replaced by its stand-in. */
+  private JsonNode generated(String value) {
+    return value == null ? mapper.nullNode() : mapper.getNodeFactory().textNode(standIn(value));
+  }
+
+  private String standIn(String value) {
+    java.util.regex.Matcher matcher = GENERATED_ID.matcher(value);
+    if (!matcher.find()) {
+      return value;
+    }
+    String id = matcher.group(2);
+    if (!generatedIds.contains(id)) {
+      generatedIds.add(id);
+    }
+    return value.substring(0, matcher.start(2)) + "<id:" + (generatedIds.indexOf(id) + 1) + ">";
+  }
+
+  /** Replaces generated IDs in every string of a document, in document order. */
+  private JsonNode standIns(JsonNode node) {
+    if (node.isTextual()) {
+      return mapper.getNodeFactory().textNode(standIn(node.asText()));
+    }
+    if (node.isArray()) {
+      ArrayNode out = mapper.createArrayNode();
+      node.forEach(element -> out.add(standIns(element)));
+      return out;
+    }
+    if (node.isObject()) {
+      ObjectNode out = mapper.createObjectNode();
+      node.fields().forEachRemaining(field -> out.set(field.getKey(), standIns(field.getValue())));
+      return out;
+    }
+    return node;
   }
 
   /** The feature's value without resolving proxies. */

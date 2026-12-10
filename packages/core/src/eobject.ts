@@ -43,6 +43,16 @@ export interface EObject {
 // Internal access to private state, for the list implementation and the bootstrap. Not exported
 // from the package index.
 
+/** Told when an object's resource changes, once a resource tracks IDs. Null until then. */
+let resourceChanged: ((object: BasicEObject, from: Resource | null, to: Resource | null) => void) | null = null;
+
+/** Registers the one listener for objects that change resource. Internal; the resource uses it. */
+export function internalOnResourceChange(
+  hook: (object: BasicEObject, from: Resource | null, to: Resource | null) => void,
+): void {
+  resourceChanged = hook;
+}
+
 let slotsOf: (o: BasicEObject) => unknown[];
 let containerOf: (o: BasicEObject) => BasicEObject | null;
 let containingFeatureOf: (o: BasicEObject) => EReference | null;
@@ -77,8 +87,12 @@ export class BasicEObject implements EObject {
     containerOf = (o) => o.#container;
     containingFeatureOf = (o) => o.#containingFeature;
     setContainer = (o, container, feature) => {
+      const from = resourceChanged === null ? null : o.eResource();
       o.#container = container;
       o.#containingFeature = feature;
+      if (resourceChanged !== null && o.eResource() !== from) {
+        resourceChanged(o, from, o.eResource());
+      }
     };
     setEClass = (o, eClass) => {
       o.#eClass = eClass;
@@ -89,7 +103,11 @@ export class BasicEObject implements EObject {
     isFrozen = (o) => o.#frozen;
     directResourceOf = (o) => o.#resource;
     setDirectResource = (o, resource) => {
+      const from = resourceChanged === null ? null : o.eResource();
       o.#resource = resource;
+      if (resourceChanged !== null && o.eResource() !== from) {
+        resourceChanged(o, from, o.eResource());
+      }
     };
     setProxyURI = (o, uri) => {
       o.#proxyURI = uri;

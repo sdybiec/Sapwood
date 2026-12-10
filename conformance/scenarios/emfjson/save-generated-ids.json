@@ -1,0 +1,80 @@
+{
+  "id": "emfjson/save-generated-ids",
+  "level": 1,
+  "description": "Saving a resource that generates IDs: references use the generated IDs, and OPTION_USE_ID writes them as \"@id\".",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.json",
+      "uuids": true
+    },
+    {
+      "op": "create",
+      "class": "Box",
+      "as": "b"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n1"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n2"
+    },
+    {
+      "op": "add",
+      "target": "b",
+      "feature": "items",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b",
+      "feature": "first",
+      "value": {
+        "ref": "n2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b",
+      "feature": "pick",
+      "value": {
+        "ref": "n2"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "b"
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "save",
+      "resource": "rA",
+      "options": {
+        "OPTION_USE_ID": true
+      }
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "n2"
+    },
+    {
+      "op": "fragment",
+      "target": "n2"
+    }
+  ]
+}

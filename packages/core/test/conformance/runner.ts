@@ -162,7 +162,7 @@ export class ScenarioRunner {
         await this.#resourceSet.resolveAll(step["resource"] !== undefined ? this.#resource(step) : undefined);
         return undefined;
       case "createResource": {
-        const resource = this.#resourceSet.createResource(step["uri"] as string);
+        const resource = this.#resourceSet.createResource(step["uri"] as string, { useUUIDs: step["uuids"] === true });
         const name = step["as"] as string;
         this.#resources.set(name, resource);
         this.#resourceNames.set(resource, name);
@@ -175,17 +175,21 @@ export class ScenarioRunner {
         const plain = (document: JsonValue): unknown =>
           JSON.parse(stringifyEmfJson(document));
         return {
-          json: plain(saveEmfJson(this.#resource(step), {
+          json: this.#standIns(plain(saveEmfJson(this.#resource(step), {
+            ...(options?.["OPTION_USE_ID"] !== undefined ? { useIds: options["OPTION_USE_ID"] } : {}),
             ...(options?.["OPTION_SERIALIZE_TYPE"] !== undefined ? { serializeTypes: options["OPTION_SERIALIZE_TYPE"] } : {}),
             ...(options?.["OPTION_SERIALIZE_DEFAULT_VALUE"] !== undefined
               ? { serializeDefaultValues: options["OPTION_SERIALIZE_DEFAULT_VALUE"] }
               : {}),
-          })),
+          }))),
         };
       }
       case "load": {
         const resource = this.#resource(step);
-        loadEmfJson(resource, step["json"] as JsonValue);
+        const options = step["options"] as Record<string, boolean> | undefined;
+        loadEmfJson(resource, step["json"] as JsonValue, {
+          ...(options?.["OPTION_USE_ID"] !== undefined ? { useIds: options["OPTION_USE_ID"] } : {}),
+        });
         for (const [name, fragment] of Object.entries((step["names"] as Record<string, string> | undefined) ?? {})) {
           const object = resource.getEObject(fragment);
           if (object === null) {
@@ -212,10 +216,26 @@ export class ScenarioRunner {
         return this.#encode(this.#target(step).eResource());
       case "fragment": {
         const target = this.#target(step);
-        return target.eResource()?.getURIFragment(target) ?? null;
+        return this.#standIns(target.eResource()?.getURIFragment(target) ?? null);
       }
-      case "objectAt":
-        return this.#encode(this.#resource(step).getEObject(step["fragment"] as string));
+      case "setId":
+        this.#resource(step).setID(this.#target(step), step["id"] as string | null);
+        return undefined;
+      case "idOf":
+        return this.#standIns(this.#resource(step).getID(this.#target(step)));
+      case "objectAt": {
+        // "fragment" is text, or { "idOf": name } for the ID that object has in the resource now.
+        const resource = this.#resource(step);
+        const fragment = step["fragment"] as string | { idOf: string };
+        if (typeof fragment !== "string") {
+          const id = resource.getID(this.#objects.get(fragment.idOf) as EObject);
+          if (id === null) {
+            throw new Error(`${fragment.idOf} has no ID`);
+          }
+          return this.#encode(resource.getEObject(id));
+        }
+        return this.#encode(resource.getEObject(fragment));
+      }
       case "set":
         this.#target(step).eSet(this.#feature(step), this.#decode(step["value"], this.#feature(step)));
         return undefined;
@@ -358,6 +378,28 @@ export class ScenarioRunner {
         throw new Error(`unknown metamodel object ${(value as { uri: string }).uri}`);
       }
       return found;
+    }
+    return value;
+  }
+
+  /** Generated IDs seen so far, in order: a trace names each by its position, as "<id:1>". */
+  readonly #generatedIds: string[] = [];
+
+  /** Replaces generated IDs in every string of a value, in document order. */
+  #standIns(value: unknown): unknown {
+    if (typeof value === "string") {
+      return value.replace(/(^|#)(_[A-Za-z0-9_-]{22})$/, (_all, prefix: string, id: string) => {
+        if (!this.#generatedIds.includes(id)) {
+          this.#generatedIds.push(id);
+        }
+        return `${prefix}<id:${this.#generatedIds.indexOf(id) + 1}>`;
+      });
+    }
+    if (Array.isArray(value)) {
+      return value.map((element) => this.#standIns(element));
+    }
+    if (typeof value === "object" && value !== null) {
+      return Object.fromEntries(Object.entries(value).map(([key, member]) => [key, this.#standIns(member)]));
     }
     return value;
   }

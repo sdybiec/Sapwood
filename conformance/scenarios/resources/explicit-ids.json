@@ -1,0 +1,427 @@
+{
+  "id": "resources/explicit-ids",
+  "level": 1,
+  "description": "IDs a resource holds for its objects: set, read, used as fragments ahead of an ID attribute, found by lookup, and forgotten when the object leaves.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/b.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Box",
+      "as": "b"
+    },
+    {
+      "op": "create",
+      "class": "Box",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Task",
+      "as": "k1"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n1"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n2"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n3"
+    },
+    {
+      "op": "create",
+      "class": "Tag",
+      "as": "t1"
+    },
+    {
+      "op": "add",
+      "target": "b",
+      "feature": "items",
+      "value": {
+        "ref": "k1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "k1",
+      "feature": "steps",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "b",
+      "feature": "items",
+      "value": {
+        "ref": "n2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "t1",
+      "feature": "key",
+      "value": "k"
+    },
+    {
+      "op": "setId",
+      "resource": "rA",
+      "target": "n1",
+      "id": "N1"
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "n1"
+    },
+    {
+      "op": "fragment",
+      "target": "n1"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "N1"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "b"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "t1"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rB",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "b"
+    },
+    {
+      "op": "fragment",
+      "target": "b"
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "k1"
+    },
+    {
+      "op": "fragment",
+      "target": "k1"
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "n1"
+    },
+    {
+      "op": "fragment",
+      "target": "n1"
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "n2"
+    },
+    {
+      "op": "fragment",
+      "target": "n2"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "N1"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "/0/@items.0/@steps.0"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "nothing"
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "t1"
+    },
+    {
+      "op": "fragment",
+      "target": "t1"
+    },
+    {
+      "op": "setId",
+      "resource": "rA",
+      "target": "t1",
+      "id": "X"
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "t1"
+    },
+    {
+      "op": "fragment",
+      "target": "t1"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "X"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "k"
+    },
+    {
+      "op": "setId",
+      "resource": "rA",
+      "target": "n2",
+      "id": "N1"
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "n1"
+    },
+    {
+      "op": "fragment",
+      "target": "n1"
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "n2"
+    },
+    {
+      "op": "fragment",
+      "target": "n2"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "N1"
+    },
+    {
+      "op": "setId",
+      "resource": "rA",
+      "target": "n2",
+      "id": null
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "n1"
+    },
+    {
+      "op": "fragment",
+      "target": "n1"
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "n2"
+    },
+    {
+      "op": "fragment",
+      "target": "n2"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "N1"
+    },
+    {
+      "op": "setId",
+      "resource": "rA",
+      "target": "n1",
+      "id": "N1"
+    },
+    {
+      "op": "setId",
+      "resource": "rA",
+      "target": "k1",
+      "id": "K"
+    },
+    {
+      "op": "setId",
+      "resource": "rA",
+      "target": "b",
+      "id": "B"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "N1"
+    },
+    {
+      "op": "remove",
+      "target": "b",
+      "feature": "items",
+      "value": {
+        "ref": "k1"
+      }
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "k1"
+    },
+    {
+      "op": "fragment",
+      "target": "k1"
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "n1"
+    },
+    {
+      "op": "fragment",
+      "target": "n1"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "N1"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "K"
+    },
+    {
+      "op": "add",
+      "target": "b",
+      "feature": "items",
+      "value": {
+        "ref": "k1"
+      }
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "k1"
+    },
+    {
+      "op": "fragment",
+      "target": "k1"
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "n1"
+    },
+    {
+      "op": "fragment",
+      "target": "n1"
+    },
+    {
+      "op": "setId",
+      "resource": "rA",
+      "target": "n1",
+      "id": "N1"
+    },
+    {
+      "op": "add",
+      "target": "b2",
+      "feature": "items",
+      "value": {
+        "ref": "k1"
+      }
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "n1"
+    },
+    {
+      "op": "idOf",
+      "resource": "rB",
+      "target": "n1"
+    },
+    {
+      "op": "fragment",
+      "target": "n1"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "N1"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rB",
+      "fragment": "N1"
+    },
+    {
+      "op": "resourceRemove",
+      "resource": "rA",
+      "value": {
+        "ref": "b"
+      }
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "b"
+    },
+    {
+      "op": "fragment",
+      "target": "b"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "B"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "b"
+      }
+    },
+    {
+      "op": "idOf",
+      "resource": "rA",
+      "target": "b"
+    },
+    {
+      "op": "fragment",
+      "target": "b"
+    }
+  ]
+}

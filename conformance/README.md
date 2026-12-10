@@ -67,12 +67,13 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | `removeAdapter` | `target` or `resource`, `adapter` | boolean |
 | `adapterTargets` | `adapter` | the named objects, then resources, that have the adapter |
 | `setDeliver`, `deliver` | `target` or `resource`, `value` (for `setDeliver`) | none; a boolean |
-| `createResource` | `uri`, `as` | none |
+| `createResource` | `uri`, `as`, optional `uuids` | none. With `"uuids": true` the resource generates an ID for every object that joins it |
 | `resourceAdd`, `resourceRemove` | `resource`, `value`, optional `index` (add) | boolean (add only without `index`) |
 | `resourceOf`, `fragment` | `target` | `{ "resource": name }` or null; the object's fragment (its ID or its path) or null |
-| `objectAt` | `resource`, `fragment` | the object or null |
-| `save` | `resource`, optional `options` | `{ "json": document }`: the resource's contents as emfjson. `options` are emfjson-jackson feature names with booleans: `OPTION_SERIALIZE_TYPE`, `OPTION_SERIALIZE_DEFAULT_VALUE` |
-| `load` | `resource`, `json`, optional `names` | none. Reads the emfjson document into the resource. `names` maps a name to the fragment of a loaded object, so later steps can use it and its notifications are recorded |
+| `objectAt` | `resource`, `fragment` | the object or null. `fragment` is text, or `{ "idOf": name }` for the ID that object has in the resource at that moment |
+| `setId`, `idOf` | `resource`, `target`, `id` (for `setId`; null clears it) | none; the ID the resource holds for the object, or null |
+| `save` | `resource`, optional `options` | `{ "json": document }`: the resource's contents as emfjson. `options` are emfjson-jackson feature names with booleans: `OPTION_SERIALIZE_TYPE`, `OPTION_SERIALIZE_DEFAULT_VALUE`, `OPTION_USE_ID` |
+| `load` | `resource`, `json`, optional `names`, optional `options` | none. Reads the emfjson document into the resource. `options` as for `save`; only `OPTION_USE_ID` matters. `names` maps a name to the fragment of a loaded object, so later steps can use it and its notifications are recorded |
 | `createProxy` | `class`, `uri`, `as` | none |
 | `isProxy` | `target` | boolean |
 | `resolve` | `target`, `feature` | the feature's value after resolving the proxies it holds |
@@ -83,6 +84,8 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 `save` and `load` need a resource whose URI ends in `.json`; on Java EMF that makes it an emfjson-jackson resource. Sapwood runs them as `saveEmfJson` and `loadEmfJson`. emfjson-jackson can resolve a loaded proxy while saving and Sapwood never does, so scenarios do not save a resource that holds one. See [ADR 0006](../docs/decisions/0006-emfjson.md).
 
 `get` and the final state never resolve proxies; only `resolve` and `resolveAll` do. On Java EMF `resolve` is a resolving `eGet`; on Sapwood it is `await resourceSet.resolveFeature(...)`.
+
+Generated IDs are random, so a trace never holds one: in `fragment`, `idOf` and `save` results each stands as `"<id:n>"`, numbered in order of first appearance in the scenario.
 
 Values: JSON strings, numbers and booleans for attributes, `{ "ref": "name" }` for objects, arrays for many-valued features, `null`. `{ "uri": "nsURI#fragment" }` stands for an object of a registered metamodel, such as an Ecore data type or an enum literal. For attributes of other types: a string is a literal the runtime converts with the attribute's data type (`"5"` for an `ELong`, `"NaN"` for an `EDouble`), and is how a long, a big integer and a non-finite number appear in results; `{ "date": epochMilliseconds }` is a date; `{ "bytes": hex }` is a byte array. In results, an object with no name and no metamodel appears as `{ "unnamed": className }`, with `"proxy": uri` when it is a proxy.
 

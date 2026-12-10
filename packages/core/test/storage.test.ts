@@ -4,12 +4,15 @@ import { describe, expect, it } from "vitest";
 import {
   create,
   EventType,
+  generateUUID,
   globalRegistry,
+  loadEmfJson,
   MemoryURIHandler,
   PackageRegistry,
   parseEmfJson,
   ResourceSet,
   SapwoodError,
+  saveEmfJson,
   stringifyEmfJson,
   type EClass,
   type EList,
@@ -235,4 +238,39 @@ describe("parseEmfJson", () => {
       expect(() => parseEmfJson(bad)).toThrow(SapwoodError);
     });
   }
+});
+
+describe("resource IDs", () => {
+  it("generates IDs in Java EMF's form", () => {
+    const ids = new Set(Array.from({ length: 50 }, () => generateUUID()));
+    expect(ids.size).toBe(50);
+    for (const id of ids) {
+      expect(id).toMatch(/^_[A-Za-z0-9_-]{22}$/);
+    }
+  });
+
+  it("round-trips generated IDs through storage", async () => {
+    const store = new MemoryURIHandler();
+    const r = newSet(store).createResource("mem:/a.json", { useUUIDs: true });
+    const box = create(eClass("Box"));
+    const note = create(eClass("Note"));
+    (box.eGet(eClass("Box").getEStructuralFeature("items")!) as EList<EObject>).add(note);
+    r.contents.add(box);
+    const id = r.getID(note) as string;
+    await store.write("mem:/a.json", new TextEncoder().encode(stringifyEmfJson(saveEmfJson(r, { useIds: true }))));
+    const again = newSet(store).createResource("mem:/a.json");
+    loadEmfJson(again, parseEmfJson(new TextDecoder().decode((await store.read("mem:/a.json")).contents)), { useIds: true });
+    expect(again.getEObject(id)?.eClass().name).toBe("Note");
+    expect(again.getID(again.contents.get(0))).toBe(r.getID(box));
+  });
+
+  it("treats '@id' as an unknown property unless asked, and refuses one that is not text", () => {
+    const set = newSet(new MemoryURIHandler());
+    const plain = set.createResource("mem:/p.json");
+    loadEmfJson(plain, { eClass: `${NS}Box`, "@id": "B" });
+    expect(plain.getEObject("B")).toBeNull();
+    expect(plain.errors).toHaveLength(1);
+    const bad = set.createResource("mem:/q.json");
+    expect(() => loadEmfJson(bad, { eClass: `${NS}Box`, "@id": 5 }, { useIds: true })).toThrow(SapwoodError);
+  });
 });

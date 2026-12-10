@@ -42,9 +42,21 @@ export interface EmfJsonSaveOptions {
   serializeTypes?: boolean;
   /** Also write attributes that are not set but have a default value. Default false. */
   serializeDefaultValues?: boolean;
+  /**
+   * Write each object's ID in the resource as `@id`, or `null` when it has none. Default false.
+   * References use IDs as fragments either way.
+   */
+  useIds?: boolean;
+}
+
+/** Options for {@link loadEmfJson}, named after emfjson-jackson's. */
+export interface EmfJsonLoadOptions {
+  /** Read `@id` as the object's ID in the resource. Default false: `@id` is an unknown property. */
+  useIds?: boolean;
 }
 
 const CLASS_KEY = "eClass";
+const ID_KEY = "@id";
 const REF_KEY = "$ref";
 
 /**
@@ -68,13 +80,13 @@ export function saveEmfJson(resource: Resource, options: EmfJsonSaveOptions = {}
  * skipped and reported in `resource.errors`. The resource counts as loaded afterwards even when
  * the document is rejected with an error.
  */
-export function loadEmfJson(resource: Resource, document: JsonValue): void {
+export function loadEmfJson(resource: Resource, document: JsonValue, options: EmfJsonLoadOptions = {}): void {
   if (resource.isLoaded) {
     return;
   }
   internalBeginLoad(resource);
   try {
-    new Reader(resource).document(document);
+    new Reader(resource, options).document(document);
   } finally {
     internalEndLoad(resource);
   }
@@ -261,9 +273,11 @@ class Writer {
   readonly #resource: Resource;
   readonly #types: boolean;
   readonly #defaults: boolean;
+  readonly #ids: boolean;
 
   constructor(resource: Resource, options: EmfJsonSaveOptions) {
     this.#resource = resource;
+    this.#ids = options.useIds ?? false;
     this.#types = options.serializeTypes ?? true;
     this.#defaults = options.serializeDefaultValues ?? false;
   }
@@ -274,6 +288,9 @@ class Writer {
     const eClass = object.eClass();
     if (this.#types && (holder === null || holder.eReferenceType !== eClass)) {
       out[CLASS_KEY] = classURI(eClass);
+    }
+    if (this.#ids) {
+      out[ID_KEY] = this.#resource.getID(object);
     }
     for (const feature of eClass.eAllStructuralFeatures) {
       if (feature.transient || feature.derived || feature.name === null) {
@@ -331,8 +348,11 @@ class Reader {
   /** References to set once the roots are in the resource, in document order. */
   readonly #pending: { holder: EObject; reference: EReference; entries: JsonValue[] }[] = [];
 
-  constructor(resource: Resource) {
+  readonly #ids: boolean;
+
+  constructor(resource: Resource, options: EmfJsonLoadOptions) {
     this.#resource = resource;
+    this.#ids = options.useIds ?? false;
     this.#registry = resource.resourceSet?.packageRegistry ?? globalRegistry;
   }
 
@@ -362,6 +382,14 @@ class Reader {
     const object = create(eClass);
     for (const [key, property] of Object.entries(value)) {
       if (key === CLASS_KEY) {
+        continue;
+      }
+      if (key === ID_KEY && this.#ids) {
+        if (typeof property === "string") {
+          this.#resource.setID(object, property);
+        } else if (property !== null) {
+          throw illegalArgument("'@id' is a string");
+        }
         continue;
       }
       const feature = eClass.getEStructuralFeature(key);
