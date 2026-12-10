@@ -1,0 +1,238 @@
+{
+  "id": "emfjson/save-containment",
+  "level": 1,
+  "description": "Saving a containment tree: an empty resource, one root, attributes, nested objects, and which attribute values are written.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.json"
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "set",
+      "target": "lib",
+      "feature": "name",
+      "value": "City"
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b3"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Cover",
+      "as": "c1"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "subShelves",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "s1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b1"
+        },
+        {
+          "ref": "b2"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "target": "s2",
+      "feature": "books",
+      "value": {
+        "ref": "b3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "writers",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "cover",
+      "value": {
+        "ref": "c1"
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "title",
+      "value": "One"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "pages",
+      "value": 10
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "label",
+      "value": "L"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "isbn",
+      "value": null
+    },
+    {
+      "op": "addAll",
+      "target": "b1",
+      "feature": "tags",
+      "values": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "op": "set",
+      "target": "c1",
+      "feature": "color",
+      "value": "red"
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "pages",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "title",
+      "value": ""
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "rating",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "isbn",
+      "value": "i"
+    },
+    {
+      "op": "set",
+      "target": "b3",
+      "feature": "rating",
+      "value": 3
+    },
+    {
+      "op": "add",
+      "target": "b3",
+      "feature": "tags",
+      "value": "z"
+    },
+    {
+      "op": "remove",
+      "target": "b3",
+      "feature": "tags",
+      "value": "z"
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "unset",
+      "target": "b1",
+      "feature": "isbn"
+    },
+    {
+      "op": "unset",
+      "target": "b2",
+      "feature": "title"
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    }
+  ]
+}

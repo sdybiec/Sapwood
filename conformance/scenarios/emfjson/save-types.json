@@ -1,0 +1,199 @@
+{
+  "id": "emfjson/save-types",
+  "level": 1,
+  "description": "Saving objects whose class differs from the type of the reference that holds them, the order of attributes and references, and transient features.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.json"
+    },
+    {
+      "op": "create",
+      "class": "Box",
+      "as": "box"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "box"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n1"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n2"
+    },
+    {
+      "op": "create",
+      "class": "Task",
+      "as": "t1"
+    },
+    {
+      "op": "create",
+      "class": "Task",
+      "as": "t2"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n3"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n4"
+    },
+    {
+      "op": "create",
+      "class": "Task",
+      "as": "t3"
+    },
+    {
+      "op": "set",
+      "target": "box",
+      "feature": "main",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "box",
+      "feature": "items",
+      "values": [
+        {
+          "ref": "t1"
+        },
+        {
+          "ref": "n2"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "target": "box",
+      "feature": "first",
+      "value": {
+        "ref": "n3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "t1",
+      "feature": "steps",
+      "value": {
+        "ref": "t2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "t2",
+      "feature": "steps",
+      "value": {
+        "ref": "n4"
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "set",
+      "target": "box",
+      "feature": "size",
+      "value": 4
+    },
+    {
+      "op": "set",
+      "target": "box",
+      "feature": "pick",
+      "value": {
+        "ref": "t2"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "box",
+      "feature": "notes",
+      "values": [
+        {
+          "ref": "n2"
+        },
+        {
+          "ref": "n4"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "target": "t1",
+      "feature": "done",
+      "value": true
+    },
+    {
+      "op": "set",
+      "target": "n1",
+      "feature": "name",
+      "value": "a"
+    },
+    {
+      "op": "set",
+      "target": "n1",
+      "feature": "text",
+      "value": "b"
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "set",
+      "target": "box",
+      "feature": "cache",
+      "value": "c"
+    },
+    {
+      "op": "set",
+      "target": "box",
+      "feature": "recent",
+      "value": {
+        "ref": "t1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "box",
+      "feature": "scratch",
+      "value": {
+        "ref": "t3"
+      }
+    },
+    {
+      "op": "set",
+      "target": "box",
+      "feature": "pick",
+      "value": {
+        "ref": "t3"
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "save",
+      "resource": "rA",
+      "options": {
+        "OPTION_SERIALIZE_TYPE": false
+      }
+    }
+  ]
+}

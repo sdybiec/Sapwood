@@ -1,0 +1,173 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "catalog",
+  "nsURI" : "http://sapwood.example/conformance/catalog/1.0.0",
+  "nsPrefix" : "catalog",
+  "eClassifiers" : [
+    {
+      "$id" : "//Item",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Item",
+      "abstract" : true,
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Item/name",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "name",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Note",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Note",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Item"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Note/text",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "text",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Task",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Task",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Item"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Task/done",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "done",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//Task/steps",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "steps",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Item"
+          },
+          "containment" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//Box",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Box",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Box/main",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "main",
+          "eType" : {
+            "$ref" : "//Item"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//Box/pick",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "pick",
+          "eType" : {
+            "$ref" : "//Item"
+          }
+        },
+        {
+          "$id" : "//Box/size",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "size",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          }
+        },
+        {
+          "$id" : "//Box/items",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "items",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Item"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//Box/first",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "first",
+          "eType" : {
+            "$ref" : "//Note"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//Box/notes",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "notes",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Note"
+          }
+        },
+        {
+          "$id" : "//Box/cache",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "cache",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "transient" : true
+        },
+        {
+          "$id" : "//Box/recent",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "recent",
+          "eType" : {
+            "$ref" : "//Item"
+          },
+          "transient" : true
+        },
+        {
+          "$id" : "//Box/scratch",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "scratch",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Item"
+          },
+          "transient" : true,
+          "containment" : true
+        },
+        {
+          "$id" : "//Box/code",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "code",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "changeable" : false
+        }
+      ]
+    }
+  ]
+}

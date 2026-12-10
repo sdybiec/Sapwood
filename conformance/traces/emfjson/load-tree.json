@@ -1,0 +1,368 @@
+{
+  "scenario" : "emfjson/load-tree",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0, emfjson-jackson 2.3.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Library"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "w1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "b2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "b1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "s2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "resource" : "rA"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Library",
+          "name" : "City",
+          "shelves" : [
+            {
+              "books" : [
+                {
+                  "label" : "L",
+                  "title" : "One",
+                  "pages" : 10,
+                  "tags" : [
+                    "x",
+                    "y"
+                  ],
+                  "author" : {
+                    "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Writer",
+                    "$ref" : "//@writers.0"
+                  },
+                  "translation" : {
+                    "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                    "$ref" : "//@shelves.0/@books.1"
+                  },
+                  "cover" : {
+                    "color" : "red"
+                  },
+                  "related" : [
+                    {
+                      "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                      "$ref" : "//@shelves.0/@subShelves.0/@books.0"
+                    },
+                    {
+                      "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                      "$ref" : "//@shelves.0/@books.1"
+                    }
+                  ]
+                },
+                {
+                  "title" : "",
+                  "rating" : 0,
+                  "translationOf" : {
+                    "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                    "$ref" : "//@shelves.0/@books.0"
+                  }
+                }
+              ],
+              "subShelves" : [
+                {
+                  "books" : [
+                    { }
+                  ]
+                }
+              ]
+            }
+          ],
+          "writers" : [
+            {
+              "books" : [
+                {
+                  "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                  "$ref" : "//@shelves.0/@books.0"
+                }
+              ]
+            }
+          ],
+          "featured" : {
+            "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+            "$ref" : "//@shelves.0/@books.0"
+          },
+          "pinned" : {
+            "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+            "$ref" : "//@shelves.0/@subShelves.0/@books.0"
+          }
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "lib" : {
+      "eClass" : "Library",
+      "container" : null,
+      "features" : {
+        "name" : "City",
+        "shelves" : [
+          {
+            "ref" : "s1"
+          }
+        ],
+        "writers" : [
+          {
+            "ref" : "w1"
+          }
+        ],
+        "featured" : {
+          "ref" : "b1"
+        },
+        "pinned" : {
+          "ref" : "b3"
+        }
+      }
+    },
+    "s1" : {
+      "eClass" : "Shelf",
+      "container" : {
+        "ref" : "lib",
+        "feature" : "shelves"
+      },
+      "features" : {
+        "books" : [
+          {
+            "ref" : "b1"
+          },
+          {
+            "ref" : "b2"
+          }
+        ],
+        "subShelves" : [
+          {
+            "ref" : "s2"
+          }
+        ]
+      }
+    },
+    "b1" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : "s1",
+        "feature" : "books"
+      },
+      "features" : {
+        "label" : "L",
+        "title" : "One",
+        "pages" : 10,
+        "tags" : [
+          "x",
+          "y"
+        ],
+        "shelf" : {
+          "ref" : "s1"
+        },
+        "author" : {
+          "ref" : "w1"
+        },
+        "translation" : {
+          "ref" : "b2"
+        },
+        "cover" : {
+          "ref" : "c1"
+        },
+        "related" : [
+          {
+            "ref" : "b3"
+          },
+          {
+            "ref" : "b2"
+          }
+        ]
+      }
+    },
+    "b2" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : "s1",
+        "feature" : "books"
+      },
+      "features" : {
+        "title" : "",
+        "rating" : 0,
+        "shelf" : {
+          "ref" : "s1"
+        },
+        "translationOf" : {
+          "ref" : "b1"
+        }
+      }
+    },
+    "s2" : {
+      "eClass" : "Shelf",
+      "container" : {
+        "ref" : "s1",
+        "feature" : "subShelves"
+      },
+      "features" : {
+        "books" : [
+          {
+            "ref" : "b3"
+          }
+        ]
+      }
+    },
+    "b3" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : "s2",
+        "feature" : "books"
+      },
+      "features" : {
+        "shelf" : {
+          "ref" : "s2"
+        }
+      }
+    },
+    "w1" : {
+      "eClass" : "Writer",
+      "container" : {
+        "ref" : "lib",
+        "feature" : "writers"
+      },
+      "features" : {
+        "books" : [
+          {
+            "ref" : "b1"
+          }
+        ]
+      }
+    },
+    "c1" : {
+      "eClass" : "Cover",
+      "container" : {
+        "ref" : "b1",
+        "feature" : "cover"
+      },
+      "features" : {
+        "color" : "red"
+      }
+    }
+  },
+  "resources" : {
+    "rA" : {
+      "uri" : "mem:/a.json",
+      "contents" : [
+        {
+          "ref" : "lib"
+        }
+      ]
+    }
+  }
+}

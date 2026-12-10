@@ -35,6 +35,8 @@ final class Metamodels {
           URI uri = URI.createFileURI(root.resolve(p).toString());
           Resource resource = resourceSet.getResource(uri, true);
           EPackage pkg = (EPackage) resource.getContents().get(0);
+          // A registered package is addressed by its namespace URI, not by where its file is.
+          resource.setURI(URI.createURI(pkg.getNsURI()));
           resourceSet.getPackageRegistry().put(pkg.getNsURI(), pkg);
           return pkg;
         });

@@ -1,0 +1,130 @@
+{
+  "id": "emfjson/save-options",
+  "level": 1,
+  "description": "Saving with emfjson-jackson's module features switched from their defaults.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.json"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "s1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b1"
+        },
+        {
+          "ref": "b2"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "writers",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "author",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "pages",
+      "value": 10
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "rating",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "isbn",
+      "value": null
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "save",
+      "resource": "rA",
+      "options": {
+        "OPTION_SERIALIZE_DEFAULT_VALUE": true
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rA",
+      "options": {
+        "OPTION_SERIALIZE_TYPE": false
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rA",
+      "options": {
+        "OPTION_SERIALIZE_TYPE": false,
+        "OPTION_SERIALIZE_DEFAULT_VALUE": true
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    }
+  ]
+}

@@ -7,6 +7,9 @@ import {
   EContentAdapter,
   EPackage,
   createProxy,
+  loadEmfJson,
+  saveEmfJson,
+  type JsonValue,
   eventTypeName,
   PackageRegistry,
   Resource,
@@ -59,6 +62,10 @@ export class ScenarioRunner {
 
   constructor(registry: PackageRegistry, metamodel: EPackage | null) {
     this.#registry = registry;
+    if (metamodel !== null) {
+      // Loading a document finds its classes through the resource set's package registry.
+      this.#resourceSet.packageRegistry.register(metamodel);
+    }
     this.#metamodel = metamodel;
   }
 
@@ -158,6 +165,31 @@ export class ScenarioRunner {
         this.#resources.set(name, resource);
         this.#resourceNames.set(resource, name);
         resource.eAdapters().add(recorder);
+        return undefined;
+      }
+      case "save": {
+        const options = step["options"] as Record<string, boolean> | undefined;
+        return {
+          json: saveEmfJson(this.#resource(step), {
+            ...(options?.["OPTION_SERIALIZE_TYPE"] !== undefined ? { serializeTypes: options["OPTION_SERIALIZE_TYPE"] } : {}),
+            ...(options?.["OPTION_SERIALIZE_DEFAULT_VALUE"] !== undefined
+              ? { serializeDefaultValues: options["OPTION_SERIALIZE_DEFAULT_VALUE"] }
+              : {}),
+          }),
+        };
+      }
+      case "load": {
+        const resource = this.#resource(step);
+        loadEmfJson(resource, step["json"] as JsonValue);
+        for (const [name, fragment] of Object.entries((step["names"] as Record<string, string> | undefined) ?? {})) {
+          const object = resource.getEObject(fragment);
+          if (object === null) {
+            throw new Error(`nothing at ${fragment}`);
+          }
+          this.#objects.set(name, object);
+          this.#names.set(object, name);
+          object.eAdapters().add(recorder);
+        }
         return undefined;
       }
       case "resourceAdd": {
@@ -334,7 +366,7 @@ export class ScenarioRunner {
       if (root instanceof EPackage && root.nsURI !== null && this.#registry.getEPackage(root.nsURI) === root) {
         return { uri: `${root.nsURI}#${fragmentOf(value)}` };
       }
-      return { unnamed: value.eClass().name };
+      return { unnamed: value.eClass().name, ...(value.eIsProxy() ? { proxy: value.eProxyURI() } : {}) };
     }
     if (Array.isArray(value)) {
       return value.map((v) => this.#encode(v));

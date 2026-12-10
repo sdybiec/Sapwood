@@ -29,6 +29,7 @@ export {
   Resource,
   RESOURCE__CONTENTS,
   RESOURCE__IS_LOADED,
+  RESOURCE__IS_MODIFIED,
   ResourceSet,
   type ResourceDiagnostic,
   type ResourceLoader,
@@ -55,3 +56,4 @@ export {
   ETypedElement,
   ETypeParameter,
 } from "./ecore/metaobjects.js";
+export { loadEmfJson, saveEmfJson, type EmfJsonSaveOptions, type JsonValue } from "./emfjson.js";
