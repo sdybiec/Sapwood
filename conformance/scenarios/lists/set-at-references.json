@@ -1,0 +1,126 @@
+{
+  "id": "lists/set-at-references",
+  "level": 1,
+  "description": "Replacing an element by index in reference lists with opposites and with containment.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b3"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s2"
+    },
+    {
+      "op": "addAll",
+      "target": "w1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b1"
+        },
+        {
+          "ref": "b2"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "target": "w2",
+      "feature": "books",
+      "value": {
+        "ref": "b3"
+      }
+    },
+    {
+      "op": "setAt",
+      "target": "w1",
+      "feature": "books",
+      "index": 0,
+      "value": {
+        "ref": "b3"
+      }
+    },
+    {
+      "op": "setAt",
+      "target": "w1",
+      "feature": "books",
+      "index": 0,
+      "value": {
+        "ref": "b3"
+      }
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "author"
+    },
+    {
+      "op": "addAll",
+      "target": "s1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b1"
+        },
+        {
+          "ref": "b2"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "target": "s2",
+      "feature": "books",
+      "value": {
+        "ref": "b3"
+      }
+    },
+    {
+      "op": "setAt",
+      "target": "s1",
+      "feature": "books",
+      "index": 1,
+      "value": {
+        "ref": "b3"
+      }
+    },
+    {
+      "op": "container",
+      "target": "b2"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "books"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "opposites/container-reference-unset",
+  "level": 1,
+  "description": "Unsetting and nulling a container reference, and moving with the container reference between containers.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "shelf",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "shelf",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "unset",
+      "target": "b1",
+      "feature": "shelf"
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "shelf"
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "shelf",
+      "value": null
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "books"
+    }
+  ]
+}
