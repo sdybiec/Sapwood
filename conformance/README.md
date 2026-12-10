@@ -84,8 +84,11 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | `setModified`, `setTrackingModification` | `resource`, `value` | none |
 | `isModified`, `isTrackingModification` | `resource` | boolean |
 | `unload` | `resource` | none |
+| `comparePackage` | `resource`, `nsURI`, optional `ignoreAnnotations` (sources), `classifiersByName`, `detailsByKey` | `{ "equal": boolean, "differences": [...] }`: whether the package the resource holds has the same canonical tree as the registered one, with at most ten differences as text |
 | `isLoaded` | `resource` | boolean |
 | `adapterCount` | `target` | how many adapters the object has, the recorder included |
+
+`load` and `save` take `"file"`, a path in this directory, in place of a document: `load` reads the document from the file, and `save` answers `{ "sameAsFile": boolean }`. `fixtures/Ecore.json` is Java EMF's `Ecore.ecore` as emfjson-jackson writes it; the recorder regenerates it on every run.
 
 `save` and `load` need a resource whose URI ends in `.json`; on Java EMF that makes it an emfjson-jackson resource. Sapwood runs them as `saveEmfJson` and `loadEmfJson`. emfjson-jackson can resolve a loaded proxy while saving and Sapwood never does, so scenarios do not save a resource that holds one. See [ADR 0006](../docs/decisions/0006-emfjson.md).
 

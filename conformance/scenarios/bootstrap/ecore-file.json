@@ -1,0 +1,58 @@
+{
+ "id": "bootstrap/ecore-file",
+ "level": 1,
+ "description": "Java EMF's Ecore.ecore, rendered as emfjson by emfjson-jackson (fixtures/Ecore.json), loads and is written back as it was read. On Java EMF the result is not the built-in Ecore package exactly: the file carries GenModel annotations the built-in package lacks and lists three classifiers in another place, and emfjson-jackson does not keep the order of an annotation's details. With those three set aside, the two are equal.",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "rE",
+   "uri": "mem:/Ecore.json"
+  },
+  {
+   "op": "load",
+   "resource": "rE",
+   "file": "fixtures/Ecore.json"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "rE"
+  },
+  {
+   "op": "comparePackage",
+   "resource": "rE",
+   "nsURI": "http://www.eclipse.org/emf/2002/Ecore"
+  },
+  {
+   "op": "comparePackage",
+   "resource": "rE",
+   "nsURI": "http://www.eclipse.org/emf/2002/Ecore",
+   "ignoreAnnotations": [
+    "http://www.eclipse.org/emf/2002/GenModel"
+   ]
+  },
+  {
+   "op": "comparePackage",
+   "resource": "rE",
+   "nsURI": "http://www.eclipse.org/emf/2002/Ecore",
+   "ignoreAnnotations": [
+    "http://www.eclipse.org/emf/2002/GenModel"
+   ],
+   "classifiersByName": true
+  },
+  {
+   "op": "comparePackage",
+   "resource": "rE",
+   "nsURI": "http://www.eclipse.org/emf/2002/Ecore",
+   "ignoreAnnotations": [
+    "http://www.eclipse.org/emf/2002/GenModel"
+   ],
+   "classifiersByName": true,
+   "detailsByKey": true
+  },
+  {
+   "op": "save",
+   "resource": "rE",
+   "file": "fixtures/Ecore.json"
+  }
+ ]
+}

@@ -238,14 +238,33 @@ final class ScenarioRunner {
       }
       case "save" -> {
         ObjectNode result = mapper.createObjectNode();
-        result.set("json", saveJson(jsonResource(step), step.get("options")));
+        JsonNode saved = saveJson(jsonResource(step), step.get("options"));
+        if (step.hasNonNull("file")) {
+          // A large document is compared with a fixture file in place of being recorded.
+          result.put("sameAsFile", saved.equals(fixture(step)));
+        } else {
+          result.set("json", saved);
+        }
+        return result;
+      }
+      case "comparePackage" -> {
+        // Whether the package a resource holds has the same canonical tree as a registered one.
+        PackageDumper dumper = new PackageDumper(mapper);
+        JsonNode loaded = comparable(dumper.dump(resource(step).getContents().get(0), List.of()), step);
+        JsonNode registered = comparable(dumper.dump(metamodels.byNsURI(step.get("nsURI").asText()), List.of()), step);
+        ObjectNode result = mapper.createObjectNode();
+        ArrayNode differences = mapper.createArrayNode();
+        differences("", registered, loaded, differences);
+        result.put("equal", loaded.equals(registered));
+        result.set("differences", differences);
         return result;
       }
       case "load" -> {
         JsonResource resource = jsonResource(step);
         try {
           configure(resource, step.get("options"));
-          resource.load(new java.io.ByteArrayInputStream(mapper.writeValueAsBytes(step.get("json"))), null);
+          JsonNode document = step.hasNonNull("file") ? fixture(step) : step.get("json");
+          resource.load(new java.io.ByteArrayInputStream(mapper.writeValueAsBytes(document)), null);
         } catch (java.io.IOException e) {
           // A document the reader cannot take, such as a value of the wrong form.
           throw new IllegalArgumentException(e);
@@ -456,6 +475,102 @@ final class ScenarioRunner {
       }
       default -> throw new HarnessError("unknown op " + op);
     }
+  }
+
+  /** The document in the fixture file a step names, relative to the conformance directory. */
+  private JsonNode fixture(JsonNode step) {
+    try {
+      return mapper.readTree(metamodels.root().resolve(step.get("file").asText()).toFile());
+    } catch (java.io.IOException e) {
+      throw new HarnessError("cannot read fixture " + step.get("file") + ": " + e.getMessage());
+    }
+  }
+
+  /**
+   * A package tree prepared for comparison: without the annotations whose source the step lists
+   * under "ignoreAnnotations", with its classifiers in name order when "classifiersByName" is set, and
+   * with the details of each annotation in key order when "detailsByKey" is set.
+   */
+  private JsonNode comparable(JsonNode tree, JsonNode step) {
+    List<String> ignored = new ArrayList<>();
+    step.path("ignoreAnnotations").forEach(source -> ignored.add(source.asText()));
+    JsonNode result = withoutAnnotations(tree, ignored, step.path("detailsByKey").asBoolean());
+    if (step.path("classifiersByName").asBoolean() && result.has("eClassifiers")) {
+      List<JsonNode> classifiers = new ArrayList<>();
+      result.get("eClassifiers").forEach(classifiers::add);
+      classifiers.sort(java.util.Comparator.comparing(c -> c.get("name").asText()));
+      ((ObjectNode) result).set("eClassifiers", mapper.createArrayNode().addAll(classifiers));
+    }
+    return result;
+  }
+
+  private JsonNode withoutAnnotations(JsonNode node, List<String> ignored, boolean detailsByKey) {
+    if (node.isArray()) {
+      ArrayNode out = mapper.createArrayNode();
+      node.forEach(element -> out.add(withoutAnnotations(element, ignored, detailsByKey)));
+      return out;
+    }
+    if (!node.isObject()) {
+      return node;
+    }
+    ObjectNode out = mapper.createObjectNode();
+    node.fields()
+        .forEachRemaining(
+            field -> {
+              if (field.getKey().equals("eAnnotations")) {
+                ArrayNode kept = mapper.createArrayNode();
+                field.getValue()
+                    .forEach(
+                        annotation -> {
+                          if (!ignored.contains(annotation.path("source").asText())) {
+                            kept.add(withoutAnnotations(annotation, ignored, detailsByKey));
+                          }
+                        });
+                // A feature that is not set is left out of a tree.
+                if (kept.size() > 0) {
+                  out.set(field.getKey(), kept);
+                }
+              } else if (field.getKey().equals("details") && detailsByKey) {
+                // An entry's place shows in its "$id", so that goes too.
+                List<JsonNode> entries = new ArrayList<>();
+                field.getValue()
+                    .forEach(
+                        entry -> {
+                          ObjectNode copy = entry.deepCopy();
+                          copy.remove("$id");
+                          entries.add(copy);
+                        });
+                entries.sort(java.util.Comparator.comparing(e -> e.path("key").asText()));
+                out.set(field.getKey(), mapper.createArrayNode().addAll(entries));
+              } else {
+                out.set(field.getKey(), withoutAnnotations(field.getValue(), ignored, detailsByKey));
+              }
+            });
+    return out;
+  }
+
+  /** Lists where two trees differ, as paths with the two values; at most ten. */
+  private static void differences(String path, JsonNode want, JsonNode got, ArrayNode out) {
+    if (out.size() >= 10 || java.util.Objects.equals(want, got)) {
+      return;
+    }
+    if (want != null && got != null && want.isObject() && got.isObject()) {
+      java.util.Set<String> names = new java.util.LinkedHashSet<>();
+      want.fieldNames().forEachRemaining(names::add);
+      got.fieldNames().forEachRemaining(names::add);
+      for (String name : names) {
+        differences(path + "/" + name, want.get(name), got.get(name), out);
+      }
+      return;
+    }
+    if (want != null && got != null && want.isArray() && got.isArray() && want.size() == got.size()) {
+      for (int i = 0; i < want.size(); i++) {
+        differences(path + "/" + i, want.get(i), got.get(i), out);
+      }
+      return;
+    }
+    String text = path + ": " + want + " != " + got;
+    out.add(text.length() > 300 ? text.substring(0, 300) : text);
   }
 
   /** A mistake in the scenario script itself, never recorded as an EMF error. */

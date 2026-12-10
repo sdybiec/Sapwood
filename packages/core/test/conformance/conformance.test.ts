@@ -71,7 +71,7 @@ for (const [family, scenarios] of byFamily) {
     for (const scenario of scenarios) {
       it(scenario.id, async () => {
         const pkg = scenario.metamodel !== undefined ? metamodel(scenario.metamodel) : null;
-        const actual = await new ScenarioRunner(registry, pkg).run(scenario);
+        const actual = await new ScenarioRunner(registry, pkg, (path) => readJson(join(ROOT, path))).run(scenario);
         const want = expected(scenario);
         scenario.steps.forEach((step, i) => {
           const wanted = want.steps[i] as StepTrace;

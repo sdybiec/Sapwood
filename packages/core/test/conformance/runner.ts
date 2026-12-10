@@ -63,7 +63,17 @@ export class ScenarioRunner {
   readonly #adapters = new Map<string, Adapter>();
   readonly #adapterNames = new Map<Adapter, string>();
 
-  constructor(registry: PackageRegistry, metamodel: EPackage | null) {
+  readonly #readFixture: (path: string) => unknown;
+
+  /** `readFixture` reads a JSON file by its path in the conformance directory. */
+  constructor(
+    registry: PackageRegistry,
+    metamodel: EPackage | null,
+    readFixture: (path: string) => unknown = (path) => {
+      throw new Error(`no fixture reader for ${path}`);
+    },
+  ) {
+    this.#readFixture = readFixture;
     this.#registry = registry;
     if (metamodel !== null) {
       // Loading a document finds its classes through the resource set's package registry.
@@ -71,6 +81,9 @@ export class ScenarioRunner {
     }
     this.#metamodel = metamodel;
   }
+
+  /** Where the last save that was compared with a fixture file differed from it; for debugging. */
+  lastDifferences: string[] = [];
 
   async run(scenario: Scenario): Promise<Trace> {
     const steps: StepTrace[] = [];
@@ -177,20 +190,37 @@ export class ScenarioRunner {
         // The trace holds the document as plain JSON, where a long is a number.
         const plain = (document: JsonValue): unknown =>
           JSON.parse(stringifyEmfJson(document));
-        return {
-          json: this.#standIns(plain(saveEmfJson(this.#resource(step), {
+        const saved = this.#standIns(plain(saveEmfJson(this.#resource(step), {
             ...(options?.["OPTION_USE_ID"] !== undefined ? { useIds: options["OPTION_USE_ID"] } : {}),
             ...(options?.["OPTION_SERIALIZE_TYPE"] !== undefined ? { serializeTypes: options["OPTION_SERIALIZE_TYPE"] } : {}),
             ...(options?.["OPTION_SERIALIZE_DEFAULT_VALUE"] !== undefined
               ? { serializeDefaultValues: options["OPTION_SERIALIZE_DEFAULT_VALUE"] }
               : {}),
-          }))),
-        };
+          })));
+        if (step["file"] !== undefined) {
+          // A large document is compared with a fixture file in place of being recorded.
+          this.lastDifferences = differences(this.#readFixture(step["file"] as string), saved);
+          return { sameAsFile: this.lastDifferences.length === 0 };
+        }
+        return { json: saved };
+      }
+      case "comparePackage": {
+        // Whether the package a resource holds has the same canonical tree as a registered one.
+        const registered = this.#registry.getEPackage(step["nsURI"] as string);
+        if (registered === null) {
+          throw new Error(`unknown package ${String(step["nsURI"])}`);
+        }
+        const found = differences(
+          comparable(dumpTree(registered), step),
+          comparable(dumpTree(this.#resource(step).contents.get(0)), step),
+        );
+        return { equal: found.length === 0, differences: found };
       }
       case "load": {
         const resource = this.#resource(step);
         const options = step["options"] as Record<string, boolean> | undefined;
-        loadEmfJson(resource, step["json"] as JsonValue, {
+        const document = step["file"] !== undefined ? this.#readFixture(step["file"] as string) : step["json"];
+        loadEmfJson(resource, document as JsonValue, {
           ...(options?.["OPTION_USE_ID"] !== undefined ? { useIds: options["OPTION_USE_ID"] } : {}),
         });
         for (const [name, fragment] of Object.entries((step["names"] as Record<string, string> | undefined) ?? {})) {
@@ -441,7 +471,13 @@ export class ScenarioRunner {
         return { ref: name };
       }
       const root = rootOf(value);
-      if (root instanceof EPackage && root.nsURI !== null && this.#registry.getEPackage(root.nsURI) === root) {
+      // A registered package, or one that is in a resource: the Java harness asks only for the latter, and
+      // every registered package on Java EMF is in one.
+      if (
+        root instanceof EPackage &&
+        root.nsURI !== null &&
+        (this.#registry.getEPackage(root.nsURI) === root || root.eResource() !== null)
+      ) {
         return { uri: `${root.nsURI}#${fragmentOf(value)}` };
       }
       return { unnamed: value.eClass().name, ...(value.eIsProxy() ? { proxy: value.eProxyURI() } : {}) };
@@ -644,4 +680,69 @@ function uriCall(step: Step): unknown {
     default:
       throw new Error(`unknown URI call ${call}`);
   }
+}
+
+/** Lists where two trees differ, as paths with the two values; at most ten. */
+function differences(want: unknown, got: unknown, path = "", out: string[] = []): string[] {
+  if (out.length >= 10 || JSON.stringify(want) === JSON.stringify(got)) {
+    return out;
+  }
+  const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+  if (isObject(want) && isObject(got)) {
+    for (const name of new Set([...Object.keys(want), ...Object.keys(got)])) {
+      differences(want[name], got[name], `${path}/${name}`, out);
+    }
+    // The same members in another order.
+    if (out.length === 0) {
+      out.push(`${path}: member order ${Object.keys(want).join(",")} != ${Object.keys(got).join(",")}`);
+    }
+    return out;
+  }
+  if (Array.isArray(want) && Array.isArray(got) && want.length === got.length) {
+    want.forEach((element, i) => differences(element, got[i], `${path}/${i}`, out));
+    return out;
+  }
+  // A member one side lacks reads "null", as in the Java harness.
+  out.push(`${path}: ${JSON.stringify(want) ?? "null"} != ${JSON.stringify(got) ?? "null"}`.slice(0, 300));
+  return out;
+}
+
+/**
+ * A package tree prepared for comparison: without the annotations whose source the step lists
+ * under "ignoreAnnotations", with its classifiers in name order when "classifiersByName" is set, and
+ * with the details of each annotation in key order when "detailsByKey" is set.
+ */
+function comparable(tree: unknown, step: Step): unknown {
+  const ignored = (step["ignoreAnnotations"] as string[] | undefined) ?? [];
+  const strip = (node: unknown): unknown => {
+    if (Array.isArray(node)) {
+      return node.map(strip);
+    }
+    if (typeof node !== "object" || node === null) {
+      return node;
+    }
+    const out: Record<string, unknown> = {};
+    for (const [name, value] of Object.entries(node)) {
+      if (name === "eAnnotations") {
+        const kept = (value as { source?: string }[]).filter((a) => !ignored.includes(a.source ?? "")).map(strip);
+        // A feature that is not set is left out of a tree.
+        if (kept.length > 0) {
+          out[name] = kept;
+        }
+      } else if (name === "details" && step["detailsByKey"] === true) {
+        // An entry's place shows in its "$id", so that goes too.
+        out[name] = (value as { $id?: string; key: string }[])
+          .map(({ $id: _, ...entry }) => entry)
+          .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+      } else {
+        out[name] = strip(value);
+      }
+    }
+    return out;
+  };
+  const result = strip(tree) as { eClassifiers?: { name: string }[] };
+  if (step["classifiersByName"] === true && result.eClassifiers !== undefined) {
+    result.eClassifiers = [...result.eClassifiers].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  }
+  return result;
 }

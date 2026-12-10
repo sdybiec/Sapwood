@@ -1,0 +1,150 @@
+{
+  "scenario" : "bootstrap/ecore-file",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0, emfjson-jackson 2.3.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rE"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#/"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rE"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rE"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "equal" : false,
+        "differences" : [
+          "/eClassifiers/2/eStructuralFeatures/2/eAnnotations: null != [{\"$id\":\"//EClass/eSuperTypes/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%\",\"eClass\":\"http://www.eclipse.org/emf/2002/Ecore#//EAnnotation\",\"source\":\"http://www.eclipse.org/emf/2002/GenModel\",\"details\":[{\"$id\":\"//EClass/eSuperTypes/%",
+          "/eClassifiers/2/eStructuralFeatures/14/eAnnotations: null != [{\"$id\":\"//EClass/eGenericSuperTypes/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%\",\"eClass\":\"http://www.eclipse.org/emf/2002/Ecore#//EAnnotation\",\"source\":\"http://www.eclipse.org/emf/2002/GenModel\",\"details\":[{\"$id\":\"//EClass/eGene",
+          "/eClassifiers/3/eStructuralFeatures/0/eAnnotations: null != [{\"$id\":\"//EClassifier/instanceClassName/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%\",\"eClass\":\"http://www.eclipse.org/emf/2002/Ecore#//EAnnotation\",\"source\":\"http://www.eclipse.org/emf/2002/GenModel\",\"details\":[{\"$id\":\"//EClassifi",
+          "/eClassifiers/3/eStructuralFeatures/3/eAnnotations: null != [{\"$id\":\"//EClassifier/instanceTypeName/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%\",\"eClass\":\"http://www.eclipse.org/emf/2002/Ecore#//EAnnotation\",\"source\":\"http://www.eclipse.org/emf/2002/GenModel\",\"details\":[{\"$id\":\"//EClassifie",
+          "/eClassifiers/11/eStructuralFeatures/3/eAnnotations: null != [{\"$id\":\"//EOperation/eExceptions/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%\",\"eClass\":\"http://www.eclipse.org/emf/2002/Ecore#//EAnnotation\",\"source\":\"http://www.eclipse.org/emf/2002/GenModel\",\"details\":[{\"$id\":\"//EOperation/eExc",
+          "/eClassifiers/11/eStructuralFeatures/4/eAnnotations: null != [{\"$id\":\"//EOperation/eGenericExceptions/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%\",\"eClass\":\"http://www.eclipse.org/emf/2002/Ecore#//EAnnotation\",\"source\":\"http://www.eclipse.org/emf/2002/GenModel\",\"details\":[{\"$id\":\"//EOperati",
+          "/eClassifiers/16/eStructuralFeatures/6/eAnnotations: null != [{\"$id\":\"//ETypedElement/eType/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%\",\"eClass\":\"http://www.eclipse.org/emf/2002/Ecore#//EAnnotation\",\"source\":\"http://www.eclipse.org/emf/2002/GenModel\",\"details\":[{\"$id\":\"//ETypedElement/eTyp",
+          "/eClassifiers/16/eStructuralFeatures/7/eAnnotations: null != [{\"$id\":\"//ETypedElement/eGenericType/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%\",\"eClass\":\"http://www.eclipse.org/emf/2002/Ecore#//EAnnotation\",\"source\":\"http://www.eclipse.org/emf/2002/GenModel\",\"details\":[{\"$id\":\"//ETypedEleme",
+          "/eClassifiers/17/$id: \"//EStringToStringMapEntry\" != \"//EBigDecimal\"",
+          "/eClassifiers/17/eClass: \"http://www.eclipse.org/emf/2002/Ecore#//EClass\" != \"http://www.eclipse.org/emf/2002/Ecore#//EDataType\""
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "equal" : false,
+        "differences" : [
+          "/eClassifiers/17/$id: \"//EStringToStringMapEntry\" != \"//EBigDecimal\"",
+          "/eClassifiers/17/eClass: \"http://www.eclipse.org/emf/2002/Ecore#//EClass\" != \"http://www.eclipse.org/emf/2002/Ecore#//EDataType\"",
+          "/eClassifiers/17/name: \"EStringToStringMapEntry\" != \"EBigDecimal\"",
+          "/eClassifiers/17/instanceClassName: \"java.util.Map$Entry\" != \"java.math.BigDecimal\"",
+          "/eClassifiers/17/eStructuralFeatures: [{\"$id\":\"//EStringToStringMapEntry/key\",\"eClass\":\"http://www.eclipse.org/emf/2002/Ecore#//EAttribute\",\"name\":\"key\",\"eType\":{\"$ref\":\"//EString\"}},{\"$id\":\"//EStringToStringMapEntry/value\",\"eClass\":\"http://www.eclipse.org/emf/2002/Ecore#//EAttribute\",\"name\":\"value\"",
+          "/eClassifiers/17/eAnnotations: null != [{\"$id\":\"//EBigDecimal/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%\",\"eClass\":\"http://www.eclipse.org/emf/2002/Ecore#//EAnnotation\",\"source\":\"http:///org/eclipse/emf/ecore/util/ExtendedMetaData\",\"details\":[{\"$id\":\"//EBigDecimal/%http:%2",
+          "/eClassifiers/18/$id: \"//EGenericType\" != \"//EBigInteger\"",
+          "/eClassifiers/18/eClass: \"http://www.eclipse.org/emf/2002/Ecore#//EClass\" != \"http://www.eclipse.org/emf/2002/Ecore#//EDataType\"",
+          "/eClassifiers/18/eAnnotations/0/$id: \"//EGenericType/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%\" != \"//EBigInteger/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%\"",
+          "/eClassifiers/18/eAnnotations/0/source: \"http://www.eclipse.org/emf/2002/Ecore\" != \"http:///org/eclipse/emf/ecore/util/ExtendedMetaData\""
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "equal" : false,
+        "differences" : [
+          "/eClassifiers/5/eAnnotations/0/details/0/key: \"baseType\" != \"name\"",
+          "/eClassifiers/5/eAnnotations/0/details/0/value: \"EBoolean\" != \"EBoolean:Object\"",
+          "/eClassifiers/5/eAnnotations/0/details/1/key: \"name\" != \"baseType\"",
+          "/eClassifiers/5/eAnnotations/0/details/1/value: \"EBoolean:Object\" != \"EBoolean\"",
+          "/eClassifiers/8/eAnnotations/0/details/0/key: \"baseType\" != \"name\"",
+          "/eClassifiers/8/eAnnotations/0/details/0/value: \"EByte\" != \"EByte:Object\"",
+          "/eClassifiers/8/eAnnotations/0/details/1/key: \"name\" != \"baseType\"",
+          "/eClassifiers/8/eAnnotations/0/details/1/value: \"EByte:Object\" != \"EByte\"",
+          "/eClassifiers/10/eAnnotations/0/details/0/key: \"baseType\" != \"name\"",
+          "/eClassifiers/10/eAnnotations/0/details/0/value: \"EChar\" != \"EChar:Object\""
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "equal" : true,
+        "differences" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "sameAsFile" : true
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rE"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : { },
+  "resources" : {
+    "rE" : {
+      "uri" : "mem:/Ecore.json",
+      "contents" : [
+        {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#/"
+        }
+      ]
+    }
+  }
+}

@@ -11,7 +11,7 @@ import {
 } from "./ecore/metaobjects.js";
 import type { EList } from "./elist.js";
 import { BasicEObject, internalDirectResourceOf, type EObject } from "./eobject.js";
-import { illegalArgument } from "./errors.js";
+import { illegalArgument, unsupported } from "./errors.js";
 import { create, createProxy } from "./factory.js";
 import { globalRegistry, type PackageRegistry } from "./registry.js";
 import { internalBeginLoad, internalBeginSave, internalEndLoad, internalSaved, type Resource } from "./resource.js";
@@ -300,7 +300,8 @@ class Writer {
       if (feature.isReference) {
         const reference = feature as EReference;
         if (!reference.container && object.eIsSet(feature)) {
-          out[feature.name] = this.#references(object, reference);
+          const map = mapFeatures(reference);
+          out[feature.name] = map === null ? this.#references(object, reference) : this.#map(object, reference, map);
         }
       } else if (object.eIsSet(feature)) {
         const value = object.eGet(feature);
@@ -319,6 +320,15 @@ class Writer {
         : this.#reference(value);
     const value = object.eGet(reference);
     return reference.many ? (value as EList<EObject>).toArray().map(one) : one(value as EObject);
+  }
+
+  /** A map: one JSON object with a member for each entry, in the order of the entries. */
+  #map(object: EObject, reference: EReference, map: MapFeatures): JsonObject {
+    const out: JsonObject = {};
+    for (const entry of object.eGet(reference) as EList<EObject>) {
+      out[String(toJson(entry.eGet(map.key)))] = toJson(entry.eGet(map.value));
+    }
+    return out;
   }
 
   #reference(target: EObject): JsonObject {
@@ -399,6 +409,21 @@ class Reader {
         continue;
       }
       if (property === null) {
+        continue;
+      }
+      const map = feature.isReference ? mapFeatures(feature as EReference) : null;
+      if (map !== null) {
+        if (!isObject(property)) {
+          throw illegalArgument(`feature '${feature.name}' is a map and needs a JSON object`);
+        }
+        for (const [name, held] of Object.entries(property)) {
+          const entry = create(map.entry);
+          entry.eSet(map.key, this.#value(map.key.eAttributeType as EDataType, name, map.key));
+          if (held !== null) {
+            entry.eSet(map.value, this.#value(map.value.eAttributeType as EDataType, held, map.value));
+          }
+          put(object, feature, entry);
+        }
         continue;
       }
       const entries = this.#entries(feature, property);
@@ -513,6 +538,31 @@ class Reader {
     }
     return found;
   }
+}
+
+interface MapFeatures {
+  readonly entry: EClass;
+  readonly key: EAttribute;
+  readonly value: EAttribute;
+}
+
+/**
+ * The entry class and its `key` and `value` attributes when a reference holds a map, as
+ * `EAnnotation.details` does: a many-valued containment of a class that stands for
+ * `java.util.Map$Entry`. emfjson writes such a feature as one JSON object. Null for any other
+ * reference. A map whose keys or values are objects is not supported.
+ */
+function mapFeatures(reference: EReference): MapFeatures | null {
+  const entry = reference.eReferenceType;
+  if (!reference.containment || !reference.many || entry?.instanceClassName !== "java.util.Map$Entry") {
+    return null;
+  }
+  const key = entry.getEStructuralFeature("key");
+  const value = entry.getEStructuralFeature("value");
+  if (key === null || value === null || key.isReference || value.isReference) {
+    throw unsupported(`map '${reference.name}' needs a 'key' and a 'value' attribute; maps of objects are not supported`);
+  }
+  return { entry, key: key as EAttribute, value: value as EAttribute };
 }
 
 /**

@@ -22,11 +22,11 @@ Phase 0 already built much of this as a spike; see [phase-0.md](phase-0.md). Thi
 | Derived and volatile features without behavior are stored | Done | `derived/stored-attributes`, `derived/stored-references`, `derived/resolve-proxies`, `emfjson/derived-features`; ADR 0003 |
 | Data type conversion needed by emfjson (the full `EFactory` conversion is phase 2) | Done, except `EBigDecimal` and single precision for `EFloat` | `emfjson/save-values`, `emfjson/load-values`, ADR 0006 |
 | emfjson as text: a parser that keeps integers above 2^53 exact | Done | `parseEmfJson`, ADR 0007 |
-| Bootstrap check by loading `Ecore.ecore` | Open | Depends on a reader; today the check is the package dump in `bootstrap/ecore-package` |
+| Bootstrap check by loading `Ecore.ecore` | Done | `bootstrap/ecore-file`, through emfjson (`fixtures/Ecore.json`); ADR 0012 lists how the file differs from the built-in package on Java EMF |
 | `eInvoke` and operations | Open | |
 | Test files covered by `npm run typecheck` | Open | |
 
-All scenarios pass: 103 scenarios, all recorded on Java EMF 2.44.0; the nineteen `emfjson` ones also on emfjson-jackson 2.3.0.
+All scenarios pass: 104 scenarios, all recorded on Java EMF 2.44.0; the nineteen `emfjson` ones also on emfjson-jackson 2.3.0.
 
 ## Decisions waiting
 

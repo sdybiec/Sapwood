@@ -42,6 +42,11 @@ final class Metamodels {
         });
   }
 
+  /** The conformance directory, which fixture paths in scenarios are relative to. */
+  Path root() {
+    return root;
+  }
+
   EPackage byNsURI(String nsURI) {
     EPackage pkg = resourceSet.getPackageRegistry().getEPackage(nsURI);
     if (pkg == null) {
