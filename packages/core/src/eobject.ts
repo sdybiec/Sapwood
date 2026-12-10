@@ -482,7 +482,7 @@ function setContainerReference(child: BasicEObject, reference: EReference, conta
     }
   }
   if (container !== null) {
-    leaveResource(child);
+    leaveResource(child, containment);
     setContainer(child, container, containment);
     basicAddToFeature(container, containment, child);
   }
@@ -529,6 +529,11 @@ export function inverseAdd(owner: BasicEObject, reference: EReference, value: Ba
 /** `owner.reference` no longer includes `value`: update `value`'s side. */
 export function inverseRemove(owner: BasicEObject, reference: EReference, value: BasicEObject): void {
   if (reference.containment) {
+    // After a containment proxy resolved to an object that already had a container, the list
+    // holds an object contained elsewhere; removing it must not touch that container.
+    if (containerOf(value) !== owner || containingFeatureOf(value) !== reference) {
+      return;
+    }
     setContainer(value, null, null);
     const opposite = reference.eOpposite;
     if (opposite !== null) {
@@ -563,7 +568,7 @@ function attach(child: BasicEObject, container: BasicEObject, containment: ERefe
   if (oldContainer !== null && oldFeature !== null) {
     basicRemoveFromContainer(child, oldContainer, oldFeature);
   }
-  leaveResource(child);
+  leaveResource(child, containment);
   setContainer(child, container, containment);
   if (oldContainer !== null && oldFeature !== null && oldFeature !== containment) {
     notifyContainerReferenceCleared(child, oldFeature, oldContainer);
@@ -576,11 +581,14 @@ function attach(child: BasicEObject, container: BasicEObject, containment: ERefe
 }
 
 /**
- * A resource root that gains a container stops being a root: an object lives in one place (spec,
- * containment rule 1). Java EMF does this only for containments with resolveProxies=false; see
- * conformance deviation D2.
+ * A resource root that gains a container through a containment with resolveProxies=false stops
+ * being a root. Through a resolving containment it stays one: that is cross-resource containment,
+ * where the object is both contained and the root of its own resource, as in Java EMF.
  */
-function leaveResource(child: BasicEObject): void {
+function leaveResource(child: BasicEObject, containment: EReference): void {
+  if (containment.resolveProxies) {
+    return;
+  }
   const resource = directResourceOf(child);
   if (resource !== null && removeRoot !== null) {
     removeRoot(resource, child);
@@ -592,6 +600,45 @@ let removeRoot: ((resource: Resource, root: BasicEObject) => void) | null = null
 /** Lets the resource module provide root removal without this module importing it. */
 export function internalOnRemoveRoot(hook: (resource: Resource, root: BasicEObject) => void): void {
   removeRoot = hook;
+}
+
+/**
+ * Whether adding `child` to a resource's contents takes it out of its container. Only a
+ * containment with resolveProxies=false does; otherwise the object stays contained and becomes
+ * the root of its own resource as well.
+ */
+export function leavesContainerForResource(child: BasicEObject): boolean {
+  const feature = containingFeatureOf(child);
+  return feature !== null && !feature.resolveProxies;
+}
+
+/**
+ * The container side of replacing a containment proxy with its target, before the `RESOLVE`
+ * notification, as recorded on Java EMF: the proxy loses its container, and the target gains
+ * this one unless it already has a container, which it then keeps. Only a container reference
+ * (the containment's opposite) is notified.
+ */
+export function resolveContainment(
+  holder: BasicEObject,
+  containment: EReference,
+  proxy: BasicEObject,
+  target: BasicEObject,
+): void {
+  const adopt = containerOf(target) === null;
+  if (adopt) {
+    checkNoCycle(holder, target);
+  }
+  const opposite = containment.eOpposite;
+  setContainer(proxy, null, null);
+  if (opposite !== null) {
+    notify(proxy, EventType.SET, opposite, holder, null, NO_INDEX, true);
+  }
+  if (adopt) {
+    setContainer(target, holder, containment);
+    if (opposite !== null) {
+      notify(target, EventType.SET, opposite, null, holder, NO_INDEX, false);
+    }
+  }
 }
 
 /** Removes `child` from its container, if any, notifying on the container and on the child. */

@@ -4,6 +4,8 @@ import {
   BasicEObject,
   deliver,
   detachFromContainer,
+  leavesContainerForResource,
+  resolveContainment,
   internalDirectResourceOf,
   internalListOf,
   internalOnRemoveRoot,
@@ -233,7 +235,9 @@ class ResourceContents implements EList<EObject> {
     if (old !== null) {
       removeRoot(old, value);
     }
-    detachFromContainer(value);
+    if (leavesContainerForResource(value)) {
+      detachFromContainer(value);
+    }
     internalSetDirectResource(value, this.#resource);
     this.#items.splice(index, 0, value);
     this.#notify(EventType.ADD, RESOURCE__CONTENTS, null, value, index, wasSet);
@@ -404,19 +408,26 @@ export class ResourceSet {
   }
 
   async #resolveObjects(roots: readonly EObject[]): Promise<void> {
-    const holders: [BasicEObject, EReference][] = [];
-    const visit = (object: EObject): void => {
-      for (const feature of object.eClass().eAllStructuralFeatures) {
-        if (resolvable(feature)) {
+    // Each round loads what its proxies need, then replaces them in one synchronous pass.
+    // Objects that resolved containment proxies brought in are visited in the next round.
+    let pending: readonly EObject[] = roots;
+    while (pending.length > 0) {
+      const holders: [BasicEObject, EReference][] = [];
+      const visit = (object: EObject): void => {
+        // As recorded on Java EMF: an object's cross-references first, then its containments.
+        const features = object.eClass().eAllStructuralFeatures.filter(resolvable);
+        for (const feature of [...features.filter((f) => !f.containment), ...features.filter((f) => f.containment)]) {
           holders.push([object as BasicEObject, feature]);
         }
+        object.eContents().forEach(visit);
+      };
+      pending.forEach(visit);
+      await this.#loadTargets(holders);
+      const brought: BasicEObject[] = [];
+      for (const [object, feature] of holders) {
+        this.#replace(object, feature, brought);
       }
-      object.eContents().forEach(visit);
-    };
-    roots.forEach(visit);
-    await this.#loadTargets(holders);
-    for (const [object, feature] of holders) {
-      this.#replace(object, feature);
+      pending = brought;
     }
   }
 
@@ -435,7 +446,7 @@ export class ResourceSet {
   }
 
   /** Replaces the proxies one reference holds with their targets. Synchronous. */
-  #replace(object: BasicEObject, feature: EStructuralFeature): void {
+  #replace(object: BasicEObject, feature: EStructuralFeature, brought?: BasicEObject[]): void {
     const id = object.eClass().getFeatureID(feature);
     const target = (proxy: BasicEObject): BasicEObject | null => {
       const uri = proxy.eProxyURI() as string;
@@ -450,12 +461,19 @@ export class ResourceSet {
       }
       return found as BasicEObject;
     };
+    const adopt = (proxy: BasicEObject, found: BasicEObject): void => {
+      if ((feature as EReference).containment) {
+        resolveContainment(object, feature as EReference, proxy, found);
+        brought?.push(found);
+      }
+    };
     if (feature.many) {
       const list = internalListOf(object, id, feature);
       list.toArray().forEach((value, index) => {
         if (value instanceof BasicEObject && value.eIsProxy()) {
           const found = target(value);
           if (found !== null) {
+            adopt(value, found);
             list.basicResolve(index, found);
           }
         }
@@ -467,6 +485,7 @@ export class ResourceSet {
     if (value instanceof BasicEObject && value.eIsProxy()) {
       const found = target(value);
       if (found !== null) {
+        adopt(value, found);
         slots[id] = found;
         notify(object, EventType.RESOLVE, feature, value, found, NO_INDEX, false, true);
       }
@@ -500,14 +519,13 @@ export class ResourceSet {
   }
 }
 
-/** Whether proxies in this feature are resolved: plain references with `resolveProxies`. */
+/** Whether proxies in this feature are resolved: references with `resolveProxies`, except container references. */
 function resolvable(feature: EStructuralFeature): feature is EReference {
   if (!feature.isReference || feature.derived) {
     return false;
   }
   const reference = feature as EReference;
-  // Containment proxies (cross-resource containment) are not supported; see deviation D2.
-  return reference.resolveProxies && !reference.containment && !reference.container;
+  return reference.resolveProxies && !reference.container;
 }
 
 function heldValues(object: BasicEObject, feature: EStructuralFeature): BasicEObject[] {

@@ -18,11 +18,12 @@ Java EMF resolves a proxy inside `eGet`, loading the target resource synchronous
 - **Replacement follows the recorded traces**: one `RESOLVE` notification per replaced slot (old value the proxy, new value the target, `wasSet` false, `isTouch` true), no update of the opposite end, no uniqueness check, and references with `resolveProxies=false` are never resolved, not even by `resolveAll`. A target of the wrong class throws `WrongType`.
 - **Unresolvable proxies stay.** The reference keeps the proxy; the holder's resource records the URI in `errors`, and a resource that failed to load records why.
 - **Resources** hold roots in a unique list and notify with Java EMF's feature IDs (`RESOURCE__CONTENTS` 2, `RESOURCE__IS_LOADED` 4). Path fragments follow Java EMF (`/`, `/1`, `//@shelves.0/@books.1`).
-- **One location per object** (deviation D2, proposed): an object is a resource root or contained, never both.
+- **Cross-resource containment follows Java EMF**: through a `resolveProxies=true` containment an object can be contained and a resource root at once; through a `resolveProxies=false` containment, gaining one place removes it from the other. An earlier draft proposed one location per object (deviation D2); that was dropped in favor of Java EMF's behavior.
+- **Containment proxies resolve in place**: the proxy loses its container, and the target gains the holder as container unless it already has one, which it keeps. `resolveAll` resolves an object's cross-references before its containments and then visits what the containments brought in, in a further load-then-replace round.
 - **Loading is a hook for now.** `ResourceSet.loader` fills a resource on demand. URI handlers and format readers replace it in phase 1.
 
 ## Consequences
 
-- The spec's `await resolve(proxy)` cannot replace "in place" as written. Proposed wording: `resolve(proxy)` returns the target; `resolveFeature` and `resolveAll` replace in place.
+- The spec's original `await resolve(proxy)` could not replace "in place" as written. The spec now says: `resolve(proxy)` returns the target; `resolveFeature` and `resolveAll` replace in place.
 - URIs are plain strings and proxy URIs must be absolute. The `URI` class, relative references and ID fragments are phase 1 work.
-- Containment proxies are not supported while D2 stands.
+- After a containment proxy resolves to an object that already has a container, a containment list can hold an object whose container is elsewhere, as in Java EMF. Removing it from that list leaves its container alone; Java EMF's behavior there is not recorded yet.
