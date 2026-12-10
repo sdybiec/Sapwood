@@ -13,7 +13,7 @@ Gate: core design proven against the first recorded traces.
 | Slot storage, `eIsSet` and unsettable features | Done | `unsettable/*`, ADR 0003 |
 | `EList` with unique, move, batch and index rules | Done | `lists/*` |
 | Containment and opposites, with notification order | Done | `containment/*`, `opposites/*` |
-| Containment cycles | Decision needed | Java EMF allows them; deviation D1 proposes rejecting them |
+| Containment cycles | Done | Rejected, as the spec requires; Java EMF allows them (accepted deviation D1) |
 | Async proxies | Not started | Needs resources and URIs, and `resolve` steps in the scenario format |
 | Generic types and annotations in the bootstrap | Not started | Needed for a full `Ecore.ecore` comparison |
 

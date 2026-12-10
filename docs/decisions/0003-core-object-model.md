@@ -21,4 +21,4 @@ Phase 0 must settle feature IDs, slot storage, typed notifications, and containm
 
 - Generated classes can subclass `BasicEObject` and use the same slot accessors; nothing is name-keyed at runtime.
 - Unfrozen metamodels recompute their feature tables on each call. That keeps editing simple and only costs while a metamodel is being built.
-- Containment cycles are rejected, unlike Java EMF (deviation D1, pending confirmation).
+- Containment cycles are rejected, unlike Java EMF (accepted deviation D1).
