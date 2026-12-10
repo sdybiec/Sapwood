@@ -1,0 +1,145 @@
+{
+  "id": "emfjson/load-tree",
+  "level": 1,
+  "description": "Loading a document: attributes, containment and references inside the resource; an opposite written on one end only is set on both.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.json"
+    },
+    {
+      "op": "load",
+      "resource": "rA",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/library/1.0.0#//Library",
+        "name": "City",
+        "shelves": [
+          {
+            "books": [
+              {
+                "label": "L",
+                "title": "One",
+                "pages": 10,
+                "isbn": null,
+                "tags": [
+                  "x",
+                  "y"
+                ],
+                "author": {
+                  "eClass": "http://sapwood.example/conformance/library/1.0.0#//Writer",
+                  "$ref": "//@writers.0"
+                },
+                "translation": {
+                  "$ref": "//@shelves.0/@books.1"
+                },
+                "cover": {
+                  "color": "red"
+                },
+                "related": [
+                  {
+                    "$ref": "//@shelves.0/@subShelves.0/@books.0"
+                  },
+                  {
+                    "eClass": "http://sapwood.example/conformance/library/1.0.0#//Book",
+                    "$ref": "//@shelves.0/@books.1"
+                  }
+                ]
+              },
+              {
+                "title": "",
+                "pages": 0,
+                "rating": 0
+              }
+            ],
+            "subShelves": [
+              {
+                "books": [
+                  {}
+                ]
+              }
+            ]
+          }
+        ],
+        "writers": [
+          {}
+        ],
+        "featured": {
+          "$ref": "//@shelves.0/@books.0"
+        },
+        "pinned": {
+          "$ref": "//@shelves.0/@subShelves.0/@books.0"
+        }
+      },
+      "names": {
+        "lib": "/",
+        "s1": "//@shelves.0",
+        "b1": "//@shelves.0/@books.0",
+        "b2": "//@shelves.0/@books.1",
+        "s2": "//@shelves.0/@subShelves.0",
+        "b3": "//@shelves.0/@subShelves.0/@books.0",
+        "w1": "//@writers.0",
+        "c1": "//@shelves.0/@books.0/@cover"
+      }
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "shelves"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "translation"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "translationOf"
+    },
+    {
+      "op": "get",
+      "target": "b3",
+      "feature": "shelf"
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "isbn"
+    },
+    {
+      "op": "isSet",
+      "target": "b2",
+      "feature": "pages"
+    },
+    {
+      "op": "isSet",
+      "target": "b2",
+      "feature": "isbn"
+    },
+    {
+      "op": "isSet",
+      "target": "b3",
+      "feature": "tags"
+    },
+    {
+      "op": "resourceOf",
+      "target": "b3"
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    }
+  ]
+}

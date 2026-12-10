@@ -1,0 +1,301 @@
+{
+  "id": "emfjson/save-cross-resource",
+  "level": 1,
+  "description": "Saving references to objects in other resources, to proxies and to objects in no resource: the reference is the target's URI made relative to the saved resource.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.json"
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/dir/b.json"
+    },
+    {
+      "op": "createResource",
+      "as": "rC",
+      "uri": "other:/c.json"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w2"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib2"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "sx"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "bx"
+    },
+    {
+      "op": "add",
+      "target": "lib2",
+      "feature": "shelves",
+      "value": {
+        "ref": "sx"
+      }
+    },
+    {
+      "op": "add",
+      "target": "sx",
+      "feature": "books",
+      "value": {
+        "ref": "bx"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rB",
+      "value": {
+        "ref": "lib2"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w3"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rC",
+      "value": {
+        "ref": "w3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "related",
+      "value": {
+        "ref": "bx"
+      }
+    },
+    {
+      "op": "set",
+      "target": "bx",
+      "feature": "author",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "coauthors",
+      "value": {
+        "ref": "w3"
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "save",
+      "resource": "rB"
+    },
+    {
+      "op": "save",
+      "resource": "rC"
+    },
+    {
+      "op": "createProxy",
+      "class": "Writer",
+      "as": "pw",
+      "uri": "mem:/x.json#//@writers.0"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "author",
+      "value": {
+        "ref": "pw"
+      }
+    },
+    {
+      "op": "createProxy",
+      "class": "Book",
+      "as": "pb",
+      "uri": "mem:/deep/er/y.json#/3"
+    },
+    {
+      "op": "add",
+      "target": "bx",
+      "feature": "related",
+      "value": {
+        "ref": "pb"
+      }
+    },
+    {
+      "op": "createProxy",
+      "class": "Shelf",
+      "as": "ps",
+      "uri": "mem:/dir/s.json#/"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "ps"
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "save",
+      "resource": "rB"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "sroot"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "bs"
+    },
+    {
+      "op": "add",
+      "target": "sroot",
+      "feature": "books",
+      "value": {
+        "ref": "bs"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rB",
+      "value": {
+        "ref": "sroot"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "sroot"
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "save",
+      "resource": "rB"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "ls"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "loose"
+    },
+    {
+      "op": "add",
+      "target": "ls",
+      "feature": "books",
+      "value": {
+        "ref": "loose"
+      }
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "related",
+      "value": {
+        "ref": "loose"
+      }
+    },
+    {
+      "op": "set",
+      "target": "lib",
+      "feature": "featured",
+      "value": {
+        "ref": "loose"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "alone"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "related",
+      "value": {
+        "ref": "alone"
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    }
+  ]
+}

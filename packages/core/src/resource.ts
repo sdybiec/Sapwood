@@ -18,9 +18,12 @@ import { illegalArgument, indexOutOfBounds, SapwoodError, unsupported, wrongType
 import { AdapterList, EventType, NO_INDEX } from "./notification.js";
 import { namedChild, namedSegment, positionalSegment } from "./ecore/fragments.js";
 import { globalRegistry, PackageRegistry } from "./registry.js";
+import { splitFragment as splitURI } from "./uri.js";
 
 /** Feature ID of a resource's contents in its notifications, as in Java EMF. */
 export const RESOURCE__CONTENTS = 2;
+/** Feature ID of a resource's modified state in its notifications, as in Java EMF. */
+export const RESOURCE__IS_MODIFIED = 3;
 /** Feature ID of a resource's loaded state in its notifications, as in Java EMF. */
 export const RESOURCE__IS_LOADED = 4;
 
@@ -33,10 +36,36 @@ export interface ResourceDiagnostic {
 
 let removeRoot: (resource: Resource, root: BasicEObject) => void;
 let markLoaded: (resource: Resource) => void;
+let setLoading: (resource: Resource, loading: boolean) => void;
+let touchModified: (resource: Resource) => void;
 
 /**
- * A document: an ordered list of root objects under a URI. Phase 0 has contents, membership and
- * path fragments; `load` and `save` arrive with emfjson in phase 1.
+ * Starts a load: until {@link internalEndLoad}, adding roots does not mark the resource loaded.
+ * Internal; format readers use it.
+ */
+export function internalBeginLoad(resource: Resource): void {
+  setLoading(resource, true);
+}
+
+/**
+ * Ends a load, whether it succeeded or not: the resource becomes loaded, with a notification,
+ * and then reports its unchanged modified state, as Java EMF does.
+ */
+export function internalEndLoad(resource: Resource): void {
+  setLoading(resource, false);
+  markLoaded(resource);
+  touchModified(resource);
+}
+
+/** Reports the unchanged modified state after a save, as Java EMF does. Internal. */
+export function internalSaved(resource: Resource): void {
+  touchModified(resource);
+}
+
+/**
+ * A document: an ordered list of root objects under a URI, with membership and path fragments.
+ * `loadEmfJson` and `saveEmfJson` read and write its contents; `load` and `save` through a URI
+ * handler come later in phase 1.
  */
 export class Resource {
   readonly uri: string;
@@ -51,13 +80,15 @@ export class Resource {
   static {
     removeRoot = (resource, root) => resource.#contents.remove(root);
     markLoaded = (resource) => resource.#contents.markLoaded();
+    setLoading = (resource, loading) => resource.#contents.setLoading(loading);
+    touchModified = (resource) => resource.#contents.touchModified();
     internalOnRemoveRoot(removeRoot);
   }
 
   constructor(uri: string, resourceSet: ResourceSet | null = null) {
     this.uri = uri;
     this.#resourceSet = resourceSet;
-    this.#contents = new ResourceContents(this, (type, featureID, oldValue, newValue, position, wasSet) => {
+    this.#contents = new ResourceContents(this, (type, featureID, oldValue, newValue, position, wasSet, isTouch = false) => {
       if (featureID === RESOURCE__IS_LOADED) {
         this.#loaded = newValue as boolean;
       }
@@ -71,7 +102,7 @@ export class Resource {
           newValue,
           position,
           wasSet,
-          isTouch: false,
+          isTouch,
         });
       }
     });
@@ -86,7 +117,7 @@ export class Resource {
     return this.#resourceSet;
   }
 
-  /** True once the resource has been given contents or has been loaded. */
+  /** True once the resource has been given contents or a load has been tried, even one that failed. */
   get isLoaded(): boolean {
     return this.#loaded;
   }
@@ -177,6 +208,7 @@ type ResourceNotify = (
   newValue: unknown,
   position: number,
   wasSet: boolean,
+  isTouch?: boolean,
 ) => void;
 
 /** A resource's root list. Unique; an object is a root of at most one resource. */
@@ -184,6 +216,7 @@ class ResourceContents implements EList<EObject> {
   readonly #resource: Resource;
   readonly #notify: ResourceNotify;
   #items: BasicEObject[] = [];
+  #loading = false;
 
   constructor(resource: Resource, notify: ResourceNotify) {
     this.#resource = resource;
@@ -262,8 +295,17 @@ class ResourceContents implements EList<EObject> {
     return value;
   }
 
+  setLoading(loading: boolean): void {
+    this.#loading = loading;
+  }
+
+  /** The modified state is not tracked yet; Java EMF reports it unchanged after a load or save. */
+  touchModified(): void {
+    this.#notify(EventType.SET, RESOURCE__IS_MODIFIED, false, false, NO_INDEX, false, true);
+  }
+
   markLoaded(): void {
-    if (!this.#resource.isLoaded) {
+    if (!this.#loading && !this.#resource.isLoaded) {
       this.#notify(EventType.SET, RESOURCE__IS_LOADED, false, true, NO_INDEX, false);
     }
   }
@@ -541,7 +583,3 @@ function heldValues(object: BasicEObject, feature: EStructuralFeature): BasicEOb
   return value instanceof BasicEObject ? [value] : [];
 }
 
-function splitURI(uri: string): [string, string] {
-  const hash = uri.indexOf("#");
-  return hash < 0 ? [uri, ""] : [uri.slice(0, hash), uri.slice(hash + 1)];
-}

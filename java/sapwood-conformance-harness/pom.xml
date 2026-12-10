@@ -26,6 +26,11 @@
       <version>${emf.xmi.version}</version>
     </dependency>
     <dependency>
+      <groupId>org.eclipse.emfcloud</groupId>
+      <artifactId>emfjson-jackson</artifactId>
+      <version>${emfjson.version}</version>
+    </dependency>
+    <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-databind</artifactId>
       <version>${jackson.version}</version>
@@ -47,6 +52,10 @@
             <systemProperty>
               <key>sapwood.emf.version</key>
               <value>ecore ${emf.ecore.version}, xmi ${emf.xmi.version}</value>
+            </systemProperty>
+            <systemProperty>
+              <key>sapwood.emfjson.version</key>
+              <value>${emfjson.version}</value>
             </systemProperty>
           </systemProperties>
         </configuration>

@@ -71,6 +71,8 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | `resourceAdd`, `resourceRemove` | `resource`, `value`, optional `index` (add) | boolean (add only without `index`) |
 | `resourceOf`, `fragment` | `target` | `{ "resource": name }` or null; the path fragment or null |
 | `objectAt` | `resource`, `fragment` | the object or null |
+| `save` | `resource`, optional `options` | `{ "json": document }`: the resource's contents as emfjson. `options` are emfjson-jackson feature names with booleans: `OPTION_SERIALIZE_TYPE`, `OPTION_SERIALIZE_DEFAULT_VALUE` |
+| `load` | `resource`, `json`, optional `names` | none. Reads the emfjson document into the resource. `names` maps a name to the fragment of a loaded object, so later steps can use it and its notifications are recorded |
 | `createProxy` | `class`, `uri`, `as` | none |
 | `isProxy` | `target` | boolean |
 | `resolve` | `target`, `feature` | the feature's value after resolving the proxies it holds |
@@ -78,9 +80,11 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | `featureIds` | `class`, optional `package` | feature names in feature ID order |
 | `dumpPackage` | `nsURI`, optional `exclude` (feature names) | the package as a canonical tree |
 
+`save` and `load` need a resource whose URI ends in `.json`; on Java EMF that makes it an emfjson-jackson resource. Sapwood runs them as `saveEmfJson` and `loadEmfJson`. emfjson-jackson can resolve a loaded proxy while saving and Sapwood never does, so scenarios do not save a resource that holds one. See [ADR 0006](../docs/decisions/0006-emfjson.md).
+
 `get` and the final state never resolve proxies; only `resolve` and `resolveAll` do. On Java EMF `resolve` is a resolving `eGet`; on Sapwood it is `await resourceSet.resolveFeature(...)`.
 
-Values: JSON strings, numbers and booleans for attributes, `{ "ref": "name" }` for objects, arrays for many-valued features, `null`. `{ "uri": "nsURI#fragment" }` stands for an object of a registered metamodel, such as an Ecore data type. In results, an object with no name and no metamodel appears as `{ "unnamed": className }`.
+Values: JSON strings, numbers and booleans for attributes, `{ "ref": "name" }` for objects, arrays for many-valued features, `null`. `{ "uri": "nsURI#fragment" }` stands for an object of a registered metamodel, such as an Ecore data type. In results, an object with no name and no metamodel appears as `{ "unnamed": className }`, with `"proxy": uri` when it is a proxy.
 
 A step may carry `"unordered": true` when Java EMF's notification order within it changes from run to run (so far only several generic types sharing one type parameter). The recorder writes such a step's notifications sorted, and the comparison sorts both sides.
 

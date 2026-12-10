@@ -1,0 +1,288 @@
+{
+  "id": "emfjson/load-types",
+  "level": 1,
+  "description": "Loading objects that carry their class: before or after their other properties, an empty document, null values, an object of the wrong class, and loading a resource that is already loaded.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.json"
+    },
+    {
+      "op": "load",
+      "resource": "rA",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+        "size": 2,
+        "main": {
+          "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Task",
+          "done": true,
+          "steps": [
+            {
+              "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+              "text": "x"
+            }
+          ]
+        },
+        "items": [
+          {
+            "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+            "name": "n"
+          },
+          {
+            "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Task"
+          }
+        ],
+        "first": {
+          "text": "f"
+        },
+        "pick": {
+          "$ref": "//@items.1"
+        },
+        "notes": [
+          {
+            "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+            "$ref": "//@first"
+          },
+          {
+            "$ref": "//@items.0"
+          }
+        ]
+      },
+      "names": {
+        "box": "/",
+        "main": "//@main",
+        "i0": "//@items.0",
+        "i1": "//@items.1",
+        "first": "//@first",
+        "st": "//@main/@steps.0"
+      }
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "items"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "first"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "pick"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "notes"
+    },
+    {
+      "op": "get",
+      "target": "main",
+      "feature": "steps"
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/b.json"
+    },
+    {
+      "op": "load",
+      "resource": "rB",
+      "json": {
+        "size": 3,
+        "main": {
+          "name": "late class",
+          "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note"
+        },
+        "pick": {
+          "$ref": "//@main",
+          "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note"
+        },
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box"
+      },
+      "names": {
+        "boxB": "/",
+        "mainB": "//@main"
+      }
+    },
+    {
+      "op": "get",
+      "target": "boxB",
+      "feature": "pick"
+    },
+    {
+      "op": "save",
+      "resource": "rB"
+    },
+    {
+      "op": "createResource",
+      "as": "rC",
+      "uri": "mem:/c.json"
+    },
+    {
+      "op": "load",
+      "resource": "rC",
+      "json": []
+    },
+    {
+      "op": "save",
+      "resource": "rC"
+    },
+    {
+      "op": "createResource",
+      "as": "rD",
+      "uri": "mem:/d.json"
+    },
+    {
+      "op": "load",
+      "resource": "rD",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+        "size": null,
+        "main": null,
+        "pick": null
+      },
+      "names": {
+        "boxD": "/"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "boxD",
+      "feature": "size"
+    },
+    {
+      "op": "save",
+      "resource": "rD"
+    },
+    {
+      "op": "createResource",
+      "as": "rE",
+      "uri": "mem:/e.json"
+    },
+    {
+      "op": "load",
+      "resource": "rE",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+        "first": {
+          "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Task",
+          "done": true
+        }
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rE"
+    },
+    {
+      "op": "createResource",
+      "as": "rF",
+      "uri": "mem:/f.json"
+    },
+    {
+      "op": "load",
+      "resource": "rF",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+        "items": [
+          {
+            "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note"
+          },
+          {
+            "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box"
+          }
+        ]
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rF"
+    },
+    {
+      "op": "load",
+      "resource": "rC",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+        "size": 9
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rC"
+    },
+    {
+      "op": "load",
+      "resource": "rA",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+        "size": 9
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "createResource",
+      "as": "rG",
+      "uri": "mem:/g.json"
+    },
+    {
+      "op": "create",
+      "class": "Box",
+      "as": "g1"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rG",
+      "value": {
+        "ref": "g1"
+      }
+    },
+    {
+      "op": "load",
+      "resource": "rG",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+        "size": 9
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rG"
+    },
+    {
+      "op": "resourceRemove",
+      "resource": "rG",
+      "value": {
+        "ref": "g1"
+      }
+    },
+    {
+      "op": "load",
+      "resource": "rG",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Box",
+        "size": 8
+      }
+    },
+    {
+      "op": "save",
+      "resource": "rG"
+    }
+  ]
+}

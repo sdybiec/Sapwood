@@ -1,0 +1,983 @@
+{
+  "scenario" : "emfjson/save-references",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0, emfjson-jackson 2.3.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "lib"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "ADD",
+          "feature" : "shelves",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "ADD",
+          "feature" : "subShelves",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s2"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : [
+            {
+              "ref" : "b1"
+            },
+            {
+              "ref" : "b2"
+            }
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b3"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "ADD",
+          "feature" : "writers",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "author",
+          "featureID" : 8,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Library",
+          "shelves" : [
+            {
+              "books" : [
+                {
+                  "author" : {
+                    "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Writer",
+                    "$ref" : "//@writers.0"
+                  }
+                },
+                { }
+              ],
+              "subShelves" : [
+                {
+                  "books" : [
+                    { }
+                  ]
+                }
+              ]
+            }
+          ],
+          "writers" : [
+            {
+              "books" : [
+                {
+                  "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                  "$ref" : "//@shelves.0/@books.0"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "related",
+          "featureID" : 13,
+          "oldValue" : null,
+          "newValue" : [
+            {
+              "ref" : "b3"
+            },
+            {
+              "ref" : "b2"
+            }
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Library",
+          "shelves" : [
+            {
+              "books" : [
+                {
+                  "author" : {
+                    "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Writer",
+                    "$ref" : "//@writers.0"
+                  },
+                  "related" : [
+                    {
+                      "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                      "$ref" : "//@shelves.0/@subShelves.0/@books.0"
+                    },
+                    {
+                      "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                      "$ref" : "//@shelves.0/@books.1"
+                    }
+                  ]
+                },
+                { }
+              ],
+              "subShelves" : [
+                {
+                  "books" : [
+                    { }
+                  ]
+                }
+              ]
+            }
+          ],
+          "writers" : [
+            {
+              "books" : [
+                {
+                  "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                  "$ref" : "//@shelves.0/@books.0"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "SET",
+          "feature" : "featured",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "translationOf",
+          "featureID" : 11,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "translation",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "SET",
+          "feature" : "pinned",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b3"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Library",
+          "shelves" : [
+            {
+              "books" : [
+                {
+                  "author" : {
+                    "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Writer",
+                    "$ref" : "//@writers.0"
+                  },
+                  "translation" : {
+                    "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                    "$ref" : "//@shelves.0/@books.1"
+                  },
+                  "related" : [
+                    {
+                      "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                      "$ref" : "//@shelves.0/@subShelves.0/@books.0"
+                    },
+                    {
+                      "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                      "$ref" : "//@shelves.0/@books.1"
+                    }
+                  ]
+                },
+                {
+                  "translationOf" : {
+                    "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                    "$ref" : "//@shelves.0/@books.0"
+                  }
+                }
+              ],
+              "subShelves" : [
+                {
+                  "books" : [
+                    { }
+                  ]
+                }
+              ]
+            }
+          ],
+          "writers" : [
+            {
+              "books" : [
+                {
+                  "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                  "$ref" : "//@shelves.0/@books.0"
+                }
+              ]
+            }
+          ],
+          "featured" : {
+            "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+            "$ref" : "//@shelves.0/@books.0"
+          },
+          "pinned" : {
+            "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+            "$ref" : "//@shelves.0/@subShelves.0/@books.0"
+          }
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "w2"
+          },
+          "eventType" : "ADD",
+          "feature" : "coauthored",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b2"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "ADD",
+          "feature" : "coauthors",
+          "featureID" : 9,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w2"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "json" : [
+          {
+            "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Library",
+            "shelves" : [
+              {
+                "books" : [
+                  {
+                    "author" : {
+                      "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Writer",
+                      "$ref" : "/0/@writers.0"
+                    },
+                    "translation" : {
+                      "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                      "$ref" : "/0/@shelves.0/@books.1"
+                    },
+                    "related" : [
+                      {
+                        "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                        "$ref" : "/0/@shelves.0/@subShelves.0/@books.0"
+                      },
+                      {
+                        "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                        "$ref" : "/0/@shelves.0/@books.1"
+                      }
+                    ]
+                  },
+                  {
+                    "coauthors" : [
+                      {
+                        "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Writer",
+                        "$ref" : "/1"
+                      }
+                    ],
+                    "translationOf" : {
+                      "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                      "$ref" : "/0/@shelves.0/@books.0"
+                    }
+                  }
+                ],
+                "subShelves" : [
+                  {
+                    "books" : [
+                      { }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "writers" : [
+              {
+                "books" : [
+                  {
+                    "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                    "$ref" : "/0/@shelves.0/@books.0"
+                  }
+                ]
+              }
+            ],
+            "featured" : {
+              "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+              "$ref" : "/0/@shelves.0/@books.0"
+            },
+            "pinned" : {
+              "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+              "$ref" : "/0/@shelves.0/@subShelves.0/@books.0"
+            }
+          },
+          {
+            "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Writer",
+            "coauthored" : [
+              {
+                "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                "$ref" : "/0/@shelves.0/@books.1"
+              }
+            ]
+          }
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "ADD",
+          "feature" : "related",
+          "featureID" : 13,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "loose"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "json" : [
+          {
+            "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Library",
+            "shelves" : [
+              {
+                "books" : [
+                  {
+                    "author" : {
+                      "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Writer",
+                      "$ref" : "/0/@writers.0"
+                    },
+                    "translation" : {
+                      "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                      "$ref" : "/0/@shelves.0/@books.1"
+                    },
+                    "related" : [
+                      {
+                        "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                        "$ref" : "/0/@shelves.0/@subShelves.0/@books.0"
+                      },
+                      {
+                        "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                        "$ref" : "/0/@shelves.0/@books.1"
+                      }
+                    ]
+                  },
+                  {
+                    "coauthors" : [
+                      {
+                        "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Writer",
+                        "$ref" : "/1"
+                      }
+                    ],
+                    "translationOf" : {
+                      "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                      "$ref" : "/0/@shelves.0/@books.0"
+                    }
+                  }
+                ],
+                "subShelves" : [
+                  {
+                    "books" : [
+                      {
+                        "related" : [
+                          {
+                            "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                            "$ref" : "#//"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "writers" : [
+              {
+                "books" : [
+                  {
+                    "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                    "$ref" : "/0/@shelves.0/@books.0"
+                  }
+                ]
+              }
+            ],
+            "featured" : {
+              "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+              "$ref" : "/0/@shelves.0/@books.0"
+            },
+            "pinned" : {
+              "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+              "$ref" : "/0/@shelves.0/@subShelves.0/@books.0"
+            }
+          },
+          {
+            "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Writer",
+            "coauthored" : [
+              {
+                "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+                "$ref" : "/0/@shelves.0/@books.1"
+              }
+            ]
+          }
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "lib" : {
+      "eClass" : "Library",
+      "container" : null,
+      "features" : {
+        "shelves" : [
+          {
+            "ref" : "s1"
+          }
+        ],
+        "writers" : [
+          {
+            "ref" : "w1"
+          }
+        ],
+        "featured" : {
+          "ref" : "b1"
+        },
+        "pinned" : {
+          "ref" : "b3"
+        }
+      }
+    },
+    "s1" : {
+      "eClass" : "Shelf",
+      "container" : {
+        "ref" : "lib",
+        "feature" : "shelves"
+      },
+      "features" : {
+        "books" : [
+          {
+            "ref" : "b1"
+          },
+          {
+            "ref" : "b2"
+          }
+        ],
+        "subShelves" : [
+          {
+            "ref" : "s2"
+          }
+        ]
+      }
+    },
+    "s2" : {
+      "eClass" : "Shelf",
+      "container" : {
+        "ref" : "s1",
+        "feature" : "subShelves"
+      },
+      "features" : {
+        "books" : [
+          {
+            "ref" : "b3"
+          }
+        ]
+      }
+    },
+    "b1" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : "s1",
+        "feature" : "books"
+      },
+      "features" : {
+        "shelf" : {
+          "ref" : "s1"
+        },
+        "author" : {
+          "ref" : "w1"
+        },
+        "translation" : {
+          "ref" : "b2"
+        },
+        "related" : [
+          {
+            "ref" : "b3"
+          },
+          {
+            "ref" : "b2"
+          }
+        ]
+      }
+    },
+    "b2" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : "s1",
+        "feature" : "books"
+      },
+      "features" : {
+        "shelf" : {
+          "ref" : "s1"
+        },
+        "coauthors" : [
+          {
+            "ref" : "w2"
+          }
+        ],
+        "translationOf" : {
+          "ref" : "b1"
+        }
+      }
+    },
+    "b3" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : "s2",
+        "feature" : "books"
+      },
+      "features" : {
+        "shelf" : {
+          "ref" : "s2"
+        },
+        "related" : [
+          {
+            "ref" : "loose"
+          }
+        ]
+      }
+    },
+    "w1" : {
+      "eClass" : "Writer",
+      "container" : {
+        "ref" : "lib",
+        "feature" : "writers"
+      },
+      "features" : {
+        "books" : [
+          {
+            "ref" : "b1"
+          }
+        ]
+      }
+    },
+    "w2" : {
+      "eClass" : "Writer",
+      "container" : null,
+      "features" : {
+        "coauthored" : [
+          {
+            "ref" : "b2"
+          }
+        ]
+      }
+    },
+    "loose" : {
+      "eClass" : "Book",
+      "container" : null,
+      "features" : { }
+    }
+  },
+  "resources" : {
+    "rA" : {
+      "uri" : "mem:/a.json",
+      "contents" : [
+        {
+          "ref" : "lib"
+        },
+        {
+          "ref" : "w2"
+        }
+      ]
+    }
+  }
+}

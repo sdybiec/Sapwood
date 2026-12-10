@@ -1,0 +1,461 @@
+{
+  "scenario" : "emfjson/load-references",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0, emfjson-jackson 2.3.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Library"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Writer"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Writer",
+          "proxy" : "mem:/dir/b.json#/0"
+        },
+        {
+          "unnamed" : "Writer",
+          "proxy" : "other:/c.json#/"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "unnamed" : "Book",
+        "proxy" : "mem:/nowhere.json#/"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "json" : [
+          {
+            "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Library",
+            "shelves" : [
+              {
+                "books" : [
+                  {
+                    "coauthors" : [
+                      {
+                        "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Writer",
+                        "$ref" : "dir/b.json#/0"
+                      },
+                      {
+                        "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Writer",
+                        "$ref" : "other:/c.json#/"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "featured" : {
+              "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Book",
+              "$ref" : "nowhere.json#/"
+            }
+          },
+          {
+            "eClass" : "http://sapwood.example/conformance/library/1.0.0#//Writer"
+          }
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rB"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Library"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rB"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Writer"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rB"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rB"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "ref" : "wB"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "wB"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "c0"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "c0"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Book",
+          "proxy" : "mem:/sub/b.json#/0/@shelves.0/@books.1"
+        },
+        {
+          "unnamed" : "Book",
+          "proxy" : "mem:/sub/b.json#/0/@shelves.0/@books.2"
+        },
+        {
+          "unnamed" : "Book",
+          "proxy" : "mem:/sub/b.json#/0/@shelves.0/@books.3"
+        },
+        {
+          "ref" : "c4"
+        },
+        {
+          "unnamed" : "Book",
+          "proxy" : "mem:/up.json#/"
+        }
+      ],
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "lib" : {
+      "eClass" : "Library",
+      "container" : null,
+      "features" : {
+        "shelves" : [
+          {
+            "ref" : "s1"
+          }
+        ],
+        "featured" : {
+          "unnamed" : "Book",
+          "proxy" : "mem:/nowhere.json#/"
+        }
+      }
+    },
+    "s1" : {
+      "eClass" : "Shelf",
+      "container" : {
+        "ref" : "lib",
+        "feature" : "shelves"
+      },
+      "features" : {
+        "books" : [
+          {
+            "ref" : "b1"
+          }
+        ]
+      }
+    },
+    "b1" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : "s1",
+        "feature" : "books"
+      },
+      "features" : {
+        "shelf" : {
+          "ref" : "s1"
+        },
+        "coauthors" : [
+          {
+            "unnamed" : "Writer",
+            "proxy" : "mem:/dir/b.json#/0"
+          },
+          {
+            "unnamed" : "Writer",
+            "proxy" : "other:/c.json#/"
+          }
+        ]
+      }
+    },
+    "w2" : {
+      "eClass" : "Writer",
+      "container" : null,
+      "features" : { }
+    },
+    "libB" : {
+      "eClass" : "Library",
+      "container" : null,
+      "features" : {
+        "shelves" : [
+          {
+            "unnamed" : "Shelf"
+          }
+        ]
+      }
+    },
+    "c0" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : null,
+        "feature" : "books"
+      },
+      "features" : {
+        "shelf" : {
+          "unnamed" : "Shelf"
+        },
+        "author" : {
+          "ref" : "wB"
+        },
+        "coauthors" : [
+          {
+            "ref" : "wB"
+          }
+        ],
+        "related" : [
+          {
+            "unnamed" : "Book",
+            "proxy" : "mem:/sub/b.json#/0/@shelves.0/@books.1"
+          },
+          {
+            "unnamed" : "Book",
+            "proxy" : "mem:/sub/b.json#/0/@shelves.0/@books.2"
+          },
+          {
+            "unnamed" : "Book",
+            "proxy" : "mem:/sub/b.json#/0/@shelves.0/@books.3"
+          },
+          {
+            "ref" : "c4"
+          },
+          {
+            "unnamed" : "Book",
+            "proxy" : "mem:/up.json#/"
+          }
+        ]
+      }
+    },
+    "c1" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : null,
+        "feature" : "books"
+      },
+      "features" : {
+        "shelf" : {
+          "unnamed" : "Shelf"
+        }
+      }
+    },
+    "c2" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : null,
+        "feature" : "books"
+      },
+      "features" : {
+        "shelf" : {
+          "unnamed" : "Shelf"
+        }
+      }
+    },
+    "c3" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : null,
+        "feature" : "books"
+      },
+      "features" : {
+        "shelf" : {
+          "unnamed" : "Shelf"
+        }
+      }
+    },
+    "c4" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : null,
+        "feature" : "books"
+      },
+      "features" : {
+        "shelf" : {
+          "unnamed" : "Shelf"
+        }
+      }
+    },
+    "wB" : {
+      "eClass" : "Writer",
+      "container" : null,
+      "features" : {
+        "books" : [
+          {
+            "ref" : "c0"
+          }
+        ],
+        "coauthored" : [
+          {
+            "ref" : "c0"
+          }
+        ]
+      }
+    }
+  },
+  "resources" : {
+    "rA" : {
+      "uri" : "mem:/a.json",
+      "contents" : [
+        {
+          "ref" : "lib"
+        },
+        {
+          "ref" : "w2"
+        }
+      ]
+    },
+    "rB" : {
+      "uri" : "mem:/sub/b.json",
+      "contents" : [
+        {
+          "ref" : "libB"
+        },
+        {
+          "ref" : "wB"
+        }
+      ]
+    }
+  }
+}

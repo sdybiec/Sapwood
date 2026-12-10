@@ -31,6 +31,9 @@ import org.eclipse.emf.ecore.util.EContentAdapter;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.eclipse.emf.ecore.util.InternalEList;
 import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
+import org.eclipse.emfcloud.jackson.module.EMFModule;
+import org.eclipse.emfcloud.jackson.resource.JsonResource;
+import org.eclipse.emfcloud.jackson.resource.JsonResourceFactory;
 
 /**
  * Runs one scenario script on Java EMF and returns its trace. The script format is described in
@@ -57,15 +60,31 @@ final class ScenarioRunner {
         .getResourceFactoryRegistry()
         .getExtensionToFactoryMap()
         .put("*", new XMIResourceFactoryImpl());
+    // A resource whose URI ends in .json is an emfjson-jackson resource, the oracle for emfjson.
+    resourceSet
+        .getResourceFactoryRegistry()
+        .getExtensionToFactoryMap()
+        .put("json", new JsonResourceFactory());
   }
 
   ObjectNode run(JsonNode scenario) {
     if (scenario.hasNonNull("metamodel")) {
       metamodel = metamodels.load(scenario.get("metamodel").asText());
+      // Loading a document finds its classes through the resource set's package registry.
+      resourceSet.getPackageRegistry().put(metamodel.getNsURI(), metamodel);
     }
     ObjectNode trace = mapper.createObjectNode();
     trace.put("scenario", scenario.get("id").asText());
-    trace.put("oracle", "Java EMF " + System.getProperty("sapwood.emf.version", "unknown"));
+    String oracle = "Java EMF " + System.getProperty("sapwood.emf.version", "unknown");
+    for (JsonNode step : scenario.get("steps")) {
+      String op = step.get("op").asText();
+      if (op.equals("save") || op.equals("load")) {
+        // Only the scenarios that read or write emfjson name its oracle.
+        oracle += ", emfjson-jackson " + System.getProperty("sapwood.emfjson.version", "unknown");
+        break;
+      }
+    }
+    trace.put("oracle", oracle);
     ArrayNode steps = trace.putArray("steps");
     for (JsonNode step : scenario.get("steps")) {
       notifications.clear();
@@ -176,6 +195,35 @@ final class ScenarioRunner {
         resources.put(name, resource);
         resourceNames.put(resource, name);
         resource.eAdapters().add(new Recorder());
+        return null;
+      }
+      case "save" -> {
+        ObjectNode result = mapper.createObjectNode();
+        result.set("json", saveJson(jsonResource(step), step.get("options")));
+        return result;
+      }
+      case "load" -> {
+        JsonResource resource = jsonResource(step);
+        try {
+          resource.load(new java.io.ByteArrayInputStream(mapper.writeValueAsBytes(step.get("json"))), null);
+        } catch (java.io.IOException e) {
+          throw new IllegalStateException(e);
+        }
+        // "names" maps a name to the fragment of a loaded object, so later steps can use it.
+        if (step.hasNonNull("names")) {
+          step.get("names")
+              .fields()
+              .forEachRemaining(
+                  entry -> {
+                    EObject object = resource.getEObject(entry.getValue().asText());
+                    if (object == null) {
+                      throw new HarnessError("nothing at " + entry.getValue().asText());
+                    }
+                    objects.put(entry.getKey(), object);
+                    names.put(object, entry.getKey());
+                    object.eAdapters().add(new Recorder());
+                  });
+        }
         return null;
       }
       case "resourceAdd" -> {
@@ -372,6 +420,38 @@ final class ScenarioRunner {
     return resource;
   }
 
+  private JsonResource jsonResource(JsonNode step) {
+    if (resource(step) instanceof JsonResource json) {
+      return json;
+    }
+    throw new HarnessError("resource " + step.get("resource") + " needs a URI ending in .json");
+  }
+
+  /** What emfjson-jackson writes for the resource, with its defaults or the given module features. */
+  private JsonNode saveJson(JsonResource resource, JsonNode options) {
+    if (options != null && options.isObject()) {
+      EMFModule module = new EMFModule();
+      options
+          .fields()
+          .forEachRemaining(
+              option -> module.configure(EMFModule.Feature.valueOf(option.getKey()), option.getValue().asBoolean()));
+      ObjectMapper configured = new ObjectMapper();
+      configured.registerModule(module);
+      resource.setObjectMapper(configured);
+    }
+    java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+    try {
+      resource.save(out, null);
+      return mapper.readTree(out.toByteArray());
+    } catch (java.io.IOException e) {
+      throw new IllegalStateException(e);
+    } finally {
+      if (options != null && options.isObject()) {
+        resource.setObjectMapper(EMFModule.setupDefaultMapper());
+      }
+    }
+  }
+
   /** The feature's value without resolving proxies. */
   private static Object raw(EObject target, EStructuralFeature feature) {
     Object value = target.eGet(feature, false);
@@ -484,6 +564,9 @@ final class ScenarioRunner {
         ref.put("feature", feature.getName());
       } else {
         ref.put("unnamed", object.eClass().getName());
+        if (object.eIsProxy()) {
+          ref.put("proxy", ((InternalEObject) object).eProxyURI().toString());
+        }
       }
       return ref;
     }

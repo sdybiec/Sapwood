@@ -1,0 +1,170 @@
+{
+  "id": "emfjson/load-references",
+  "level": 1,
+  "description": "Loading references: a bare fragment becomes the object it names; a reference with a resource part becomes a proxy with an absolute URI, even when it names the resource being loaded.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.json"
+    },
+    {
+      "op": "load",
+      "resource": "rA",
+      "json": [
+        {
+          "eClass": "http://sapwood.example/conformance/library/1.0.0#//Library",
+          "shelves": [
+            {
+              "books": [
+                {
+                  "coauthors": [
+                    {
+                      "eClass": "http://sapwood.example/conformance/library/1.0.0#//Writer",
+                      "$ref": "dir/b.json#/0"
+                    },
+                    {
+                      "eClass": "http://sapwood.example/conformance/library/1.0.0#//Writer",
+                      "$ref": "other:/c.json#/"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "featured": {
+            "eClass": "http://sapwood.example/conformance/library/1.0.0#//Book",
+            "$ref": "nowhere.json#/"
+          }
+        },
+        {
+          "eClass": "http://sapwood.example/conformance/library/1.0.0#//Writer"
+        }
+      ],
+      "names": {
+        "lib": "/0",
+        "s1": "/0/@shelves.0",
+        "b1": "/0/@shelves.0/@books.0",
+        "w2": "/1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "shelves"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "coauthors"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "featured"
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/sub/b.json"
+    },
+    {
+      "op": "load",
+      "resource": "rB",
+      "json": [
+        {
+          "eClass": "http://sapwood.example/conformance/library/1.0.0#//Library",
+          "shelves": [
+            {
+              "books": [
+                {
+                  "author": {
+                    "eClass": "http://sapwood.example/conformance/library/1.0.0#//Writer",
+                    "$ref": "/1"
+                  },
+                  "coauthors": [
+                    {
+                      "eClass": "http://sapwood.example/conformance/library/1.0.0#//Writer",
+                      "$ref": "/1"
+                    },
+                    {
+                      "eClass": "http://sapwood.example/conformance/library/1.0.0#//Writer",
+                      "$ref": "/1"
+                    }
+                  ],
+                  "related": [
+                    {
+                      "eClass": "http://sapwood.example/conformance/library/1.0.0#//Book",
+                      "$ref": "mem:/sub/b.json#/0/@shelves.0/@books.1"
+                    },
+                    {
+                      "eClass": "http://sapwood.example/conformance/library/1.0.0#//Book",
+                      "$ref": "b.json#/0/@shelves.0/@books.2"
+                    },
+                    {
+                      "eClass": "http://sapwood.example/conformance/library/1.0.0#//Book",
+                      "$ref": "#/0/@shelves.0/@books.3"
+                    },
+                    {
+                      "$ref": "/0/@shelves.0/@books.4"
+                    },
+                    {
+                      "eClass": "http://sapwood.example/conformance/library/1.0.0#//Book",
+                      "$ref": "../up.json#/"
+                    }
+                  ]
+                },
+                {},
+                {},
+                {},
+                {}
+              ]
+            }
+          ]
+        },
+        {
+          "eClass": "http://sapwood.example/conformance/library/1.0.0#//Writer"
+        }
+      ],
+      "names": {
+        "libB": "/0",
+        "c0": "/0/@shelves.0/@books.0",
+        "c1": "/0/@shelves.0/@books.1",
+        "c2": "/0/@shelves.0/@books.2",
+        "c3": "/0/@shelves.0/@books.3",
+        "c4": "/0/@shelves.0/@books.4",
+        "wB": "/1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "c0",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "c0",
+      "feature": "coauthors"
+    },
+    {
+      "op": "get",
+      "target": "wB",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "wB",
+      "feature": "coauthored"
+    },
+    {
+      "op": "get",
+      "target": "c0",
+      "feature": "related"
+    }
+  ]
+}
