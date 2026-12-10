@@ -18,15 +18,15 @@ Phase 0 already built much of this as a spike; see [phase-0.md](phase-0.md). Thi
 | `URIHandler` and the in-memory handler; formats by content type and extension; `load` and `save` on resources | Done | ADR 0007, `packages/core/test/storage.test.ts`. Sapwood's own design, so unit tests in place of scenarios |
 | emfjson reader and writer, with `load` and `save` scenario steps | Done for objects and references | `emfjson/*`, ADR 0006. `saveEmfJson` and `loadEmfJson`; oracle is emfjson-jackson 2.3.0 |
 | Resource IDs (`getID`, `setID`), generated IDs (`useUUIDs`), emfjson `OPTION_USE_ID` | Done | `resources/explicit-ids`, `resources/generated-ids`, `emfjson/save-resource-ids`, `emfjson/save-generated-ids`, `emfjson/load-ids-option`; ADR 0008 |
-| emfjson: volatile features, malformed documents on the oracle | Open | ADR 0006 lists what is not recorded |
-| Derived features that are stored (derived without volatile) | Open | Java EMF stores them; Sapwood rejects the read. Found while recording `emfjson/save-types` |
+| emfjson: malformed documents on the oracle | Open | ADR 0006 lists what is not recorded |
+| Derived and volatile features without behavior are stored | Done | `derived/stored-attributes`, `derived/stored-references`, `derived/resolve-proxies`, `emfjson/derived-features`; ADR 0003 |
 | Data type conversion needed by emfjson (the full `EFactory` conversion is phase 2) | Done, except `EBigDecimal` and single precision for `EFloat` | `emfjson/save-values`, `emfjson/load-values`, ADR 0006 |
 | emfjson as text: a parser that keeps integers above 2^53 exact | Done | `parseEmfJson`, ADR 0007 |
 | Bootstrap check by loading `Ecore.ecore` | Open | Depends on a reader; today the check is the package dump in `bootstrap/ecore-package` |
 | `eInvoke` and operations | Open | |
 | Test files covered by `npm run typecheck` | Open | |
 
-All scenarios pass: 89 scenarios, all recorded on Java EMF 2.44.0; the sixteen `emfjson` ones also on emfjson-jackson 2.3.0.
+All scenarios pass: 93 scenarios, all recorded on Java EMF 2.44.0; the seventeen `emfjson` ones also on emfjson-jackson 2.3.0.
 
 ## Decisions waiting
 

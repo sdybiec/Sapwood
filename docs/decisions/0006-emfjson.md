@@ -67,7 +67,8 @@ The reader also takes what emfjson-jackson was recorded taking: a number as text
 - `EFloat` values are held as JavaScript numbers without rounding to single precision, so `1.1` reads back as `1.1` where Java EMF holds `1.100000023841858`. The scenarios use values both hold exactly; single precision belongs to the data type scenarios in phase 2. `EBigDecimal` has no in-memory type yet (specification, Data type conversion) and passes through unconverted.
 - With `serializeDefaultValues`, emfjson-jackson's date format was not recorded: the harness builds a plain mapper for options, which writes dates as epoch milliseconds.
 
-- Not recorded, so not decided: volatile features; an unsettable attribute with a default under `serializeDefaultValues`; a derived feature that is stored. A derived attribute was seen not to be written, and Sapwood skips derived features, but the suite cannot hold that case until Sapwood stores derived features that are not volatile.
+- Derived and volatile features (`emfjson/derived-features`): a derived attribute is never written, also not under `serializeDefaultValues`, and is an unknown property on load. A derived reference is written and read like any other. Whether a feature is volatile plays no part. Transient features are not written.
+- Not recorded, so not decided: an unsettable attribute with a default under `serializeDefaultValues`.
 - An object contained in one resource and reached through a container that is a root of another got the fragment `/-1` from Java EMF. That is not reproduced or recorded.
 - `uri.ts` holds the resolve and relativize helpers the format needs. They are internal until the `URI` class is designed.
 - The resource's modified state is reported but not tracked: it is always false.

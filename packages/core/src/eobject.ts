@@ -43,6 +43,9 @@ export interface EObject {
 // Internal access to private state, for the list implementation and the bootstrap. Not exported
 // from the package index.
 
+/** What `eDerivedGet` returns for a derived feature the class does not compute. */
+export const NOT_COMPUTED: unique symbol = Symbol("not computed");
+
 /** Told when an object's resource changes, once a resource tracks IDs. Null until then. */
 let resourceChanged: ((object: BasicEObject, from: Resource | null, to: Resource | null) => void) | null = null;
 
@@ -145,7 +148,10 @@ export class BasicEObject implements EObject {
   eGet(featureOrName: EStructuralFeature | string): unknown {
     const [id, feature] = this.#resolve(featureOrName);
     if (feature.derived) {
-      return this.eDerivedGet(id, feature);
+      const computed = this.eDerivedGet(id, feature);
+      if (computed !== NOT_COMPUTED) {
+        return computed;
+      }
     }
     if (feature.many) {
       return this.eListView(id, feature, listOf(this, id, feature));
@@ -252,7 +258,7 @@ export class BasicEObject implements EObject {
   eAllContained(): BasicEObject[] {
     const result: BasicEObject[] = [];
     for (const feature of this.eClass().eAllContainments) {
-      if (feature.derived) {
+      if (feature.derived && this.eDerivedGet(this.eClass().getFeatureID(feature), feature) !== NOT_COMPUTED) {
         continue;
       }
       const value = this.eGet(feature);
@@ -303,14 +309,24 @@ export class BasicEObject implements EObject {
   // ---------------------------------------------------------------------------------------------
   // Behavior hooks for subclasses (Ecore's metaobjects, later generated classes)
 
-  /** Computes a derived feature. Behavior lives on the class, never in slots. */
-  protected eDerivedGet(_id: number, feature: EStructuralFeature): unknown {
-    throw unsupported(`derived feature '${feature.name}' has no implementation`);
+  /**
+   * Computes a derived feature, or returns {@link NOT_COMPUTED} when the class has no behavior
+   * for it. Behavior lives on the class, never in slots. A derived feature without behavior is
+   * stored and written like any other, as Java EMF does on dynamic objects.
+   */
+  protected eDerivedGet(_id: number, _feature: EStructuralFeature): unknown {
+    return NOT_COMPUTED;
   }
 
-  /** Whether a derived feature counts as set; by default, whether it differs from its default. */
+  /**
+   * Whether a derived feature counts as set: for a computed one, by default, whether it differs
+   * from its default; for a stored one, as for any stored feature.
+   */
   protected eDerivedIsSet(id: number, feature: EStructuralFeature): boolean {
     const value = this.eDerivedGet(id, feature);
+    if (value === NOT_COMPUTED) {
+      return isSetInSlot(this, id, feature);
+    }
     if (feature.many) {
       return (value as EList<unknown>).size > 0;
     }
@@ -392,8 +408,12 @@ export class BasicEObject implements EObject {
     if (this.#frozen) {
       throw unsupported("the object belongs to a frozen package");
     }
-    if (!feature.changeable || feature.derived) {
-      throw unsupported(`feature '${feature.name}' is not changeable`);
+    if (!feature.changeable) {
+      // IllegalArgument, as recorded on Java EMF.
+      throw illegalArgument(`feature '${feature.name}' is not changeable`);
+    }
+    if (feature.derived && this.eDerivedGet(this.eClass().getFeatureID(feature), feature) !== NOT_COMPUTED) {
+      throw unsupported(`feature '${feature.name}' is computed`);
     }
   }
 }

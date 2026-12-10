@@ -1,0 +1,146 @@
+{
+  "id": "derived/resolve-proxies",
+  "level": 1,
+  "description": "Proxies held by stored derived and volatile references are resolved like any other.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Calc",
+      "as": "c"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n1"
+    },
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/b.xmi"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rB",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "c"
+      }
+    },
+    {
+      "op": "createProxy",
+      "class": "Note",
+      "uri": "mem:/b.xmi#/",
+      "as": "p1"
+    },
+    {
+      "op": "createProxy",
+      "class": "Note",
+      "uri": "mem:/b.xmi#/",
+      "as": "p2"
+    },
+    {
+      "op": "createProxy",
+      "class": "Note",
+      "uri": "mem:/b.xmi#/",
+      "as": "p3"
+    },
+    {
+      "op": "createProxy",
+      "class": "Note",
+      "uri": "mem:/b.xmi#/",
+      "as": "p4"
+    },
+    {
+      "op": "createProxy",
+      "class": "Note",
+      "uri": "mem:/b.xmi#/",
+      "as": "p5"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "link",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "picks",
+      "value": {
+        "ref": "p2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "found",
+      "value": {
+        "ref": "p3"
+      }
+    },
+    {
+      "op": "resolve",
+      "target": "c",
+      "feature": "link"
+    },
+    {
+      "op": "resolve",
+      "target": "c",
+      "feature": "picks"
+    },
+    {
+      "op": "resolve",
+      "target": "c",
+      "feature": "found"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "link",
+      "value": {
+        "ref": "p4"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "found",
+      "value": {
+        "ref": "p5"
+      }
+    },
+    {
+      "op": "resolveAll",
+      "resource": "rA"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "link"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "picks"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "found"
+    }
+  ]
+}

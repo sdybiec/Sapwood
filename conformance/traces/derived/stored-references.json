@@ -1,0 +1,450 @@
+{
+  "scenario" : "derived/stored-references",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "SET",
+          "feature" : "link",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "ref" : "n1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "picks",
+          "featureID" : 8,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "picks",
+          "featureID" : 8,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "n1"
+        },
+        {
+          "ref" : "n2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "found",
+          "featureID" : 11,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "n1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "SET",
+          "feature" : "part",
+          "featureID" : 9,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "ref" : "n2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "container" : {
+          "ref" : "c"
+        },
+        "feature" : "part"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "parts",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n3"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "SET",
+          "feature" : "part",
+          "featureID" : 9,
+          "oldValue" : {
+            "ref" : "n2"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "parts",
+          "featureID" : 10,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "n3"
+        },
+        {
+          "ref" : "n2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "container" : {
+          "ref" : "c"
+        },
+        "feature" : "parts"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "n3"
+        },
+        {
+          "ref" : "n2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "n3"
+        },
+        {
+          "ref" : "n2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "n1"
+        },
+        {
+          "ref" : "n1"
+        },
+        {
+          "ref" : "n2"
+        },
+        {
+          "ref" : "n1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "resource" : "rA"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//@parts.0",
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "n2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "parts",
+          "featureID" : 10,
+          "oldValue" : {
+            "ref" : "n3"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "container" : null,
+        "feature" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "SET",
+          "feature" : "link",
+          "featureID" : 7,
+          "oldValue" : {
+            "ref" : "n1"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "c" : {
+      "eClass" : "Calc",
+      "container" : null,
+      "features" : {
+        "picks" : [
+          {
+            "ref" : "n1"
+          },
+          {
+            "ref" : "n2"
+          }
+        ],
+        "parts" : [
+          {
+            "ref" : "n2"
+          }
+        ],
+        "found" : [
+          {
+            "ref" : "n1"
+          }
+        ]
+      }
+    },
+    "n1" : {
+      "eClass" : "Note",
+      "container" : null,
+      "features" : { }
+    },
+    "n2" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "c",
+        "feature" : "parts"
+      },
+      "features" : { }
+    },
+    "n3" : {
+      "eClass" : "Note",
+      "container" : null,
+      "features" : { }
+    }
+  },
+  "resources" : {
+    "rA" : {
+      "uri" : "mem:/a.xmi",
+      "contents" : [
+        {
+          "ref" : "c"
+        }
+      ]
+    }
+  }
+}

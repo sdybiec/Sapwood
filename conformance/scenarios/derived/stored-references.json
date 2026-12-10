@@ -1,0 +1,209 @@
+{
+  "id": "derived/stored-references",
+  "level": 1,
+  "description": "Derived and volatile references of a class without behavior for them are stored: containment, contents, cross-references and fragments treat them like any other reference.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Calc",
+      "as": "c"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n1"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n2"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n3"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "link"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "link",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "link"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "link"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "picks",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "picks",
+      "value": {
+        "ref": "n2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "picks",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "picks"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "found"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "found",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "found"
+    },
+    {
+      "op": "isSet",
+      "target": "c",
+      "feature": "found"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "part",
+      "value": {
+        "ref": "n2"
+      }
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "part"
+    },
+    {
+      "op": "container",
+      "target": "n2"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "parts",
+      "value": {
+        "ref": "n3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "parts",
+      "value": {
+        "ref": "n2"
+      }
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "part"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "parts"
+    },
+    {
+      "op": "container",
+      "target": "n2"
+    },
+    {
+      "op": "contents",
+      "target": "c"
+    },
+    {
+      "op": "allContents",
+      "target": "c"
+    },
+    {
+      "op": "crossReferences",
+      "target": "c"
+    },
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.xmi"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "c"
+      }
+    },
+    {
+      "op": "resourceOf",
+      "target": "n3"
+    },
+    {
+      "op": "fragment",
+      "target": "n3"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "//@parts.1"
+    },
+    {
+      "op": "remove",
+      "target": "c",
+      "feature": "parts",
+      "value": {
+        "ref": "n3"
+      }
+    },
+    {
+      "op": "container",
+      "target": "n3"
+    },
+    {
+      "op": "unset",
+      "target": "c",
+      "feature": "link"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "link"
+    }
+  ]
+}
