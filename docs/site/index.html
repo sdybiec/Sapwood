@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sapwood</title>
+<meta name="claude:search" content="Landing page for Sapwood, a cross-platform modeling architecture for EMF: Ecore models shared by Java and TypeScript through one change protocol. A large illustrated sprout shows Java EMF at the roots, the Sapwood Protocol in the stem and browser, mobile, offline and Node.js apps in the leaves. Sections cover the three layers, what it keeps from EMF, packages, conformance levels and the roadmap. Open-source project website in navy, white and orange.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-technical: an open-source project site, calm and exact
+   IDEA a botanical plate: the sprout drawn and labelled like a specimen, roots to leaves
+   PICTURE the Sapwood sprout, large, sap moving up the stem between Java EMF and the apps
+   COLOUR white ground, navy ink #16213A, sap orange #C2410C as the only accent, pale stone fields
+   TYPE IBM Plex Serif for headings and the wordmark, IBM Plex Sans for text
+   LAYOUT laptop: picture left, title and actions right; phone: title, picture, actions */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0E1526);--ink:light-dark(#16213A,#F4F5F7);--mute:light-dark(#4A5468,#B9C0CC);--sap:light-dark(#C2410C,#FB923C);--field:light-dark(#F3F5F8,#162036);--rule:light-dark(#DDE1E8,#2A3550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Serif",Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:var(--sap)}a:hover{text-decoration-thickness:2px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:18px max(5vw,16px);border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:500 24px "IBM Plex Serif",Georgia,serif}
+.nav ul{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 0;display:inline-block}
+.nav ul a:hover{color:var(--sap)}
+</style>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top">
+    <svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" aria-hidden="true"><path d="M32 54V22" stroke="currentColor"/><path d="M32 24C33 14 41 9 51 9C51 19 44 25 32 24Z" stroke="currentColor"/><path d="M32 34C31 28 26 25 19 25C19 31 24 35 32 34Z" stroke="currentColor"/><path d="M32 54L23 59M32 54L41 59" stroke="currentColor"/><circle cx="32" cy="45" r="4.5" fill="var(--sap)"/></svg>
+    Sapwood
+  </a>
+  <ul>
+    <li><a href="#layers">Architecture</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#conformance">Conformance</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+</nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(38px,5.2vw,60px);line-height:1.05}
+.lede{font-size:18px;color:var(--mute);max-width:34em;margin:20px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,.nav a:focus-visible{outline:3px solid var(--sap);outline-offset:3px}
+.status{margin-top:22px;font-size:14px;color:var(--mute)}
+.plate{background:var(--field);border-radius:16px;padding:8px}
+.plate svg{display:block;width:100%;height:auto}
+.plate text{font:600 14px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--field);stroke-width:5px}
+.plate .sub{font-weight:400;font-size:13px;fill:var(--mute)}
+.drop{animation:rise 3.2s linear infinite}
+.drop.b{animation-delay:-1.6s}
+@keyframes rise{from{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}to{transform:translateY(-190px);opacity:0}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .copy{order:-1}}
+</style>
+<header class="band" id="top">
+  <div class="wrap hero">
+    <figure class="plate" style="margin:0">
+      <svg viewBox="0 0 560 520" role="img" aria-label="The Sapwood sprout: Java EMF at the roots, the Sapwood Protocol in the stem, apps in the leaves">
+        <line x1="40" y1="330" x2="520" y2="330" stroke="var(--rule)" stroke-width="2"/>
+        <g fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M280 430V120"/>
+          <path d="M280 130C286 70 330 40 392 40C392 102 350 136 280 130Z"/>
+          <path d="M280 196C274 158 244 140 200 140C200 178 230 202 280 196Z"/>
+          <path d="M280 430L230 470M280 430L330 470M280 430V488"/>
+        </g>
+        <circle class="drop" cx="280" cy="400" r="11" fill="var(--sap)"/>
+        <circle class="drop b" cx="280" cy="400" r="11" fill="var(--sap)"/>
+        <text x="404" y="64">Browser</text><text class="sub" x="404" y="84">TypeScript runtime</text>
+        <text x="404" y="120">Mobile</text><text class="sub" x="404" y="140">React Native, Capacitor</text>
+        <text x="40" y="112">Offline-first</text><text class="sub" x="40" y="132">keeps a local copy</text>
+        <text x="40" y="222">Node.js</text><text class="sub" x="40" y="242">no JVM needed</text>
+        <text x="300" y="262">Sapwood Protocol</text><text class="sub" x="300" y="282">changes travel both ways</text>
+        <text x="340" y="380">Java EMF</text><text class="sub" x="340" y="400">the reference, unchanged</text>
+        <text x="80" y="420">Cambium</text><text class="sub" x="80" y="440">migrates older models</text>
+        <text x="352" y="470">Bindery engines</text><text class="sub" x="352" y="490">XMI, EMFStore, CDO</text>
+      </svg>
+    </figure>
+    <div class="copy">
+      <h1>One model. Every platform.</h1>
+      <p class="lede">Sapwood makes EMF a cross-platform modeling architecture. Ecore defines the model, a portable protocol defines changes, and Java and TypeScript implement the same semantics, so EMF models reach browser, mobile and offline-first apps.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/sdybiec/Sapwood">View on GitHub</a>
+        <a class="btn" href="#layers">How it works</a>
+      </div>
+      <p class="status">In design: phase 0 (spike). The repository is private for now.</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.layer{border-top:3px solid var(--ink);padding-top:16px}
+.layer.mid{border-top-color:var(--sap)}
+.layer h3{font-size:24px;margin-bottom:6px}
+.layer .by{font-weight:600;margin:0 0 8px}
+.layer p{margin:0;color:var(--mute)}
+.sec-title{font-size:clamp(28px,3.4vw,40px);max-width:24em}
+.intro{color:var(--mute);max-width:44em;margin:12px 0 0;font-size:17px}
+@media(max-width:820px){.layers{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="layers" style="background:var(--field)">
+  <div class="wrap">
+    <h2 class="sec-title">Three layers, each defined once</h2>
+    <p class="intro">Each layer has one definition that every platform shares. Implementations are idiomatic in their own languages and kept aligned by one conformance suite, not a shared codebase.</p>
+    <div class="layers">
+      <div class="layer"><h3>Model</h3><p class="by">Ecore metamodels</p><p>What the data is, unchanged from EMF. Versions are managed by Cambium, so older models upgrade to the current metamodel.</p></div>
+      <div class="layer mid"><h3>Changes</h3><p class="by">The Sapwood Protocol</p><p>A language-neutral JSON format for changes, sync sessions and metamodel versions. Java EMF's change model maps to it; it doesn't define it.</p></div>
+      <div class="layer"><h3>Semantics</h3><p class="by">Java and TypeScript</p><p>Sapwood for Java wraps EMF itself. Sapwood for TypeScript is a clean-room Ecore runtime. Swift or Kotlin can follow.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:28px}
+.two h3{font-size:22px;margin-bottom:10px}
+.two ul{margin:0;padding-left:20px}.two li{margin:6px 0}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2 class="sec-title">Keeps what EMF does well, opens it to new platforms</h2>
+    <div class="two">
+      <div><h3>Keeps</h3><ul>
+        <li>Ecore metamodels and their versions</li>
+        <li>The reflective API and generated, typed code</li>
+        <li>Model-driven tooling and existing Java EMF applications</li>
+        <li>Bindery, Vellum, Tessera and Cambium</li>
+      </ul></div>
+      <div><h3>Opens</h3><ul>
+        <li>Browser applications, with no JVM in the client</li>
+        <li>Mobile apps through React Native and Capacitor, native later</li>
+        <li>Offline-first apps that keep a local copy and replay changes</li>
+        <li>Node.js services and tools</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tbl{overflow-x:auto;margin-top:24px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+td code{font:14px ui-monospace,Menlo,monospace;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--field);white-space:nowrap}
+.tag.now{background:var(--sap);color:var(--bg)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}}
+</style>
+<section class="band" id="packages" style="background:var(--field)">
+  <div class="wrap">
+    <h2 class="sec-title">A small core, with add-ons you choose</h2>
+    <p class="intro">The core has no runtime dependencies. Add-ons depend on the core, never the reverse.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Package</th><th>Contents</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><code>@sapwood/core</code></td><td>Ecore bootstrap, objects and lists with EMF semantics, notifications, resources, URIs, emfjson</td><td><span class="tag now">Phase 0</span></td></tr>
+        <tr><td><code>@sapwood/xmi</code></td><td>XMI reader and writer, byte-for-byte with Java EMF</td><td><span class="tag">Planned</span></td></tr>
+        <tr><td><code>@sapwood/change</code></td><td>Change recording in the Sapwood Protocol format, transactions</td><td><span class="tag">Planned</span></td></tr>
+        <tr><td><code>@sapwood/edit</code></td><td>Editing domain, commands, undo and redo, validation</td><td><span class="tag">Planned</span></td></tr>
+        <tr><td><code>@sapwood/sync</code></td><td>Sync client, local cache, offline pending queue</td><td><span class="tag">Planned</span></td></tr>
+        <tr><td><code>@sapwood/react</code></td><td>React and signals bindings driven by notifications</td><td><span class="tag">Planned</span></td></tr>
+        <tr><td><code>@sapwood/codegen</code></td><td>Typed TypeScript classes generated from <code>.ecore</code></td><td><span class="tag">Planned</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<style>
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.lvl{border:1px solid var(--rule);border-radius:12px;padding:20px}
+.lvl .n{font:600 40px "IBM Plex Serif",serif;color:var(--sap);line-height:1}
+.lvl h3{font-size:22px;margin:8px 0}
+.lvl p{margin:0;color:var(--mute)}
+@media(max-width:820px){.levels{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="conformance">
+  <div class="wrap">
+    <h2 class="sec-title">Compatibility is tested, not claimed</h2>
+    <p class="intro">Java EMF is the oracle. Each scenario is recorded on Java EMF and replayed on every implementation; an implementation is Sapwood-compatible at a level when it passes all of that level's scenarios.</p>
+    <div class="levels">
+      <div class="lvl"><div class="n">1</div><h3>Model</h3><p>Load metamodels, edit models with EMF's containment, opposite and list rules, read and write emfjson and XMI.</p></div>
+      <div class="lvl"><div class="n">2</div><h3>Changes</h3><p>Record, apply and reverse changes in the Sapwood Protocol format.</p></div>
+      <div class="lvl"><div class="n">3</div><h3>Sync</h3><p>Open, change, rebase and replay offline edits in protocol sessions, with metamodel version handshakes.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.road{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0}
+.road li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--rule)}
+.road b{font:600 18px "IBM Plex Serif",serif}
+.road .gate{color:var(--mute);font-size:15px;margin-top:4px}
+.road li.cur b{color:var(--sap)}
+@media(max-width:600px){.road li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band" id="roadmap" style="background:var(--field)">
+  <div class="wrap">
+    <h2 class="sec-title">Five phases, each closed by a conformance gate</h2>
+    <ol class="road">
+      <li class="cur"><b>Phase 0</b><div>Spike: clean-room bootstrap, objects and lists, first traces recorded from Java EMF.<div class="gate">Gate: core design proven against the first recorded traces</div></div></li>
+      <li><b>Phase 1</b><div>Core runtime: containment and opposites, notifications, emfjson, both conformance harnesses.<div class="gate">Gate: bootstrap, containment, opposite and list scenarios pass</div></div></li>
+      <li><b>Phase 2</b><div>Interchange: XMI, data types, proxies, change model, code generator, version detection.<div class="gate">Gate: byte-for-byte XMI round trip with Java EMF</div></div></li>
+      <li><b>Phase 3</b><div>Editing and the Java reference server, with Cambium upgrades and end-to-end runs.<div class="gate">Gate: end-to-end and rebase scenarios pass against the server</div></div></li>
+      <li><b>Phase 4</b><div>Add-ons and release: UI bindings, browser storage, Model Hub adapter, npm release.<div class="gate">Gate: version 1.0 published and adopted by a first project</div></div></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:flex-start}
+.foot p{margin:0;color:var(--mute);max-width:40em}
+.fam{font-family:"IBM Plex Serif",serif;font-size:18px;color:var(--ink);margin-bottom:6px!important}
+</style>
+<footer class="band" style="border-top:1px solid var(--rule)">
+  <div class="wrap foot">
+    <div>
+      <p class="fam">Part of the Bindery family: Bindery · Vellum · Tessera · Cambium · Sapwood</p>
+      <p>In a tree, the cambium grows new sapwood each year. Sapwood is licensed under the Eclipse Public License 2.0, the same license as EMF.</p>
+    </div>
+    <p><a href="https://github.com/sdybiec/Sapwood">github.com/sdybiec/Sapwood</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
