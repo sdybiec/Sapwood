@@ -1,0 +1,196 @@
+{
+  "id": "generics/shared-type-parameter",
+  "level": 1,
+  "description": "Several generic types use one type parameter: the order in which they report a change to its bounds. Java EMF's order among them changes from run to run, so those steps are unordered.",
+  "steps": [
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "ETypeParameter",
+      "as": "tp"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "u1"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "u2"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "u3"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "u4"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "u5"
+    },
+    {
+      "op": "set",
+      "target": "u3",
+      "feature": "eTypeParameter",
+      "value": {
+        "ref": "tp"
+      }
+    },
+    {
+      "op": "set",
+      "target": "u1",
+      "feature": "eTypeParameter",
+      "value": {
+        "ref": "tp"
+      }
+    },
+    {
+      "op": "set",
+      "target": "u5",
+      "feature": "eTypeParameter",
+      "value": {
+        "ref": "tp"
+      }
+    },
+    {
+      "op": "set",
+      "target": "u2",
+      "feature": "eTypeParameter",
+      "value": {
+        "ref": "tp"
+      }
+    },
+    {
+      "op": "set",
+      "target": "u4",
+      "feature": "eTypeParameter",
+      "value": {
+        "ref": "tp"
+      }
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "b1"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "eClassifier",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      }
+    },
+    {
+      "op": "add",
+      "target": "tp",
+      "feature": "eBounds",
+      "value": {
+        "ref": "b1"
+      },
+      "unordered": true
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAttribute",
+      "as": "a"
+    },
+    {
+      "op": "set",
+      "target": "a",
+      "feature": "eGenericType",
+      "value": {
+        "ref": "u2"
+      }
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EOperation",
+      "as": "op"
+    },
+    {
+      "op": "set",
+      "target": "op",
+      "feature": "eGenericType",
+      "value": {
+        "ref": "u5"
+      }
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "b2"
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "eClassifier",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+      }
+    },
+    {
+      "op": "add",
+      "target": "tp",
+      "feature": "eBounds",
+      "value": {
+        "ref": "b2"
+      },
+      "index": 0,
+      "unordered": true
+    },
+    {
+      "op": "set",
+      "target": "u1",
+      "feature": "eTypeParameter",
+      "value": null
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "eClassifier",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//ELong"
+      },
+      "unordered": true
+    },
+    {
+      "op": "set",
+      "target": "u1",
+      "feature": "eTypeParameter",
+      "value": {
+        "ref": "tp"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "eClassifier",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+      },
+      "unordered": true
+    },
+    {
+      "op": "clear",
+      "target": "tp",
+      "feature": "eBounds",
+      "unordered": true
+    }
+  ]
+}

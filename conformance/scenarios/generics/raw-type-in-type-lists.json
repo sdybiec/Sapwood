@@ -1,0 +1,375 @@
+{
+  "id": "generics/raw-type-in-type-lists",
+  "level": 1,
+  "description": "A generic type's raw type when it joins or leaves a super type or exception list.",
+  "steps": [
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "k"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "c"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EOperation",
+      "as": "op"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "ETypeParameter",
+      "as": "tp"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "bs"
+    },
+    {
+      "op": "set",
+      "target": "bs",
+      "feature": "eClassifier",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      }
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "bk"
+    },
+    {
+      "op": "set",
+      "target": "bk",
+      "feature": "eClassifier",
+      "value": {
+        "ref": "k"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "tp",
+      "feature": "eBounds",
+      "values": [
+        {
+          "ref": "bs"
+        },
+        {
+          "ref": "bk"
+        }
+      ]
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "g1"
+    },
+    {
+      "op": "set",
+      "target": "g1",
+      "feature": "eTypeParameter",
+      "value": {
+        "ref": "tp"
+      }
+    },
+    {
+      "op": "get",
+      "target": "g1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "value": {
+        "ref": "g1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "g1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "remove",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "value": {
+        "ref": "g1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "g1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "add",
+      "target": "op",
+      "feature": "eGenericExceptions",
+      "value": {
+        "ref": "g1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "g1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "value": {
+        "ref": "g1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "g1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "op",
+      "feature": "eExceptions"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "g2"
+    },
+    {
+      "op": "set",
+      "target": "g2",
+      "feature": "eTypeParameter",
+      "value": {
+        "ref": "tp"
+      }
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "g3"
+    },
+    {
+      "op": "set",
+      "target": "g3",
+      "feature": "eTypeParameter",
+      "value": {
+        "ref": "tp"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "values": [
+        {
+          "ref": "g2"
+        },
+        {
+          "ref": "g3"
+        }
+      ]
+    },
+    {
+      "op": "get",
+      "target": "g2",
+      "feature": "eRawType"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "g4"
+    },
+    {
+      "op": "set",
+      "target": "g4",
+      "feature": "eTypeParameter",
+      "value": {
+        "ref": "tp"
+      }
+    },
+    {
+      "op": "setAt",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "index": 0,
+      "value": {
+        "ref": "g4"
+      }
+    },
+    {
+      "op": "get",
+      "target": "g4",
+      "feature": "eRawType"
+    },
+    {
+      "op": "get",
+      "target": "g1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "ETypeParameter",
+      "as": "tq"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "bq"
+    },
+    {
+      "op": "set",
+      "target": "bq",
+      "feature": "eClassifier",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      }
+    },
+    {
+      "op": "add",
+      "target": "tq",
+      "feature": "eBounds",
+      "value": {
+        "ref": "bq"
+      }
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "g5"
+    },
+    {
+      "op": "set",
+      "target": "g5",
+      "feature": "eTypeParameter",
+      "value": {
+        "ref": "tq"
+      }
+    },
+    {
+      "op": "get",
+      "target": "g5",
+      "feature": "eRawType"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "value": {
+        "ref": "g5"
+      }
+    },
+    {
+      "op": "get",
+      "target": "g5",
+      "feature": "eRawType"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "eSuperTypes"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "w"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "eGenericSuperTypes",
+      "value": {
+        "ref": "w"
+      }
+    },
+    {
+      "op": "get",
+      "target": "w",
+      "feature": "eRawType"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "w2"
+    },
+    {
+      "op": "add",
+      "target": "op",
+      "feature": "eGenericExceptions",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "eRawType"
+    },
+    {
+      "op": "clear",
+      "target": "c",
+      "feature": "eGenericSuperTypes"
+    },
+    {
+      "op": "get",
+      "target": "g4",
+      "feature": "eRawType"
+    },
+    {
+      "op": "get",
+      "target": "g2",
+      "feature": "eRawType"
+    },
+    {
+      "op": "get",
+      "target": "g5",
+      "feature": "eRawType"
+    }
+  ]
+}

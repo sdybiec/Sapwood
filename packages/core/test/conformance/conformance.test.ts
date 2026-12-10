@@ -3,7 +3,7 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { globalRegistry, PackageRegistry, type EPackage } from "../../src/index.js";
-import { ScenarioRunner, type Scenario, type StepTrace, type Trace } from "./runner.js";
+import { ScenarioRunner, sortedNotifications, type Scenario, type StepTrace, type Trace } from "./runner.js";
 import { loadTree, type TreeNode } from "./tree.js";
 
 const ROOT = fileURLToPath(new URL("../../../../conformance/", import.meta.url));
@@ -74,7 +74,9 @@ for (const [family, scenarios] of byFamily) {
         const actual = await new ScenarioRunner(registry, pkg).run(scenario);
         const want = expected(scenario);
         scenario.steps.forEach((step, i) => {
-          expect(actual.steps[i], `step ${i}: ${JSON.stringify(step)}`).toEqual(want.steps[i]);
+          const wanted = want.steps[i] as StepTrace;
+          const sorted = step.unordered === true ? { ...wanted, notifications: sortedNotifications(wanted.notifications) } : wanted;
+          expect(actual.steps[i], `step ${i}: ${JSON.stringify(step)}`).toEqual(sorted);
         });
         expect(actual.final, "final state").toEqual(want.final);
         expect(actual.resources, "resources").toEqual(want.resources);

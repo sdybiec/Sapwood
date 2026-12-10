@@ -1,0 +1,789 @@
+{
+  "id": "generics/raw-type-by-holder",
+  "level": 1,
+  "description": "What a generic type erases to in a reference, an attribute, an operation and a parameter, and when it moves between them.",
+  "steps": [
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "k"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "c"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EReference",
+      "as": "r1"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "w_r1"
+    },
+    {
+      "op": "get",
+      "target": "w_r1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "set",
+      "target": "r1",
+      "feature": "eGenericType",
+      "value": {
+        "ref": "w_r1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "w_r1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "isSet",
+      "target": "r1",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "r1",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "r1",
+      "feature": "eType"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAttribute",
+      "as": "a1"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "w_a1"
+    },
+    {
+      "op": "get",
+      "target": "w_a1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "set",
+      "target": "a1",
+      "feature": "eGenericType",
+      "value": {
+        "ref": "w_a1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "w_a1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "isSet",
+      "target": "a1",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "a1",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "a1",
+      "feature": "eType"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EOperation",
+      "as": "o1"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "w_o1"
+    },
+    {
+      "op": "get",
+      "target": "w_o1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "set",
+      "target": "o1",
+      "feature": "eGenericType",
+      "value": {
+        "ref": "w_o1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "w_o1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "isSet",
+      "target": "o1",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "o1",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "o1",
+      "feature": "eType"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EParameter",
+      "as": "p1"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "w_p1"
+    },
+    {
+      "op": "get",
+      "target": "w_p1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "set",
+      "target": "p1",
+      "feature": "eGenericType",
+      "value": {
+        "ref": "w_p1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "w_p1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "isSet",
+      "target": "p1",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "p1",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "p1",
+      "feature": "eType"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "wb"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "ub"
+    },
+    {
+      "op": "set",
+      "target": "ub",
+      "feature": "eClassifier",
+      "value": {
+        "ref": "k"
+      }
+    },
+    {
+      "op": "set",
+      "target": "wb",
+      "feature": "eUpperBound",
+      "value": {
+        "ref": "ub"
+      }
+    },
+    {
+      "op": "get",
+      "target": "wb",
+      "feature": "eRawType"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EReference",
+      "as": "r2"
+    },
+    {
+      "op": "set",
+      "target": "r2",
+      "feature": "eGenericType",
+      "value": {
+        "ref": "wb"
+      }
+    },
+    {
+      "op": "get",
+      "target": "wb",
+      "feature": "eRawType"
+    },
+    {
+      "op": "isSet",
+      "target": "r2",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "r2",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "r2",
+      "feature": "eType"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "wl"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "lb"
+    },
+    {
+      "op": "set",
+      "target": "lb",
+      "feature": "eClassifier",
+      "value": {
+        "ref": "k"
+      }
+    },
+    {
+      "op": "set",
+      "target": "wl",
+      "feature": "eLowerBound",
+      "value": {
+        "ref": "lb"
+      }
+    },
+    {
+      "op": "get",
+      "target": "wl",
+      "feature": "eRawType"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EReference",
+      "as": "r3"
+    },
+    {
+      "op": "set",
+      "target": "r3",
+      "feature": "eGenericType",
+      "value": {
+        "ref": "wl"
+      }
+    },
+    {
+      "op": "get",
+      "target": "wl",
+      "feature": "eRawType"
+    },
+    {
+      "op": "isSet",
+      "target": "r3",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "r3",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "r3",
+      "feature": "eType"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "gd"
+    },
+    {
+      "op": "set",
+      "target": "gd",
+      "feature": "eClassifier",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      }
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EReference",
+      "as": "r4"
+    },
+    {
+      "op": "set",
+      "target": "r4",
+      "feature": "eGenericType",
+      "value": {
+        "ref": "gd"
+      }
+    },
+    {
+      "op": "get",
+      "target": "gd",
+      "feature": "eRawType"
+    },
+    {
+      "op": "isSet",
+      "target": "r4",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "r4",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "r4",
+      "feature": "eType"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "gk"
+    },
+    {
+      "op": "set",
+      "target": "gk",
+      "feature": "eClassifier",
+      "value": {
+        "ref": "k"
+      }
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAttribute",
+      "as": "a2"
+    },
+    {
+      "op": "set",
+      "target": "a2",
+      "feature": "eGenericType",
+      "value": {
+        "ref": "gk"
+      }
+    },
+    {
+      "op": "get",
+      "target": "gk",
+      "feature": "eRawType"
+    },
+    {
+      "op": "isSet",
+      "target": "a2",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "a2",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "a2",
+      "feature": "eType"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EReference",
+      "as": "r5"
+    },
+    {
+      "op": "set",
+      "target": "r5",
+      "feature": "eType",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "r5",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "r5",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "r5",
+      "feature": "eType"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAttribute",
+      "as": "a3"
+    },
+    {
+      "op": "set",
+      "target": "a3",
+      "feature": "eType",
+      "value": {
+        "ref": "k"
+      }
+    },
+    {
+      "op": "isSet",
+      "target": "a3",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "a3",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "a3",
+      "feature": "eType"
+    },
+    {
+      "op": "set",
+      "target": "r1",
+      "feature": "eGenericType",
+      "value": null
+    },
+    {
+      "op": "get",
+      "target": "w_r1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "isSet",
+      "target": "r1",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "r1",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "r1",
+      "feature": "eType"
+    },
+    {
+      "op": "set",
+      "target": "a1",
+      "feature": "eGenericType",
+      "value": {
+        "ref": "w_r1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "w_r1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "isSet",
+      "target": "a1",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "a1",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "a1",
+      "feature": "eType"
+    },
+    {
+      "op": "get",
+      "target": "w_a1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EReference",
+      "as": "r6"
+    },
+    {
+      "op": "set",
+      "target": "r6",
+      "feature": "eGenericType",
+      "value": {
+        "ref": "w_r1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "w_r1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "isSet",
+      "target": "r6",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "r6",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "r6",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "a1",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "a1",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "a1",
+      "feature": "eType"
+    },
+    {
+      "op": "set",
+      "target": "w_r1",
+      "feature": "eClassifier",
+      "value": {
+        "ref": "k"
+      }
+    },
+    {
+      "op": "set",
+      "target": "w_r1",
+      "feature": "eClassifier",
+      "value": null
+    },
+    {
+      "op": "get",
+      "target": "w_r1",
+      "feature": "eRawType"
+    },
+    {
+      "op": "isSet",
+      "target": "r6",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "r6",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "r6",
+      "feature": "eType"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "ETypeParameter",
+      "as": "tp"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "bs"
+    },
+    {
+      "op": "set",
+      "target": "bs",
+      "feature": "eClassifier",
+      "value": {
+        "uri": "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      }
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "bk"
+    },
+    {
+      "op": "set",
+      "target": "bk",
+      "feature": "eClassifier",
+      "value": {
+        "ref": "k"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "tp",
+      "feature": "eBounds",
+      "values": [
+        {
+          "ref": "bs"
+        },
+        {
+          "ref": "bk"
+        }
+      ]
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EGenericType",
+      "as": "gt"
+    },
+    {
+      "op": "set",
+      "target": "gt",
+      "feature": "eTypeParameter",
+      "value": {
+        "ref": "tp"
+      }
+    },
+    {
+      "op": "get",
+      "target": "gt",
+      "feature": "eRawType"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EReference",
+      "as": "r7"
+    },
+    {
+      "op": "set",
+      "target": "r7",
+      "feature": "eGenericType",
+      "value": {
+        "ref": "gt"
+      }
+    },
+    {
+      "op": "get",
+      "target": "gt",
+      "feature": "eRawType"
+    },
+    {
+      "op": "isSet",
+      "target": "r7",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "r7",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "r7",
+      "feature": "eType"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAttribute",
+      "as": "a4"
+    },
+    {
+      "op": "set",
+      "target": "a4",
+      "feature": "eGenericType",
+      "value": {
+        "ref": "gt"
+      }
+    },
+    {
+      "op": "get",
+      "target": "gt",
+      "feature": "eRawType"
+    },
+    {
+      "op": "isSet",
+      "target": "a4",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "a4",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "a4",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "r7",
+      "feature": "eType"
+    },
+    {
+      "op": "isSet",
+      "target": "r7",
+      "feature": "eGenericType"
+    },
+    {
+      "op": "get",
+      "target": "r7",
+      "feature": "eType"
+    },
+    {
+      "op": "set",
+      "target": "a4",
+      "feature": "eGenericType",
+      "value": null
+    },
+    {
+      "op": "get",
+      "target": "gt",
+      "feature": "eRawType"
+    }
+  ]
+}

@@ -76,6 +76,10 @@ final class ScenarioRunner {
         recorded.putObject("error").put("kind", errorKind(e));
       }
       ArrayNode list = recorded.putArray("notifications");
+      if (step.path("unordered").asBoolean(false)) {
+        // EMF's order within this step changes from run to run; a sorted trace stays stable.
+        notifications.sort(java.util.Comparator.comparing(ObjectNode::toString));
+      }
       notifications.forEach(list::add);
       steps.add(recorded);
     }
