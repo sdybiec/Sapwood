@@ -177,8 +177,9 @@ export class Resource {
   }
 
   /**
-   * The object's path fragment in this resource, such as `//@shelves.0/@books.1`, or null when
-   * the object is not in it. A root is `/` when it is the only one, otherwise `/index`.
+   * The object's fragment in this resource, or null when the object is not in it: the value of
+   * its ID attribute when its class has one and it is set, otherwise its path, such as
+   * `//@shelves.0/@books.1`. In a path a root is `/` when it is the only one, otherwise `/index`.
    */
   getURIFragment(object: EObject): string | null {
     const segments: string[] = [];
@@ -192,16 +193,32 @@ export class Resource {
       segments.unshift(namedSegment(container, current) ?? (positionalSegment(container, current) as string));
       current = container;
     }
+    const id = idOf(object);
+    if (id !== null) {
+      return id;
+    }
     const root = this.#contents.size === 1 ? "" : String(this.#contents.indexOf(current));
     return ["", root, ...segments].join("/");
   }
 
   /**
-   * The object at a path fragment, or null. Throws `IllegalArgument` when a segment names a
-   * feature the object's class does not have. ID fragments arrive in phase 1.
+   * The object at a fragment, or null. A fragment that starts with `/` is a path; it throws
+   * `IllegalArgument` when a segment names a feature the object's class does not have. Any other
+   * fragment is an ID: the first object in the resource, roots first and then depth first, whose
+   * ID attribute is set to it.
    */
   getEObject(fragment: string): EObject | null {
     if (!fragment.startsWith("/")) {
+      for (const root of this.#contents) {
+        if (idOf(root) === fragment) {
+          return root;
+        }
+        for (const object of root.eAllContents()) {
+          if (idOf(object) === fragment) {
+            return object;
+          }
+        }
+      }
       return null;
     }
     const [, rootSegment = "", ...segments] = fragment.split("/");
@@ -615,6 +632,12 @@ export class ResourceSet {
     }
     await loading;
   }
+}
+
+/** The object's ID: the value of its class's ID attribute as text, when that attribute is set. */
+function idOf(object: EObject): string | null {
+  const attribute = object.eClass().eIDAttribute;
+  return attribute !== null && object.eIsSet(attribute) ? String(object.eGet(attribute)) : null;
 }
 
 /** Whether proxies in this feature are resolved: references with `resolveProxies`, except container references. */

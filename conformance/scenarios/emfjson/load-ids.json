@@ -1,0 +1,98 @@
+{
+  "id": "emfjson/load-ids",
+  "level": 1,
+  "description": "Loading references written as IDs, including an ID that appears later in the document than the reference to it.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.json"
+    },
+    {
+      "op": "load",
+      "resource": "rA",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Tag",
+        "key": "one",
+        "see": [
+          {
+            "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Tag",
+            "$ref": "two"
+          },
+          {
+            "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Tag",
+            "$ref": "//@parts.0/@parts.0"
+          },
+          {
+            "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Tag",
+            "$ref": "late"
+          },
+          {
+            "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Tag",
+            "$ref": "//@parts.0"
+          }
+        ],
+        "best": {
+          "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Note",
+          "$ref": "//@parts.0/@parts.0/@notes.0"
+        },
+        "parts": [
+          {
+            "key": "two",
+            "parts": [
+              {
+                "notes": [
+                  {}
+                ],
+                "see": [
+                  {
+                    "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Tag",
+                    "$ref": "one"
+                  }
+                ]
+              },
+              {
+                "key": "late"
+              }
+            ]
+          }
+        ]
+      },
+      "names": {
+        "t1": "one",
+        "t2": "two",
+        "t3": "//@parts.0/@parts.0",
+        "n1": "//@parts.0/@parts.0/@notes.0",
+        "t4": "late"
+      }
+    },
+    {
+      "op": "get",
+      "target": "t1",
+      "feature": "see"
+    },
+    {
+      "op": "get",
+      "target": "t1",
+      "feature": "best"
+    },
+    {
+      "op": "get",
+      "target": "t3",
+      "feature": "see"
+    },
+    {
+      "op": "fragment",
+      "target": "t2"
+    },
+    {
+      "op": "fragment",
+      "target": "t3"
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    }
+  ]
+}

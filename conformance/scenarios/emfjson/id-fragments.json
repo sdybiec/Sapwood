@@ -1,0 +1,322 @@
+{
+  "id": "emfjson/id-fragments",
+  "level": 1,
+  "description": "The same fragments in an emfjson resource.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.json"
+    },
+    {
+      "op": "create",
+      "class": "Tag",
+      "as": "t1"
+    },
+    {
+      "op": "create",
+      "class": "Tag",
+      "as": "t2"
+    },
+    {
+      "op": "create",
+      "class": "Tag",
+      "as": "t3"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n1"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n2"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "t1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "t1",
+      "feature": "parts",
+      "value": {
+        "ref": "t2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "t2",
+      "feature": "parts",
+      "value": {
+        "ref": "t3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "t3",
+      "feature": "notes",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "t1",
+      "feature": "notes",
+      "value": {
+        "ref": "n2"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "t1"
+    },
+    {
+      "op": "fragment",
+      "target": "t2"
+    },
+    {
+      "op": "fragment",
+      "target": "t3"
+    },
+    {
+      "op": "fragment",
+      "target": "n1"
+    },
+    {
+      "op": "set",
+      "target": "t2",
+      "feature": "key",
+      "value": "two"
+    },
+    {
+      "op": "fragment",
+      "target": "t1"
+    },
+    {
+      "op": "fragment",
+      "target": "t2"
+    },
+    {
+      "op": "fragment",
+      "target": "t3"
+    },
+    {
+      "op": "fragment",
+      "target": "n1"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "two"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "//@parts.0"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "//@parts.0/@parts.0"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "nope"
+    },
+    {
+      "op": "set",
+      "target": "t1",
+      "feature": "key",
+      "value": "one"
+    },
+    {
+      "op": "fragment",
+      "target": "t1"
+    },
+    {
+      "op": "fragment",
+      "target": "n2"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "one"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "/"
+    },
+    {
+      "op": "set",
+      "target": "t3",
+      "feature": "key",
+      "value": "a b/c#d"
+    },
+    {
+      "op": "fragment",
+      "target": "t3"
+    },
+    {
+      "op": "fragment",
+      "target": "n1"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "a b/c#d"
+    },
+    {
+      "op": "set",
+      "target": "t3",
+      "feature": "key",
+      "value": "two"
+    },
+    {
+      "op": "fragment",
+      "target": "t3"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "two"
+    },
+    {
+      "op": "set",
+      "target": "t2",
+      "feature": "key",
+      "value": ""
+    },
+    {
+      "op": "fragment",
+      "target": "t2"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": ""
+    },
+    {
+      "op": "unset",
+      "target": "t2",
+      "feature": "key"
+    },
+    {
+      "op": "fragment",
+      "target": "t2"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "two"
+    },
+    {
+      "op": "set",
+      "target": "t3",
+      "feature": "key",
+      "value": "/"
+    },
+    {
+      "op": "fragment",
+      "target": "t3"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "/"
+    },
+    {
+      "op": "set",
+      "target": "t3",
+      "feature": "key",
+      "value": "//@parts.0"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "//@parts.0"
+    },
+    {
+      "op": "create",
+      "class": "Counter",
+      "as": "k1"
+    },
+    {
+      "op": "create",
+      "class": "Counter",
+      "as": "k2"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "k1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "k1",
+      "feature": "inner",
+      "value": {
+        "ref": "k2"
+      }
+    },
+    {
+      "op": "fragment",
+      "target": "k2"
+    },
+    {
+      "op": "set",
+      "target": "k2",
+      "feature": "number",
+      "value": 7
+    },
+    {
+      "op": "fragment",
+      "target": "k2"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "7"
+    },
+    {
+      "op": "set",
+      "target": "k2",
+      "feature": "number",
+      "value": 0
+    },
+    {
+      "op": "fragment",
+      "target": "k2"
+    },
+    {
+      "op": "objectAt",
+      "resource": "rA",
+      "fragment": "0"
+    },
+    {
+      "op": "create",
+      "class": "Tag",
+      "as": "loose"
+    },
+    {
+      "op": "set",
+      "target": "loose",
+      "feature": "key",
+      "value": "L"
+    },
+    {
+      "op": "fragment",
+      "target": "loose"
+    }
+  ]
+}

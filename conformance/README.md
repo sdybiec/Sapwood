@@ -69,7 +69,7 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | `setDeliver`, `deliver` | `target` or `resource`, `value` (for `setDeliver`) | none; a boolean |
 | `createResource` | `uri`, `as` | none |
 | `resourceAdd`, `resourceRemove` | `resource`, `value`, optional `index` (add) | boolean (add only without `index`) |
-| `resourceOf`, `fragment` | `target` | `{ "resource": name }` or null; the path fragment or null |
+| `resourceOf`, `fragment` | `target` | `{ "resource": name }` or null; the object's fragment (its ID or its path) or null |
 | `objectAt` | `resource`, `fragment` | the object or null |
 | `save` | `resource`, optional `options` | `{ "json": document }`: the resource's contents as emfjson. `options` are emfjson-jackson feature names with booleans: `OPTION_SERIALIZE_TYPE`, `OPTION_SERIALIZE_DEFAULT_VALUE` |
 | `load` | `resource`, `json`, optional `names` | none. Reads the emfjson document into the resource. `names` maps a name to the fragment of a loaded object, so later steps can use it and its notifications are recorded |
