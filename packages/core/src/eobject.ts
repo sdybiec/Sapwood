@@ -1,0 +1,581 @@
+import type { EClass, EReference, EStructuralFeature } from "./ecore/metaobjects.js";
+import { EListImpl, type EList } from "./elist.js";
+import { illegalArgument, unsupported, wrongType } from "./errors.js";
+import { EventType, NO_INDEX, type Adapter, type Notification } from "./notification.js";
+
+/** The reflective view of every model object. */
+export interface EObject {
+  eClass(): EClass;
+  eGet(feature: EStructuralFeature | string): unknown;
+  eSet(feature: EStructuralFeature | string, value: unknown): void;
+  eIsSet(feature: EStructuralFeature | string): boolean;
+  eUnset(feature: EStructuralFeature | string): void;
+  eContainer(): EObject | null;
+  /** The feature of the container that holds this object. */
+  eContainingFeature(): EReference | null;
+  /** The containment feature of the container that holds this object. */
+  eContainmentFeature(): EReference | null;
+  eContents(): readonly EObject[];
+  eAdapters(): Adapter[];
+  eDeliver(): boolean;
+  eSetDeliver(deliver: boolean): void;
+}
+
+// -----------------------------------------------------------------------------------------------
+// Internal access to private state, for the list implementation and the bootstrap. Not exported
+// from the package index.
+
+let slotsOf: (o: BasicEObject) => unknown[];
+let containerOf: (o: BasicEObject) => BasicEObject | null;
+let containingFeatureOf: (o: BasicEObject) => EReference | null;
+let setContainer: (o: BasicEObject, container: BasicEObject | null, feature: EReference | null) => void;
+let setEClass: (o: BasicEObject, eClass: EClass) => void;
+let setFrozen: (o: BasicEObject) => void;
+let isFrozen: (o: BasicEObject) => boolean;
+let listOf: (o: BasicEObject, id: number, feature: EStructuralFeature) => EListImpl<unknown>;
+
+/**
+ * The base of every model object: dynamic instances, Ecore's own metaobjects and, later,
+ * generated classes. Values live in a slot array indexed by feature ID. A slot holding
+ * `undefined` is unset.
+ */
+export class BasicEObject implements EObject {
+  #eClass: EClass | null;
+  #slots: unknown[];
+  #container: BasicEObject | null = null;
+  #containingFeature: EReference | null = null;
+  #adapters: Adapter[] | null = null;
+  #deliver = true;
+  #frozen = false;
+
+  static {
+    slotsOf = (o) => o.#slots;
+    containerOf = (o) => o.#container;
+    containingFeatureOf = (o) => o.#containingFeature;
+    setContainer = (o, container, feature) => {
+      o.#container = container;
+      o.#containingFeature = feature;
+    };
+    setEClass = (o, eClass) => {
+      o.#eClass = eClass;
+    };
+    setFrozen = (o) => {
+      o.#frozen = true;
+    };
+    isFrozen = (o) => o.#frozen;
+    listOf = (o, id, feature) => {
+      let list = o.#slots[id] as EListImpl<unknown> | undefined;
+      if (list === undefined) {
+        list = new EListImpl<unknown>(o, feature);
+        o.#slots[id] = list;
+      }
+      return list;
+    };
+  }
+
+  /**
+   * @param eClass The object's class. Only the bootstrap passes `null`, and sets it later.
+   * @param slotCount The number of slots; defaults to the class's feature count.
+   */
+  constructor(eClass: EClass | null, slotCount?: number) {
+    this.#eClass = eClass;
+    const count = slotCount ?? eClass?.featureCount ?? 0;
+    this.#slots = new Array<unknown>(count).fill(undefined);
+  }
+
+  eClass(): EClass {
+    if (this.#eClass === null) {
+      throw new Error("object has no class yet (bootstrap incomplete)");
+    }
+    return this.#eClass;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Reflection
+
+  eGet(featureOrName: EStructuralFeature | string): unknown {
+    const [id, feature] = this.#resolve(featureOrName);
+    if (feature.derived) {
+      return this.eDerivedGet(id, feature);
+    }
+    if (feature.many) {
+      return listOf(this, id, feature);
+    }
+    if (isContainerReference(feature)) {
+      return this.#containingFeature !== null && this.#containingFeature === feature.eOpposite
+        ? this.#container
+        : null;
+    }
+    const value = this.#slots[id];
+    return value === undefined ? feature.defaultValue : value;
+  }
+
+  eSet(featureOrName: EStructuralFeature | string, value: unknown): void {
+    const [id, feature] = this.#resolve(featureOrName);
+    this.#checkWritable(feature);
+    if (feature.many) {
+      if (value === null || value === undefined || typeof (value as Iterable<unknown>)[Symbol.iterator] !== "function") {
+        throw wrongType(`feature '${feature.name}' takes a collection`);
+      }
+      const values = [...(value as Iterable<unknown>)];
+      const list = listOf(this, id, feature);
+      list.clear();
+      list.addAll(values);
+      return;
+    }
+    setSingle(this, id, feature, value);
+  }
+
+  eIsSet(featureOrName: EStructuralFeature | string): boolean {
+    const [id, feature] = this.#resolve(featureOrName);
+    if (feature.derived) {
+      return this.eDerivedIsSet(id, feature);
+    }
+    return isSetInSlot(this, id, feature);
+  }
+
+  eUnset(featureOrName: EStructuralFeature | string): void {
+    const [id, feature] = this.#resolve(featureOrName);
+    this.#checkWritable(feature);
+    if (feature.many) {
+      listOf(this, id, feature).clear();
+    } else if (feature.unsettable) {
+      unsetSingle(this, id, feature);
+    } else {
+      setSingle(this, id, feature, feature.isReference ? null : feature.defaultValue);
+    }
+  }
+
+  eContainer(): EObject | null {
+    return this.#container;
+  }
+
+  eContainingFeature(): EReference | null {
+    return this.#containingFeature;
+  }
+
+  eContainmentFeature(): EReference | null {
+    return this.#containingFeature;
+  }
+
+  eContents(): readonly EObject[] {
+    const result: EObject[] = [];
+    for (const feature of this.eClass().eAllContainments) {
+      if (feature.derived) {
+        continue;
+      }
+      const value = this.eGet(feature);
+      if (feature.many) {
+        result.push(...(value as EList<EObject>));
+      } else if (value !== null) {
+        result.push(value as EObject);
+      }
+    }
+    return result;
+  }
+
+  eAdapters(): Adapter[] {
+    this.#adapters ??= [];
+    return this.#adapters;
+  }
+
+  eDeliver(): boolean {
+    return this.#deliver;
+  }
+
+  eSetDeliver(deliver: boolean): void {
+    this.#deliver = deliver;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Behavior hooks for subclasses (Ecore's metaobjects, later generated classes)
+
+  /** Computes a derived feature. Behavior lives on the class, never in slots. */
+  protected eDerivedGet(_id: number, feature: EStructuralFeature): unknown {
+    throw unsupported(`derived feature '${feature.name}' has no implementation`);
+  }
+
+  /** Whether a derived feature counts as set; by default, whether it differs from its default. */
+  protected eDerivedIsSet(id: number, feature: EStructuralFeature): boolean {
+    const value = this.eDerivedGet(id, feature);
+    if (feature.many) {
+      return (value as EList<unknown>).size > 0;
+    }
+    return value !== null && value !== undefined && !sameValue(value, feature.defaultValue);
+  }
+
+  /** The raw slot value, `undefined` when unset. For accessors in subclasses. */
+  protected eSlot(id: number): unknown {
+    return this.#slots[id];
+  }
+
+  /** The live list in a many-valued slot. For accessors in subclasses. */
+  protected eSlotList<T>(id: number, feature: EStructuralFeature): EList<T> {
+    return listOf(this, id, feature) as EList<T>;
+  }
+
+  /** The elements of a many-valued slot, without creating its list. For computed features. */
+  protected eSlotItems<T>(id: number): readonly T[] {
+    const list = this.#slots[id] as EListImpl<T> | undefined;
+    return list === undefined ? [] : list.toArray();
+  }
+
+  /** Whether this object belongs to a frozen (registered) package. */
+  protected get eFrozen(): boolean {
+    return this.#frozen;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+
+  #resolve(featureOrName: EStructuralFeature | string): [number, EStructuralFeature] {
+    const eClass = this.eClass();
+    if (typeof featureOrName === "string") {
+      const feature = eClass.getEStructuralFeature(featureOrName);
+      if (feature === null) {
+        throw illegalArgument(`class '${eClass.name}' has no feature '${featureOrName}'`);
+      }
+      return [eClass.getFeatureID(feature), feature];
+    }
+    const id = eClass.getFeatureID(featureOrName);
+    if (id < 0) {
+      throw illegalArgument(`'${featureOrName.name}' is not a feature of class '${eClass.name}'`);
+    }
+    return [id, featureOrName];
+  }
+
+  #checkWritable(feature: EStructuralFeature): void {
+    if (this.#frozen) {
+      throw unsupported("the object belongs to a frozen package");
+    }
+    if (!feature.changeable || feature.derived) {
+      throw unsupported(`feature '${feature.name}' is not changeable`);
+    }
+  }
+}
+
+export {
+  containerOf as internalContainerOf,
+  isFrozen as internalIsFrozen,
+  listOf as internalListOf,
+  setContainer as internalSetContainer,
+  setEClass as internalSetEClass,
+  setFrozen as internalSetFrozen,
+  slotsOf as internalSlotsOf,
+};
+
+// -----------------------------------------------------------------------------------------------
+// Values
+
+/** Value equality for attributes: Java `equals` semantics for the built-in types. */
+export function sameValue(a: unknown, b: unknown): boolean {
+  if (Object.is(a, b)) {
+    return true;
+  }
+  return a instanceof Date && b instanceof Date && a.getTime() === b.getTime();
+}
+
+function isContainerReference(feature: EStructuralFeature): feature is EReference {
+  return feature.isReference && (feature as EReference).container;
+}
+
+function isSetInSlot(object: BasicEObject, id: number, feature: EStructuralFeature): boolean {
+  if (feature.many) {
+    const list = slotsOf(object)[id] as EListImpl<unknown> | undefined;
+    return list !== undefined && list.size > 0;
+  }
+  if (isContainerReference(feature)) {
+    return containerOf(object) !== null && containingFeatureOf(object) === feature.eOpposite;
+  }
+  const value = slotsOf(object)[id];
+  if (feature.unsettable) {
+    return value !== undefined;
+  }
+  if (value === undefined) {
+    return false;
+  }
+  return feature.isReference ? value !== null : !sameValue(value, feature.defaultValue);
+}
+
+function checkReferenceValue(feature: EStructuralFeature, value: unknown): asserts value is BasicEObject | null {
+  if (value === null) {
+    return;
+  }
+  if (!(value instanceof BasicEObject)) {
+    throw wrongType(`feature '${feature.name}' takes model objects`);
+  }
+  const type = (feature as EReference).eReferenceType;
+  if (type !== null && !type.isInstance(value)) {
+    throw wrongType(`a ${value.eClass().name} is not a ${type.name}`);
+  }
+}
+
+// -----------------------------------------------------------------------------------------------
+// Notification
+
+/** Delivers a notification to the notifier's adapters, if any are listening. */
+export function notify(
+  notifier: BasicEObject,
+  eventType: EventType,
+  feature: EStructuralFeature,
+  oldValue: unknown,
+  newValue: unknown,
+  position: number,
+  wasSet: boolean,
+  isTouch = false,
+): void {
+  if (!notifier.eDeliver()) {
+    return;
+  }
+  const adapters = notifier.eAdapters();
+  if (adapters.length === 0) {
+    return;
+  }
+  const notification: Notification = Object.freeze({
+    eventType,
+    notifier,
+    feature,
+    featureID: notifier.eClass().getFeatureID(feature),
+    oldValue,
+    newValue,
+    position,
+    wasSet,
+    isTouch,
+  });
+  for (const adapter of [...adapters]) {
+    adapter.notifyChanged(notification);
+  }
+}
+
+// -----------------------------------------------------------------------------------------------
+// Single-valued features
+
+function setSingle(object: BasicEObject, id: number, feature: EStructuralFeature, value: unknown): void {
+  const slots = slotsOf(object);
+  const wasSet = isSetInSlot(object, id, feature);
+
+  if (!feature.isReference) {
+    const old = slots[id] === undefined ? feature.defaultValue : slots[id];
+    slots[id] = value;
+    const isSetNow = feature.unsettable || !sameValue(value, feature.defaultValue);
+    notify(object, EventType.SET, feature, old, value, NO_INDEX, wasSet, sameValue(old, value) && wasSet === isSetNow);
+    return;
+  }
+
+  checkReferenceValue(feature, value);
+  const reference = feature as EReference;
+  if (reference.container) {
+    setContainerReference(object, reference, value);
+    return;
+  }
+
+  const old = (slots[id] ?? null) as BasicEObject | null;
+  if (old === value) {
+    slots[id] = value;
+    const isSetNow = reference.unsettable || value !== null;
+    notify(object, EventType.SET, reference, old, value, NO_INDEX, wasSet, wasSet === isSetNow);
+    return;
+  }
+  if (reference.containment && value !== null) {
+    checkNoCycle(object, value);
+  }
+  if (old !== null) {
+    inverseRemove(object, reference, old);
+  }
+  if (value !== null) {
+    inverseAdd(object, reference, value);
+  }
+  slots[id] = value;
+  notify(object, EventType.SET, reference, old, value, NO_INDEX, wasSet);
+}
+
+function unsetSingle(object: BasicEObject, id: number, feature: EStructuralFeature): void {
+  const slots = slotsOf(object);
+  const wasSet = isSetInSlot(object, id, feature);
+  if (feature.isReference) {
+    const reference = feature as EReference;
+    if (reference.container) {
+      // Unsetting a container reference detaches the object from its container.
+      setContainerReference(object, reference, null);
+      slots[id] = undefined;
+      return;
+    }
+    const old = (slots[id] ?? null) as BasicEObject | null;
+    if (old !== null) {
+      inverseRemove(object, reference, old);
+    }
+    slots[id] = undefined;
+    notify(object, EventType.UNSET, reference, old, null, NO_INDEX, wasSet, !wasSet);
+    return;
+  }
+  const old = slots[id] === undefined ? feature.defaultValue : slots[id];
+  slots[id] = undefined;
+  notify(object, EventType.UNSET, feature, old, feature.defaultValue, NO_INDEX, wasSet, !wasSet);
+}
+
+/**
+ * Sets a container reference (the single-valued opposite of a containment), which moves the
+ * object into the new container's containment feature.
+ */
+function setContainerReference(child: BasicEObject, reference: EReference, container: BasicEObject | null): void {
+  const containment = reference.eOpposite as EReference;
+  const currentContainer = containerOf(child);
+  const currentFeature = containingFeatureOf(child);
+  const old = currentFeature === containment ? currentContainer : null;
+  const wasSet = old !== null;
+  if (old === container && container !== null) {
+    notify(child, EventType.SET, reference, old, container, NO_INDEX, wasSet, true);
+    return;
+  }
+  if (container !== null) {
+    checkNoCycle(container, child);
+  }
+  if (currentContainer !== null && currentFeature !== null) {
+    basicRemoveFromContainer(child, currentContainer, currentFeature);
+    setContainer(child, null, null);
+    if (currentFeature !== containment) {
+      notifyContainerReferenceCleared(child, currentFeature, currentContainer);
+    }
+  }
+  if (container !== null) {
+    setContainer(child, container, containment);
+    basicAddToFeature(container, containment, child);
+  }
+  notify(child, EventType.SET, reference, old, container, NO_INDEX, wasSet);
+}
+
+// -----------------------------------------------------------------------------------------------
+// Inverse updates. "Inverse" means the other end of a bidirectional reference: the contained
+// object's container for a containment, or the opposite feature for an eOpposite pair. Inverse
+// updates notify on the other objects before the operation's own notification, as Java EMF does.
+
+/** Reports whether changes to this reference update another object. */
+export function hasInverse(feature: EStructuralFeature): boolean {
+  return feature.isReference && ((feature as EReference).containment || (feature as EReference).eOpposite !== null);
+}
+
+/** `owner.reference` now includes `value`: update `value`'s side. */
+export function inverseAdd(owner: BasicEObject, reference: EReference, value: BasicEObject): void {
+  if (reference.containment) {
+    attach(value, owner, reference);
+    return;
+  }
+  const opposite = reference.eOpposite;
+  if (opposite === null) {
+    return;
+  }
+  if (opposite.many) {
+    listOf(value, value.eClass().getFeatureID(opposite), opposite).basicAdd(owner);
+    return;
+  }
+  const id = value.eClass().getFeatureID(opposite);
+  const slots = slotsOf(value);
+  const old = (slots[id] ?? null) as BasicEObject | null;
+  if (old === owner) {
+    return;
+  }
+  if (old !== null) {
+    removeFromOpposite(old, reference, value);
+  }
+  slots[id] = owner;
+  notify(value, EventType.SET, opposite, old, owner, NO_INDEX, old !== null);
+}
+
+/** `owner.reference` no longer includes `value`: update `value`'s side. */
+export function inverseRemove(owner: BasicEObject, reference: EReference, value: BasicEObject): void {
+  if (reference.containment) {
+    setContainer(value, null, null);
+    const opposite = reference.eOpposite;
+    if (opposite !== null) {
+      notify(value, EventType.SET, opposite, owner, null, NO_INDEX, true);
+    }
+    return;
+  }
+  const opposite = reference.eOpposite;
+  if (opposite !== null) {
+    removeFromOpposite(value, opposite, owner);
+  }
+}
+
+/** Removes `owner` from `value.feature` without further inverse updates. */
+function removeFromOpposite(value: BasicEObject, feature: EReference, owner: BasicEObject): void {
+  const id = value.eClass().getFeatureID(feature);
+  if (feature.many) {
+    listOf(value, id, feature).basicRemove(owner);
+    return;
+  }
+  const slots = slotsOf(value);
+  if (slots[id] === owner) {
+    slots[id] = null;
+    notify(value, EventType.SET, feature, owner, null, NO_INDEX, true);
+  }
+}
+
+/** Makes `container.containment` the container of `child`, removing it from its old container. */
+function attach(child: BasicEObject, container: BasicEObject, containment: EReference): void {
+  const oldContainer = containerOf(child);
+  const oldFeature = containingFeatureOf(child);
+  if (oldContainer !== null && oldFeature !== null) {
+    basicRemoveFromContainer(child, oldContainer, oldFeature);
+  }
+  setContainer(child, container, containment);
+  if (oldContainer !== null && oldFeature !== null && oldFeature !== containment) {
+    notifyContainerReferenceCleared(child, oldFeature, oldContainer);
+  }
+  const opposite = containment.eOpposite;
+  if (opposite !== null) {
+    const old = oldFeature === containment ? oldContainer : null;
+    notify(child, EventType.SET, opposite, old, container, NO_INDEX, old !== null);
+  }
+}
+
+/** When a child leaves a containment that has a container reference, that reference becomes null. */
+function notifyContainerReferenceCleared(child: BasicEObject, oldFeature: EReference, oldContainer: BasicEObject): void {
+  const opposite = oldFeature.eOpposite;
+  if (opposite !== null) {
+    notify(child, EventType.SET, opposite, oldContainer, null, NO_INDEX, true);
+  }
+}
+
+/** Removes `child` from its container's feature, notifying on the container only. */
+function basicRemoveFromContainer(child: BasicEObject, container: BasicEObject, feature: EReference): void {
+  const id = container.eClass().getFeatureID(feature);
+  if (feature.many) {
+    listOf(container, id, feature).basicRemove(child);
+    return;
+  }
+  const slots = slotsOf(container);
+  if (slots[id] === child) {
+    slots[id] = null;
+    notify(container, EventType.SET, feature, child, null, NO_INDEX, true);
+  }
+}
+
+/** Adds `child` to `container.feature`, notifying on the container only. */
+function basicAddToFeature(container: BasicEObject, feature: EReference, child: BasicEObject): void {
+  const id = container.eClass().getFeatureID(feature);
+  if (feature.many) {
+    listOf(container, id, feature).basicAdd(child);
+    return;
+  }
+  const slots = slotsOf(container);
+  const old = (slots[id] ?? null) as BasicEObject | null;
+  if (old !== null) {
+    setContainer(old, null, null);
+    notifyContainerReferenceCleared(old, feature, container);
+  }
+  slots[id] = child;
+  notify(container, EventType.SET, feature, old, child, NO_INDEX, old !== null);
+}
+
+/**
+ * Rejects making `child` a descendant of itself (spec, containment rule 3). Java EMF allows it;
+ * see conformance deviation D1.
+ */
+export function checkNoCycle(container: BasicEObject, child: BasicEObject): void {
+  for (let current: BasicEObject | null = container; current !== null; current = containerOf(current)) {
+    if (current === child) {
+      throw illegalArgument("containment cycle: an object cannot contain itself or one of its ancestors");
+    }
+  }
+}
+

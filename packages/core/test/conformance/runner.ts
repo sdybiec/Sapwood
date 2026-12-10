@@ -1,0 +1,243 @@
+// Runs one conformance scenario on Sapwood for TypeScript and produces a trace in the format the
+// Java harness records (conformance/README.md).
+
+import {
+  BasicEObject,
+  create,
+  eventTypeName,
+  PackageRegistry,
+  SapwoodError,
+  type EClass,
+  type EList,
+  type EObject,
+  type EPackage,
+  type EStructuralFeature,
+  type Notification,
+} from "../../src/index.js";
+import { dumpTree } from "./tree.js";
+
+export interface Step {
+  readonly op: string;
+  readonly [field: string]: unknown;
+}
+
+export interface Scenario {
+  readonly id: string;
+  readonly metamodel?: string;
+  readonly steps: readonly Step[];
+}
+
+export interface StepTrace {
+  result?: unknown;
+  error?: { kind: string };
+  notifications: unknown[];
+}
+
+export interface Trace {
+  steps: StepTrace[];
+  final: Record<string, unknown>;
+}
+
+export class ScenarioRunner {
+  readonly #registry: PackageRegistry;
+  readonly #metamodel: EPackage | null;
+  readonly #objects = new Map<string, EObject>();
+  readonly #names = new Map<EObject, string>();
+  #notifications: unknown[] = [];
+
+  constructor(registry: PackageRegistry, metamodel: EPackage | null) {
+    this.#registry = registry;
+    this.#metamodel = metamodel;
+  }
+
+  run(scenario: Scenario): Trace {
+    const steps: StepTrace[] = [];
+    for (const step of scenario.steps) {
+      this.#notifications = [];
+      const recorded: StepTrace = { notifications: [] };
+      try {
+        const result = this.#step(step);
+        if (result !== undefined) {
+          recorded.result = result;
+        }
+      } catch (e) {
+        if (!(e instanceof SapwoodError)) {
+          throw e;
+        }
+        recorded.error = { kind: e.kind };
+      }
+      recorded.notifications = this.#notifications;
+      steps.push(recorded);
+    }
+    return { steps, final: this.#finalState() };
+  }
+
+  #step(step: Step): unknown {
+    switch (step.op) {
+      case "create": {
+        const object = create(this.#eClass(step));
+        const name = step["as"] as string;
+        this.#objects.set(name, object);
+        this.#names.set(object, name);
+        object.eAdapters().push({ notifyChanged: (n) => this.#notifications.push(this.#notification(n)) });
+        return undefined;
+      }
+      case "set":
+        this.#target(step).eSet(this.#feature(step), this.#decode(step["value"]));
+        return undefined;
+      case "unset":
+        this.#target(step).eUnset(this.#feature(step));
+        return undefined;
+      case "get":
+        return this.#encode(this.#target(step).eGet(this.#feature(step)));
+      case "isSet":
+        return this.#target(step).eIsSet(this.#feature(step));
+      case "add": {
+        const list = this.#list(step);
+        if (step["index"] !== undefined) {
+          list.addAt(step["index"] as number, this.#decode(step["value"]));
+          return undefined;
+        }
+        return list.add(this.#decode(step["value"]));
+      }
+      case "addAll": {
+        const list = this.#list(step);
+        const values = (step["values"] as unknown[]).map((v) => this.#decode(v));
+        return step["index"] !== undefined ? list.addAllAt(step["index"] as number, values) : list.addAll(values);
+      }
+      case "setAt":
+        return this.#encode(this.#list(step).set(step["index"] as number, this.#decode(step["value"])));
+      case "remove":
+        return this.#list(step).remove(this.#decode(step["value"]));
+      case "removeAt":
+        return this.#encode(this.#list(step).removeAt(step["index"] as number));
+      case "removeAll":
+        return this.#list(step).removeAll((step["values"] as unknown[]).map((v) => this.#decode(v)));
+      case "move":
+        return this.#encode(this.#list(step).move(step["to"] as number, step["from"] as number));
+      case "clear":
+        this.#list(step).clear();
+        return undefined;
+      case "container": {
+        const target = this.#target(step);
+        return { container: this.#encode(target.eContainer()), feature: target.eContainingFeature()?.name ?? null };
+      }
+      case "featureIds":
+        return this.#eClass(step).eAllStructuralFeatures.map((f) => f.name);
+      case "dumpPackage": {
+        const pkg = this.#registry.getEPackage(step["nsURI"] as string);
+        if (pkg === null) {
+          throw new Error(`unknown package ${String(step["nsURI"])}`);
+        }
+        return dumpTree(pkg, (step["exclude"] as string[] | undefined) ?? []);
+      }
+      default:
+        throw new Error(`unknown op ${step.op}`);
+    }
+  }
+
+  #eClass(step: Step): EClass {
+    const pkg = step["package"] !== undefined ? this.#registry.getEPackage(step["package"] as string) : this.#metamodel;
+    const eClass = pkg?.getEClassifier(step["class"] as string) ?? null;
+    if (eClass === null) {
+      throw new Error(`unknown class ${String(step["class"])}`);
+    }
+    return eClass as EClass;
+  }
+
+  #target(step: Step): EObject {
+    return this.#object(step["target"] as string);
+  }
+
+  #object(name: string): EObject {
+    const object = this.#objects.get(name);
+    if (object === undefined) {
+      throw new Error(`unknown object ${name}`);
+    }
+    return object;
+  }
+
+  #feature(step: Step): EStructuralFeature {
+    const target = this.#target(step);
+    const feature = target.eClass().getEStructuralFeature(step["feature"] as string);
+    if (feature === null) {
+      throw new Error(`unknown feature ${String(step["feature"])}`);
+    }
+    return feature;
+  }
+
+  #list(step: Step): EList<unknown> {
+    return this.#target(step).eGet(this.#feature(step)) as EList<unknown>;
+  }
+
+  #decode(value: unknown): unknown {
+    if (Array.isArray(value)) {
+      return value.map((v) => this.#decode(v));
+    }
+    if (value !== null && typeof value === "object" && "ref" in value) {
+      return this.#object((value as { ref: string }).ref);
+    }
+    return value;
+  }
+
+  #encode(value: unknown): unknown {
+    if (value === null || value === undefined) {
+      return null;
+    }
+    if (value instanceof BasicEObject) {
+      const name = this.#names.get(value);
+      if (name !== undefined) {
+        return { ref: name };
+      }
+      return { unnamed: value.eClass().name };
+    }
+    if (Array.isArray(value)) {
+      return value.map((v) => this.#encode(v));
+    }
+    if (typeof value === "object" && Symbol.iterator in value) {
+      return [...(value as Iterable<unknown>)].map((v) => this.#encode(v));
+    }
+    if (typeof value === "bigint") {
+      return String(value);
+    }
+    return value;
+  }
+
+  #notification(n: Notification): unknown {
+    return {
+      notifier: this.#encode(n.notifier),
+      eventType: eventTypeName(n.eventType),
+      feature: n.feature.name,
+      featureID: n.featureID,
+      oldValue: this.#encode(n.oldValue),
+      newValue: this.#encode(n.newValue),
+      position: n.position,
+      wasSet: n.wasSet,
+      touch: n.isTouch,
+    };
+  }
+
+  #finalState(): Record<string, unknown> {
+    const result: Record<string, unknown> = {};
+    for (const [name, object] of this.#objects) {
+      const container = object.eContainer();
+      const features: Record<string, unknown> = {};
+      for (const feature of object.eClass().eAllStructuralFeatures) {
+        if (object.eIsSet(feature)) {
+          features[feature.name as string] = this.#encode(object.eGet(feature));
+        }
+      }
+      result[name] = {
+        eClass: object.eClass().name,
+        container:
+          container === null
+            ? null
+            : { ref: this.#names.get(container) ?? null, feature: object.eContainingFeature()?.name ?? null },
+        features,
+      };
+    }
+    return result;
+  }
+}
+
+export { PackageRegistry };

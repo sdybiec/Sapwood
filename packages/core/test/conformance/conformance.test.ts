@@ -1,0 +1,79 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import { globalRegistry, PackageRegistry, type EPackage } from "../../src/index.js";
+import { ScenarioRunner, type Scenario, type StepTrace, type Trace } from "./runner.js";
+import { loadTree, type TreeNode } from "./tree.js";
+
+const ROOT = fileURLToPath(new URL("../../../../conformance/", import.meta.url));
+
+interface Deviation {
+  readonly id: string;
+  readonly scenario: string;
+  readonly steps?: Record<string, StepTrace>;
+  readonly final?: Record<string, unknown>;
+}
+
+const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;
+
+function files(dir: string): string[] {
+  return readdirSync(dir)
+    .flatMap((name) => {
+      const path = join(dir, name);
+      return statSync(path).isDirectory() ? files(path) : path.endsWith(".json") ? [path] : [];
+    })
+    .sort();
+}
+
+const deviations = readJson<Deviation[]>(join(ROOT, "deviations.json"));
+
+/** The expected trace: Java EMF's, with accepted deviations applied. */
+function expected(scenario: Scenario): Trace {
+  const trace = readJson<Trace & { oracle: string }>(join(ROOT, "traces", `${scenario.id}.json`));
+  for (const deviation of deviations.filter((d) => d.scenario === scenario.id)) {
+    for (const [index, step] of Object.entries(deviation.steps ?? {})) {
+      trace.steps[Number(index)] = step;
+    }
+    if (deviation.final !== undefined) {
+      trace.final = deviation.final;
+    }
+  }
+  return trace;
+}
+
+const metamodels = new Map<string, EPackage>();
+const registry = new PackageRegistry(globalRegistry);
+
+function metamodel(path: string): EPackage {
+  let pkg = metamodels.get(path);
+  if (pkg === undefined) {
+    pkg = loadTree(readJson<TreeNode>(join(ROOT, path.replace(/\.ecore$/, ".json"))), registry);
+    registry.register(pkg);
+    metamodels.set(path, pkg);
+  }
+  return pkg;
+}
+
+const byFamily = new Map<string, Scenario[]>();
+for (const path of files(join(ROOT, "scenarios"))) {
+  const scenario = readJson<Scenario>(path);
+  const family = relative(join(ROOT, "scenarios"), path).split("/")[0] as string;
+  byFamily.set(family, [...(byFamily.get(family) ?? []), scenario]);
+}
+
+for (const [family, scenarios] of byFamily) {
+  describe(`conformance: ${family}`, () => {
+    for (const scenario of scenarios) {
+      it(scenario.id, () => {
+        const pkg = scenario.metamodel !== undefined ? metamodel(scenario.metamodel) : null;
+        const actual = new ScenarioRunner(registry, pkg).run(scenario);
+        const want = expected(scenario);
+        scenario.steps.forEach((step, i) => {
+          expect(actual.steps[i], `step ${i}: ${JSON.stringify(step)}`).toEqual(want.steps[i]);
+        });
+        expect(actual.final, "final state").toEqual(want.final);
+      });
+    }
+  });
+}

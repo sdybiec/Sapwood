@@ -1,0 +1,24 @@
+# 0003 — Core object model for the phase 0 spike
+
+Status: accepted (December 2026)
+
+## Context
+
+Phase 0 must settle feature IDs, slot storage, typed notifications, and containment and opposite handling against recorded Java EMF traces before most of the core is written.
+
+## Decision
+
+- **One base class.** `BasicEObject` backs dynamic objects, Ecore's own metaobjects and, later, generated classes. Ecore's metaobjects (`EClass`, `EReference`, ...) are subclasses whose accessors read slots by Ecore's feature IDs.
+- **Slots.** Values live in an array indexed by feature ID. `undefined` means unset; `null` is a value. An unsettable feature is set when its slot is not `undefined`; any other single-valued feature is set when its value differs from its default. Many-valued features hold their `EList` in the slot, created on first use.
+- **Containers are not slots.** An object stores its container and the container's containment feature. A container-side opposite (such as `Book.shelf`) is derived from them, so the two can never disagree.
+- **Feature IDs** follow Java EMF's rule, confirmed by `bootstrap/inheritance-feature-ids`: walk supertypes depth first, keep each class once at its first occurrence, then concatenate their own features and finally the class's own.
+- **Ecore bootstrap.** Ecore is built from a data table (ADR 0002) by writing slots directly, then frozen and registered. Accessors on metaobjects hard-code Ecore's own defaults so reading a feature never recurses into the metamodel. Derived features are computed by methods on the class.
+- **Freezing.** Registering a package freezes it: its objects reject changes and its classes cache their computed feature tables.
+- **Notification order.** Inverse updates notify first, on the other objects, and the operation's own notification comes last. Removal from an old container or opposite comes before the addition to the new one. Batch operations of exactly one element notify as single `ADD` or `REMOVE`.
+- **Errors** are `SapwoodError` with a neutral `kind`, the one the conformance suite compares.
+
+## Consequences
+
+- Generated classes can subclass `BasicEObject` and use the same slot accessors; nothing is name-keyed at runtime.
+- Unfrozen metamodels recompute their feature tables on each call. That keeps editing simple and only costs while a metamodel is being built.
+- Containment cycles are rejected, unlike Java EMF (deviation D1, pending confirmation).
