@@ -77,6 +77,15 @@ export interface StepContext {
   standInAll(text: string): string;
   /** Names the objects at these fragments of a resource, as a `load` step's `names` do. */
   bind(resource: Resource, names: Record<string, string> | undefined): void;
+  /** The object a scenario named. */
+  object(name: string): EObject;
+  /** A value as traces hold it: objects by their names. */
+  encode(value: unknown): unknown;
+  /** The name a scenario gave a resource, or null. */
+  resourceName(resource: Resource): string | null;
+  readonly resourceSet: ResourceSet;
+  /** Whatever an add-on's steps keep between the steps of one scenario run, by key. */
+  readonly state: Map<string, unknown>;
 }
 
 /** Steps an add-on package brings to the runner, by `op`. */
@@ -102,6 +111,7 @@ export class ScenarioRunner {
 
   readonly #readFixture: (path: string) => unknown;
   readonly #extensions: StepExtensions;
+  readonly #extensionState = new Map<string, unknown>();
 
   /** `readFixture` reads a JSON file by its path in the conformance directory. */
   constructor(
@@ -530,6 +540,11 @@ export class ScenarioRunner {
           resource: (name) => this.#resource({ op: step.op, resource: name }),
           standInAll: (text) => this.#standInAll(text),
           bind: (resource, names) => this.#bind(resource, names),
+          object: (name) => this.#object(name),
+          encode: (value) => this.#encode(value),
+          resourceName: (resource) => this.#resourceNames.get(resource) ?? null,
+          resourceSet: this.#resourceSet,
+          state: this.#extensionState,
         });
       }
     }

@@ -1,0 +1,442 @@
+{
+ "id": "change/record-lists",
+ "level": 2,
+ "requires": "change",
+ "description": "Recording changes to many-valued features: the change description holds list changes that lead back to the list as it was, for adds, removes, moves and several of them together.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "res",
+   "uri": "mem:/lib.xmi"
+  },
+  {
+   "op": "create",
+   "class": "Library",
+   "as": "lib"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s1"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s2"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b1"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b2"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b3"
+  },
+  {
+   "op": "create",
+   "class": "Writer",
+   "as": "w1"
+  },
+  {
+   "op": "create",
+   "class": "Writer",
+   "as": "w2"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "res",
+   "value": {
+    "ref": "lib"
+   }
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "shelves",
+   "value": {
+    "ref": "s1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "shelves",
+   "value": {
+    "ref": "s2"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s1",
+   "feature": "books",
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s1",
+   "feature": "books",
+   "value": {
+    "ref": "b2"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s2",
+   "feature": "books",
+   "value": {
+    "ref": "b3"
+   }
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "writers",
+   "value": {
+    "ref": "w1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "writers",
+   "value": {
+    "ref": "w2"
+   }
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "title",
+   "value": "one"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "pages",
+   "value": 10
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "tags",
+   "value": "x"
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "tags",
+   "value": "y"
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "tags",
+   "value": "z"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "author",
+   "value": {
+    "ref": "w1"
+   }
+  },
+  {
+   "op": "set",
+   "target": "lib",
+   "feature": "featured",
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "beginRecording",
+   "as": "rec"
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "tags",
+   "value": "w"
+  },
+  {
+   "op": "summarize",
+   "recorder": "rec"
+  },
+  {
+   "op": "endRecording",
+   "recorder": "rec",
+   "as": "c1"
+  },
+  {
+   "op": "beginRecording",
+   "as": "rec"
+  },
+  {
+   "op": "remove",
+   "target": "b1",
+   "feature": "tags",
+   "value": "y"
+  },
+  {
+   "op": "endRecording",
+   "recorder": "rec",
+   "as": "c2"
+  },
+  {
+   "op": "beginRecording",
+   "as": "rec"
+  },
+  {
+   "op": "move",
+   "target": "b1",
+   "feature": "tags",
+   "to": 0,
+   "from": 2
+  },
+  {
+   "op": "endRecording",
+   "recorder": "rec",
+   "as": "c3"
+  },
+  {
+   "op": "beginRecording",
+   "as": "rec"
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "tags",
+   "value": "q",
+   "index": 0
+  },
+  {
+   "op": "endRecording",
+   "recorder": "rec",
+   "as": "c4"
+  },
+  {
+   "op": "beginRecording",
+   "as": "rec"
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "tags",
+   "value": "a"
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "tags",
+   "value": "b",
+   "index": 1
+  },
+  {
+   "op": "remove",
+   "target": "b1",
+   "feature": "tags",
+   "value": "x"
+  },
+  {
+   "op": "move",
+   "target": "b1",
+   "feature": "tags",
+   "to": 0,
+   "from": 3
+  },
+  {
+   "op": "clear",
+   "target": "b1",
+   "feature": "tags"
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "tags",
+   "value": "only"
+  },
+  {
+   "op": "endRecording",
+   "recorder": "rec",
+   "as": "c5"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c5"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c4"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c3"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c2"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c1"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c1"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c2"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c3"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c4"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c5"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "tags"
+  },
+  {
+   "op": "beginRecording",
+   "as": "rec"
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "related",
+   "value": {
+    "ref": "b2"
+   }
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "related",
+   "value": {
+    "ref": "b3"
+   }
+  },
+  {
+   "op": "add",
+   "target": "b2",
+   "feature": "coauthors",
+   "value": {
+    "ref": "w1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "b2",
+   "feature": "coauthors",
+   "value": {
+    "ref": "w2"
+   }
+  },
+  {
+   "op": "remove",
+   "target": "b2",
+   "feature": "coauthors",
+   "value": {
+    "ref": "w1"
+   }
+  },
+  {
+   "op": "unset",
+   "target": "b1",
+   "feature": "tags"
+  },
+  {
+   "op": "endRecording",
+   "recorder": "rec",
+   "as": "c6"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c6"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "related"
+  },
+  {
+   "op": "get",
+   "target": "b2",
+   "feature": "coauthors"
+  },
+  {
+   "op": "get",
+   "target": "w2",
+   "feature": "coauthored"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c6"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "related"
+  },
+  {
+   "op": "get",
+   "target": "w2",
+   "feature": "coauthored"
+  }
+ ]
+}

@@ -1,0 +1,433 @@
+{
+ "id": "change/record-values",
+ "level": 2,
+ "requires": "change",
+ "description": "Recording changes to single-valued features: the change description holds, for each changed object and feature, the value to go back to; applying and reversing it undoes the changes and turns it into the description that redoes them.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "res",
+   "uri": "mem:/lib.xmi"
+  },
+  {
+   "op": "create",
+   "class": "Library",
+   "as": "lib"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s1"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s2"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b1"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b2"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b3"
+  },
+  {
+   "op": "create",
+   "class": "Writer",
+   "as": "w1"
+  },
+  {
+   "op": "create",
+   "class": "Writer",
+   "as": "w2"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "res",
+   "value": {
+    "ref": "lib"
+   }
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "shelves",
+   "value": {
+    "ref": "s1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "shelves",
+   "value": {
+    "ref": "s2"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s1",
+   "feature": "books",
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s1",
+   "feature": "books",
+   "value": {
+    "ref": "b2"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s2",
+   "feature": "books",
+   "value": {
+    "ref": "b3"
+   }
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "writers",
+   "value": {
+    "ref": "w1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "writers",
+   "value": {
+    "ref": "w2"
+   }
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "title",
+   "value": "one"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "pages",
+   "value": 10
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "tags",
+   "value": "x"
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "tags",
+   "value": "y"
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "tags",
+   "value": "z"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "author",
+   "value": {
+    "ref": "w1"
+   }
+  },
+  {
+   "op": "set",
+   "target": "lib",
+   "feature": "featured",
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "beginRecording",
+   "as": "rec"
+  },
+  {
+   "op": "isRecording",
+   "recorder": "rec"
+  },
+  {
+   "op": "summarize",
+   "recorder": "rec"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "title",
+   "value": "uno"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "title",
+   "value": "eins"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "pages",
+   "value": 11
+  },
+  {
+   "op": "set",
+   "target": "b2",
+   "feature": "title",
+   "value": "two"
+  },
+  {
+   "op": "set",
+   "target": "b2",
+   "feature": "isbn",
+   "value": "i-2"
+  },
+  {
+   "op": "set",
+   "target": "b2",
+   "feature": "rating",
+   "value": 5
+  },
+  {
+   "op": "unset",
+   "target": "b1",
+   "feature": "pages"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "author",
+   "value": {
+    "ref": "w2"
+   }
+  },
+  {
+   "op": "set",
+   "target": "lib",
+   "feature": "featured",
+   "value": {
+    "ref": "b3"
+   }
+  },
+  {
+   "op": "set",
+   "target": "lib",
+   "feature": "pinned",
+   "value": {
+    "ref": "b2"
+   }
+  },
+  {
+   "op": "set",
+   "target": "lib",
+   "feature": "name",
+   "value": "L"
+  },
+  {
+   "op": "set",
+   "target": "lib",
+   "feature": "name",
+   "value": null
+  },
+  {
+   "op": "set",
+   "target": "b3",
+   "feature": "title",
+   "value": "three"
+  },
+  {
+   "op": "set",
+   "target": "b3",
+   "feature": "title",
+   "value": null
+  },
+  {
+   "op": "summarize",
+   "recorder": "rec"
+  },
+  {
+   "op": "endRecording",
+   "recorder": "rec",
+   "as": "ch"
+  },
+  {
+   "op": "isRecording",
+   "recorder": "rec"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "title"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "ch"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "title"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "pages"
+  },
+  {
+   "op": "isSet",
+   "target": "b2",
+   "feature": "isbn"
+  },
+  {
+   "op": "isSet",
+   "target": "b2",
+   "feature": "rating"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "author"
+  },
+  {
+   "op": "get",
+   "target": "w1",
+   "feature": "books"
+  },
+  {
+   "op": "get",
+   "target": "lib",
+   "feature": "featured"
+  },
+  {
+   "op": "get",
+   "target": "lib",
+   "feature": "pinned"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "ch"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "title"
+  },
+  {
+   "op": "get",
+   "target": "b2",
+   "feature": "isbn"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "author"
+  },
+  {
+   "op": "applyChange",
+   "change": "ch"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "title"
+  },
+  {
+   "op": "describeChange",
+   "change": "ch"
+  },
+  {
+   "op": "applyChange",
+   "change": "ch"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "title",
+   "value": "A"
+  },
+  {
+   "op": "set",
+   "target": "b2",
+   "feature": "isbn",
+   "value": "I"
+  },
+  {
+   "op": "beginRecording",
+   "as": "rec"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "title",
+   "value": "B"
+  },
+  {
+   "op": "set",
+   "target": "b2",
+   "feature": "isbn",
+   "value": "J"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "author",
+   "value": {
+    "ref": "w1"
+   }
+  },
+  {
+   "op": "endRecording",
+   "recorder": "rec",
+   "as": "t1"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "title",
+   "value": "A"
+  },
+  {
+   "op": "set",
+   "target": "b2",
+   "feature": "isbn",
+   "value": "I"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "t1"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "title"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "t1"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "title"
+  }
+ ]
+}

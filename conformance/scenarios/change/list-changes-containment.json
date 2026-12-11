@@ -1,0 +1,2142 @@
+{
+ "id": "change/list-changes-containment",
+ "level": 2,
+ "requires": "change",
+ "description": "The list changes a recording holds for a containment list, and what applying them notifies.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "res",
+   "uri": "mem:/lib.xmi"
+  },
+  {
+   "op": "create",
+   "class": "Library",
+   "as": "b"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "res",
+   "value": {
+    "ref": "b"
+   }
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "p"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "q"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "t"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "u"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "v"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "w"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r0"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r0",
+   "as": "c0"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c0"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c0"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c0"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r1"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r1",
+   "as": "c1"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c1"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c1"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c1"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r2"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "s"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r2",
+   "as": "c2"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c2"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c2"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c2"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r3"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r3",
+   "as": "c3"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c3"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c3"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c3"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r4"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r4",
+   "as": "c4"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c4"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c4"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c4"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r5"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r5",
+   "as": "c5"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c5"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c5"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c5"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r6"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "t"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r6",
+   "as": "c6"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c6"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c6"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c6"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r7"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": []
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r7",
+   "as": "c7"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c7"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c7"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c7"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": []
+  },
+  {
+   "op": "beginRecording",
+   "as": "r8"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r8",
+   "as": "c8"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c8"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c8"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c8"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r9"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "p"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r9",
+   "as": "c9"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c9"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c9"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c9"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r10"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r10",
+   "as": "c10"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c10"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c10"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c10"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r11"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "p"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r11",
+   "as": "c11"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c11"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c11"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c11"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r12"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "q"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r12",
+   "as": "c12"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c12"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c12"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c12"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r13"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "s"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r13",
+   "as": "c13"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c13"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c13"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c13"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r14"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "p"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r14",
+   "as": "c14"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c14"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c14"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c14"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r15"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "s"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r15",
+   "as": "c15"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c15"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c15"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c15"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r16"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r16",
+   "as": "c16"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c16"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c16"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c16"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "u"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r17"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "u"
+    },
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r17",
+   "as": "c17"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c17"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c17"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c17"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "u"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r18"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "u"
+    },
+    {
+     "ref": "p"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r18",
+   "as": "c18"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c18"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c18"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c18"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "u"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r19"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "u"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r19",
+   "as": "c19"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c19"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c19"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c19"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "v"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r21"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "p"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r21",
+   "as": "c21"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c21"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c21"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c21"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "u"
+    },
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "v"
+    },
+    {
+     "ref": "w"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r22"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "u"
+    },
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "w"
+    },
+    {
+     "ref": "v"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r22",
+   "as": "c22"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c22"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c22"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c22"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "u"
+    },
+    {
+     "ref": "s"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r23"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "u"
+    },
+    {
+     "ref": "v"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r23",
+   "as": "c23"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c23"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c23"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c23"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "w"
+    },
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "v"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "u"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r24"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "v"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "u"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r24",
+   "as": "c24"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c24"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c24"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c24"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "u"
+    },
+    {
+     "ref": "v"
+    },
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "s"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r25"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "v"
+    },
+    {
+     "ref": "u"
+    },
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "s"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r25",
+   "as": "c25"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c25"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c25"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c25"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "u"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r26"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "u"
+    },
+    {
+     "ref": "t"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r26",
+   "as": "c26"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c26"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c26"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c26"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "v"
+    },
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "u"
+    },
+    {
+     "ref": "w"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r27"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "v"
+    },
+    {
+     "ref": "u"
+    },
+    {
+     "ref": "w"
+    },
+    {
+     "ref": "p"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r27",
+   "as": "c27"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c27"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c27"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c27"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "u"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r28"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "t"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r28",
+   "as": "c28"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c28"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c28"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c28"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "w"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r29"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "w"
+    },
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "v"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r29",
+   "as": "c29"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c29"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c29"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c29"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "u"
+    },
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "w"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r30"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "u"
+    },
+    {
+     "ref": "w"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r30",
+   "as": "c30"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c30"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c30"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c30"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "v"
+    },
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "w"
+    },
+    {
+     "ref": "u"
+    }
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r31"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "u"
+    },
+    {
+     "ref": "w"
+    }
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r31",
+   "as": "c31"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c31"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c31"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "shelves"
+  },
+  {
+   "op": "describeChange",
+   "change": "c31"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "shelves",
+   "value": [
+    {
+     "ref": "p"
+    },
+    {
+     "ref": "q"
+    },
+    {
+     "ref": "s"
+    },
+    {
+     "ref": "t"
+    },
+    {
+     "ref": "u"
+    },
+    {
+     "ref": "v"
+    },
+    {
+     "ref": "w"
+    }
+   ]
+  }
+ ]
+}

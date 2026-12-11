@@ -1,0 +1,455 @@
+{
+ "id": "change/record-containment",
+ "level": 2,
+ "requires": "change",
+ "description": "Recording changes to containment and to a resource's contents: objects that join the tree are listed to detach, objects that leave it are kept to attach, and undo and redo move them back and forth.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "res",
+   "uri": "mem:/lib.xmi"
+  },
+  {
+   "op": "create",
+   "class": "Library",
+   "as": "lib"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s1"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s2"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b1"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b2"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b3"
+  },
+  {
+   "op": "create",
+   "class": "Writer",
+   "as": "w1"
+  },
+  {
+   "op": "create",
+   "class": "Writer",
+   "as": "w2"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "res",
+   "value": {
+    "ref": "lib"
+   }
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "shelves",
+   "value": {
+    "ref": "s1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "shelves",
+   "value": {
+    "ref": "s2"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s1",
+   "feature": "books",
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s1",
+   "feature": "books",
+   "value": {
+    "ref": "b2"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s2",
+   "feature": "books",
+   "value": {
+    "ref": "b3"
+   }
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "writers",
+   "value": {
+    "ref": "w1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "writers",
+   "value": {
+    "ref": "w2"
+   }
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "title",
+   "value": "one"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "pages",
+   "value": 10
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "tags",
+   "value": "x"
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "tags",
+   "value": "y"
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "tags",
+   "value": "z"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "author",
+   "value": {
+    "ref": "w1"
+   }
+  },
+  {
+   "op": "set",
+   "target": "lib",
+   "feature": "featured",
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "n1"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "n2"
+  },
+  {
+   "op": "create",
+   "class": "Cover",
+   "as": "cv"
+  },
+  {
+   "op": "beginRecording",
+   "as": "rec"
+  },
+  {
+   "op": "add",
+   "target": "s2",
+   "feature": "books",
+   "value": {
+    "ref": "n1"
+   }
+  },
+  {
+   "op": "set",
+   "target": "n1",
+   "feature": "title",
+   "value": "new"
+  },
+  {
+   "op": "endRecording",
+   "recorder": "rec",
+   "as": "c1"
+  },
+  {
+   "op": "beginRecording",
+   "as": "rec"
+  },
+  {
+   "op": "remove",
+   "target": "s1",
+   "feature": "books",
+   "value": {
+    "ref": "b2"
+   }
+  },
+  {
+   "op": "endRecording",
+   "recorder": "rec",
+   "as": "c2"
+  },
+  {
+   "op": "beginRecording",
+   "as": "rec"
+  },
+  {
+   "op": "add",
+   "target": "s2",
+   "feature": "books",
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "endRecording",
+   "recorder": "rec",
+   "as": "c3"
+  },
+  {
+   "op": "beginRecording",
+   "as": "rec"
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "shelves",
+   "value": {
+    "ref": "n2"
+   }
+  },
+  {
+   "op": "add",
+   "target": "n2",
+   "feature": "books",
+   "value": {
+    "ref": "b3"
+   }
+  },
+  {
+   "op": "set",
+   "target": "b3",
+   "feature": "cover",
+   "value": {
+    "ref": "cv"
+   }
+  },
+  {
+   "op": "set",
+   "target": "cv",
+   "feature": "color",
+   "value": "red"
+  },
+  {
+   "op": "remove",
+   "target": "lib",
+   "feature": "shelves",
+   "value": {
+    "ref": "s1"
+   }
+  },
+  {
+   "op": "endRecording",
+   "recorder": "rec",
+   "as": "c4"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c4"
+  },
+  {
+   "op": "get",
+   "target": "lib",
+   "feature": "shelves"
+  },
+  {
+   "op": "container",
+   "target": "b3"
+  },
+  {
+   "op": "get",
+   "target": "b3",
+   "feature": "cover"
+  },
+  {
+   "op": "get",
+   "target": "cv",
+   "feature": "color"
+  },
+  {
+   "op": "resourceOf",
+   "target": "s1"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c3"
+  },
+  {
+   "op": "get",
+   "target": "s1",
+   "feature": "books"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "author"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c2"
+  },
+  {
+   "op": "get",
+   "target": "s1",
+   "feature": "books"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c1"
+  },
+  {
+   "op": "get",
+   "target": "s2",
+   "feature": "books"
+  },
+  {
+   "op": "get",
+   "target": "n1",
+   "feature": "title"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c1"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c2"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c3"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c4"
+  },
+  {
+   "op": "get",
+   "target": "lib",
+   "feature": "shelves"
+  },
+  {
+   "op": "get",
+   "target": "n2",
+   "feature": "books"
+  },
+  {
+   "op": "get",
+   "target": "cv",
+   "feature": "color"
+  },
+  {
+   "op": "create",
+   "class": "Library",
+   "as": "lib2"
+  },
+  {
+   "op": "beginRecording",
+   "as": "rec"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "res",
+   "value": {
+    "ref": "lib2"
+   }
+  },
+  {
+   "op": "set",
+   "target": "lib2",
+   "feature": "name",
+   "value": "second"
+  },
+  {
+   "op": "resourceRemove",
+   "resource": "res",
+   "value": {
+    "ref": "lib"
+   }
+  },
+  {
+   "op": "endRecording",
+   "recorder": "rec",
+   "as": "c5"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c5"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "res"
+  },
+  {
+   "op": "get",
+   "target": "lib2",
+   "feature": "name"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c5"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "res"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "res",
+   "value": {
+    "ref": "lib"
+   }
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "shelves",
+   "value": {
+    "ref": "s1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s1",
+   "feature": "books",
+   "value": {
+    "ref": "b2"
+   }
+  }
+ ]
+}

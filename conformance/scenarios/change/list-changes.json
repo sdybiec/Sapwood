@@ -1,0 +1,2313 @@
+{
+ "id": "change/list-changes",
+ "level": 2,
+ "requires": "change",
+ "description": "The list changes a recording holds for one unique list of values, and what applying them notifies, for many pairs of a list before and after: appends, inserts, removals, moves, replacements and mixtures.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "res",
+   "uri": "mem:/lib.xmi"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "res",
+   "value": {
+    "ref": "b"
+   }
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r0"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r0",
+   "as": "c0"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c0"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c0"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c0"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r1"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "d",
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r1",
+   "as": "c1"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c1"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c1"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c1"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r2"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "d",
+    "c"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r2",
+   "as": "c2"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c2"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c2"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c2"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r3"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r3",
+   "as": "c3"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c3"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c3"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c3"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r4"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r4",
+   "as": "c4"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c4"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c4"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c4"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r5"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r5",
+   "as": "c5"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c5"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c5"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c5"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r6"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "d"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r6",
+   "as": "c6"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c6"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c6"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c6"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r7"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": []
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r7",
+   "as": "c7"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c7"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c7"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c7"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": []
+  },
+  {
+   "op": "beginRecording",
+   "as": "r8"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r8",
+   "as": "c8"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c8"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c8"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c8"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r9"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "b",
+    "c",
+    "a"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r9",
+   "as": "c9"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c9"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c9"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c9"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r10"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "c",
+    "a",
+    "b"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r10",
+   "as": "c10"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c10"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c10"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c10"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r11"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "c",
+    "b",
+    "a"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r11",
+   "as": "c11"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c11"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c11"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c11"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r12"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "c",
+    "b"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r12",
+   "as": "c12"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c12"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c12"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c12"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r13"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "b",
+    "a",
+    "c"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r13",
+   "as": "c13"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c13"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c13"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c13"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r14"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "d",
+    "c",
+    "b",
+    "a"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r14",
+   "as": "c14"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c14"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c14"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c14"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r15"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "b",
+    "a",
+    "d",
+    "c"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r15",
+   "as": "c15"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c15"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c15"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c15"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r16"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "c",
+    "d",
+    "a",
+    "b"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r16",
+   "as": "c16"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c16"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c16"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c16"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r17"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "e",
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r17",
+   "as": "c17"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c17"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c17"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c17"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r18"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "b",
+    "c",
+    "d",
+    "e",
+    "a"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r18",
+   "as": "c18"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c18"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c18"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c18"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r19"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "d",
+    "c",
+    "b",
+    "e"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r19",
+   "as": "c19"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c19"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c19"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c19"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r20"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "x",
+    "y",
+    "z"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r20",
+   "as": "c20"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c20"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c20"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c20"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r21"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "x",
+    "c"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r21",
+   "as": "c21"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c21"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c21"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c21"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r22"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "x",
+    "b",
+    "z"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r22",
+   "as": "c22"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c22"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c22"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c22"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r23"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "d",
+    "x",
+    "a"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r23",
+   "as": "c23"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c23"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c23"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c23"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r24"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "x",
+    "d",
+    "c",
+    "y"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r24",
+   "as": "c24"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c24"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c24"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c24"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r25"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "e",
+    "c",
+    "x",
+    "a"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r25",
+   "as": "c25"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c25"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c25"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c25"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r26"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "x",
+    "a",
+    "y",
+    "b",
+    "z",
+    "c"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r26",
+   "as": "c26"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c26"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c26"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c26"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "c"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r28"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "y"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r28",
+   "as": "c28"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c28"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c28"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c28"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "c",
+    "f"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r29"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "f",
+    "d",
+    "y",
+    "c"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r29",
+   "as": "c29"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c29"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c29"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c29"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "d",
+    "a",
+    "f"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r30"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "d",
+    "a"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r30",
+   "as": "c30"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c30"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c30"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c30"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "b",
+    "e",
+    "a",
+    "f",
+    "g"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r31"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "e",
+    "a",
+    "g",
+    "f"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r31",
+   "as": "c31"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c31"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c31"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c31"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "e",
+    "c"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r32"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "c",
+    "e",
+    "f"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r32",
+   "as": "c32"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c32"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c32"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c32"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "g",
+    "a",
+    "d",
+    "f",
+    "c",
+    "b",
+    "e"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r33"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "f",
+    "c",
+    "b",
+    "e"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r33",
+   "as": "c33"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c33"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c33"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c33"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "e",
+    "f",
+    "d",
+    "c"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r34"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "f",
+    "e",
+    "d",
+    "c"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r34",
+   "as": "c34"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c34"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c34"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c34"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "d",
+    "e"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r35"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "e",
+    "d"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r35",
+   "as": "c35"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c35"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c35"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c35"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "c",
+    "d",
+    "f",
+    "a",
+    "e",
+    "g"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r36"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "c",
+    "d",
+    "f",
+    "e",
+    "g",
+    "a"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r36",
+   "as": "c36"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c36"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c36"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c36"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "e"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r37"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "d"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r37",
+   "as": "c37"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c37"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c37"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c37"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "g",
+    "d",
+    "c",
+    "b",
+    "f",
+    "e",
+    "a"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r38"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "g",
+    "d",
+    "z",
+    "c",
+    "f",
+    "e",
+    "a"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r38",
+   "as": "c38"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c38"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c38"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c38"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "g"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r39"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "g",
+    "a",
+    "f"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r39",
+   "as": "c39"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c39"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c39"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c39"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "e",
+    "b",
+    "d",
+    "c"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r40"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "x",
+    "e",
+    "y",
+    "c"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r40",
+   "as": "c40"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c40"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c40"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c40"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": []
+  },
+  {
+   "op": "beginRecording",
+   "as": "r41"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "d",
+    "x"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r41",
+   "as": "c41"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c41"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c41"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c41"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "f",
+    "a"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r42"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "x",
+    "a",
+    "f"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r42",
+   "as": "c42"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c42"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c42"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c42"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "c",
+    "e",
+    "d",
+    "g"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r43"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "c",
+    "d",
+    "e",
+    "g"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r43",
+   "as": "c43"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c43"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c43"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c43"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "f",
+    "d",
+    "a",
+    "g",
+    "e"
+   ]
+  },
+  {
+   "op": "beginRecording",
+   "as": "r44"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "tags",
+   "value": [
+    "a",
+    "e",
+    "g"
+   ]
+  },
+  {
+   "op": "endRecording",
+   "recorder": "r44",
+   "as": "c44"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c44"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "c44"
+  },
+  {
+   "op": "get",
+   "target": "b",
+   "feature": "tags"
+  },
+  {
+   "op": "describeChange",
+   "change": "c44"
+  }
+ ]
+}
