@@ -81,6 +81,7 @@ A scenario's metamodel is registered in its resource set with the packages neste
 | `load` | `resource`, `json`, optional `names`, optional `options` | none. Reads the emfjson document into the resource. `options` as for `save`; only `OPTION_USE_ID` matters. `names` maps a name to the fragment of a loaded object, so later steps can use it and its notifications are recorded |
 | `createProxy` | `class`, `uri`, `as` | none |
 | `isProxy` | `target` | boolean |
+| `mixedFeatures` | `target` | the features of text, comments and CDATA in mixed content: for each its entry name, name, bounds and flags, and its feature ID in the target's class |
 | `proxyUri` | `target` | the proxy URI as text, or null |
 | `resolve` | `target`, `feature` | the feature's value after resolving the proxies it holds |
 | `resolveAll` | optional `resource` | none |
@@ -112,7 +113,7 @@ A scenario's metamodel is registered in its resource set with the packages neste
 
 Generated IDs are random, so a trace never holds one: in `fragment`, `idOf` and `save` results each stands as `"<id:n>"`, numbered in order of first appearance in the scenario.
 
-Values: JSON strings, numbers and booleans for attributes, `{ "ref": "name" }` for objects, arrays for many-valued features, `null`. `{ "uri": "nsURI#fragment" }` stands for an object of a registered metamodel, such as an Ecore data type or an enum literal. For attributes of other types: a string is a literal the runtime converts with the attribute's data type (`"5"` for an `ELong`, `"NaN"` for an `EDouble`), and is how a long, a big integer and a non-finite number appear in results; `{ "date": epochMilliseconds }` is a date; `{ "bytes": hex }` is a byte array; `{ "entry": featureName, "value": value }` is a feature map entry, its feature named in the class of the map. In results, an object with no name and no metamodel appears as `{ "unnamed": className }`, with `"proxy": uri` when it is a proxy.
+Values: JSON strings, numbers and booleans for attributes, `{ "ref": "name" }` for objects, arrays for many-valued features, `null`. `{ "uri": "nsURI#fragment" }` stands for an object of a registered metamodel, such as an Ecore data type or an enum literal. For attributes of other types: a string is a literal the runtime converts with the attribute's data type (`"5"` for an `ELong`, `"NaN"` for an `EDouble`), and is how a long, a big integer and a non-finite number appear in results; `{ "date": epochMilliseconds }` is a date; `{ "bytes": hex }` is a byte array; `{ "entry": featureName, "value": value }` is a feature map entry, its feature named in the class of the map. In mixed content the names `#text`, `#comment` and `#cdata` stand for the features of text, comments and CDATA sections. In results, an object with no name and no metamodel appears as `{ "unnamed": className }`, with `"proxy": uri` when it is a proxy.
 
 A step may carry `"unordered": true` when Java EMF's notification order within it changes from run to run (so far only several generic types sharing one type parameter). The recorder writes such a step's notifications sorted, and the comparison sorts both sides.
 

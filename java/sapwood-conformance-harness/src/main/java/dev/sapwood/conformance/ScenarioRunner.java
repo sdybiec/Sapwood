@@ -220,6 +220,27 @@ final class ScenarioRunner {
       case "isProxy" -> {
         return mapper.getNodeFactory().booleanNode(target(step).eIsProxy());
       }
+      case "mixedFeatures" -> {
+        // The features Java EMF uses for the text, comments and CDATA of mixed content.
+        ArrayNode result = mapper.createArrayNode();
+        for (String key : java.util.List.of("#text", "#comment", "#cdata")) {
+          EStructuralFeature feature = MIXED.get(key);
+          ObjectNode node = mapper.createObjectNode();
+          node.put("entry", key);
+          node.put("name", feature.getName());
+          node.put("lowerBound", feature.getLowerBound());
+          node.put("upperBound", feature.getUpperBound());
+          node.put("many", feature.isMany());
+          node.put("changeable", feature.isChangeable());
+          node.put("derived", feature.isDerived());
+          node.put("transient", feature.isTransient());
+          node.put("volatile", feature.isVolatile());
+          node.put("unique", feature.isUnique());
+          node.put("featureID", target(step).eClass().getFeatureID(feature));
+          result.add(node);
+        }
+        return result;
+      }
       case "proxyUri" -> {
         URI uri = ((InternalEObject) target(step)).eProxyURI();
         return generated(uri == null ? null : uri.toString());

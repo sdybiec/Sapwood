@@ -1,0 +1,2170 @@
+{
+  "scenario" : "featuremaps/mixed-changes",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "a"
+          },
+          "eventType" : "SET",
+          "feature" : "comment",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "c1",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "a"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#comment",
+            "value" : "c1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "a"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "t1",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "a"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "t1"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "a"
+          },
+          "eventType" : "SET",
+          "feature" : "comment",
+          "featureID" : -1,
+          "oldValue" : "c1",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "a"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : [
+            {
+              "entry" : "#comment",
+              "value" : "c1"
+            },
+            {
+              "entry" : "#text",
+              "value" : "t1"
+            }
+          ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "SET",
+          "feature" : "cDATA",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "d1",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#cdata",
+            "value" : "d1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "SET",
+          "feature" : "cDATA",
+          "featureID" : -1,
+          "oldValue" : "d1",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : {
+            "entry" : "#cdata",
+            "value" : "d1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "t1",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "t1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "t2",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "t2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : "t1",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : [
+            {
+              "entry" : "#text",
+              "value" : "t1"
+            },
+            {
+              "entry" : "#text",
+              "value" : "t2"
+            }
+          ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "comment",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "c1",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#comment",
+            "value" : "c1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "comment",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "c2",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#comment",
+            "value" : "c2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "cDATA",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "d1",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#cdata",
+            "value" : "d1"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "t1",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "t1"
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "t2",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "t2"
+          },
+          "position" : 4,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "t1",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "t1"
+          },
+          "position" : 5,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "#comment",
+          "value" : "c1"
+        },
+        {
+          "entry" : "#comment",
+          "value" : "c2"
+        },
+        {
+          "entry" : "#cdata",
+          "value" : "d1"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t1"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t2"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "entry" : "#comment",
+        "value" : "c1"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "comment",
+          "featureID" : -1,
+          "oldValue" : "c1",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : {
+            "entry" : "#comment",
+            "value" : "c1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "entry" : "#cdata",
+        "value" : "d1"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "cDATA",
+          "featureID" : -1,
+          "oldValue" : "d1",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : {
+            "entry" : "#cdata",
+            "value" : "d1"
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "entry" : "#text",
+        "value" : "t2"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : "t2",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : {
+            "entry" : "#text",
+            "value" : "t2"
+          },
+          "newValue" : null,
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "#comment",
+          "value" : "c2"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t1"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "t3",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "t3"
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "comment",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "c3",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#comment",
+            "value" : "c3"
+          },
+          "position" : 4,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "ADD",
+          "feature" : "bold",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "bold",
+            "value" : {
+              "ref" : "s1"
+            }
+          },
+          "position" : 5,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "#comment",
+          "value" : "c2"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t1"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t1"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t3"
+        },
+        {
+          "entry" : "#comment",
+          "value" : "c3"
+        },
+        {
+          "entry" : "bold",
+          "value" : {
+            "ref" : "s1"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "entry" : "#text",
+        "value" : "t1"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : "t1",
+          "newValue" : "t9",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : {
+            "entry" : "#text",
+            "value" : "t1"
+          },
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "t9"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "entry" : "#text",
+        "value" : "t9"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : "t9",
+          "newValue" : "t9",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : true
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : {
+            "entry" : "#text",
+            "value" : "t9"
+          },
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "t9"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "entry" : "#comment",
+        "value" : "c3"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "comment",
+          "featureID" : -1,
+          "oldValue" : "c3",
+          "newValue" : "c9",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : {
+            "entry" : "#comment",
+            "value" : "c3"
+          },
+          "newValue" : {
+            "entry" : "#comment",
+            "value" : "c9"
+          },
+          "position" : 4,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "#comment",
+          "value" : "c2"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t9"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t1"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t3"
+        },
+        {
+          "entry" : "#comment",
+          "value" : "c9"
+        },
+        {
+          "entry" : "bold",
+          "value" : {
+            "ref" : "s1"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "entry" : "#comment",
+        "value" : "c2"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "MOVE",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : 0,
+          "newValue" : {
+            "entry" : "#comment",
+            "value" : "c2"
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "#text",
+          "value" : "t9"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t1"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t3"
+        },
+        {
+          "entry" : "#comment",
+          "value" : "c2"
+        },
+        {
+          "entry" : "#comment",
+          "value" : "c9"
+        },
+        {
+          "entry" : "bold",
+          "value" : {
+            "ref" : "s1"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "entry" : "#comment",
+        "value" : "c2"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "MOVE",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : 3,
+          "newValue" : {
+            "entry" : "#comment",
+            "value" : "c2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "#text",
+          "value" : "t9"
+        },
+        {
+          "entry" : "#comment",
+          "value" : "c2"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t1"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t3"
+        },
+        {
+          "entry" : "#comment",
+          "value" : "c9"
+        },
+        {
+          "entry" : "bold",
+          "value" : {
+            "ref" : "s1"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "entry" : "#text",
+        "value" : "t9"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "MOVE",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : 0,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "t9"
+          },
+          "position" : 4,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "MOVE",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : 0,
+          "newValue" : "t9",
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "#comment",
+          "value" : "c2"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t1"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t3"
+        },
+        {
+          "entry" : "#comment",
+          "value" : "c9"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t9"
+        },
+        {
+          "entry" : "bold",
+          "value" : {
+            "ref" : "s1"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "entry" : "#text",
+        "value" : "t3"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "MOVE",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : 2,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "t3"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "comment",
+          "featureID" : -1,
+          "oldValue" : "c9",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : [
+            {
+              "entry" : "#comment",
+              "value" : "c9"
+            },
+            {
+              "entry" : "#text",
+              "value" : "t9"
+            }
+          ],
+          "newValue" : [
+            3,
+            4
+          ],
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "#comment",
+          "value" : "c2"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t1"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t3"
+        },
+        {
+          "entry" : "bold",
+          "value" : {
+            "ref" : "s1"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : "comment",
+          "featureID" : -1,
+          "oldValue" : "c2",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "bold",
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "s1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "d"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : [
+            {
+              "entry" : "#comment",
+              "value" : "c2"
+            },
+            {
+              "entry" : "bold",
+              "value" : {
+                "ref" : "s1"
+              }
+            }
+          ],
+          "newValue" : [
+            0,
+            3
+          ],
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "#text",
+          "value" : "t1"
+        },
+        {
+          "entry" : "#text",
+          "value" : "t3"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "q",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "ADD",
+          "feature" : "code",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : "z",
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : [
+            {
+              "entry" : "#text",
+              "value" : "x"
+            },
+            {
+              "entry" : "#text",
+              "value" : "y"
+            },
+            {
+              "entry" : "#comment",
+              "value" : "k"
+            },
+            {
+              "entry" : "code",
+              "value" : "z"
+            },
+            {
+              "entry" : "#text",
+              "value" : "w"
+            },
+            {
+              "entry" : "#cdata",
+              "value" : "q"
+            }
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "#text",
+          "value" : "x"
+        },
+        {
+          "entry" : "#text",
+          "value" : "y"
+        },
+        {
+          "entry" : "#comment",
+          "value" : "k"
+        },
+        {
+          "entry" : "code",
+          "value" : "z"
+        },
+        {
+          "entry" : "#text",
+          "value" : "w"
+        },
+        {
+          "entry" : "#cdata",
+          "value" : "q"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "SET",
+          "feature" : "comment",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "k2",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "code",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : [
+            "z2",
+            "z3"
+          ],
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : [
+            {
+              "entry" : "#comment",
+              "value" : "k2"
+            },
+            {
+              "entry" : "code",
+              "value" : "z2"
+            },
+            {
+              "entry" : "code",
+              "value" : "z3"
+            }
+          ],
+          "position" : 6,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "#text",
+          "value" : "x"
+        },
+        {
+          "entry" : "#text",
+          "value" : "y"
+        },
+        {
+          "entry" : "#comment",
+          "value" : "k"
+        },
+        {
+          "entry" : "code",
+          "value" : "z"
+        },
+        {
+          "entry" : "#text",
+          "value" : "w"
+        },
+        {
+          "entry" : "#cdata",
+          "value" : "q"
+        },
+        {
+          "entry" : "#comment",
+          "value" : "k2"
+        },
+        {
+          "entry" : "code",
+          "value" : "z2"
+        },
+        {
+          "entry" : "code",
+          "value" : "z3"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "one",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "one"
+          },
+          "position" : 9,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : "x",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : [
+            {
+              "entry" : "#text",
+              "value" : "x"
+            },
+            {
+              "entry" : "#text",
+              "value" : "w"
+            },
+            {
+              "entry" : "#cdata",
+              "value" : "q"
+            }
+          ],
+          "newValue" : [
+            0,
+            4,
+            5
+          ],
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "#text",
+          "value" : "y"
+        },
+        {
+          "entry" : "#comment",
+          "value" : "k"
+        },
+        {
+          "entry" : "code",
+          "value" : "z"
+        },
+        {
+          "entry" : "#comment",
+          "value" : "k2"
+        },
+        {
+          "entry" : "code",
+          "value" : "z2"
+        },
+        {
+          "entry" : "code",
+          "value" : "z3"
+        },
+        {
+          "entry" : "#text",
+          "value" : "one"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : "y",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "code",
+          "featureID" : 3,
+          "oldValue" : [
+            "z",
+            "z2",
+            "z3"
+          ],
+          "newValue" : [
+            0,
+            1,
+            2
+          ],
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : [
+            {
+              "entry" : "#text",
+              "value" : "y"
+            },
+            {
+              "entry" : "#comment",
+              "value" : "k"
+            },
+            {
+              "entry" : "code",
+              "value" : "z"
+            },
+            {
+              "entry" : "#comment",
+              "value" : "k2"
+            },
+            {
+              "entry" : "code",
+              "value" : "z2"
+            },
+            {
+              "entry" : "code",
+              "value" : "z3"
+            },
+            {
+              "entry" : "#text",
+              "value" : "one"
+            }
+          ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "n2",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "ADD",
+          "feature" : "bold",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s2"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : [
+            {
+              "entry" : "#text",
+              "value" : "n1"
+            },
+            {
+              "entry" : "bold",
+              "value" : {
+                "ref" : "s2"
+              }
+            },
+            {
+              "entry" : "#text",
+              "value" : "n2"
+            }
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "#text",
+          "value" : "n1"
+        },
+        {
+          "entry" : "bold",
+          "value" : {
+            "ref" : "s2"
+          }
+        },
+        {
+          "entry" : "#text",
+          "value" : "n2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : "n1",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "bold",
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "s2"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "e"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : [
+            {
+              "entry" : "#text",
+              "value" : "n1"
+            },
+            {
+              "entry" : "bold",
+              "value" : {
+                "ref" : "s2"
+              }
+            },
+            {
+              "entry" : "#text",
+              "value" : "n2"
+            }
+          ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "f"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "x",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "f"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "x"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "f"
+          },
+          "eventType" : "SET",
+          "feature" : "comment",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "y",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "f"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#comment",
+            "value" : "y"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "f"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "z",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "f"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "z"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "f"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "f"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : ""
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "#comment",
+          "value" : "y"
+        },
+        {
+          "entry" : "#text",
+          "value" : "z"
+        },
+        {
+          "entry" : "#text",
+          "value" : "x"
+        },
+        {
+          "entry" : "#text",
+          "value" : ""
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "l"
+          },
+          "eventType" : "ADD",
+          "feature" : "bold",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s3"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s3"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "u"
+          },
+          "eventType" : "ADD",
+          "feature" : "more",
+          "featureID" : 9,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s2"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "a" : {
+      "eClass" : "Para",
+      "container" : null,
+      "features" : { }
+    },
+    "b" : {
+      "eClass" : "Para",
+      "container" : null,
+      "features" : { }
+    },
+    "c" : {
+      "eClass" : "Para",
+      "container" : null,
+      "features" : { }
+    },
+    "d" : {
+      "eClass" : "Para",
+      "container" : null,
+      "features" : {
+        "mixed" : [
+          {
+            "entry" : "#text",
+            "value" : "t1"
+          },
+          {
+            "entry" : "#text",
+            "value" : "t3"
+          }
+        ]
+      }
+    },
+    "e" : {
+      "eClass" : "Para",
+      "container" : null,
+      "features" : { }
+    },
+    "f" : {
+      "eClass" : "Para",
+      "container" : null,
+      "features" : {
+        "mixed" : [
+          {
+            "entry" : "#comment",
+            "value" : "y"
+          },
+          {
+            "entry" : "#text",
+            "value" : "z"
+          },
+          {
+            "entry" : "#text",
+            "value" : "x"
+          },
+          {
+            "entry" : "#text",
+            "value" : ""
+          }
+        ]
+      }
+    },
+    "s1" : {
+      "eClass" : "Span",
+      "container" : null,
+      "features" : { }
+    },
+    "s2" : {
+      "eClass" : "Span",
+      "container" : {
+        "ref" : "u",
+        "feature" : "more"
+      },
+      "features" : { }
+    },
+    "s3" : {
+      "eClass" : "Span",
+      "container" : {
+        "ref" : "l",
+        "feature" : "bold"
+      },
+      "features" : { }
+    },
+    "l" : {
+      "eClass" : "Loose",
+      "container" : null,
+      "features" : {
+        "bold" : [
+          {
+            "ref" : "s3"
+          }
+        ]
+      }
+    },
+    "u" : {
+      "eClass" : "Sub",
+      "container" : null,
+      "features" : {
+        "more" : [
+          {
+            "ref" : "s2"
+          }
+        ]
+      }
+    }
+  }
+}

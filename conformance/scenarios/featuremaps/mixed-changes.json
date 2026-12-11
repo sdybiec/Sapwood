@@ -1,0 +1,575 @@
+{
+  "id": "featuremaps/mixed-changes",
+  "level": 1,
+  "description": "Changing mixed content through the map: clearing, removing, replacing and moving text, comments and CDATA, batches, setting the whole map, and classes that are not of kind \"mixed\".",
+  "metamodel": "metamodels/mixed.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Para",
+      "as": "a"
+    },
+    {
+      "op": "create",
+      "class": "Para",
+      "as": "b"
+    },
+    {
+      "op": "create",
+      "class": "Para",
+      "as": "c"
+    },
+    {
+      "op": "create",
+      "class": "Para",
+      "as": "d"
+    },
+    {
+      "op": "create",
+      "class": "Para",
+      "as": "e"
+    },
+    {
+      "op": "create",
+      "class": "Para",
+      "as": "f"
+    },
+    {
+      "op": "create",
+      "class": "Span",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Span",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Span",
+      "as": "s3"
+    },
+    {
+      "op": "create",
+      "class": "Loose",
+      "as": "l"
+    },
+    {
+      "op": "create",
+      "class": "Sub",
+      "as": "u"
+    },
+    {
+      "op": "add",
+      "target": "a",
+      "feature": "mixed",
+      "value": {
+        "entry": "#comment",
+        "value": "c1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "a",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "t1"
+      }
+    },
+    {
+      "op": "clear",
+      "target": "a",
+      "feature": "mixed"
+    },
+    {
+      "op": "add",
+      "target": "b",
+      "feature": "mixed",
+      "value": {
+        "entry": "#cdata",
+        "value": "d1"
+      }
+    },
+    {
+      "op": "clear",
+      "target": "b",
+      "feature": "mixed"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "t1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "t2"
+      }
+    },
+    {
+      "op": "clear",
+      "target": "c",
+      "feature": "mixed"
+    },
+    {
+      "op": "add",
+      "target": "d",
+      "feature": "mixed",
+      "value": {
+        "entry": "#comment",
+        "value": "c1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "d",
+      "feature": "mixed",
+      "value": {
+        "entry": "#comment",
+        "value": "c2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "d",
+      "feature": "mixed",
+      "value": {
+        "entry": "#cdata",
+        "value": "d1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "d",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "t1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "d",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "t2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "d",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "t1"
+      }
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "mixed"
+    },
+    {
+      "op": "removeAt",
+      "target": "d",
+      "feature": "mixed",
+      "index": 0
+    },
+    {
+      "op": "removeAt",
+      "target": "d",
+      "feature": "mixed",
+      "index": 1
+    },
+    {
+      "op": "removeAt",
+      "target": "d",
+      "feature": "mixed",
+      "index": 2
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "mixed"
+    },
+    {
+      "op": "add",
+      "target": "d",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "t3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "d",
+      "feature": "mixed",
+      "value": {
+        "entry": "#comment",
+        "value": "c3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "d",
+      "feature": "mixed",
+      "value": {
+        "entry": "bold",
+        "value": {
+          "ref": "s1"
+        }
+      }
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "mixed"
+    },
+    {
+      "op": "setAt",
+      "target": "d",
+      "feature": "mixed",
+      "index": 1,
+      "value": {
+        "entry": "#text",
+        "value": "t9"
+      }
+    },
+    {
+      "op": "setAt",
+      "target": "d",
+      "feature": "mixed",
+      "index": 1,
+      "value": {
+        "entry": "#text",
+        "value": "t9"
+      }
+    },
+    {
+      "op": "setAt",
+      "target": "d",
+      "feature": "mixed",
+      "index": 4,
+      "value": {
+        "entry": "#comment",
+        "value": "c9"
+      }
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "mixed"
+    },
+    {
+      "op": "move",
+      "target": "d",
+      "feature": "mixed",
+      "from": 0,
+      "to": 3
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "mixed"
+    },
+    {
+      "op": "move",
+      "target": "d",
+      "feature": "mixed",
+      "from": 3,
+      "to": 1
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "mixed"
+    },
+    {
+      "op": "move",
+      "target": "d",
+      "feature": "mixed",
+      "from": 0,
+      "to": 4
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "mixed"
+    },
+    {
+      "op": "move",
+      "target": "d",
+      "feature": "mixed",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "op": "removeAll",
+      "target": "d",
+      "feature": "mixed",
+      "values": [
+        {
+          "entry": "#text",
+          "value": "t9"
+        },
+        {
+          "entry": "#comment",
+          "value": "c9"
+        }
+      ]
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "mixed"
+    },
+    {
+      "op": "removeAll",
+      "target": "d",
+      "feature": "mixed",
+      "values": [
+        {
+          "entry": "#comment",
+          "value": "c2"
+        },
+        {
+          "entry": "bold",
+          "value": {
+            "ref": "s1"
+          }
+        }
+      ]
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "mixed"
+    },
+    {
+      "op": "addAll",
+      "target": "e",
+      "feature": "mixed",
+      "values": [
+        {
+          "entry": "#text",
+          "value": "x"
+        },
+        {
+          "entry": "#text",
+          "value": "y"
+        },
+        {
+          "entry": "#comment",
+          "value": "k"
+        },
+        {
+          "entry": "code",
+          "value": "z"
+        },
+        {
+          "entry": "#text",
+          "value": "w"
+        },
+        {
+          "entry": "#cdata",
+          "value": "q"
+        }
+      ]
+    },
+    {
+      "op": "get",
+      "target": "e",
+      "feature": "mixed"
+    },
+    {
+      "op": "addAll",
+      "target": "e",
+      "feature": "mixed",
+      "values": [
+        {
+          "entry": "#comment",
+          "value": "k2"
+        },
+        {
+          "entry": "code",
+          "value": "z2"
+        },
+        {
+          "entry": "code",
+          "value": "z3"
+        }
+      ]
+    },
+    {
+      "op": "get",
+      "target": "e",
+      "feature": "mixed"
+    },
+    {
+      "op": "addAll",
+      "target": "e",
+      "feature": "mixed",
+      "values": [
+        {
+          "entry": "#text",
+          "value": "one"
+        }
+      ]
+    },
+    {
+      "op": "removeAll",
+      "target": "e",
+      "feature": "mixed",
+      "values": [
+        {
+          "entry": "#text",
+          "value": "x"
+        },
+        {
+          "entry": "#text",
+          "value": "w"
+        },
+        {
+          "entry": "#cdata",
+          "value": "q"
+        }
+      ]
+    },
+    {
+      "op": "get",
+      "target": "e",
+      "feature": "mixed"
+    },
+    {
+      "op": "set",
+      "target": "e",
+      "feature": "mixed",
+      "value": [
+        {
+          "entry": "#text",
+          "value": "n1"
+        },
+        {
+          "entry": "bold",
+          "value": {
+            "ref": "s2"
+          }
+        },
+        {
+          "entry": "#text",
+          "value": "n2"
+        }
+      ]
+    },
+    {
+      "op": "get",
+      "target": "e",
+      "feature": "mixed"
+    },
+    {
+      "op": "unset",
+      "target": "e",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "e",
+      "feature": "mixed"
+    },
+    {
+      "op": "isSet",
+      "target": "e",
+      "feature": "mixed"
+    },
+    {
+      "op": "add",
+      "target": "f",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "x"
+      },
+      "index": 0
+    },
+    {
+      "op": "add",
+      "target": "f",
+      "feature": "mixed",
+      "value": {
+        "entry": "#comment",
+        "value": "y"
+      },
+      "index": 0
+    },
+    {
+      "op": "add",
+      "target": "f",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "z"
+      },
+      "index": 1
+    },
+    {
+      "op": "add",
+      "target": "f",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": ""
+      }
+    },
+    {
+      "op": "get",
+      "target": "f",
+      "feature": "mixed"
+    },
+    {
+      "op": "add",
+      "target": "l",
+      "feature": "bold",
+      "value": {
+        "ref": "s3"
+      }
+    },
+    {
+      "op": "get",
+      "target": "l",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "l",
+      "feature": "bold"
+    },
+    {
+      "op": "add",
+      "target": "u",
+      "feature": "more",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "get",
+      "target": "u",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "u",
+      "feature": "more"
+    }
+  ]
+}

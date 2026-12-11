@@ -1,0 +1,367 @@
+{
+  "id": "featuremaps/mixed-content",
+  "level": 1,
+  "description": "Mixed content: a class of kind \"mixed\" keeps its element features in its mixed feature map, which also takes text, comments and CDATA as entries. Adding, positions, removing and clearing.",
+  "metamodel": "metamodels/mixed.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Para",
+      "as": "p"
+    },
+    {
+      "op": "create",
+      "class": "Para",
+      "as": "q"
+    },
+    {
+      "op": "create",
+      "class": "Span",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Span",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Span",
+      "as": "s3"
+    },
+    {
+      "op": "create",
+      "class": "Span",
+      "as": "s4"
+    },
+    {
+      "op": "create",
+      "class": "Span",
+      "as": "s5"
+    },
+    {
+      "op": "create",
+      "class": "Span",
+      "as": "s6"
+    },
+    {
+      "op": "create",
+      "class": "Span",
+      "as": "s7"
+    },
+    {
+      "op": "mixedFeatures",
+      "target": "p"
+    },
+    {
+      "op": "isSet",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "Hello "
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "bold",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": " and "
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "code",
+      "value": "x"
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#comment",
+        "value": " a comment "
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#cdata",
+        "value": "raw"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "bold",
+        "value": {
+          "ref": "s2"
+        }
+      }
+    },
+    {
+      "op": "set",
+      "target": "p",
+      "feature": "see",
+      "value": {
+        "ref": "s3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "sub",
+      "value": {
+        "ref": "q"
+      }
+    },
+    {
+      "op": "add",
+      "target": "q",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "inner"
+      }
+    },
+    {
+      "op": "set",
+      "target": "p",
+      "feature": "lang",
+      "value": "en"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "see"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "sub"
+    },
+    {
+      "op": "get",
+      "target": "q",
+      "feature": "mixed"
+    },
+    {
+      "op": "contents",
+      "target": "p"
+    },
+    {
+      "op": "crossReferences",
+      "target": "p"
+    },
+    {
+      "op": "container",
+      "target": "s1"
+    },
+    {
+      "op": "container",
+      "target": "q"
+    },
+    {
+      "op": "isSet",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "isSet",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "isSet",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "isSet",
+      "target": "p",
+      "feature": "see"
+    },
+    {
+      "op": "isSet",
+      "target": "p",
+      "feature": "lang"
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "plain",
+      "value": {
+        "ref": "s4"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "tags",
+      "value": "t1"
+    },
+    {
+      "op": "set",
+      "target": "p",
+      "feature": "note",
+      "value": "n"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "contents",
+      "target": "p"
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "tail"
+      },
+      "index": 0
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "tail"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#comment",
+        "value": "c"
+      },
+      "index": 1
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "removeAt",
+      "target": "p",
+      "feature": "mixed",
+      "index": 0
+    },
+    {
+      "op": "removeAt",
+      "target": "p",
+      "feature": "mixed",
+      "index": 0
+    },
+    {
+      "op": "remove",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "tail"
+      }
+    },
+    {
+      "op": "remove",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "nope"
+      }
+    },
+    {
+      "op": "remove",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#cdata",
+        "value": "raw"
+      }
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "clear",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "clear",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "isSet",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "clear",
+      "target": "p",
+      "feature": "mixed"
+    }
+  ]
+}

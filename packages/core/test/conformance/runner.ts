@@ -7,6 +7,7 @@ import {
   EContentAdapter,
   EPackage,
   createFeatureMapEntry,
+  MixedContent,
   isFeatureMapEntry,
   createProxy,
   loadEmfJson,
@@ -33,6 +34,13 @@ import {
   type Notifier,
 } from "../../src/index.js";
 import { dumpTree, fragmentOf, rootOf } from "./tree.js";
+
+/** The names scenarios give the features for text, comments and CDATA of mixed content. */
+const MIXED: Record<string, EStructuralFeature> = {
+  "#text": MixedContent.text,
+  "#comment": MixedContent.comment,
+  "#cdata": MixedContent.cDATA,
+};
 
 export interface Step {
   readonly op: string;
@@ -161,6 +169,20 @@ export class ScenarioRunner {
       }
       case "isProxy":
         return this.#target(step).eIsProxy();
+      case "mixedFeatures":
+        return Object.entries(MIXED).map(([entry, feature]) => ({
+          entry,
+          name: feature.name,
+          lowerBound: feature.lowerBound,
+          upperBound: feature.upperBound,
+          many: feature.many,
+          changeable: feature.changeable,
+          derived: feature.derived,
+          transient: feature.transient,
+          volatile: feature.volatile,
+          unique: feature.unique,
+          featureID: this.#target(step).eClass().getFeatureID(feature),
+        }));
       case "proxyUri":
         return this.#standIns(this.#target(step).eProxyURI()?.toString() ?? null);
       case "contents":
@@ -556,6 +578,10 @@ export class ScenarioRunner {
     if (value !== null && typeof value === "object" && "entry" in value && feature !== undefined) {
       // A feature map entry, by the name of the feature it belongs to in the map's class.
       const { entry, value: held } = value as { entry: string; value: unknown };
+      const text = MIXED[entry];
+      if (text !== undefined) {
+        return createFeatureMapEntry(text, held);
+      }
       const member = feature.eContainingClass?.getEStructuralFeature(entry) ?? null;
       if (member === null) {
         throw new Error(`unknown feature ${entry}`);
@@ -632,7 +658,8 @@ export class ScenarioRunner {
       return { unnamed: value.eClass().name, ...(value.eIsProxy() ? { proxy: value.eProxyURI()?.toString() } : {}) };
     }
     if (isFeatureMapEntry(value)) {
-      return { entry: value.eStructuralFeature.name, value: this.#encode(value.value) };
+      const text = Object.entries(MIXED).find(([, feature]) => feature === value.eStructuralFeature);
+      return { entry: text === undefined ? value.eStructuralFeature.name : text[0], value: this.#encode(value.value) };
     }
     if (typeof value === "object" && typeof (value as { message?: unknown }).message === "string" && !(value instanceof Error)) {
       // A resource diagnostic: its text differs between runtimes; its kind is what is compared.

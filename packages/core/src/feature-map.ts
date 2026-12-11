@@ -51,6 +51,27 @@ export function isFeatureMapEntry(value: unknown): value is FeatureMapEntry {
   );
 }
 
+const textFeatures = new WeakSet<EStructuralFeature>();
+
+/** Marks a feature as one of those for the text, comments and CDATA of mixed content. Internal. */
+export function internalMarkTextFeature(feature: EStructuralFeature): void {
+  textFeatures.add(feature);
+}
+
+/**
+ * Whether a feature is for the text, comments or CDATA of mixed content. As recorded on Java EMF
+ * (`featuremaps/mixed-*`), a map takes any number of entries of such a feature, reports one as a
+ * `SET` like a single-valued feature, and reports the three as one feature in a batch.
+ */
+function isText(feature: EStructuralFeature): boolean {
+  return textFeatures.has(feature);
+}
+
+/** Whether a member's values are reported as a list's: many-valued, and not text. */
+function isMany(member: EStructuralFeature): boolean {
+  return member.many && !isText(member);
+}
+
 function same(feature: EStructuralFeature, a: unknown, b: unknown): boolean {
   return feature.isReference ? a === b : sameValue(a, b);
 }
@@ -108,6 +129,9 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
 
   list<T>(feature: EStructuralFeature): EList<T> {
     this.#checkMember(feature);
+    if (isText(feature)) {
+      throw illegalArgument("text, comments and CDATA are read through the map's entries");
+    }
     if (!feature.many) {
       throw illegalArgument(`feature '${feature.name}' is single-valued`);
     }
@@ -159,6 +183,10 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
   add(entry: FeatureMapEntry): boolean {
     this.#checkWritable();
     const { eStructuralFeature: member, value } = this.#checked(entry);
+    if (isText(member)) {
+      this.#textInsert(member, value, this.#entries.length);
+      return true;
+    }
     if (!member.many) {
       return this.#singleSet(member, value, true);
     }
@@ -169,6 +197,10 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
     this.#checkWritable();
     this.#checkIndex(index, this.#entries.length);
     const { eStructuralFeature: member, value } = this.#checked(entry);
+    if (isText(member)) {
+      this.#textInsert(member, value, index);
+      return;
+    }
     if (!member.many) {
       if (this.#indices(member).length > 0) {
         throw illegalArgument(`the map already has a value for the single-valued feature '${member.name}'`);
@@ -192,7 +224,9 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
     const added: FeatureMapEntry[] = [];
     for (const entry of entries) {
       const { eStructuralFeature: member, value } = this.#checked(entry);
-      if (!member.many) {
+      if (isText(member)) {
+        // Text is never a duplicate.
+      } else if (!member.many) {
         const current = this.#indices(member)[0];
         if (current !== undefined && same(member, (this.#entries[current] as FeatureMapEntry).value, value)) {
           continue;
@@ -214,7 +248,7 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
     }
     const groups = this.#grouped(added.map((entry, i) => ({ entry, mapIndex: i })));
     for (const group of groups) {
-      if (!group.member.many && this.#indices(group.member).length > 0) {
+      if (!group.member.many && !isText(group.member) && this.#indices(group.member).length > 0) {
         // Not recorded on Java EMF.
         throw unsupported(`a batch cannot replace the value of the single-valued feature '${group.member.name}'`);
       }
@@ -227,7 +261,10 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
     this.#entries.push(...added);
     for (const group of groups) {
       const values = group.entries.map((e) => e.value);
-      if (!group.member.many) {
+      if (isText(group.member)) {
+        // As recorded: one notification for all the text, with the last value.
+        notify(this.#owner, EventType.SET, group.member, null, values[values.length - 1], NO_INDEX, false);
+      } else if (!group.member.many) {
         notify(this.#owner, EventType.SET, group.member, this.#defaultOf(group.member), values[0], NO_INDEX, false);
       } else if (values.length === 1) {
         notify(this.#owner, EventType.ADD, group.member, null, values[0], counts.get(group.member) as number, true);
@@ -303,7 +340,8 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
     this.#entries.splice(newPosition, 0, entry);
     const newMemberIndex = before(newPosition);
     notify(this.#owner, EventType.MOVE, this.#feature, oldPosition, entry, newPosition, true, oldPosition === newPosition);
-    if (member.many && oldMemberIndex !== newMemberIndex) {
+    // As recorded, text reports a move as a many-valued feature does.
+    if ((member.many || isText(member)) && oldMemberIndex !== newMemberIndex) {
       notify(this.#owner, EventType.MOVE, member, oldMemberIndex, entry.value, newMemberIndex, true);
     }
     return entry;
@@ -501,16 +539,18 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
   }
 
   /**
-   * Replaces a proxy with its target. As recorded (`xmi/load-groups`), the map reports the
-   * position among the member's values, not its own.
+   * Replaces a proxy with its target. As recorded, both notifications carry the same position:
+   * for a many-valued member the position among its values (`xmi/load-groups`), for a
+   * single-valued one the entry's position in the map (`xmi/load-mixed`).
    */
   memberBasicResolve(member: EStructuralFeature, memberIndex: number, target: unknown): void {
     const index = this.#indices(member)[memberIndex] as number;
     const old = this.#entries[index] as FeatureMapEntry;
     const entry = new Entry(member, target);
     this.#entries[index] = entry;
-    notify(this.#owner, EventType.RESOLVE, member, old.value, target, member.many ? memberIndex : NO_INDEX, false, true);
-    notify(this.#owner, EventType.RESOLVE, this.#feature, old, entry, memberIndex, false, true);
+    const position = member.many ? memberIndex : index;
+    notify(this.#owner, EventType.RESOLVE, member, old.value, target, position, false, true);
+    notify(this.#owner, EventType.RESOLVE, this.#feature, old, entry, position, false, true);
   }
 
   /**
@@ -601,10 +641,19 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
     }
   }
 
+  /** Inserts text, a comment or CDATA. As recorded, each is reported as a `SET` from null. */
+  #textInsert(member: EStructuralFeature, value: unknown, index: number): void {
+    const wasSet = this.#entries.length > 0;
+    const entry = new Entry(member, value);
+    this.#entries.splice(index, 0, entry);
+    notify(this.#owner, EventType.SET, member, null, value, NO_INDEX, false);
+    notify(this.#owner, EventType.ADD, this.#feature, null, entry, index, wasSet);
+  }
+
   /** Replaces the value of the entry at `index` with another value of the same feature. */
   #replace(member: EStructuralFeature, index: number, value: unknown): void {
     const old = this.#entries[index] as FeatureMapEntry;
-    const memberIndex = member.many ? this.#indices(member).indexOf(index) : NO_INDEX;
+    const memberIndex = isMany(member) ? this.#indices(member).indexOf(index) : NO_INDEX;
     const entry = new Entry(member, value);
     const touch = same(member, old.value, value);
     if (!touch && hasInverse(member)) {
@@ -656,7 +705,7 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
       inverseRemove(this.#owner, member as EReference, entry.value as BasicEObject);
     }
     this.#entries.splice(index, 1);
-    if (member.many) {
+    if (isMany(member)) {
       notify(this.#owner, EventType.REMOVE, member, entry.value, null, memberIndex, true);
     } else {
       notify(this.#owner, EventType.SET, member, entry.value, this.#defaultOf(member), NO_INDEX, true);
@@ -669,7 +718,9 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
   ): { member: EStructuralFeature; entries: FeatureMapEntry[]; mapIndices: number[] }[] {
     const groups: { member: EStructuralFeature; entries: FeatureMapEntry[]; mapIndices: number[] }[] = [];
     for (const { entry, mapIndex } of items) {
-      let group = groups.find((g) => g.member === entry.eStructuralFeature);
+      // Text, comments and CDATA are one group, under the feature of the first of them.
+      const text = isText(entry.eStructuralFeature);
+      let group = groups.find((g) => g.member === entry.eStructuralFeature || (text && isText(g.member)));
       if (group === undefined) {
         group = { member: entry.eStructuralFeature, entries: [], mapIndices: [] };
         groups.push(group);
@@ -709,7 +760,7 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
     for (const group of groups) {
       const values = group.entries.map((e) => e.value);
       const first = group.memberIndices[0] as number;
-      if (!group.member.many) {
+      if (!isMany(group.member)) {
         notify(this.#owner, EventType.SET, group.member, values[0], this.#defaultOf(group.member), NO_INDEX, true);
       } else if (values.length === 1) {
         notify(this.#owner, EventType.REMOVE, group.member, values[0], null, first, true);
@@ -734,6 +785,12 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
       throw wrongType(`feature '${this.#feature.name}' takes feature map entries`);
     }
     this.#checkMember(entry.eStructuralFeature);
+    if (isText(entry.eStructuralFeature)) {
+      if (typeof entry.value !== "string") {
+        throw wrongType(`feature '${entry.eStructuralFeature.name}' takes a string`);
+      }
+      return entry;
+    }
     if (entry.value !== null || entry.eStructuralFeature.many) {
       this.#checkValue(entry.eStructuralFeature, entry.value);
     }
@@ -741,6 +798,12 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
   }
 
   #checkMember(feature: EStructuralFeature): void {
+    if (isText(feature)) {
+      if (this.#owner.eClass().eMixedFeature !== this.#feature) {
+        throw illegalArgument(`the feature map '${this.#feature.name}' does not hold mixed content`);
+      }
+      return;
+    }
     if (this.#owner.eClass().eGroupOf(feature) !== this.#feature) {
       throw illegalArgument(`feature '${feature.name}' does not belong to the feature map '${this.#feature.name}'`);
     }

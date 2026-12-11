@@ -1,5 +1,6 @@
 import {
   formatSupport,
+  MixedContent,
   SapwoodError,
   type EAttribute,
   type EClass,
@@ -200,6 +201,11 @@ interface Element {
   /** Text content, for a many-valued attribute's value; children are then empty. */
   readonly text?: string;
   /**
+   * Not an element but text, a comment or a CDATA section of mixed content, as it is written.
+   * It is written where it stands, with no indentation before it and no line break after it.
+   */
+  readonly raw?: string;
+  /**
    * On the document element: how many of the attributes are the header's. They are laid out as one
    * run and the element's own attributes as another, as Java EMF does.
    */
@@ -364,12 +370,26 @@ class Writer {
   /**
    * A feature map: one element for each entry, in the map's order, named after the feature the
    * entry belongs to (`xmi/save-groups`). A reference to an object is always an `href`, also to
-   * one of this resource.
+   * one of this resource. Text, comments and CDATA of mixed content are written between the
+   * elements, which keep their own lines and indentation (`xmi/save-mixed`).
    */
   #featureMap(object: EObject, map: EStructuralFeature, children: Element[]): void {
     for (const entry of object.eGet(map) as EList<FeatureMapEntry>) {
       const feature = entry.eStructuralFeature;
       const name = feature.name as string;
+      if (feature === MixedContent.text) {
+        children.push({ name, attributes: [], children: [], raw: this.#escapeText(entry.value as string) });
+        continue;
+      }
+      if (feature === MixedContent.comment) {
+        // As recorded, a comment and a CDATA section are written as they are, unescaped.
+        children.push({ name, attributes: [], children: [], raw: `<!--${this.#literal(entry.value as string, "a comment")}-->` });
+        continue;
+      }
+      if (feature === MixedContent.cDATA) {
+        children.push({ name, attributes: [], children: [], raw: `<![CDATA[${this.#literal(entry.value as string, "a CDATA section")}]]>` });
+        continue;
+      }
       if (!feature.isReference) {
         const type = (feature as EAttribute).eAttributeType as EDataType;
         const factory = type.ePackage?.eGet("eFactoryInstance") as EFactory;
@@ -469,6 +489,22 @@ class Writer {
     return { name, attributes, children: [] };
   }
 
+  /**
+   * Text that is written as it is, where a character reference would not be read as one. A
+   * character the encoding cannot hold is refused; Java EMF writes a byte that reads back as
+   * another character.
+   */
+  #literal(value: string, where: string): string {
+    for (const char of value) {
+      const code = char.codePointAt(0) as number;
+      if (isControl(code, this.#settings) || code > this.#settings.lastLiteral) {
+        const name = `U+${code.toString(16).toUpperCase().padStart(4, "0")}`;
+        throw new SapwoodError("IllegalArgument", `the character ${name} cannot be written in ${where} in this encoding`);
+      }
+    }
+    return value;
+  }
+
   #escapeAttribute(value: string): string {
     return escape(value, true, this.#settings);
   }
@@ -518,6 +554,9 @@ function persisted(feature: EStructuralFeature): boolean {
 
 /** The element as text, without a line break after it. */
 function render(element: Element, indent: string, settings: Settings): string {
+  if (element.raw !== undefined) {
+    return element.raw;
+  }
   const start = `${indent}<${element.name}${attributes(element, indent, settings)}`;
   if (element.text !== undefined) {
     return `${start}>${element.text}</${element.name}>`;
@@ -528,8 +567,9 @@ function render(element: Element, indent: string, settings: Settings): string {
   if (!settings.formatted) {
     return `${start}>${element.children.map((child) => render(child, "", settings)).join("")}</${element.name}>`;
   }
-  const children = element.children.map((child) => render(child, indent + INDENT, settings));
-  return `${start}>\n${children.join("\n")}\n${indent}</${element.name}>`;
+  // Each element ends its line; text, comments and CDATA do not.
+  const children = element.children.map((child) => render(child, indent + INDENT, settings) + (child.raw === undefined ? "\n" : ""));
+  return `${start}>\n${children.join("")}${indent}</${element.name}>`;
 }
 
 /**

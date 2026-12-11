@@ -27,4 +27,4 @@ The reader builds what Java EMF builds from the same document, problems included
 
 The writer produces what Java EMF's XMI resource writes, with its default options or with the save options listed in ADR 0015, checked line by line against recordings in the conformance suite (`conformance/scenarios/xmi`). Design notes are in `docs/decisions/0015-xmi-writer.md`.
 
-Group feature maps are read and written in the map's order (`docs/decisions/0018-feature-maps.md`). Mixed content, wildcards and `xmi:Extension` are not supported yet.
+Group feature maps are read and written in the map's order (`docs/decisions/0018-feature-maps.md`). Mixed content is written with its text, comments and CDATA sections between the elements; reading keeps the elements only, as Java EMF does with default options (`docs/decisions/0019-mixed-content.md`). Wildcards and `xmi:Extension` are not supported yet.
