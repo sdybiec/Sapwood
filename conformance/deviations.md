@@ -66,4 +66,4 @@ The number D2 was used for a proposed deviation that was withdrawn (cross-resour
 - **Java EMF**: `set(index, value)` on the list of a feature that belongs to a feature map returns the replaced feature map entry, although the list's elements are the values. Recorded on Java EMF 2.44.0.
 - **Sapwood**: the list returns the replaced value, as every other list does. The notifications are Java EMF's.
 - **Reason**: an entry is not an element of that list; returning one breaks the list's type and looks like an accident of how Java EMF builds the list.
-- **Status**: accepted.
+- **Status**: accepted (December 2026).
