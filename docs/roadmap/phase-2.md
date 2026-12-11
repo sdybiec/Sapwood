@@ -17,7 +17,7 @@ Phase 1 is complete; see [phase-1.md](phase-1.md). This table tracks what phase 
 | Feature maps: groups of features kept in one order; mixed content | `core`, `xmi` | Partly | `featuremaps/*` (5 scenarios), `xmi/*-groups` (3) and `xmi/*-mixed` (2); ADRs 0018 and 0019; deviation D9. Open: wildcards, reading the text of mixed content, members with opposites |
 | XMI round trip of Java-written files, byte for byte (the gate) | `xmi` | Partly | Five `xmi/round-trip-*` scenarios: `Ecore.ecore`, the eight conformance metamodels and six instance documents, one with a group feature map, come back byte for byte, also after proxies are resolved (ADR 0017). Not covered: the text of mixed content, which Java EMF itself does not read back with default options; wildcards; `xmi:Extension`, files from real projects. The gate is not declared |
 | Proxies across XMI documents: `href`, unresolvable references survive a save | `core`, `xmi` | Done | `xmi/load-hrefs`, `xmi/save-cross-resource`, and loading on demand from stored documents: `xmi/demand-load`, `xmi/load-stored` (ADR 0020) |
-| Change model: `ChangeRecorder`, `ChangeDescription`, apply and reverse | `change` | Open | |
+| Change model: `ChangeRecorder`, `ChangeDescription`, apply and reverse | `change` | Done | `change/*` (9 scenarios), ADR 0021. Open: feature maps and proxies in a recording; the description as a model object |
 | Change model: the Sapwood Protocol change format; transactions | `change` | Open | |
 | `sapwood-java`: protocol adapter over Java EMF's change model | Java | Open | |
 | TypeScript code generator | `codegen` | Open | |

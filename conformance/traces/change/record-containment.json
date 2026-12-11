@@ -1,0 +1,3095 @@
+{
+  "scenario" : "change/record-containment",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "res"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "res"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "lib"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "ADD",
+          "feature" : "shelves",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "ADD",
+          "feature" : "shelves",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b3"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "ADD",
+          "feature" : "writers",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "ADD",
+          "feature" : "writers",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "title",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "one",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "pages",
+          "featureID" : 2,
+          "oldValue" : 0,
+          "newValue" : 10,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "ADD",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : "x",
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "ADD",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : "y",
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "ADD",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : "z",
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "author",
+          "featureID" : 8,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "SET",
+          "feature" : "featured",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "n1"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n1"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "n1"
+          },
+          "eventType" : "SET",
+          "feature" : "title",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "new",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "s2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "books",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "b3"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 1,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "n1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "title",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : null,
+                "listChanges" : [ ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [
+          {
+            "ref" : "n1"
+          }
+        ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : {
+            "ref" : "s1"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "b2"
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "b2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "shelf",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : {
+                  "ref" : "s1"
+                },
+                "value" : {
+                  "ref" : "s1"
+                },
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "s1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "books",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "b1"
+                  },
+                  {
+                    "ref" : "b2"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 1,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [
+                      {
+                        "ref" : "b2"
+                      }
+                    ],
+                    "values" : [
+                      {
+                        "ref" : "b2"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [
+          {
+            "ref" : "b2"
+          }
+        ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "b1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : {
+            "ref" : "s1"
+          },
+          "newValue" : {
+            "ref" : "s2"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "s1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "books",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "b1"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [
+                      {
+                        "ref" : "b1"
+                      }
+                    ],
+                    "values" : [
+                      {
+                        "ref" : "b1"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "b1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "shelf",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : {
+                  "ref" : "s1"
+                },
+                "value" : {
+                  "ref" : "s1"
+                },
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "s2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "books",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "b3"
+                  },
+                  {
+                    "ref" : "n1"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 2,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "ADD",
+          "feature" : "shelves",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n2"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "b3"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : {
+            "ref" : "s2"
+          },
+          "newValue" : {
+            "ref" : "n2"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "n2"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b3"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "cover",
+          "featureID" : 12,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "cv"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "cv"
+          },
+          "eventType" : "SET",
+          "feature" : "color",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "red",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "shelves",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "s1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "lib"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "shelves",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "s1"
+                  },
+                  {
+                    "ref" : "s2"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 1,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  },
+                  {
+                    "kind" : "ADD",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [
+                      {
+                        "ref" : "s1"
+                      }
+                    ],
+                    "values" : [
+                      {
+                        "ref" : "s1"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "s2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "books",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "b3"
+                  },
+                  {
+                    "ref" : "n1"
+                  },
+                  {
+                    "ref" : "b1"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [
+                      {
+                        "ref" : "b3"
+                      }
+                    ],
+                    "values" : [
+                      {
+                        "ref" : "b3"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "b3"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "shelf",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : {
+                  "ref" : "s2"
+                },
+                "value" : {
+                  "ref" : "s2"
+                },
+                "listChanges" : [ ]
+              },
+              {
+                "feature" : "cover",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : null,
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "n2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "books",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [ ],
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "cv"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "color",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : null,
+                "listChanges" : [ ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [
+          {
+            "ref" : "s1"
+          }
+        ],
+        "objectsToDetach" : [
+          {
+            "ref" : "n2"
+          },
+          {
+            "ref" : "cv"
+          }
+        ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "lib"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "shelves",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "s2"
+                  },
+                  {
+                    "ref" : "n2"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  },
+                  {
+                    "kind" : "ADD",
+                    "index" : 1,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [
+                      {
+                        "ref" : "n2"
+                      }
+                    ],
+                    "values" : [
+                      {
+                        "ref" : "n2"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "s2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "books",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "n1"
+                  },
+                  {
+                    "ref" : "b1"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "b3"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "shelf",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : {
+                  "ref" : "n2"
+                },
+                "value" : {
+                  "ref" : "n2"
+                },
+                "listChanges" : [ ]
+              },
+              {
+                "feature" : "cover",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : {
+                  "ref" : "cv"
+                },
+                "value" : {
+                  "ref" : "cv"
+                },
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "n2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "books",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "b3"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [
+                      {
+                        "ref" : "b3"
+                      }
+                    ],
+                    "values" : [
+                      {
+                        "ref" : "b3"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "cv"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "color",
+                "set" : true,
+                "dataValue" : "red",
+                "referenceValue" : null,
+                "value" : "red",
+                "listChanges" : [ ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [
+          {
+            "ref" : "n2"
+          },
+          {
+            "ref" : "cv"
+          }
+        ],
+        "objectsToDetach" : [
+          {
+            "ref" : "s1"
+          }
+        ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "ADD",
+          "feature" : "shelves",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "shelves",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "n2"
+          },
+          "newValue" : null,
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "n2"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "b3"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : {
+            "ref" : "n2"
+          },
+          "newValue" : {
+            "ref" : "s2"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b3"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "cover",
+          "featureID" : 12,
+          "oldValue" : {
+            "ref" : "cv"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "n2"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "cv"
+          },
+          "eventType" : "SET",
+          "feature" : "color",
+          "featureID" : 0,
+          "oldValue" : "red",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "container" : {
+          "ref" : "s2"
+        },
+        "feature" : "books"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "resource" : "res"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "s1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "books",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [ ],
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "b1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "shelf",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : {
+                  "ref" : "s2"
+                },
+                "value" : {
+                  "ref" : "s2"
+                },
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "s2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "books",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "b3"
+                  },
+                  {
+                    "ref" : "n1"
+                  },
+                  {
+                    "ref" : "b1"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 2,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [
+                      {
+                        "ref" : "b1"
+                      }
+                    ],
+                    "values" : [
+                      {
+                        "ref" : "b1"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "b1"
+          },
+          "newValue" : null,
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : {
+            "ref" : "s2"
+          },
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "w1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "b2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "shelf",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : null,
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "s1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "books",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "b1"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 1,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [
+          {
+            "ref" : "b2"
+          }
+        ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b1"
+        },
+        {
+          "ref" : "b2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "s2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "books",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "b3"
+                  },
+                  {
+                    "ref" : "n1"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 1,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [
+                      {
+                        "ref" : "n1"
+                      }
+                    ],
+                    "values" : [
+                      {
+                        "ref" : "n1"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "n1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "title",
+                "set" : true,
+                "dataValue" : "new",
+                "referenceValue" : null,
+                "value" : "new",
+                "listChanges" : [ ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [
+          {
+            "ref" : "n1"
+          }
+        ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "n1"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : {
+            "ref" : "s2"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "n1"
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "n1"
+          },
+          "eventType" : "SET",
+          "feature" : "title",
+          "featureID" : 1,
+          "oldValue" : "new",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b3"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "s2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "books",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "b3"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 1,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "n1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "title",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : null,
+                "listChanges" : [ ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [
+          {
+            "ref" : "n1"
+          }
+        ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "n1"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n1"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "n1"
+          },
+          "eventType" : "SET",
+          "feature" : "title",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "new",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "b2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "shelf",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : {
+                  "ref" : "s1"
+                },
+                "value" : {
+                  "ref" : "s1"
+                },
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "s1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "books",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "b1"
+                  },
+                  {
+                    "ref" : "b2"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 1,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [
+                      {
+                        "ref" : "b2"
+                      }
+                    ],
+                    "values" : [
+                      {
+                        "ref" : "b2"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [
+          {
+            "ref" : "b2"
+          }
+        ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : {
+            "ref" : "s1"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "b2"
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "s1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "books",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "b1"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [
+                      {
+                        "ref" : "b1"
+                      }
+                    ],
+                    "values" : [
+                      {
+                        "ref" : "b1"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "b1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "shelf",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : {
+                  "ref" : "s1"
+                },
+                "value" : {
+                  "ref" : "s1"
+                },
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "s2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "books",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "b3"
+                  },
+                  {
+                    "ref" : "n1"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 2,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : {
+            "ref" : "s1"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "b1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "lib"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "shelves",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "s1"
+                  },
+                  {
+                    "ref" : "s2"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 1,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  },
+                  {
+                    "kind" : "ADD",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [
+                      {
+                        "ref" : "s1"
+                      }
+                    ],
+                    "values" : [
+                      {
+                        "ref" : "s1"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "s2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "books",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "b3"
+                  },
+                  {
+                    "ref" : "n1"
+                  },
+                  {
+                    "ref" : "b1"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [
+                      {
+                        "ref" : "b3"
+                      }
+                    ],
+                    "values" : [
+                      {
+                        "ref" : "b3"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "b3"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "shelf",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : {
+                  "ref" : "s2"
+                },
+                "value" : {
+                  "ref" : "s2"
+                },
+                "listChanges" : [ ]
+              },
+              {
+                "feature" : "cover",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : null,
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "n2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "books",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [ ],
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "cv"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "color",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : null,
+                "listChanges" : [ ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [
+          {
+            "ref" : "s1"
+          }
+        ],
+        "objectsToDetach" : [
+          {
+            "ref" : "n2"
+          },
+          {
+            "ref" : "cv"
+          }
+        ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "shelves",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "s1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "ADD",
+          "feature" : "shelves",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : {
+            "ref" : "s2"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "b3"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "cover",
+          "featureID" : 12,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "cv"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "n2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "n2"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b3"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "cv"
+          },
+          "eventType" : "SET",
+          "feature" : "color",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "red",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s2"
+        },
+        {
+          "ref" : "n2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b3"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : "red",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "res"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "lib2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib2"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "second",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "res"
+          },
+          "eventType" : "REMOVE",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "lib"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "lib2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "name",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : null,
+                "listChanges" : [ ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [
+          {
+            "ref" : "lib"
+          }
+        ],
+        "objectsToDetach" : [
+          {
+            "ref" : "lib2"
+          }
+        ],
+        "resourceChanges" : [
+          {
+            "resource" : {
+              "resource" : "res"
+            },
+            "resourceURI" : "mem:/lib.xmi",
+            "value" : [
+              {
+                "ref" : "lib"
+              }
+            ],
+            "listChanges" : [
+              {
+                "kind" : "REMOVE",
+                "index" : 0,
+                "moveToIndex" : 0,
+                "dataValues" : [ ],
+                "referenceValues" : [ ],
+                "values" : [ ]
+              },
+              {
+                "kind" : "ADD",
+                "index" : 0,
+                "moveToIndex" : 0,
+                "dataValues" : [ ],
+                "referenceValues" : [
+                  {
+                    "ref" : "lib"
+                  }
+                ],
+                "values" : [
+                  {
+                    "ref" : "lib"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "lib2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "name",
+                "set" : true,
+                "dataValue" : "second",
+                "referenceValue" : null,
+                "value" : "second",
+                "listChanges" : [ ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [
+          {
+            "ref" : "lib2"
+          }
+        ],
+        "objectsToDetach" : [
+          {
+            "ref" : "lib"
+          }
+        ],
+        "resourceChanges" : [
+          {
+            "resource" : {
+              "resource" : "res"
+            },
+            "resourceURI" : "mem:/lib.xmi",
+            "value" : [
+              {
+                "ref" : "lib2"
+              }
+            ],
+            "listChanges" : [
+              {
+                "kind" : "REMOVE",
+                "index" : 0,
+                "moveToIndex" : 0,
+                "dataValues" : [ ],
+                "referenceValues" : [ ],
+                "values" : [ ]
+              },
+              {
+                "kind" : "ADD",
+                "index" : 0,
+                "moveToIndex" : 0,
+                "dataValues" : [ ],
+                "referenceValues" : [
+                  {
+                    "ref" : "lib2"
+                  }
+                ],
+                "values" : [
+                  {
+                    "ref" : "lib2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib2"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 0,
+          "oldValue" : "second",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "res"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "lib"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "res"
+          },
+          "eventType" : "REMOVE",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "lib2"
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "lib"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "lib2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "name",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : null,
+                "listChanges" : [ ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [
+          {
+            "ref" : "lib"
+          }
+        ],
+        "objectsToDetach" : [
+          {
+            "ref" : "lib2"
+          }
+        ],
+        "resourceChanges" : [
+          {
+            "resource" : {
+              "resource" : "res"
+            },
+            "resourceURI" : "mem:/lib.xmi",
+            "value" : [
+              {
+                "ref" : "lib"
+              }
+            ],
+            "listChanges" : [
+              {
+                "kind" : "REMOVE",
+                "index" : 0,
+                "moveToIndex" : 0,
+                "dataValues" : [ ],
+                "referenceValues" : [ ],
+                "values" : [ ]
+              },
+              {
+                "kind" : "ADD",
+                "index" : 0,
+                "moveToIndex" : 0,
+                "dataValues" : [ ],
+                "referenceValues" : [
+                  {
+                    "ref" : "lib"
+                  }
+                ],
+                "values" : [
+                  {
+                    "ref" : "lib"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib2"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "second",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "res"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "lib2"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "res"
+          },
+          "eventType" : "REMOVE",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "lib"
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "lib2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "res"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "lib"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "ADD",
+          "feature" : "shelves",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b2"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "lib" : {
+      "eClass" : "Library",
+      "container" : null,
+      "features" : {
+        "shelves" : [
+          {
+            "ref" : "s2"
+          },
+          {
+            "ref" : "n2"
+          },
+          {
+            "ref" : "s1"
+          }
+        ],
+        "writers" : [
+          {
+            "ref" : "w1"
+          },
+          {
+            "ref" : "w2"
+          }
+        ],
+        "featured" : {
+          "ref" : "b1"
+        }
+      }
+    },
+    "s1" : {
+      "eClass" : "Shelf",
+      "container" : {
+        "ref" : "lib",
+        "feature" : "shelves"
+      },
+      "features" : {
+        "books" : [
+          {
+            "ref" : "b2"
+          }
+        ]
+      }
+    },
+    "s2" : {
+      "eClass" : "Shelf",
+      "container" : {
+        "ref" : "lib",
+        "feature" : "shelves"
+      },
+      "features" : {
+        "books" : [
+          {
+            "ref" : "n1"
+          },
+          {
+            "ref" : "b1"
+          }
+        ]
+      }
+    },
+    "b1" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : "s2",
+        "feature" : "books"
+      },
+      "features" : {
+        "title" : "one",
+        "pages" : 10,
+        "tags" : [
+          "x",
+          "y",
+          "z"
+        ],
+        "shelf" : {
+          "ref" : "s2"
+        },
+        "author" : {
+          "ref" : "w1"
+        }
+      }
+    },
+    "b2" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : "s1",
+        "feature" : "books"
+      },
+      "features" : {
+        "shelf" : {
+          "ref" : "s1"
+        }
+      }
+    },
+    "b3" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : "n2",
+        "feature" : "books"
+      },
+      "features" : {
+        "shelf" : {
+          "ref" : "n2"
+        },
+        "cover" : {
+          "ref" : "cv"
+        }
+      }
+    },
+    "w1" : {
+      "eClass" : "Writer",
+      "container" : {
+        "ref" : "lib",
+        "feature" : "writers"
+      },
+      "features" : {
+        "books" : [
+          {
+            "ref" : "b1"
+          }
+        ]
+      }
+    },
+    "w2" : {
+      "eClass" : "Writer",
+      "container" : {
+        "ref" : "lib",
+        "feature" : "writers"
+      },
+      "features" : { }
+    },
+    "n1" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : "s2",
+        "feature" : "books"
+      },
+      "features" : {
+        "title" : "new",
+        "shelf" : {
+          "ref" : "s2"
+        }
+      }
+    },
+    "n2" : {
+      "eClass" : "Shelf",
+      "container" : {
+        "ref" : "lib",
+        "feature" : "shelves"
+      },
+      "features" : {
+        "books" : [
+          {
+            "ref" : "b3"
+          }
+        ]
+      }
+    },
+    "cv" : {
+      "eClass" : "Cover",
+      "container" : {
+        "ref" : "b3",
+        "feature" : "cover"
+      },
+      "features" : {
+        "color" : "red"
+      }
+    },
+    "lib2" : {
+      "eClass" : "Library",
+      "container" : null,
+      "features" : {
+        "name" : "second"
+      }
+    }
+  },
+  "resources" : {
+    "res" : {
+      "uri" : "mem:/lib.xmi",
+      "contents" : [
+        {
+          "ref" : "lib2"
+        },
+        {
+          "ref" : "lib"
+        }
+      ]
+    }
+  }
+}

@@ -56,6 +56,8 @@ final class ScenarioRunner {
   private final ResourceSet resourceSet = new ResourceSetImpl();
   private final Map<String, Adapter> adapters = new LinkedHashMap<>();
   private final Map<Adapter, String> adapterNames = new IdentityHashMap<>();
+  private final Map<String, org.eclipse.emf.ecore.change.util.ChangeRecorder> recorders = new LinkedHashMap<>();
+  private final Map<String, org.eclipse.emf.ecore.change.ChangeDescription> changes = new LinkedHashMap<>();
   /** Documents a "store" step stored, by URI; null until the first such step. */
   private Map<String, byte[]> stored;
   /** The names "store" steps gave to resources that demand loading creates, by URI. */
@@ -470,6 +472,46 @@ final class ScenarioRunner {
       case "resourceUri" -> {
         URI uri = resource(step).getURI();
         return uri == null ? mapper.nullNode() : mapper.getNodeFactory().textNode(uri.toString());
+      }
+      case "beginRecording" -> {
+        // Starts a change recorder on the resource set, or on the resources or objects listed.
+        List<Object> roots = new ArrayList<>();
+        if (step.has("resources")) {
+          step.get("resources").forEach(name -> roots.add(resources.get(name.asText())));
+        }
+        if (step.has("objects")) {
+          step.get("objects").forEach(name -> roots.add(objects.get(name.asText())));
+        }
+        if (roots.isEmpty()) {
+          roots.add(resourceSet);
+        }
+        org.eclipse.emf.ecore.change.util.ChangeRecorder recorder = new org.eclipse.emf.ecore.change.util.ChangeRecorder();
+        recorder.beginRecording(roots);
+        recorders.put(step.get("as").asText(), recorder);
+        return null;
+      }
+      case "endRecording" -> {
+        org.eclipse.emf.ecore.change.ChangeDescription change = recorders.get(step.get("recorder").asText()).endRecording();
+        changes.put(step.get("as").asText(), change);
+        return encodeChange(change);
+      }
+      case "summarize" -> {
+        // What has been recorded so far, without ending the recording.
+        return encodeChange(recorders.get(step.get("recorder").asText()).summarize());
+      }
+      case "isRecording" -> {
+        return mapper.getNodeFactory().booleanNode(recorders.get(step.get("recorder").asText()).isRecording());
+      }
+      case "describeChange" -> {
+        return encodeChange(changes.get(step.get("change").asText()));
+      }
+      case "applyChange" -> {
+        changes.get(step.get("change").asText()).apply();
+        return encodeChange(changes.get(step.get("change").asText()));
+      }
+      case "applyAndReverse" -> {
+        changes.get(step.get("change").asText()).applyAndReverse();
+        return encodeChange(changes.get(step.get("change").asText()));
       }
       case "store" -> {
         // Puts a document where the resource set reads from, so that resolving a proxy can load
@@ -1406,6 +1448,60 @@ final class ScenarioRunner {
       super.notifyChanged(n);
       recorder.notifyChanged(n);
     }
+  }
+
+  /** A change description, part by part: what applying it would do. */
+  private JsonNode encodeChange(org.eclipse.emf.ecore.change.ChangeDescription change) {
+    ObjectNode node = mapper.createObjectNode();
+    ArrayNode objectChanges = node.putArray("objectChanges");
+    change
+        .getObjectChanges()
+        .forEach(
+            entry -> {
+              ObjectNode each = objectChanges.addObject();
+              each.set("object", encode(entry.getKey()));
+              ArrayNode features = each.putArray("featureChanges");
+              entry.getValue().forEach(featureChange -> features.add(encodeFeatureChange(featureChange)));
+            });
+    node.set("objectsToAttach", encode(change.getObjectsToAttach()));
+    node.set("objectsToDetach", encode(change.getObjectsToDetach()));
+    ArrayNode resourceChanges = node.putArray("resourceChanges");
+    change
+        .getResourceChanges()
+        .forEach(
+            resourceChange -> {
+              ObjectNode each = resourceChanges.addObject();
+              each.set("resource", encodeResource(resourceChange.getResource()));
+              each.put("resourceURI", resourceChange.getResourceURI());
+              each.set("value", encode(resourceChange.getValue()));
+              ArrayNode list = each.putArray("listChanges");
+              resourceChange.getListChanges().forEach(listChange -> list.add(encodeListChange(listChange)));
+            });
+    return node;
+  }
+
+  private JsonNode encodeFeatureChange(org.eclipse.emf.ecore.change.FeatureChange change) {
+    ObjectNode node = mapper.createObjectNode();
+    node.put("feature", change.getFeatureName());
+    node.put("set", change.isSet());
+    node.put("dataValue", change.getDataValue());
+    node.set("referenceValue", encode(change.getReferenceValue()));
+    node.set("value", encode(change.getValue()));
+    ArrayNode list = node.putArray("listChanges");
+    change.getListChanges().forEach(listChange -> list.add(encodeListChange(listChange)));
+    return node;
+  }
+
+  private JsonNode encodeListChange(org.eclipse.emf.ecore.change.ListChange change) {
+    ObjectNode node = mapper.createObjectNode();
+    node.put("kind", change.getKind().getName());
+    node.put("index", change.getIndex());
+    node.put("moveToIndex", change.getMoveToIndex());
+    ArrayNode data = node.putArray("dataValues");
+    change.getDataValues().forEach(data::add);
+    node.set("referenceValues", encode(change.getReferenceValues()));
+    node.set("values", encode(change.getValues()));
+    return node;
   }
 
   /** Serves every {@code mem:} URI from the documents the scenario stored. */

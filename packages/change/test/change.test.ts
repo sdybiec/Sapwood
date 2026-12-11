@@ -1,0 +1,119 @@
+import { describe, expect, it } from "vitest";
+import { create, EcorePackage, ResourceSet, type EClass, type EList, type EObject, type EPackage } from "@sapwood/core";
+import { ChangeRecorder } from "../src/index.js";
+import { equalize, listEdits, type ListEdit } from "../src/list-diff.js";
+
+/** A package with one class: a node with a name, a list of labels and child nodes. */
+function metamodel(): EClass {
+  const ecore = EcorePackage;
+  const make = (name: string): EObject => create(ecore.getEClassifier(name) as EClass);
+  const pkg = make("EPackage") as EPackage;
+  pkg.eSet("name", "t");
+  pkg.eSet("nsURI", "http://sapwood.example/change-test");
+  const node = make("EClass") as EClass;
+  node.eSet("name", "Node");
+  const feature = (kind: string, name: string, type: EObject, many: boolean, more: Record<string, unknown> = {}): void => {
+    const f = make(kind);
+    f.eSet("name", name);
+    f.eSet("eType", type);
+    f.eSet("upperBound", many ? -1 : 1);
+    Object.entries(more).forEach(([key, value]) => f.eSet(key, value));
+    (node.eGet("eStructuralFeatures") as EList<EObject>).add(f);
+  };
+  feature("EAttribute", "name", ecore.getEClassifier("EString") as EObject, false);
+  feature("EAttribute", "labels", ecore.getEClassifier("EString") as EObject, true, { unique: false });
+  feature("EReference", "children", node, true, { containment: true });
+  (pkg.eGet("eClassifiers") as EList<EObject>).add(node);
+  return node;
+}
+
+function play<T>(from: readonly T[], edits: readonly ListEdit<T>[]): T[] {
+  const list = [...from];
+  for (const edit of edits) {
+    if (edit.kind === "ADD") {
+      list.splice(edit.index, 0, ...edit.values);
+    } else if (edit.kind === "REMOVE") {
+      list.splice(edit.index, 1);
+    } else {
+      list.splice(edit.moveToIndex, 0, ...list.splice(edit.index, 1));
+    }
+  }
+  return list;
+}
+
+describe("list edits", () => {
+  it("lead from one list to the other, also where the recordings do not reach", () => {
+    // The two pairs left out of `change/list-changes-duplicates`: Java EMF orders their moves
+    // differently, but the edits must still arrive at the target.
+    for (const [from, to] of [
+      ["cbacba", "abcabc"],
+      ["abcabc", "aabbcc"],
+      ["", "aab"],
+      ["aab", ""],
+    ] as const) {
+      expect(play([...from], listEdits([...from], [...to])).join("")).toBe(to);
+    }
+  });
+
+  it("equalize makes a list hold the target", () => {
+    const items = [..."pvuts"];
+    const list = {
+      get size() {
+        return items.length;
+      },
+      get: (i: number) => items[i] as string,
+      indexOf: (v: string) => items.indexOf(v),
+      addAt: (i: number, v: string) => void items.splice(i, 0, v),
+      remove: (v: string) => items.splice(items.indexOf(v), 1).length > 0,
+      move: (to: number, from: number) => {
+        const [v] = items.splice(from, 1) as [string];
+        items.splice(to, 0, v);
+        return v;
+      },
+    };
+    equalize(list, [..."uvtsx"]);
+    expect(items.join("")).toBe("uvtsx");
+  });
+});
+
+describe("ChangeRecorder", () => {
+  it("undoes and redoes changes to an object tree", () => {
+    const Node = metamodel();
+    const root = create(Node);
+    const child = create(Node);
+    root.eSet("name", "root");
+    (root.eGet("labels") as EList<string>).addAll(["a", "a", "b"]);
+    const resource = new ResourceSet().createResource("mem:/t.xmi");
+    resource.contents.add(root);
+
+    const recorder = new ChangeRecorder();
+    recorder.beginRecording([resource]);
+    root.eSet("name", "changed");
+    (root.eGet("labels") as EList<string>).move(0, 2);
+    (root.eGet("children") as EList<EObject>).add(child);
+    child.eSet("name", "child");
+    const change = recorder.endRecording();
+    expect(recorder.isRecording).toBe(false);
+    expect(change?.objectsToDetach).toEqual([child]);
+
+    change?.applyAndReverse();
+    expect(root.eGet("name")).toBe("root");
+    expect((root.eGet("labels") as EList<string>).toArray()).toEqual(["a", "a", "b"]);
+    expect(child.eContainer()).toBeNull();
+    expect(change?.objectsToAttach).toEqual([child]);
+
+    change?.applyAndReverse();
+    expect(root.eGet("name")).toBe("changed");
+    expect((root.eGet("labels") as EList<string>).toArray()).toEqual(["b", "a", "a"]);
+    expect(child.eContainer()).toBe(root);
+    expect(child.eGet("name")).toBe("child");
+
+    change?.apply();
+    expect(root.eGet("name")).toBe("root");
+    expect(change?.objectChanges.size).toBe(0);
+  });
+
+  it("returns null when it is not recording", () => {
+    expect(new ChangeRecorder().endRecording()).toBeNull();
+  });
+});

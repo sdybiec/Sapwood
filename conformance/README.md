@@ -102,6 +102,12 @@ A scenario's metamodel is registered in its resource set with the packages neste
 | `setUri`, `resourceUri` | `resource`, and `uri` to set | sets the resource's URI; `resourceUri` gives it as text |
 | `store` | `uri`, optional `xml` (the document's lines), optional `as` | none. Puts a document where the resource set reads from, so that `resolve`, `resolveAll` and `loadStored` can load it; without `xml` nothing is stored. `as` names the resource that resolution creates for this URI, and its notifications are recorded from then on. Only `mem:` URIs are served, and only in a scenario that has a `store` step |
 | `loadStored` | `resource`, optional `names` as for `load` | none. Loads the resource from where its URI is stored; nothing stored, or a document that leaves errors, fails with `IllegalArgument` after its notifications |
+| `beginRecording` | `as`, optional `resources` or `objects` (names) | none. Starts a change recorder on the resource set, or on what is listed. Needs `"requires": "change"`, as do the next five |
+| `summarize` | `recorder` | the change description so far: `{ objectChanges: [{ object, featureChanges: [{ feature, set, dataValue, referenceValue, value, listChanges: [{ kind, index, moveToIndex, dataValues, referenceValues, values }] }] }], objectsToAttach, objectsToDetach, resourceChanges: [{ resource, resourceURI, value, listChanges }] }` |
+| `endRecording` | `recorder`, `as` | the change description, which `as` names |
+| `isRecording` | `recorder` | boolean |
+| `describeChange` | `change` | the change description as it is now |
+| `applyChange`, `applyAndReverse` | `change` | the change description after applying it: empty, or reversed |
 | `findResource` | `uri` | `{ "resource": name }` for the resource the set has under that URI, or null. Never loads or creates |
 | `comparePackage` | `resource`, `nsURI`, optional `ignoreAnnotations` (sources), `classifiersByName`, `detailsByKey` | `{ "equal": boolean, "differences": [...] }`: whether the package the resource holds has the same canonical tree as the registered one, with at most ten differences as text |
 | `isLoaded` | `resource` | boolean |

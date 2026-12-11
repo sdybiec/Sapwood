@@ -1,0 +1,228 @@
+import {
+  Resource,
+  type EAttribute,
+  type EFactory,
+  type EList,
+  type EObject,
+  type EReference,
+  type EStructuralFeature,
+} from "@sapwood/core";
+import { equalize, type EditableList, type ListEdit } from "./list-diff.js";
+
+/** The kinds of list change, named as Java EMF's `ChangeKind` literals. */
+export type ChangeKind = "ADD" | "REMOVE" | "MOVE";
+
+/** One edit to a list: add `values` at `index`, remove at `index`, or move `index` to `moveToIndex`. */
+export class ListChange {
+  constructor(
+    readonly kind: ChangeKind,
+    readonly index: number,
+    readonly moveToIndex: number = 0,
+    readonly values: readonly unknown[] = [],
+  ) {}
+
+  static of(edit: ListEdit<unknown>): ListChange {
+    return new ListChange(
+      edit.kind,
+      edit.index,
+      edit.kind === "MOVE" ? edit.moveToIndex : 0,
+      edit.kind === "ADD" ? edit.values : [],
+    );
+  }
+
+  /** Makes the edit on a list. */
+  apply(list: EList<unknown>): void {
+    switch (this.kind) {
+      case "ADD":
+        if (this.values.length === 1) {
+          list.addAt(this.index, this.values[0]);
+        } else {
+          list.addAllAt(this.index, this.values);
+        }
+        break;
+      case "REMOVE":
+        list.removeAt(this.index);
+        break;
+      case "MOVE":
+        list.move(this.moveToIndex, this.index);
+        break;
+    }
+  }
+}
+
+/** The edits that take back `changes`, given the list they are about to be made on. */
+function reversed(changes: readonly ListChange[], list: readonly unknown[]): ListChange[] {
+  const working = [...list];
+  const out: ListChange[] = [];
+  for (const change of changes) {
+    switch (change.kind) {
+      case "ADD":
+        working.splice(change.index, 0, ...change.values);
+        for (let n = 0; n < change.values.length; n++) {
+          out.unshift(new ListChange("REMOVE", change.index));
+        }
+        break;
+      case "REMOVE":
+        out.unshift(new ListChange("ADD", change.index, 0, working.splice(change.index, 1)));
+        break;
+      case "MOVE":
+        working.splice(change.moveToIndex, 0, ...working.splice(change.index, 1));
+        out.unshift(new ListChange("MOVE", change.moveToIndex, change.index));
+        break;
+    }
+  }
+  return out;
+}
+
+/** Whether a feature is a reference that changes together with another: containment, or one with an opposite. */
+function linked(feature: EStructuralFeature): boolean {
+  return feature.isReference && ((feature as EReference).containment || (feature as EReference).eOpposite !== null);
+}
+
+/**
+ * The state one feature of one object goes back to: whether it was set, and its value. For a
+ * many-valued feature `value` is the whole list and `listChanges` are the edits that lead to it
+ * from the list as it was when the change was described.
+ */
+export class FeatureChange {
+  constructor(
+    readonly feature: EStructuralFeature,
+    readonly set: boolean,
+    readonly value: unknown,
+    readonly listChanges: readonly ListChange[] = [],
+  ) {}
+
+  get featureName(): string {
+    return this.feature.name as string;
+  }
+
+  /** The value of a single-valued attribute as a literal; null for anything else. */
+  get dataValue(): string | null {
+    if (this.feature.isReference || this.feature.many || this.value == null) {
+      return null;
+    }
+    const type = (this.feature as EAttribute).eAttributeType;
+    const factory = type?.ePackage?.eGet("eFactoryInstance") as EFactory | null | undefined;
+    return type == null || factory == null ? null : factory.convertToString(type, this.value);
+  }
+
+  /** The value of a single-valued reference; null for anything else. */
+  get referenceValue(): EObject | null {
+    return this.feature.isReference && !this.feature.many ? (this.value as EObject | null) : null;
+  }
+
+  /** The change that takes this one back, read off the object before this one is applied. */
+  reverse(object: EObject): FeatureChange {
+    const set = object.eIsSet(this.feature);
+    if (!this.feature.many) {
+      return new FeatureChange(this.feature, set, object.eGet(this.feature));
+    }
+    const now = (object.eGet(this.feature) as EList<unknown>).toArray();
+    const changes = !set
+      ? []
+      : !this.set
+        ? now.length > 0
+          ? [new ListChange("ADD", 0, 0, now)]
+          : []
+        : reversed(this.listChanges, now);
+    return new FeatureChange(this.feature, set, now, changes);
+  }
+
+  /** Puts the feature of `object` back to this state. */
+  apply(object: EObject): void {
+    const feature = this.feature;
+    if (feature.isReference && (feature as EReference).container) {
+      // A container reference is put back by the change to the list or reference that contains
+      // the object, as recorded: changing it here would notify in another order.
+      return;
+    }
+    if (!this.set) {
+      object.eUnset(feature);
+    } else if (!feature.many) {
+      object.eSet(feature, this.value);
+    } else {
+      const list = object.eGet(feature) as EList<unknown>;
+      if (linked(feature)) {
+        // Earlier changes may already have moved objects in or out through an opposite.
+        equalize(list as EditableList<unknown>, this.value as readonly unknown[]);
+      } else {
+        for (const change of this.listChanges) {
+          change.apply(list);
+        }
+      }
+    }
+  }
+}
+
+/** The contents a resource goes back to. */
+export class ResourceChange {
+  constructor(
+    readonly resource: Resource,
+    readonly value: readonly EObject[],
+    readonly listChanges: readonly ListChange[] = [],
+  ) {}
+
+  get resourceURI(): string {
+    return this.resource.uri.toString();
+  }
+
+  reverse(): ResourceChange {
+    const now = this.resource.contents.toArray();
+    return new ResourceChange(this.resource, now, reversed(this.listChanges, now));
+  }
+
+  apply(): void {
+    equalize(this.resource.contents as EditableList<EObject>, this.value);
+  }
+}
+
+/**
+ * What it takes to bring a model back to an earlier state: for each changed object the features
+ * to put back, the objects to take out of the model and those to put back in, and the contents
+ * of changed resources. Shaped like Java EMF's `ChangeDescription`.
+ */
+export class ChangeDescription {
+  /** The changes per object, in the order the objects first changed. */
+  objectChanges = new Map<EObject, FeatureChange[]>();
+  /** Objects that left the model and that applying this description brings back. */
+  objectsToAttach: EObject[] = [];
+  /** Objects that joined the model and that applying this description takes out. */
+  objectsToDetach: EObject[] = [];
+  resourceChanges: ResourceChange[] = [];
+
+  /** Puts the model back, and leaves this description empty. */
+  apply(): void {
+    this.#apply();
+    this.objectChanges = new Map();
+    this.objectsToAttach = [];
+    this.objectsToDetach = [];
+    this.resourceChanges = [];
+  }
+
+  /** Puts the model back, and turns this description into the one that redoes the changes. */
+  applyAndReverse(): void {
+    const objectChanges = new Map<EObject, FeatureChange[]>();
+    for (const [object, changes] of this.objectChanges) {
+      objectChanges.set(
+        object,
+        changes.map((change) => change.reverse(object)),
+      );
+    }
+    const resourceChanges = this.resourceChanges.map((change) => change.reverse());
+    this.#apply();
+    this.objectChanges = objectChanges;
+    this.resourceChanges = resourceChanges;
+    [this.objectsToAttach, this.objectsToDetach] = [this.objectsToDetach, this.objectsToAttach];
+  }
+
+  #apply(): void {
+    for (const [object, changes] of this.objectChanges) {
+      for (const change of changes) {
+        change.apply(object);
+      }
+    }
+    for (const change of this.resourceChanges) {
+      change.apply();
+    }
+  }
+}
