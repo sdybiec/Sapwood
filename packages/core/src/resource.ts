@@ -961,6 +961,7 @@ export class ResourceSet {
             adopt(value, found);
             object.eResolving(id, index, value, found);
             list.basicResolve(index, found);
+            object.eResolved(id, index, value, found);
           }
         }
       });
@@ -975,6 +976,7 @@ export class ResourceSet {
         object.eResolving(id, NO_INDEX, value, found);
         slots[id] = found;
         notify(object, EventType.RESOLVE, feature, value, found, NO_INDEX, false, true);
+        object.eResolved(id, NO_INDEX, value, found);
       }
     }
   }

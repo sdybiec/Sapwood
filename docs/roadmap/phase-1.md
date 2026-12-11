@@ -18,6 +18,7 @@ Phase 0 already built much of this as a spike; see [phase-0.md](phase-0.md). Thi
 | `URIHandler` and the in-memory handler; formats by content type and extension; `load` and `save` on resources | Done | ADR 0007, `packages/core/test/storage.test.ts`. Sapwood's own design, so unit tests in place of scenarios |
 | emfjson reader and writer, with `load` and `save` scenario steps | Done for objects and references | `emfjson/*`, ADR 0006. `saveEmfJson` and `loadEmfJson`; oracle is emfjson-jackson 2.3.0 |
 | Resource IDs (`getID`, `setID`), generated IDs (`useUUIDs`), emfjson `OPTION_USE_ID` | Done | `resources/explicit-ids`, `resources/generated-ids`, `emfjson/save-resource-ids`, `emfjson/save-generated-ids`, `emfjson/load-ids-option`; ADR 0008 |
+| Deviations for two Java EMF accidents: a proxy resolved in only one of the places that state a type, and an operation of another class run by its number | Done | D4 and D5 in `conformance/deviations.md`; ADR 0003, ADR 0013 |
 | emfjson: malformed documents on the oracle | Done: accepted as deviation D3; they cannot be recorded | `conformance/deviations.md`, ADR 0006, `packages/core/test/emfjson.test.ts` |
 | Derived and volatile features without behavior are stored | Done | `derived/stored-attributes`, `derived/stored-references`, `derived/resolve-proxies`, `emfjson/derived-features`; ADR 0003 |
 | Data type conversion needed by emfjson (the full `EFactory` conversion is phase 2) | Done, except `EBigDecimal` and single precision for `EFloat` | `emfjson/save-values`, `emfjson/load-values`, ADR 0006 |

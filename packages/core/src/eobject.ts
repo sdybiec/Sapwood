@@ -388,6 +388,9 @@ export class BasicEObject implements EObject {
    */
   eResolving(_id: number, _index: number, _proxy: BasicEObject, _target: BasicEObject): void {}
 
+  /** Called after that replacement and its notification. Internal. */
+  eResolved(_id: number, _index: number, _proxy: BasicEObject, _target: BasicEObject): void {}
+
   /** The raw slot value, `undefined` when unset. For accessors in subclasses. */
   protected eSlot(id: number): unknown {
     return this.#slots[id];
