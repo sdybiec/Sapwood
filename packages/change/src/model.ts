@@ -50,6 +50,21 @@ export class ListChange {
   }
 }
 
+/** The list that `changes` make of `list`. */
+export function played(list: readonly unknown[], changes: readonly ListChange[]): unknown[] {
+  const working = [...list];
+  for (const change of changes) {
+    if (change.kind === "ADD") {
+      working.splice(change.index, 0, ...change.values);
+    } else if (change.kind === "REMOVE") {
+      working.splice(change.index, 1);
+    } else {
+      working.splice(change.moveToIndex, 0, ...working.splice(change.index, 1));
+    }
+  }
+  return working;
+}
+
 /** The edits that take back `changes`, given the list they are about to be made on. */
 function reversed(changes: readonly ListChange[], list: readonly unknown[]): ListChange[] {
   const working = [...list];
@@ -82,15 +97,39 @@ function linked(feature: EStructuralFeature): boolean {
 /**
  * The state one feature of one object goes back to: whether it was set, and its value. For a
  * many-valued feature `value` is the whole list and `listChanges` are the edits that lead to it
- * from the list as it was when the change was described.
+ * from the list as it was when the change was described. A description that was read from a
+ * document has no `value` for a many-valued feature: the list changes alone say where it leads.
  */
 export class FeatureChange {
+  #value: unknown;
+  #later: (() => unknown) | null;
+
+  /** `later` gives the value when it is asked for, for a list that only its changes describe. */
   constructor(
     readonly feature: EStructuralFeature,
     readonly set: boolean,
-    readonly value: unknown,
+    value: unknown,
     readonly listChanges: readonly ListChange[] = [],
-  ) {}
+    later: (() => unknown) | null = null,
+  ) {
+    this.#value = value;
+    this.#later = later;
+  }
+
+  get value(): unknown {
+    return this.#later === null ? this.#value : this.#later();
+  }
+
+  /**
+   * Fixes a value that only list changes describe, from the list as it is now. Done for every
+   * change before the first is applied, because applying one can change another's list.
+   */
+  settle(): void {
+    if (this.#later !== null) {
+      this.#value = this.#later();
+      this.#later = null;
+    }
+  }
 
   get featureName(): string {
     return this.feature.name as string;
@@ -156,14 +195,27 @@ export class FeatureChange {
 
 /** The contents a resource goes back to. */
 export class ResourceChange {
+  #value: readonly EObject[] | null;
+
+  /** Without a `value`, the contents are what the list changes make of the resource's. */
   constructor(
     readonly resource: Resource,
-    readonly value: readonly EObject[],
+    value: readonly EObject[] | null,
     readonly listChanges: readonly ListChange[] = [],
-  ) {}
+  ) {
+    this.#value = value;
+  }
+
+  get value(): readonly EObject[] {
+    return this.#value ?? (played(this.resource.contents.toArray(), this.listChanges) as EObject[]);
+  }
 
   get resourceURI(): string {
     return this.resource.uri.toString();
+  }
+
+  settle(): void {
+    this.#value = this.value;
   }
 
   reverse(): ResourceChange {
@@ -216,6 +268,10 @@ export class ChangeDescription {
   }
 
   #apply(): void {
+    for (const changes of this.objectChanges.values()) {
+      changes.forEach((change) => change.settle());
+    }
+    this.resourceChanges.forEach((change) => change.settle());
     for (const [object, changes] of this.objectChanges) {
       for (const change of changes) {
         change.apply(object);

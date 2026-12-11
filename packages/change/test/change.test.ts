@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { create, EcorePackage, ResourceSet, type EClass, type EList, type EObject, type EPackage } from "@sapwood/core";
-import { ChangeRecorder } from "../src/index.js";
+import { ChangeRecorder, loadChangeDescription, saveChangeDescription, type ChangeDescription } from "../src/index.js";
 import { equalize, listEdits, type ListEdit } from "../src/list-diff.js";
 
 /** A package with one class: a node with a name, a list of labels and child nodes. */
@@ -115,5 +115,28 @@ describe("ChangeRecorder", () => {
 
   it("returns null when it is not recording", () => {
     expect(new ChangeRecorder().endRecording()).toBeNull();
+  });
+});
+
+describe("change descriptions as emfjson", () => {
+  it("come back and undo the same changes", () => {
+    const Node = metamodel();
+    const root = create(Node);
+    root.eSet("name", "root");
+    const set = new ResourceSet();
+    set.packageRegistry.register(Node.ePackage as EPackage);
+    set.createResource("mem:/m/t.json").contents.add(root);
+
+    const recorder = new ChangeRecorder();
+    recorder.beginRecording([set]);
+    root.eSet("name", "changed");
+    (root.eGet("labels") as EList<string>).addAll(["a", "b"]);
+    const change = recorder.endRecording() as ChangeDescription;
+
+    const document = saveChangeDescription(change, "mem:/m/change.json");
+    expect(JSON.stringify(document)).toContain('"$ref":"t.json#/"');
+    loadChangeDescription(document, "mem:/m/change.json", set).apply();
+    expect(root.eGet("name")).toBe("root");
+    expect((root.eGet("labels") as EList<string>).size).toBe(0);
   });
 });
