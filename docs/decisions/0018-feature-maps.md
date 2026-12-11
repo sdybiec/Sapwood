@@ -6,7 +6,7 @@ Date: 2026-12-11 · Status: accepted
 
 A feature map is a many-valued attribute whose values are entries: a value, and the feature it is a value of. Metamodels made from XML Schemas use them to keep the order of mixed element kinds, and Ecore itself has the data types (`EFeatureMapEntry`). The features that belong to a map are marked by an extended metadata annotation (`group="#name"`), are transient, volatile and derived, and show the map's values, each its own. Without them a document with such a group cannot be read or written, and the phase 2 round trip stops at the first one.
 
-The specification does not mention feature maps. What Java EMF does was recorded first: three core scenarios (`featuremaps/group-members`, `group-changes`, `group-edges`) and three XMI ones (`xmi/save-groups`, `load-groups`, `round-trip-groups`), on a new metamodel, `groups.ecore`.
+When this was decided the specification did not mention feature maps; it has a section now. What Java EMF does was recorded first: three core scenarios (`featuremaps/group-members`, `group-changes`, `group-edges`) and three XMI ones (`xmi/save-groups`, `load-groups`, `round-trip-groups`), on a new metamodel, `groups.ecore`.
 
 ## Decision
 
@@ -27,7 +27,7 @@ The specification does not mention feature maps. What Java EMF does was recorded
 
 ## Where Sapwood differs from Java EMF
 
-- **Deviation D9 (proposed).** On Java EMF, `set` on a member's list returns the replaced feature map entry, which is not an element of that list. Sapwood returns the replaced value.
+- **Deviation D9 (accepted).** On Java EMF, `set` on a member's list returns the replaced feature map entry, which is not an element of that list. Sapwood returns the replaced value.
 - **Refused, with unit tests** (`packages/core/test/feature-map.test.ts`):
   - an entry of a feature that does not belong to the map: `IllegalArgument`, where Java EMF throws a `RuntimeException`;
   - replacing an entry through the map by an entry of another feature: `Unsupported`. Java EMF reports a change of the old feature to a value it cannot hold;
@@ -45,4 +45,4 @@ The specification does not mention feature maps. What Java EMF does was recorded
 
 - `InternalList` is the contract the object model needs of a feature's list; `EListImpl`, the map and its member views implement it.
 - Every read of a single-valued feature asks the class whether the feature belongs to a map. For a frozen class that is one map lookup; a class with no feature map answers from a null check.
-- The specification needs a section on feature maps, or a sentence that says they follow Java EMF as recorded.
+- The specification has a "Feature maps" section under the core runtime that states these rules.

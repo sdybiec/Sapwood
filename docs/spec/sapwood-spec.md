@@ -134,6 +134,16 @@ These rules are where the ecore.js prototype failed; they are normative.
 - Index errors throw. `size` is always derived from the backing store.
 - Lists are iterable, so `for...of` and spread work; read-only array views are available for UI code.
 
+### Feature maps
+
+- A feature map is a many-valued attribute whose type's instance class is `org.eclipse.emf.ecore.util.FeatureMap$Entry`. Its value is a `FeatureMap`: an `EList` of entries, each a feature and one value of that feature, kept in one order.
+- A feature belongs to a map when its extended metadata annotation names the map (`group="#name"`). Such a member has no storage of its own. A many-valued member is a live list of its values in the map; a single-valued member reads and writes its one entry, and setting it to null removes the entry.
+- A change made through a member or through the map notifies on both features, one notification each, in Java EMF's order as recorded by the feature map scenarios: the member first, then the map, except a move, which the map reports first.
+- `eContents` and `eCrossReferences` list a map's values in the map's order, at the map feature's place. Fragments address an object through its member.
+- XMI writes each entry as an element named after its feature, in the map's order; a non-containment reference in a map is always an `href`. emfjson has no form for a feature map: saving one that has entries is refused.
+- Covered so far: maps whose members are declared features of the class. Mixed content and wildcards follow Java EMF once recorded; until then the runtime does not support them.
+- A member's list returns the value it replaced, not a feature map entry (deviation D9).
+
 ## Notifications, adapters and change recording
 
 Every change to a feature produces one typed `Notification`. A single call can change more than one feature (both ends of an opposite, an old and a new container, `eType` together with `eGenericType`); each of those changes produces its own notification, in the order Java EMF sends them. Every higher layer (undo, sync, UI bindings, derived-feature caches) is built on that one stream.
@@ -388,6 +398,7 @@ Recorded traces let the TypeScript suite run in CI without a JVM. The reference 
 | Containment | Move between containers; move between resources; cycle rejected; remove clears container |
 | Opposites | Set one end, single and many; replace an end; opposite plus containment |
 | Lists | Duplicates in unique lists; move; out-of-range index; `ADD_MANY` and `REMOVE_MANY` |
+| Feature maps | Change through a member and through the map; single-valued members; batch and clear; contents order |
 | Unsettable and defaults | `eIsSet` before and after set-to-default and unset |
 | Notifications | Event order across opposite and containment updates; touch events |
 | Data types | Edge literals for every built-in type; enums; custom types |
