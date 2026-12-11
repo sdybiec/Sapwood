@@ -51,11 +51,14 @@ export const RESOURCE__IS_LOADED = 4;
 /** A problem found while loading a resource or resolving a reference from it. */
 export interface ResourceDiagnostic {
   readonly message: string;
+  /** What kind of problem it is, such as `DanglingHREF`, when the format names one. */
+  readonly kind?: string;
   /** The URI that could not be loaded or resolved, when there is one. */
   readonly uri?: URI;
 }
 
 let removeRoot: (resource: Resource, root: BasicEObject) => void;
+let reportError: (resource: Resource, diagnostic: ResourceDiagnostic) => void;
 let markLoaded: (resource: Resource) => void;
 let setLoading: (resource: Resource, loading: boolean) => void;
 let attached: (resource: Resource, object: BasicEObject) => void;
@@ -140,6 +143,11 @@ export function internalEndLoad(resource: Resource): void {
   setLoading(resource, false);
   markLoaded(resource);
   setModified(resource, false);
+}
+
+/** Adds an error to a resource and notifies, as Java EMF does for a problem found while saving. Internal. */
+export function internalReportError(resource: Resource, diagnostic: ResourceDiagnostic): void {
+  reportError(resource, diagnostic);
 }
 
 /** Starts a save: the resource's errors and warnings are cleared, as in Java EMF. Internal. */
@@ -320,6 +328,12 @@ export class Resource {
 
   static {
     removeRoot = (resource, root) => resource.#contents.remove(root);
+    reportError = (resource, diagnostic) => {
+      const position = resource.#errors.length;
+      resource.#errorsUsed = true;
+      resource.#errors.push(diagnostic);
+      resource.#notify(EventType.ADD, RESOURCE__ERRORS, null, diagnostic, position, position > 0, false);
+    };
     markLoaded = (resource) => resource.#contents.markLoaded();
     setLoading = (resource, loading) => {
       resource.#loading = loading;

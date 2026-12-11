@@ -1,0 +1,102 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import { globalRegistry, PackageRegistry, type EPackage } from "../../src/index.js";
+import {
+  ScenarioRunner,
+  sortedNotifications,
+  type Scenario,
+  type StepExtensions,
+  type StepTrace,
+  type Trace,
+} from "./runner.js";
+import { loadTree, type TreeNode } from "./tree.js";
+
+const ROOT = fileURLToPath(new URL("../../../../conformance/", import.meta.url));
+
+interface Deviation {
+  readonly id: string;
+  readonly scenario: string;
+  readonly steps?: Record<string, StepTrace>;
+  readonly final?: Record<string, unknown>;
+  readonly resources?: Record<string, unknown>;
+}
+
+const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;
+
+function files(dir: string): string[] {
+  return readdirSync(dir)
+    .flatMap((name) => {
+      const path = join(dir, name);
+      return statSync(path).isDirectory() ? files(path) : path.endsWith(".json") ? [path] : [];
+    })
+    .sort();
+}
+
+const deviations = readJson<Deviation[]>(join(ROOT, "deviations.json"));
+
+/** The expected trace: Java EMF's, with accepted deviations applied. */
+function expected(scenario: Scenario): Trace {
+  const trace = readJson<Trace & { oracle: string }>(join(ROOT, "traces", `${scenario.id}.json`));
+  for (const deviation of deviations.filter((d) => d.scenario === scenario.id)) {
+    for (const [index, step] of Object.entries(deviation.steps ?? {})) {
+      trace.steps[Number(index)] = step;
+    }
+    if (deviation.final !== undefined) {
+      trace.final = deviation.final;
+    }
+    if (deviation.resources !== undefined) {
+      trace.resources = deviation.resources;
+    }
+  }
+  return trace;
+}
+
+const metamodels = new Map<string, EPackage>();
+const registry = new PackageRegistry(globalRegistry);
+
+function metamodel(path: string): EPackage {
+  let pkg = metamodels.get(path);
+  if (pkg === undefined) {
+    pkg = loadTree(readJson<TreeNode>(join(ROOT, path.replace(/\.ecore$/, ".json"))), registry);
+    registry.register(pkg);
+    metamodels.set(path, pkg);
+  }
+  return pkg;
+}
+
+/**
+ * Defines one test for every scenario that needs the given add-on package, or none for the core's
+ * own. An add-on package calls this from its own tests with the steps it brings.
+ */
+export function defineConformanceTests(requires: string | null = null, extensions: StepExtensions = {}): void {
+  const byFamily = new Map<string, Scenario[]>();
+  for (const path of files(join(ROOT, "scenarios"))) {
+    const scenario = readJson<Scenario>(path);
+    if ((scenario.requires ?? null) !== requires) {
+      continue;
+    }
+    const family = relative(join(ROOT, "scenarios"), path).split("/")[0] as string;
+    byFamily.set(family, [...(byFamily.get(family) ?? []), scenario]);
+  }
+
+  for (const [family, scenarios] of byFamily) {
+    describe(`conformance: ${family}`, () => {
+      for (const scenario of scenarios) {
+        it(scenario.id, async () => {
+          const pkg = scenario.metamodel !== undefined ? metamodel(scenario.metamodel) : null;
+          const actual = await new ScenarioRunner(registry, pkg, (path) => readJson(join(ROOT, path)), extensions).run(scenario);
+          const want = expected(scenario);
+          scenario.steps.forEach((step, i) => {
+            const wanted = want.steps[i] as StepTrace;
+            const sorted = step.unordered === true ? { ...wanted, notifications: sortedNotifications(wanted.notifications) } : wanted;
+            expect(actual.steps[i], `step ${i}: ${JSON.stringify(step)}`).toEqual(sorted);
+          });
+          expect(actual.final, "final state").toEqual(want.final);
+          expect(actual.resources, "resources").toEqual(want.resources);
+        });
+      }
+    });
+  }
+}

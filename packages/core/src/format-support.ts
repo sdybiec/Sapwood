@@ -1,0 +1,41 @@
+import { internalDirectResourceOf, type BasicEObject, type EObject } from "./eobject.js";
+import {
+  internalBeginLoad,
+  internalBeginSave,
+  internalEndLoad,
+  internalReportError,
+  internalSaved,
+  type Resource,
+  type ResourceDiagnostic,
+} from "./resource.js";
+
+/**
+ * What a format package, such as `@sapwood/xmi`, needs from a resource beyond its public contract:
+ * the bookkeeping Java EMF does around a load or a save. Application code has no use for it.
+ */
+export const formatSupport = {
+  /** Starts a load: diagnostics are cleared, and adding roots does not yet mark the resource loaded. */
+  beginLoad(resource: Resource): void {
+    internalBeginLoad(resource);
+  },
+  /** Ends a load, whether it succeeded or not: the resource is loaded and counts as not modified. */
+  endLoad(resource: Resource): void {
+    internalEndLoad(resource);
+  },
+  /** Starts a save: the resource's errors and warnings are cleared. */
+  beginSave(resource: Resource): void {
+    internalBeginSave(resource);
+  },
+  /** Ends a save that succeeded: the resource counts as not modified. */
+  endSave(resource: Resource): void {
+    internalSaved(resource);
+  },
+  /** Adds an error to the resource and notifies its adapters. */
+  reportError(resource: Resource, diagnostic: ResourceDiagnostic): void {
+    internalReportError(resource, diagnostic);
+  },
+  /** The resource an object is a root of, or null; an object can be a root and contained at once. */
+  directResourceOf(object: EObject): Resource | null {
+    return internalDirectResourceOf(object as BasicEObject);
+  },
+} as const;

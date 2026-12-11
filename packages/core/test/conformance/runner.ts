@@ -39,6 +39,8 @@ export interface Step {
 
 export interface Scenario {
   readonly id: string;
+  /** The add-on package the scenario needs, such as `xmi`; absent for the core's own scenarios. */
+  readonly requires?: string;
   readonly metamodel?: string;
   readonly steps: readonly Step[];
 }
@@ -55,6 +57,16 @@ export interface Trace {
   resources?: Record<string, unknown>;
 }
 
+/** What a step of an add-on package can use from the runner. */
+export interface StepContext {
+  resource(name: string): Resource;
+  /** A text with every generated ID in it replaced by its stand-in. */
+  standInAll(text: string): string;
+}
+
+/** Steps an add-on package brings to the runner, by `op`. */
+export type StepExtensions = Readonly<Record<string, (step: Step, context: StepContext) => unknown>>;
+
 export class ScenarioRunner {
   readonly #registry: PackageRegistry;
   readonly #metamodel: EPackage | null;
@@ -68,6 +80,7 @@ export class ScenarioRunner {
   readonly #adapterNames = new Map<Adapter, string>();
 
   readonly #readFixture: (path: string) => unknown;
+  readonly #extensions: StepExtensions;
 
   /** `readFixture` reads a JSON file by its path in the conformance directory. */
   constructor(
@@ -76,7 +89,9 @@ export class ScenarioRunner {
     readFixture: (path: string) => unknown = (path) => {
       throw new Error(`no fixture reader for ${path}`);
     },
+    extensions: StepExtensions = {},
   ) {
+    this.#extensions = extensions;
     this.#readFixture = readFixture;
     this.#registry = registry;
     if (metamodel !== null) {
@@ -414,9 +429,26 @@ export class ScenarioRunner {
         }
         return dumpTree(pkg, (step["exclude"] as string[] | undefined) ?? []);
       }
-      default:
-        throw new Error(`unknown op ${step.op}`);
+      default: {
+        const extension = this.#extensions[step.op];
+        if (extension === undefined) {
+          throw new Error(`unknown op ${step.op}`);
+        }
+        return extension(step, {
+          resource: (name) => this.#resource({ op: step.op, resource: name }),
+          standInAll: (text) => this.#standInAll(text),
+        });
+      }
     }
+  }
+
+  #standInAll(text: string): string {
+    return text.replace(/(?<![A-Za-z0-9_-])_[A-Za-z0-9_-]{22}(?![A-Za-z0-9_-])/g, (id) => {
+      if (!this.#generatedIds.includes(id)) {
+        this.#generatedIds.push(id);
+      }
+      return `<id:${this.#generatedIds.indexOf(id) + 1}>`;
+    });
   }
 
   #eClass(step: Step): EClass {
@@ -552,6 +584,10 @@ export class ScenarioRunner {
         return { uri: `${root.nsURI}#${fragmentOf(value)}` };
       }
       return { unnamed: value.eClass().name, ...(value.eIsProxy() ? { proxy: value.eProxyURI()?.toString() } : {}) };
+    }
+    if (typeof value === "object" && typeof (value as { message?: unknown }).message === "string" && !(value instanceof Error)) {
+      // A resource diagnostic: its text differs between runtimes; its kind is what is compared.
+      return { diagnostic: (value as { kind?: string }).kind ?? null };
     }
     if (value instanceof Uint8Array) {
       return { bytes: [...value].map((b) => b.toString(16).padStart(2, "0")).join("") };

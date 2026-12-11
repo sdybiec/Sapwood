@@ -1,0 +1,174 @@
+{
+ "id": "xmi/save-escaping",
+ "level": 2,
+ "requires": "xmi",
+ "description": "XMI as Java EMF writes it: characters that need escaping in attributes and in element text, characters outside ASCII, and control characters.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "rA",
+   "uri": "mem:/a.xmi"
+  },
+  {
+   "op": "create",
+   "class": "Library",
+   "as": "lib"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s1"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b1"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b2"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b3"
+  },
+  {
+   "op": "create",
+   "class": "Cover",
+   "as": "c1"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "lib"
+   }
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "shelves",
+   "value": {
+    "ref": "s1"
+   }
+  },
+  {
+   "op": "addAll",
+   "target": "s1",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b1"
+    },
+    {
+     "ref": "b2"
+    },
+    {
+     "ref": "b3"
+    }
+   ]
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "title",
+   "value": "a&b<c>d\"e'f"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "isbn",
+   "value": "x < y & \"z\""
+  },
+  {
+   "op": "addAll",
+   "target": "b1",
+   "feature": "tags",
+   "values": [
+    "a&b<c>d\"e'f",
+    "]]>",
+    "",
+    "  spaced  ",
+    " "
+   ]
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "set",
+   "target": "b2",
+   "feature": "title",
+   "value": "line\nbreak\ttab\rcr"
+  },
+  {
+   "op": "addAll",
+   "target": "b2",
+   "feature": "tags",
+   "values": [
+    "line\nbreak\ttab\rcr",
+    "\n",
+    "\t"
+   ]
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "set",
+   "target": "b3",
+   "feature": "title",
+   "value": "é ü 中       �"
+  },
+  {
+   "op": "addAll",
+   "target": "b3",
+   "feature": "tags",
+   "values": [
+    "é ü 中       �",
+    "😀 astral"
+   ]
+  },
+  {
+   "op": "set",
+   "target": "lib",
+   "feature": "name",
+   "value": "😀"
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "set",
+   "target": "b3",
+   "feature": "title",
+   "value": "ctl\u0001x"
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "set",
+   "target": "b3",
+   "feature": "title",
+   "value": "ok"
+  },
+  {
+   "op": "add",
+   "target": "b3",
+   "feature": "tags",
+   "value": "ctl\u0002y"
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  }
+ ]
+}

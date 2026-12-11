@@ -79,4 +79,5 @@ export {
 } from "./storage.js";
 export { URI } from "./uri.js";
 export { Decimal } from "./decimal.js";
+export { formatSupport } from "./format-support.js";
 export type { DataTypeConversion } from "./ecore/data-types.js";

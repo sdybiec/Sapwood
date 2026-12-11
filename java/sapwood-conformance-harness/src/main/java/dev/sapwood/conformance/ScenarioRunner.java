@@ -253,6 +253,39 @@ final class ScenarioRunner {
         }
         return result;
       }
+      case "saveXmi" -> {
+        // The document Java EMF's XMI resource writes, line by line.
+        java.util.Map<String, Object> options = new java.util.HashMap<>();
+        step.path("options")
+            .fields()
+            .forEachRemaining(
+                option -> {
+                  JsonNode value = option.getValue();
+                  options.put(
+                      option.getKey(),
+                      value.isBoolean() ? (Object) value.asBoolean() : value.isInt() ? (Object) value.asInt() : value.asText());
+                });
+        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+        try {
+          resource(step).save(out, options);
+        } catch (java.io.IOException e) {
+          throw new IllegalStateException(e);
+        } catch (RuntimeException e) {
+          // A character XML cannot hold is reported as a bare RuntimeException; name the cause.
+          if (e.getClass() == RuntimeException.class && String.valueOf(e.getMessage()).contains("invalid XML character")) {
+            throw new IllegalArgumentException(e.getMessage(), e);
+          }
+          throw e;
+        }
+        String encoding = options.getOrDefault("ENCODING", "UTF-8").toString();
+        ArrayNode lines = mapper.createArrayNode();
+        for (String line : out.toString(java.nio.charset.Charset.forName(encoding)).split("\n", -1)) {
+          lines.add(standInAll(line));
+        }
+        ObjectNode result = mapper.createObjectNode();
+        result.set("xml", lines);
+        return result;
+      }
       case "comparePackage" -> {
         // Whether the package a resource holds has the same canonical tree as a registered one.
         PackageDumper dumper = new PackageDumper(mapper);
@@ -951,6 +984,22 @@ final class ScenarioRunner {
     return value.substring(0, matcher.start(2)) + "<id:" + (generatedIds.indexOf(id) + 1) + ">";
   }
 
+  private static final java.util.regex.Pattern GENERATED_ID_ANYWHERE =
+      java.util.regex.Pattern.compile("(?<![A-Za-z0-9_-])_[A-Za-z0-9_-]{22}(?![A-Za-z0-9_-])");
+
+  /** A text with every generated ID in it replaced by its stand-in. */
+  private String standInAll(String text) {
+    return GENERATED_ID_ANYWHERE
+        .matcher(text)
+        .replaceAll(
+            match -> {
+              if (!generatedIds.contains(match.group())) {
+                generatedIds.add(match.group());
+              }
+              return "<id:" + (generatedIds.indexOf(match.group()) + 1) + ">";
+            });
+  }
+
   /** Replaces generated IDs in every string of a document, in document order. */
   private JsonNode standIns(JsonNode node) {
     if (node.isTextual()) {
@@ -1092,6 +1141,10 @@ final class ScenarioRunner {
         }
       }
       return ref;
+    }
+    if (value instanceof Resource.Diagnostic diagnostic) {
+      // A diagnostic's text holds object identities; its kind is what can be compared.
+      return mapper.createObjectNode().put("diagnostic", diagnostic.getClass().getSimpleName().replaceAll("Exception$", ""));
     }
     if (value instanceof Collection<?> collection) {
       ArrayNode array = mapper.createArrayNode();
