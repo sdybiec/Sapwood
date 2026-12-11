@@ -4,6 +4,7 @@ import {
   checkNoCycle,
   hasInverse,
   internalIsFrozen,
+  batchingInverseUpdates,
   inverseAdd,
   inverseRemove,
   notify,
@@ -138,9 +139,11 @@ export class EListImpl<T> implements EList<T> {
     }
     const wasSet = this.#items.length > 0;
     if (hasInverse(this.#feature)) {
-      for (const value of added) {
-        inverseAdd(this.#owner, this.#feature as EReference, value as BasicEObject);
-      }
+      batchingInverseUpdates(() => {
+        for (const value of added) {
+          inverseAdd(this.#owner, this.#feature as EReference, value as BasicEObject);
+        }
+      });
     }
     this.#items.splice(index, 0, ...added);
     notify(this.#owner, EventType.ADD_MANY, this.#feature, null, added, index, wasSet);

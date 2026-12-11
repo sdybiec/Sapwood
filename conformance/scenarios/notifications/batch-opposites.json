@@ -1,0 +1,445 @@
+{
+ "id": "notifications/batch-opposites",
+ "level": 1,
+ "description": "The order of notifications when a batch list operation changes the other end of an opposite: many to single, many to many, and containment.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "create",
+   "class": "Writer",
+   "as": "w1"
+  },
+  {
+   "op": "create",
+   "class": "Writer",
+   "as": "w2"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b1"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b2"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b3"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s1"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s2"
+  },
+  {
+   "op": "addAll",
+   "target": "w1",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b1"
+    },
+    {
+     "ref": "b2"
+    },
+    {
+     "ref": "b3"
+    }
+   ]
+  },
+  {
+   "op": "addAll",
+   "target": "w2",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b2"
+    },
+    {
+     "ref": "b3"
+    }
+   ]
+  },
+  {
+   "op": "setAt",
+   "target": "w2",
+   "feature": "books",
+   "index": 0,
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "move",
+   "target": "w2",
+   "feature": "books",
+   "from": 0,
+   "to": 1
+  },
+  {
+   "op": "addAll",
+   "target": "w1",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b3"
+    },
+    {
+     "ref": "b2"
+    }
+   ],
+   "index": 0
+  },
+  {
+   "op": "removeAll",
+   "target": "w1",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b2"
+    },
+    {
+     "ref": "b3"
+    }
+   ]
+  },
+  {
+   "op": "addAll",
+   "target": "w2",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b1"
+    },
+    {
+     "ref": "b2"
+    },
+    {
+     "ref": "b3"
+    }
+   ]
+  },
+  {
+   "op": "removeAt",
+   "target": "w2",
+   "feature": "books",
+   "index": 1
+  },
+  {
+   "op": "clear",
+   "target": "w2",
+   "feature": "books"
+  },
+  {
+   "op": "addAll",
+   "target": "b1",
+   "feature": "coauthors",
+   "values": [
+    {
+     "ref": "w1"
+    },
+    {
+     "ref": "w2"
+    }
+   ]
+  },
+  {
+   "op": "addAll",
+   "target": "w1",
+   "feature": "coauthored",
+   "values": [
+    {
+     "ref": "b1"
+    },
+    {
+     "ref": "b2"
+    },
+    {
+     "ref": "b3"
+    }
+   ]
+  },
+  {
+   "op": "setAt",
+   "target": "w1",
+   "feature": "coauthored",
+   "index": 0,
+   "value": {
+    "ref": "b3"
+   }
+  },
+  {
+   "op": "removeAll",
+   "target": "w1",
+   "feature": "coauthored",
+   "values": [
+    {
+     "ref": "b2"
+    },
+    {
+     "ref": "b3"
+    }
+   ]
+  },
+  {
+   "op": "clear",
+   "target": "b1",
+   "feature": "coauthors"
+  },
+  {
+   "op": "clear",
+   "target": "w1",
+   "feature": "coauthored"
+  },
+  {
+   "op": "addAll",
+   "target": "s1",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b1"
+    },
+    {
+     "ref": "b2"
+    },
+    {
+     "ref": "b3"
+    }
+   ]
+  },
+  {
+   "op": "addAll",
+   "target": "s2",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b2"
+    },
+    {
+     "ref": "b3"
+    }
+   ]
+  },
+  {
+   "op": "setAt",
+   "target": "s2",
+   "feature": "books",
+   "index": 0,
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "addAll",
+   "target": "s1",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b3"
+    },
+    {
+     "ref": "b2"
+    },
+    {
+     "ref": "b1"
+    }
+   ]
+  },
+  {
+   "op": "removeAll",
+   "target": "s1",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b3"
+    },
+    {
+     "ref": "b1"
+    }
+   ]
+  },
+  {
+   "op": "clear",
+   "target": "s1",
+   "feature": "books"
+  },
+  {
+   "op": "container",
+   "target": "b2"
+  },
+  {
+   "op": "create",
+   "class": "Writer",
+   "as": "w3"
+  },
+  {
+   "op": "create",
+   "class": "Writer",
+   "as": "w4"
+  },
+  {
+   "op": "create",
+   "class": "Writer",
+   "as": "w5"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b4"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b5"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b6"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b7"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b8"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b9"
+  },
+  {
+   "op": "addAll",
+   "target": "w3",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b4"
+    },
+    {
+     "ref": "b5"
+    },
+    {
+     "ref": "b6"
+    },
+    {
+     "ref": "b7"
+    },
+    {
+     "ref": "b9"
+    }
+   ]
+  },
+  {
+   "op": "addAll",
+   "target": "w4",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b8"
+    }
+   ]
+  },
+  {
+   "op": "addAll",
+   "target": "w5",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b7"
+    },
+    {
+     "ref": "b4"
+    },
+    {
+     "ref": "b6"
+    }
+   ]
+  },
+  {
+   "op": "addAll",
+   "target": "w3",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b4"
+    },
+    {
+     "ref": "b6"
+    },
+    {
+     "ref": "b7"
+    }
+   ]
+  },
+  {
+   "op": "addAll",
+   "target": "w5",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b8"
+    },
+    {
+     "ref": "b5"
+    },
+    {
+     "ref": "b7"
+    },
+    {
+     "ref": "b9"
+    },
+    {
+     "ref": "b4"
+    }
+   ]
+  },
+  {
+   "op": "addAll",
+   "target": "w4",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b9"
+    },
+    {
+     "ref": "b8"
+    },
+    {
+     "ref": "b7"
+    },
+    {
+     "ref": "b5"
+    }
+   ],
+   "index": 0
+  },
+  {
+   "op": "get",
+   "target": "w3",
+   "feature": "books"
+  },
+  {
+   "op": "get",
+   "target": "w4",
+   "feature": "books"
+  },
+  {
+   "op": "get",
+   "target": "w5",
+   "feature": "books"
+  }
+ ]
+}

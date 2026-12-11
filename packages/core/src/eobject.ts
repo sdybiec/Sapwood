@@ -526,6 +526,84 @@ export function holdingNotifications<T>(notifier: BasicEObject, action: () => T,
   return result;
 }
 
+interface Deferred {
+  readonly send: () => void;
+  /** Set for the removal of one element from a list. */
+  readonly removal?: { notifier: BasicEObject; feature: EStructuralFeature; value: unknown; position: number; wasSet: boolean };
+}
+
+let batch: Deferred[] | null = null;
+
+/**
+ * Runs the inverse updates of a batch add, then delivers what they notified. Java EMF sends the
+ * removals such an add causes on one other list as a single `REMOVE_MANY`, in the place of the
+ * first: the elements in list order, with the indices they had before any was removed
+ * (`notifications/batch-opposites`).
+ */
+export function batchingInverseUpdates(action: () => void): void {
+  if (batch !== null) {
+    action();
+    return;
+  }
+  const mine: Deferred[] = [];
+  batch = mine;
+  try {
+    action();
+  } finally {
+    batch = null;
+  }
+  const done = new Set<Deferred>();
+  for (const entry of mine) {
+    if (done.has(entry)) {
+      continue;
+    }
+    const first = entry.removal;
+    const group =
+      first === undefined
+        ? []
+        : mine.filter((e) => e.removal !== undefined && e.removal.notifier === first.notifier && e.removal.feature === first.feature);
+    if (first === undefined || group.length < 2) {
+      entry.send();
+      continue;
+    }
+    // The index each element had before the first removal, from the index it was removed at.
+    const removed: { index: number; value: unknown }[] = [];
+    const inOrder: number[] = [];
+    for (const { removal } of group) {
+      let index = (removal as NonNullable<Deferred["removal"]>).position;
+      for (const earlier of [...removed].sort((a, b) => a.index - b.index)) {
+        if (earlier.index <= index) {
+          index++;
+        }
+      }
+      removed.push({ index, value: (removal as NonNullable<Deferred["removal"]>).value });
+      inOrder.push(index);
+      done.add(group[removed.length - 1] as Deferred);
+    }
+    removed.sort((a, b) => a.index - b.index);
+    // Java EMF's position: the lower index of the first two removals, whatever follows.
+    const position = Math.min(inOrder[0] as number, inOrder[1] as number);
+    notify(
+      first.notifier,
+      EventType.REMOVE_MANY,
+      first.feature,
+      removed.map((each) => each.value),
+      removed.map((each) => each.index),
+      position,
+      first.wasSet,
+    );
+  }
+}
+
+/** Holds a notification that is not an object's (a resource's) until the batch is delivered. Internal. */
+export function deferInBatch(send: () => void): boolean {
+  if (batch === null) {
+    return false;
+  }
+  batch.push({ send });
+  return true;
+}
+
 /** Delivers a notification to the notifier's adapters, if any are listening. */
 export function notify(
   notifier: BasicEObject,
@@ -537,6 +615,13 @@ export function notify(
   wasSet: boolean,
   isTouch = false,
 ): void {
+  if (batch !== null) {
+    const send = (): void => notify(notifier, eventType, feature, oldValue, newValue, position, wasSet, isTouch);
+    batch.push(
+      eventType === EventType.REMOVE && feature.many ? { send, removal: { notifier, feature, value: oldValue, position, wasSet } } : { send },
+    );
+    return;
+  }
   if (held !== null && held.notifier === notifier) {
     const queue = held.queue;
     queue.push(() => notify(notifier, eventType, feature, oldValue, newValue, position, wasSet, isTouch));
