@@ -1,0 +1,196 @@
+{
+ "id": "xmi/save-resource-ids",
+ "level": 2,
+ "requires": "xmi",
+ "description": "XMI as Java EMF writes it: Saving a resource that holds IDs: references use them as fragments, and with OPTION_USE_ID every object carries \"@id\", null when it has none.",
+ "metamodel": "metamodels/catalog.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "rA",
+   "uri": "mem:/a.xmi"
+  },
+  {
+   "op": "createResource",
+   "as": "rB",
+   "uri": "mem:/dir/b.xmi"
+  },
+  {
+   "op": "create",
+   "class": "Box",
+   "as": "b"
+  },
+  {
+   "op": "create",
+   "class": "Box",
+   "as": "b2"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "n1"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "n2"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "n3"
+  },
+  {
+   "op": "create",
+   "class": "Tag",
+   "as": "t1"
+  },
+  {
+   "op": "create",
+   "class": "Tag",
+   "as": "t2"
+  },
+  {
+   "op": "add",
+   "target": "b",
+   "feature": "items",
+   "value": {
+    "ref": "n1"
+   }
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "first",
+   "value": {
+    "ref": "n2"
+   }
+  },
+  {
+   "op": "set",
+   "target": "n2",
+   "feature": "text",
+   "value": "t"
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "pick",
+   "value": {
+    "ref": "n1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "b",
+   "feature": "notes",
+   "value": {
+    "ref": "n2"
+   }
+  },
+  {
+   "op": "add",
+   "target": "b2",
+   "feature": "items",
+   "value": {
+    "ref": "n3"
+   }
+  },
+  {
+   "op": "add",
+   "target": "b",
+   "feature": "notes",
+   "value": {
+    "ref": "n3"
+   }
+  },
+  {
+   "op": "set",
+   "target": "t1",
+   "feature": "key",
+   "value": "k"
+  },
+  {
+   "op": "set",
+   "target": "t2",
+   "feature": "key",
+   "value": "k2"
+  },
+  {
+   "op": "add",
+   "target": "t1",
+   "feature": "see",
+   "value": {
+    "ref": "t2"
+   }
+  },
+  {
+   "op": "add",
+   "target": "t1",
+   "feature": "see",
+   "value": {
+    "ref": "t1"
+   }
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "b"
+   }
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "t1"
+   }
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "t2"
+   }
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rB",
+   "value": {
+    "ref": "b2"
+   }
+  },
+  {
+   "op": "setId",
+   "resource": "rA",
+   "target": "n1",
+   "id": "N1"
+  },
+  {
+   "op": "setId",
+   "resource": "rA",
+   "target": "n2",
+   "id": "N2"
+  },
+  {
+   "op": "setId",
+   "resource": "rB",
+   "target": "n3",
+   "id": "N3"
+  },
+  {
+   "op": "setId",
+   "resource": "rA",
+   "target": "t2",
+   "id": "T2"
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rB"
+  }
+ ]
+}

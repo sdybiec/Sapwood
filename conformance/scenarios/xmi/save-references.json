@@ -1,0 +1,199 @@
+{
+ "id": "xmi/save-references",
+ "level": 2,
+ "requires": "xmi",
+ "description": "XMI as Java EMF writes it: Saving references inside one resource: single and many, both ends of an opposite, a reference that never resolves, and how fragments change with a second root.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "rA",
+   "uri": "mem:/a.xmi"
+  },
+  {
+   "op": "create",
+   "class": "Library",
+   "as": "lib"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "lib"
+   }
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s1"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s2"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b1"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b2"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b3"
+  },
+  {
+   "op": "create",
+   "class": "Writer",
+   "as": "w1"
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "shelves",
+   "value": {
+    "ref": "s1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s1",
+   "feature": "subShelves",
+   "value": {
+    "ref": "s2"
+   }
+  },
+  {
+   "op": "addAll",
+   "target": "s1",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b1"
+    },
+    {
+     "ref": "b2"
+    }
+   ]
+  },
+  {
+   "op": "add",
+   "target": "s2",
+   "feature": "books",
+   "value": {
+    "ref": "b3"
+   }
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "writers",
+   "value": {
+    "ref": "w1"
+   }
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "author",
+   "value": {
+    "ref": "w1"
+   }
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "addAll",
+   "target": "b1",
+   "feature": "related",
+   "values": [
+    {
+     "ref": "b3"
+    },
+    {
+     "ref": "b2"
+    }
+   ]
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "set",
+   "target": "lib",
+   "feature": "featured",
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "translation",
+   "value": {
+    "ref": "b2"
+   }
+  },
+  {
+   "op": "set",
+   "target": "lib",
+   "feature": "pinned",
+   "value": {
+    "ref": "b3"
+   }
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "create",
+   "class": "Writer",
+   "as": "w2"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "w2"
+   }
+  },
+  {
+   "op": "add",
+   "target": "b2",
+   "feature": "coauthors",
+   "value": {
+    "ref": "w2"
+   }
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "loose"
+  },
+  {
+   "op": "add",
+   "target": "b3",
+   "feature": "related",
+   "value": {
+    "ref": "loose"
+   }
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  }
+ ]
+}

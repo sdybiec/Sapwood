@@ -91,6 +91,7 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | `isModified`, `isTrackingModification` | `resource` | boolean |
 | `unload` | `resource` | none |
 | `convert` | `dataType` (a metamodel URI), `literal` | `{ "value", "literal" }`: the literal read as a value of the data type by `createFromString`, and that value written back by `convertToString`. A value with no neutral form is `"opaque": true` |
+| `saveXmi` | `resource`, optional `options` (Java EMF's XMI option names) | `{ "xml": [line, …] }`: the XMI document the resource is saved as, split at line breaks, so a document that ends with one has `""` as its last line. Generated IDs stand as `"<id:n>"`. Needs `"requires": "xmi"` |
 | `setUri`, `resourceUri` | `resource`, and `uri` to set | sets the resource's URI; `resourceUri` gives it as text |
 | `findResource` | `uri` | `{ "resource": name }` for the resource the set has under that URI, or null. Never loads or creates |
 | `comparePackage` | `resource`, `nsURI`, optional `ignoreAnnotations` (sources), `classifiersByName`, `detailsByKey` | `{ "equal": boolean, "differences": [...] }`: whether the package the resource holds has the same canonical tree as the registered one, with at most ten differences as text |
@@ -139,3 +140,9 @@ A step may carry `"unordered": true` when Java EMF's notification order within i
 ## Scenario families
 
 Bootstrap, Containment, Opposites, Lists, Unsettable and defaults, Generics, Notifications, Data types, XMI and emfjson, Proxies, Change model, Versions and migration, Sync. See the specification's Conformance testing section for examples in each.
+
+## Scenarios for add-on packages
+
+A scenario with `"requires": "<name>"` in its header uses steps the core does not have. Java EMF records it like any other. On the TypeScript side the core's conformance test skips it, and the add-on's test runs it on the core's runner with its own steps: `@sapwood/xmi` runs those that require `xmi`.
+
+A resource diagnostic in a notification is recorded as `{ "diagnostic": kind }`, for example `DanglingHREF`: the kind is Java EMF's class name without `Exception`, and message texts are not compared.

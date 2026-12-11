@@ -1,0 +1,311 @@
+{
+ "id": "xmi/save-values",
+ "level": 2,
+ "requires": "xmi",
+ "description": "XMI as Java EMF writes it: Saving attribute values of the built-in data types and of an enum.",
+ "metamodel": "metamodels/catalog.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "rA",
+   "uri": "mem:/a.xmi"
+  },
+  {
+   "op": "create",
+   "class": "Sample",
+   "as": "s"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "s"
+   }
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "flag",
+   "value": true
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "count",
+   "value": -7
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "small",
+   "value": 300
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "tiny",
+   "value": -5
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "big",
+   "value": "9007199254740991"
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "ratio",
+   "value": 1.5
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "part",
+   "value": 0.25
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "letter",
+   "value": "x"
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "huge",
+   "value": "-9007199254740991"
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "boxedInt",
+   "value": 3
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "boxedFlag",
+   "value": false
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "boxedBig",
+   "value": "-4"
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "boxedRatio",
+   "value": 2.5
+  },
+  {
+   "op": "addAll",
+   "target": "s",
+   "feature": "counts",
+   "values": [
+    1,
+    2
+   ]
+  },
+  {
+   "op": "addAll",
+   "target": "s",
+   "feature": "bigs",
+   "values": [
+    "5",
+    "6"
+   ]
+  },
+  {
+   "op": "addAll",
+   "target": "s",
+   "feature": "ratios",
+   "values": [
+    0.5,
+    0.5,
+    100
+   ]
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "when",
+   "value": {
+    "date": 1600000000000
+   }
+  },
+  {
+   "op": "addAll",
+   "target": "s",
+   "feature": "whens",
+   "values": [
+    {
+     "date": 0
+    },
+    {
+     "date": -1000
+    },
+    {
+     "date": 1600000000123
+    }
+   ]
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "data",
+   "value": {
+    "bytes": "00ff10"
+   }
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "data",
+   "value": {
+    "bytes": ""
+   }
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "unset",
+   "target": "s",
+   "feature": "data"
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "level",
+   "value": {
+    "uri": "http://sapwood.example/conformance/catalog/1.0.0#//Level/HIGH"
+   }
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "start",
+   "value": {
+    "uri": "http://sapwood.example/conformance/catalog/1.0.0#//Level/LOW"
+   }
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "limit",
+   "value": "8"
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "level",
+   "value": {
+    "uri": "http://sapwood.example/conformance/catalog/1.0.0#//Level/LOW"
+   }
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "start",
+   "value": {
+    "uri": "http://sapwood.example/conformance/catalog/1.0.0#//Level/HIGH"
+   }
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "limit",
+   "value": "7"
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "count",
+   "value": 0
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "flag",
+   "value": false
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "letter",
+   "value": "é"
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "ratio",
+   "value": "NaN"
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "boxedRatio",
+   "value": "-Infinity"
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "part",
+   "value": "Infinity"
+  },
+  {
+   "op": "add",
+   "target": "s",
+   "feature": "ratios",
+   "value": 1e+21
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "boxedInt",
+   "value": null
+  },
+  {
+   "op": "set",
+   "target": "s",
+   "feature": "boxedFlag",
+   "value": null
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  }
+ ]
+}

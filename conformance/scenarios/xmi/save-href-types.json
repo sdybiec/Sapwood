@@ -1,0 +1,226 @@
+{
+ "id": "xmi/save-href-types",
+ "level": 2,
+ "requires": "xmi",
+ "description": "XMI as Java EMF writes it: references into other documents, with the target's class when it differs from the reference's type, and proxies.",
+ "metamodel": "metamodels/catalog.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "rA",
+   "uri": "mem:/a.xmi"
+  },
+  {
+   "op": "createResource",
+   "as": "rB",
+   "uri": "mem:/b.xmi"
+  },
+  {
+   "op": "create",
+   "class": "Box",
+   "as": "box"
+  },
+  {
+   "op": "create",
+   "class": "Box",
+   "as": "box2"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "n1"
+  },
+  {
+   "op": "create",
+   "class": "Task",
+   "as": "t1"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "n2"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "n3"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "box"
+   }
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rB",
+   "value": {
+    "ref": "box2"
+   }
+  },
+  {
+   "op": "addAll",
+   "target": "box2",
+   "feature": "items",
+   "values": [
+    {
+     "ref": "n1"
+    },
+    {
+     "ref": "t1"
+    }
+   ]
+  },
+  {
+   "op": "add",
+   "target": "box",
+   "feature": "items",
+   "value": {
+    "ref": "n2"
+   }
+  },
+  {
+   "op": "set",
+   "target": "box",
+   "feature": "pick",
+   "value": {
+    "ref": "n1"
+   }
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "set",
+   "target": "box",
+   "feature": "pick",
+   "value": {
+    "ref": "t1"
+   }
+  },
+  {
+   "op": "addAll",
+   "target": "box",
+   "feature": "notes",
+   "values": [
+    {
+     "ref": "n2"
+    },
+    {
+     "ref": "n1"
+    }
+   ]
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "createProxy",
+   "class": "Task",
+   "as": "pt",
+   "uri": "mem:/c.xmi#//@items.3"
+  },
+  {
+   "op": "set",
+   "target": "box",
+   "feature": "pick",
+   "value": {
+    "ref": "pt"
+   }
+  },
+  {
+   "op": "createProxy",
+   "class": "Note",
+   "as": "pn",
+   "uri": "mem:/c.xmi#/9"
+  },
+  {
+   "op": "add",
+   "target": "box",
+   "feature": "notes",
+   "value": {
+    "ref": "pn"
+   }
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "createProxy",
+   "class": "Task",
+   "as": "pc",
+   "uri": "mem:/c.xmi#/1"
+  },
+  {
+   "op": "add",
+   "target": "box",
+   "feature": "items",
+   "value": {
+    "ref": "pc"
+   }
+  },
+  {
+   "op": "createProxy",
+   "class": "Note",
+   "as": "pm",
+   "uri": "mem:/c.xmi#/2"
+  },
+  {
+   "op": "set",
+   "target": "box",
+   "feature": "main",
+   "value": {
+    "ref": "pm"
+   }
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rB",
+   "value": {
+    "ref": "n3"
+   }
+  },
+  {
+   "op": "set",
+   "target": "box",
+   "feature": "first",
+   "value": {
+    "ref": "n3"
+   }
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rB"
+  },
+  {
+   "op": "createProxy",
+   "class": "Note",
+   "as": "same",
+   "uri": "mem:/a.xmi#//@items.0"
+  },
+  {
+   "op": "set",
+   "target": "box",
+   "feature": "pick",
+   "value": {
+    "ref": "same"
+   }
+  },
+  {
+   "op": "saveXmi",
+   "resource": "rA"
+  }
+ ]
+}
