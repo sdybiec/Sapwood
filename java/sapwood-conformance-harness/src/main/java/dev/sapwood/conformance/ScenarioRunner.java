@@ -112,6 +112,10 @@ final class ScenarioRunner {
       notifications.forEach(list::add);
       steps.add(recorded);
     }
+    if (metamodel != null && metamodel.eResource() != null) {
+      // A setMetamodelUri step must not reach the final state or the next scenario.
+      metamodel.eResource().setURI(URI.createURI(metamodel.getNsURI()));
+    }
     trace.set("final", finalState());
     if (!resources.isEmpty()) {
       ObjectNode all = trace.putObject("resources");
@@ -340,6 +344,14 @@ final class ScenarioRunner {
       }
       case "unload" -> {
         resource(step).unload();
+        return null;
+      }
+      case "setMetamodelUri" -> {
+        // Where the scenario's metamodel is stored, for what a document says about its location.
+        // A null puts it back under its namespace URI. The run puts it back at the end.
+        metamodel
+            .eResource()
+            .setURI(URI.createURI(step.get("uri").isNull() ? metamodel.getNsURI() : step.get("uri").asText()));
         return null;
       }
       case "setUri" -> {

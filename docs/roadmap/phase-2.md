@@ -11,7 +11,7 @@ Phase 1 is complete; see [phase-1.md](phase-1.md). This table tracks what phase 
 | `EFactory` data types: `createFromString` and `convertToString` for every built-in type, on edge literals | `core` | Done | `datatypes/*` (7 scenarios, about 400 literals); ADR 0014; deviation D7 |
 | Single precision for `EFloat`; an in-memory type for `EBigDecimal` | `core` | Partly | Literals are rounded to single precision and `Decimal` holds `EBigDecimal` (ADR 0014). Open: rounding values set through `eSet`; `Decimal` in emfjson |
 | Custom data types: registered conversion functions | `core` | Done | `EFactory.setConversion`; `packages/core/test/datatypes.test.ts` |
-| XMI writer | `xmi` | Partly | `@sapwood/xmi`: fourteen `xmi/save-*` scenarios, with nine save options including UTF-8 and line width (ADR 0015). Open: `xsi:schemaLocation`, several packages, derived features, feature maps |
+| XMI writer | `xmi` | Partly | `@sapwood/xmi`: sixteen `xmi/save-*` scenarios, with ten save options including UTF-8, line width and `xsi:schemaLocation` (ADR 0015). Open: nested packages, derived features, feature maps |
 | XMI reader (streaming, no DTD or external entities) | `xmi` | Open | |
 | XMI: `xmi:id`, `xsi:type`, `href`, multiple roots, annotations, save options | `xmi` | Open | |
 | XMI round trip of Java-written files, byte for byte (the gate) | `xmi` | Open | |

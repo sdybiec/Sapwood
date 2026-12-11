@@ -1,0 +1,1179 @@
+{
+  "scenario" : "xmi/save-schema-location",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "lib"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "ADD",
+          "feature" : "shelves",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "ADD",
+          "feature" : "subShelves",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s2"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : [
+            {
+              "ref" : "b1"
+            },
+            {
+              "ref" : "b2"
+            }
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b3"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "ADD",
+          "feature" : "writers",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "ADD",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "b1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "author",
+          "featureID" : 8,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+          "  <shelves>",
+          "    <books author=\"//@writers.0\"/>",
+          "    <books/>",
+          "    <subShelves>",
+          "      <books/>",
+          "    </subShelves>",
+          "  </shelves>",
+          "  <writers books=\"//@shelves.0/@books.0\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+          "  <shelves>",
+          "    <books author=\"//@writers.0\"/>",
+          "    <books/>",
+          "    <subShelves>",
+          "      <books/>",
+          "    </subShelves>",
+          "  </shelves>",
+          "  <writers books=\"//@shelves.0/@books.0\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" xsi:schemaLocation=\"http://sapwood.example/conformance/library/1.0.0 model/library.ecore\">",
+          "  <shelves>",
+          "    <books author=\"//@writers.0\"/>",
+          "    <books/>",
+          "    <subShelves>",
+          "      <books/>",
+          "    </subShelves>",
+          "  </shelves>",
+          "  <writers books=\"//@shelves.0/@books.0\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"",
+          "    xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" xsi:schemaLocation=\"http://sapwood.example/conformance/library/1.0.0 model/library.ecore\">",
+          "  <shelves>",
+          "    <books author=\"//@writers.0\"/>",
+          "    <books/>",
+          "    <subShelves>",
+          "      <books/>",
+          "    </subShelves>",
+          "  </shelves>",
+          "  <writers books=\"//@shelves.0/@books.0\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<library:Library",
+          "    xmi:version=\"2.0\"",
+          "    xmlns:xmi=\"http://www.omg.org/XMI\"",
+          "    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"",
+          "    xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\"",
+          "    xsi:schemaLocation=\"http://sapwood.example/conformance/library/1.0.0 model/library.ecore\">",
+          "  <shelves>",
+          "    <books",
+          "        author=\"//@writers.0\"/>",
+          "    <books/>",
+          "    <subShelves>",
+          "      <books/>",
+          "    </subShelves>",
+          "  </shelves>",
+          "  <writers",
+          "      books=\"//@shelves.0/@books.0\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" xsi:schemaLocation=\"http://sapwood.example/conformance/library/1.0.0 model/library.ecore\">",
+          "  <shelves>",
+          "    <books author=\"#//@writers.0\"/>",
+          "    <books/>",
+          "    <subShelves>",
+          "      <books/>",
+          "    </subShelves>",
+          "  </shelves>",
+          "  <writers books=\"#//@shelves.0/@books.0\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" xsi:schemaLocation=\"http://sapwood.example/conformance/library/1.0.0 model/library.ecore\">",
+          "  <shelves xsi:type=\"library:Shelf\">",
+          "    <books xsi:type=\"library:Book\" author=\"//@writers.0\"/>",
+          "    <books xsi:type=\"library:Book\"/>",
+          "    <subShelves xsi:type=\"library:Shelf\">",
+          "      <books xsi:type=\"library:Book\"/>",
+          "    </subShelves>",
+          "  </shelves>",
+          "  <writers xsi:type=\"library:Writer\" books=\"//@shelves.0/@books.0\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" xsi:schemaLocation=\"http://sapwood.example/conformance/library/1.0.0 model/library.ecore\"><shelves><books author=\"//@writers.0\"/><books/><subShelves><books/></subShelves></shelves><writers books=\"//@shelves.0/@books.0\"/></library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" xsi:schemaLocation=\"http://sapwood.example/conformance/library/1.0.0 library.ecore\">",
+          "  <shelves>",
+          "    <books author=\"//@writers.0\"/>",
+          "    <books/>",
+          "    <subShelves>",
+          "      <books/>",
+          "    </subShelves>",
+          "  </shelves>",
+          "  <writers books=\"//@shelves.0/@books.0\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" xsi:schemaLocation=\"http://sapwood.example/conformance/library/1.0.0 my models/library.ecore\">",
+          "  <shelves>",
+          "    <books author=\"//@writers.0\"/>",
+          "    <books/>",
+          "    <subShelves>",
+          "      <books/>",
+          "    </subShelves>",
+          "  </shelves>",
+          "  <writers books=\"//@shelves.0/@books.0\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" xsi:schemaLocation=\"http://sapwood.example/conformance/library/1.0.0 other:/x/library.ecore\">",
+          "  <shelves>",
+          "    <books author=\"//@writers.0\"/>",
+          "    <books/>",
+          "    <subShelves>",
+          "      <books/>",
+          "    </subShelves>",
+          "  </shelves>",
+          "  <writers books=\"//@shelves.0/@books.0\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" xsi:schemaLocation=\"http://sapwood.example/conformance/library/1.0.0 http://example.org/models/library.ecore\">",
+          "  <shelves>",
+          "    <books author=\"//@writers.0\"/>",
+          "    <books/>",
+          "    <subShelves>",
+          "      <books/>",
+          "    </subShelves>",
+          "  </shelves>",
+          "  <writers books=\"//@shelves.0/@books.0\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" xsi:schemaLocation=\"http://sapwood.example/conformance/library/1.0.0 library.ecore\">",
+          "  <shelves>",
+          "    <books author=\"//@writers.0\"/>",
+          "    <books/>",
+          "    <subShelves>",
+          "      <books/>",
+          "    </subShelves>",
+          "  </shelves>",
+          "  <writers books=\"//@shelves.0/@books.0\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 1,
+          "oldValue" : "mem:/a.xmi",
+          "newValue" : "mem:/deep/er/a.xmi",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" xsi:schemaLocation=\"http://sapwood.example/conformance/library/1.0.0 ../../model/library.ecore\">",
+          "  <shelves>",
+          "    <books author=\"//@writers.0\"/>",
+          "    <books/>",
+          "    <subShelves>",
+          "      <books/>",
+          "    </subShelves>",
+          "  </shelves>",
+          "  <writers books=\"//@shelves.0/@books.0\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 1,
+          "oldValue" : "mem:/deep/er/a.xmi",
+          "newValue" : "file:/tmp/a.xmi",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" xsi:schemaLocation=\"http://sapwood.example/conformance/library/1.0.0 mem:/model/library.ecore\">",
+          "  <shelves>",
+          "    <books author=\"//@writers.0\"/>",
+          "    <books/>",
+          "    <subShelves>",
+          "      <books/>",
+          "    </subShelves>",
+          "  </shelves>",
+          "  <writers books=\"//@shelves.0/@books.0\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 1,
+          "oldValue" : "file:/tmp/a.xmi",
+          "newValue" : "mem:/a.xmi",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" xsi:schemaLocation=\"http://sapwood.example/conformance/library/1.0.0 model/library.ecore\">",
+          "  <library:Library>",
+          "    <shelves>",
+          "      <books author=\"/0/@writers.0\"/>",
+          "      <books/>",
+          "      <subShelves>",
+          "        <books/>",
+          "      </subShelves>",
+          "    </shelves>",
+          "    <writers books=\"/0/@shelves.0/@books.0\"/>",
+          "  </library:Library>",
+          "  <library:Writer/>",
+          "</xmi:XMI>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\"",
+          "    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\"",
+          "    xsi:schemaLocation=\"http://sapwood.example/conformance/library/1.0.0 model/library.ecore\">",
+          "  <library:Library>",
+          "    <shelves>",
+          "      <books author=\"/0/@writers.0\"/>",
+          "      <books/>",
+          "      <subShelves>",
+          "        <books/>",
+          "      </subShelves>",
+          "    </shelves>",
+          "    <writers books=\"/0/@shelves.0/@books.0\"/>",
+          "  </library:Library>",
+          "  <library:Writer/>",
+          "</xmi:XMI>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "an"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:ecore=\"http://www.eclipse.org/emf/2002/Ecore\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" xsi:schemaLocation=\"http://sapwood.example/conformance/library/1.0.0 model/library.ecore\">",
+          "  <library:Library>",
+          "    <shelves>",
+          "      <books author=\"/0/@writers.0\"/>",
+          "      <books/>",
+          "      <subShelves>",
+          "        <books/>",
+          "      </subShelves>",
+          "    </shelves>",
+          "    <writers books=\"/0/@shelves.0/@books.0\"/>",
+          "  </library:Library>",
+          "  <library:Writer/>",
+          "  <ecore:EAnnotation/>",
+          "</xmi:XMI>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:ecore=\"http://www.eclipse.org/emf/2002/Ecore\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+          "  <library:Library>",
+          "    <shelves>",
+          "      <books author=\"/0/@writers.0\"/>",
+          "      <books/>",
+          "      <subShelves>",
+          "        <books/>",
+          "      </subShelves>",
+          "    </shelves>",
+          "    <writers books=\"/0/@shelves.0/@books.0\"/>",
+          "  </library:Library>",
+          "  <library:Writer/>",
+          "  <ecore:EAnnotation/>",
+          "</xmi:XMI>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:ecore=\"http://www.eclipse.org/emf/2002/Ecore\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+          "  <library:Library>",
+          "    <shelves>",
+          "      <books author=\"/0/@writers.0\"/>",
+          "      <books/>",
+          "      <subShelves>",
+          "        <books/>",
+          "      </subShelves>",
+          "    </shelves>",
+          "    <writers books=\"/0/@shelves.0/@books.0\"/>",
+          "  </library:Library>",
+          "  <library:Writer/>",
+          "  <ecore:EAnnotation/>",
+          "</xmi:XMI>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "lib" : {
+      "eClass" : "Library",
+      "container" : null,
+      "features" : {
+        "shelves" : [
+          {
+            "ref" : "s1"
+          }
+        ],
+        "writers" : [
+          {
+            "ref" : "w1"
+          }
+        ]
+      }
+    },
+    "s1" : {
+      "eClass" : "Shelf",
+      "container" : {
+        "ref" : "lib",
+        "feature" : "shelves"
+      },
+      "features" : {
+        "books" : [
+          {
+            "ref" : "b1"
+          },
+          {
+            "ref" : "b2"
+          }
+        ],
+        "subShelves" : [
+          {
+            "ref" : "s2"
+          }
+        ]
+      }
+    },
+    "s2" : {
+      "eClass" : "Shelf",
+      "container" : {
+        "ref" : "s1",
+        "feature" : "subShelves"
+      },
+      "features" : {
+        "books" : [
+          {
+            "ref" : "b3"
+          }
+        ]
+      }
+    },
+    "b1" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : "s1",
+        "feature" : "books"
+      },
+      "features" : {
+        "shelf" : {
+          "ref" : "s1"
+        },
+        "author" : {
+          "ref" : "w1"
+        }
+      }
+    },
+    "b2" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : "s1",
+        "feature" : "books"
+      },
+      "features" : {
+        "shelf" : {
+          "ref" : "s1"
+        }
+      }
+    },
+    "b3" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : "s2",
+        "feature" : "books"
+      },
+      "features" : {
+        "shelf" : {
+          "ref" : "s2"
+        }
+      }
+    },
+    "w1" : {
+      "eClass" : "Writer",
+      "container" : {
+        "ref" : "lib",
+        "feature" : "writers"
+      },
+      "features" : {
+        "books" : [
+          {
+            "ref" : "b1"
+          }
+        ]
+      }
+    },
+    "w2" : {
+      "eClass" : "Writer",
+      "container" : null,
+      "features" : { }
+    },
+    "an" : {
+      "eClass" : "EAnnotation",
+      "container" : null,
+      "features" : { }
+    }
+  },
+  "resources" : {
+    "rA" : {
+      "uri" : "mem:/a.xmi",
+      "contents" : [
+        {
+          "ref" : "lib"
+        },
+        {
+          "ref" : "w2"
+        },
+        {
+          "ref" : "an"
+        }
+      ]
+    }
+  }
+}

@@ -75,6 +75,8 @@ export class ScenarioRunner {
   readonly #resources = new Map<string, Resource>();
   readonly #resourceNames = new Map<Resource, string>();
   readonly #resourceSet = new ResourceSet();
+  /** The resource a `setMetamodelUri` step put the metamodel in. */
+  #metamodelResource: Resource | null = null;
   #notifications: unknown[] = [];
   readonly #adapters = new Map<string, Adapter>();
   readonly #adapterNames = new Map<Adapter, string>();
@@ -123,6 +125,7 @@ export class ScenarioRunner {
       recorded.notifications = step.unordered === true ? sortedNotifications(this.#notifications) : this.#notifications;
       steps.push(recorded);
     }
+    this.#unplaceMetamodel();
     const trace: Trace = { steps, final: this.#finalState() };
     if (this.#resources.size > 0) {
       trace.resources = {};
@@ -275,6 +278,21 @@ export class ScenarioRunner {
       case "unload":
         this.#resource(step).unload();
         return undefined;
+      case "setMetamodelUri": {
+        // Where the scenario's metamodel is stored. On Java EMF it always has a resource, under its
+        // namespace URI unless this step moves it; here it has one only while this step says so.
+        const pkg = this.#metamodel as EPackage;
+        const uri = step["uri"] as string | null;
+        if (uri === null) {
+          this.#unplaceMetamodel();
+        } else if (this.#metamodelResource === null) {
+          this.#metamodelResource = new ResourceSet().createResource(uri);
+          this.#metamodelResource.contents.add(pkg);
+        } else {
+          this.#metamodelResource.uri = uri;
+        }
+        return undefined;
+      }
       case "setUri":
         // A null URI reaches the resource as it is: deviation D6 refuses it.
         this.#resource(step).uri = step["uri"] as string;
@@ -629,6 +647,14 @@ export class ScenarioRunner {
       wasSet: n.wasSet,
       touch: n.isTouch,
     };
+  }
+
+  /** Takes the metamodel out of the resource a step put it in: scenarios share the package. */
+  #unplaceMetamodel(): void {
+    if (this.#metamodelResource !== null) {
+      this.#metamodelResource.contents.remove(this.#metamodel as EPackage);
+      this.#metamodelResource = null;
+    }
   }
 
   #finalState(): Record<string, unknown> {

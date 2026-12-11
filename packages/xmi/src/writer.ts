@@ -55,6 +55,11 @@ export interface XmiSaveOptions {
    * leaves it out silently.
    */
   readonly processDanglingHref?: "throw" | "record" | "discard";
+  /**
+   * Whether `xsi:schemaLocation` names where each package is stored: for a package that is a root
+   * of a resource whose URI is not the package's namespace URI. Default false.
+   */
+  readonly schemaLocation?: boolean;
 }
 
 /**
@@ -125,6 +130,7 @@ class Settings {
   readonly saveTypeInformation: boolean;
   readonly useEncodedAttributeStyle: boolean;
   readonly processDanglingHref: "throw" | "record" | "discard";
+  readonly schemaLocation: boolean;
 
   constructor(options: XmiSaveOptions) {
     this.encoding = options.encoding ?? "ASCII";
@@ -150,6 +156,7 @@ class Settings {
     this.keepDefaultContent = options.keepDefaultContent ?? false;
     this.saveTypeInformation = options.saveTypeInformation ?? false;
     this.useEncodedAttributeStyle = options.useEncodedAttributeStyle ?? false;
+    this.schemaLocation = options.schemaLocation ?? false;
     this.processDanglingHref = options.processDanglingHref ?? "throw";
     if (!["throw", "record", "discard"].includes(this.processDanglingHref)) {
       throw new SapwoodError("IllegalArgument", `'${String(this.processDanglingHref)}' is not a way to process a dangling reference`);
@@ -177,7 +184,7 @@ class Writer {
   readonly #resource: Resource;
   readonly #settings: Settings;
   readonly #base: URI;
-  /** Namespace prefixes in the order their packages are first used. */
+  /** The namespace prefix of each package used; they are declared in the order of the prefixes. */
   readonly #prefixes = new Map<EPackage, string>();
   #usesXsi = false;
   #dangling = 0;
@@ -194,12 +201,25 @@ class Writer {
     if (this.#dangling > 0 && this.#settings.processDanglingHref === "throw") {
       throw new SapwoodError("IllegalState", "the resource refers to objects that are in no resource");
     }
+    const packages = [...this.#prefixes].sort(([, a], [, b]) => (a < b ? -1 : a > b ? 1 : 0));
+    const locations: string[] = [];
+    if (this.#settings.schemaLocation) {
+      for (const [pkg] of packages) {
+        const location = this.#locationOf(pkg);
+        if (location !== null) {
+          locations.push(`${pkg.nsURI ?? ""} ${location}`);
+        }
+      }
+    }
     const header = [`xmi:version="2.0"`, `xmlns:xmi="${XMI_NS_URI}"`];
-    if (this.#usesXsi) {
+    if (this.#usesXsi || locations.length > 0) {
       header.push(`xmlns:xsi="${XSI_NS_URI}"`);
     }
-    for (const [pkg, prefix] of this.#prefixes) {
+    for (const [pkg, prefix] of packages) {
       header.push(`xmlns:${prefix}="${this.#escapeAttribute(pkg.nsURI ?? "")}"`);
+    }
+    if (locations.length > 0) {
+      header.push(`xsi:schemaLocation="${this.#escapeAttribute(locations.join(" "))}"`);
     }
     const only = elements.length === 1 ? (elements[0] as Element) : null;
     const top: Element =
@@ -209,6 +229,18 @@ class Writer {
     const settings = this.#settings;
     const declaration = settings.declareXml ? `<?xml version="${settings.xmlVersion}" encoding="${settings.encoding}"?>\n` : "";
     return `${declaration}${render(top, "", settings)}\n`;
+  }
+
+  /**
+   * Where the package is stored, as seen from this resource, or null when it is stored nowhere, is
+   * not a root of its resource, or is stored under its own namespace URI.
+   */
+  #locationOf(pkg: EPackage): string | null {
+    const resource = formatSupport.directResourceOf(pkg);
+    if (resource === null || resource.uri.toString() === pkg.nsURI) {
+      return null;
+    }
+    return this.#relative(resource.uri).toString();
   }
 
   #qualifiedName(eClass: EClass): string {
@@ -379,14 +411,14 @@ class Writer {
     if (resourceURI.equals(this.#base)) {
       return `#${fragment}`;
     }
-    const relative =
-      resourceURI.authority === this.#base.authority &&
-      resourceURI.device === this.#base.device &&
-      resourceURI.hasAbsolutePath() &&
-      this.#base.hasAbsolutePath()
-        ? resourceURI.deresolve(this.#base, true, true, false)
-        : resourceURI;
-    return `${relative.toString()}#${fragment}`;
+    return `${this.#relative(resourceURI).toString()}#${fragment}`;
+  }
+
+  /** The URI of another resource relative to this one's where the two allow it. */
+  #relative(uri: URI): URI {
+    const base = this.#base;
+    const related = uri.authority === base.authority && uri.device === base.device && uri.hasAbsolutePath() && base.hasAbsolutePath();
+    return related ? uri.deresolve(base, true, true, false) : uri;
   }
 }
 
