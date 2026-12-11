@@ -52,7 +52,8 @@ Four more scenarios (`xmi/save-encoding`, `save-options`, `save-options-content`
 
 - `SCHEMA_LOCATION` (`schemaLocation`) writes `xsi:schemaLocation="nsURI location"` as the last attribute of the header, and declares `xmlns:xsi` for it. It is written for a package stored in a resource whose URI is not the package's namespace URI. The location is relative to the document where the two URIs allow it, as an `href` is, and absolute otherwise.
 - Namespace declarations for packages are in the order of their prefixes, not of first use. The first version of the writer had first use, which no recording covered; it is corrected.
-- In Sapwood a package has a location only when it is a root of a resource. A registered package usually is in none, and then nothing is written. A nested package, or one that is not a root, is not recorded and gets no location.
+- In Sapwood a root package has a location only when it is a root of a resource. A registered package usually is in none, and then nothing is written.
+- A nested package (`xmi/save-nested`) is located at its outermost package's resource and its own fragment, `nested.ecore#//inner/deep`. When that resource's URI is the outer namespace, which is where Java EMF keeps a registered package and where Sapwood counts one that is in no resource, the location is `<outer nsURI>#//inner/deep`. A package that is a root but not the first is not recorded.
 - With several located packages the pairs follow the order of the prefixes. That order is not recorded: a scenario has one metamodel besides Ecore, and Ecore has no location.
 - Java EMF writes the location raw, so a `&` or `<` in it makes the document unreadable. Sapwood escapes it like any attribute value.
 - The scenario step `setMetamodelUri` moves the scenario's metamodel for these recordings; `conformance/README.md` describes it.
@@ -69,6 +70,7 @@ A side finding: clearing a resource's errors reports `wasSet` true when there we
 
 - The writer never resolves proxies; a proxy is written by its URI.
 - Reading is not implemented: `xmiFormat.read` throws `Unsupported` until the reader lands.
-- Not recorded yet: nested packages, three or more packages in one document, a package without a prefix, null entries in a many-valued attribute, derived features, feature maps, and `.ecore`-style references to data types in other documents.
+- Nested packages need nothing special (`xmi/save-nested`, `load-nested`, `load-nested-unregistered`): each is known by its own namespace and prefix, and one that is not in the registry is a package that is not found, whatever its outer package. Java EMF registers one package at a time, and so does `PackageRegistry.register`.
+- Not recorded yet: a package without a prefix, null entries in a many-valued attribute, derived features, feature maps, and `.ecore`-style references to data types in other documents.
 - In element text only `]]>` is recorded with `>` escaped; the writer escapes `>` there after `]]` and nowhere else.
 - `EDate` values are written in UTC (ADR 0014); a file Java EMF wrote in another time zone will not come back byte for byte until that is decided.

@@ -1,0 +1,258 @@
+{
+  "id": "xmi/save-nested",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Objects of a package, of packages nested in it and of a package nested twice, in one document: namespace declarations, type names, and schema locations of nested packages.",
+  "metamodel": "metamodels/nested.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Holder",
+      "as": "h"
+    },
+    {
+      "op": "create",
+      "class": "Base",
+      "as": "b"
+    },
+    {
+      "op": "create",
+      "class": "Leaf",
+      "as": "leaf",
+      "package": "http://sapwood.example/conformance/nested/1.0.0/inner"
+    },
+    {
+      "op": "create",
+      "class": "Deep",
+      "as": "deep",
+      "package": "http://sapwood.example/conformance/nested/1.0.0/inner/deep"
+    },
+    {
+      "op": "create",
+      "class": "Base",
+      "as": "sb",
+      "package": "http://sapwood.example/conformance/nested/1.0.0/side"
+    },
+    {
+      "op": "create",
+      "class": "Leaf",
+      "as": "held",
+      "package": "http://sapwood.example/conformance/nested/1.0.0/inner"
+    },
+    {
+      "op": "create",
+      "class": "Deep",
+      "as": "d2",
+      "package": "http://sapwood.example/conformance/nested/1.0.0/inner/deep"
+    },
+    {
+      "op": "create",
+      "class": "Leaf",
+      "as": "l2",
+      "package": "http://sapwood.example/conformance/nested/1.0.0/inner"
+    },
+    {
+      "op": "set",
+      "target": "b",
+      "feature": "name",
+      "value": "plain"
+    },
+    {
+      "op": "set",
+      "target": "leaf",
+      "feature": "name",
+      "value": "leaf"
+    },
+    {
+      "op": "set",
+      "target": "leaf",
+      "feature": "size",
+      "value": 2
+    },
+    {
+      "op": "set",
+      "target": "leaf",
+      "feature": "mode",
+      "value": {
+        "uri": "http://sapwood.example/conformance/nested/1.0.0#//inner/Mode/OFF"
+      }
+    },
+    {
+      "op": "set",
+      "target": "deep",
+      "feature": "name",
+      "value": "deep"
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "items",
+      "value": {
+        "ref": "b"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "items",
+      "value": {
+        "ref": "leaf"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "items",
+      "value": {
+        "ref": "deep"
+      }
+    },
+    {
+      "op": "set",
+      "target": "h",
+      "feature": "leaf",
+      "value": {
+        "ref": "held"
+      }
+    },
+    {
+      "op": "set",
+      "target": "h",
+      "feature": "link",
+      "value": {
+        "ref": "deep"
+      }
+    },
+    {
+      "op": "set",
+      "target": "h",
+      "feature": "mode",
+      "value": {
+        "uri": "http://sapwood.example/conformance/nested/1.0.0#//inner/Mode/OFF"
+      }
+    },
+    {
+      "op": "set",
+      "target": "deep",
+      "feature": "peer",
+      "value": {
+        "ref": "b"
+      }
+    },
+    {
+      "op": "set",
+      "target": "deep",
+      "feature": "twin",
+      "value": {
+        "ref": "d2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "sb",
+      "feature": "other",
+      "value": {
+        "ref": "leaf"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "r",
+      "uri": "mem:/docs/nested.xmi"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r",
+      "value": {
+        "ref": "h"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r",
+      "value": {
+        "ref": "sb"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r",
+      "value": {
+        "ref": "d2"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r",
+      "value": {
+        "ref": "l2"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r",
+      "options": {
+        "SCHEMA_LOCATION": true
+      }
+    },
+    {
+      "op": "setMetamodelUri",
+      "uri": "mem:/docs/nested.ecore"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r",
+      "options": {
+        "SCHEMA_LOCATION": true
+      }
+    },
+    {
+      "op": "create",
+      "class": "Deep",
+      "as": "alone",
+      "package": "http://sapwood.example/conformance/nested/1.0.0/inner/deep"
+    },
+    {
+      "op": "createResource",
+      "as": "q",
+      "uri": "mem:/docs/one.xmi"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "q",
+      "value": {
+        "ref": "alone"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "q"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "q",
+      "options": {
+        "SCHEMA_LOCATION": true
+      }
+    },
+    {
+      "op": "setMetamodelUri",
+      "uri": "mem:/models/deep/nested.ecore"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "q",
+      "options": {
+        "SCHEMA_LOCATION": true
+      }
+    }
+  ]
+}

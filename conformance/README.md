@@ -49,6 +49,8 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 }
 ```
 
+A scenario's metamodel is registered in its resource set with the packages nested in it, each under its own namespace; `"nestedPackages": false` registers the outer package only.
+
 | Op | Fields | Result |
 | --- | --- | --- |
 | `create` | `class`, `as`, optional `package` (nsURI) | none |

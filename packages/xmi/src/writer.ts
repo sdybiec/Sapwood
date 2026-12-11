@@ -263,10 +263,27 @@ class Writer {
    */
   #locationOf(pkg: EPackage): string | null {
     const resource = formatSupport.directResourceOf(pkg);
-    if (resource === null || resource.uri.toString() === pkg.nsURI) {
+    if (resource !== null) {
+      return resource.uri.toString() === pkg.nsURI ? null : this.#relative(resource.uri).toString();
+    }
+    // A nested package is where its outermost package is stored, at its own fragment
+    // (`xmi/save-nested`).
+    if (pkg.eContainer() === null) {
       return null;
     }
-    return this.#relative(resource.uri).toString();
+    // A registered package that is in no resource counts as stored under its namespace, which is
+    // where Java EMF has it.
+    const stored = pkg.eResource();
+    const root = rootOf(pkg).nsURI;
+    if (stored === null) {
+      const names: string[] = [];
+      for (let each: EObject | null = pkg; each !== null && each.eContainer() !== null; each = each.eContainer()) {
+        names.unshift((each as EPackage).name ?? "");
+      }
+      return root === null ? null : `${root}#//${names.join("/")}`;
+    }
+    const base = stored.uri.toString() === root ? stored.uri : this.#relative(stored.uri);
+    return `${base.toString()}#${stored.getURIFragment(pkg) ?? ""}`;
   }
 
   #qualifiedName(eClass: EClass): string {
@@ -538,4 +555,13 @@ function escape(value: string, attribute: boolean, settings: Settings): string {
     }
   }
   return out;
+}
+
+/** The outermost package a package is nested in, or the package itself. */
+function rootOf(pkg: EPackage): EPackage {
+  let root: EObject = pkg;
+  for (let outer = root.eContainer(); outer !== null; outer = outer.eContainer()) {
+    root = outer;
+  }
+  return root as EPackage;
 }

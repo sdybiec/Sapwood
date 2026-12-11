@@ -1,0 +1,575 @@
+{
+  "scenario" : "xmi/load-nested",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Holder"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Base"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Deep"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://sapwood.example/conformance/nested/1.0.0#//inner/Mode/OFF"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "uri" : "http://sapwood.example/conformance/nested/1.0.0#//inner/Mode/OFF"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "unnamed" : "Deep"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "leaf"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:deep=\"http://sapwood.example/conformance/nested/1.0.0/inner/deep\" xmlns:inner=\"http://sapwood.example/conformance/nested/1.0.0/inner\" xmlns:outer=\"http://sapwood.example/conformance/nested/1.0.0\" xmlns:side=\"http://sapwood.example/conformance/nested/1.0.0/side\">",
+          "  <outer:Holder link=\"/0/@items.2\" mode=\"OFF\">",
+          "    <items name=\"plain\"/>",
+          "    <items xsi:type=\"inner:Leaf\" name=\"leaf\" size=\"2\" mode=\"OFF\"/>",
+          "    <items xsi:type=\"deep:Deep\" name=\"deep\" peer=\"/0/@items.0\" twin=\"/2\"/>",
+          "    <leaf/>",
+          "  </outer:Holder>",
+          "  <side:Base other=\"/0/@items.1\"/>",
+          "  <deep:Deep/>",
+          "</xmi:XMI>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Holder"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Leaf"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:deep=\"http://sapwood.example/conformance/nested/1.0.0/inner/deep\" xmlns:inner=\"http://sapwood.example/conformance/nested/1.0.0/inner\" xmlns:outer=\"http://sapwood.example/conformance/nested/1.0.0\">",
+          "  <outer:Holder>",
+          "    <items xsi:type=\"inner:Leaf\" name=\"by default\"/>",
+          "    <items xsi:type=\"deep:Deep\"/>",
+          "  </outer:Holder>",
+          "  <inner:Leaf/>",
+          "</xmi:XMI>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r3"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "diagnostic" : "ClassNotFound"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r3"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "diagnostic" : "ClassNotFound"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r3"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Holder"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r3"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "diagnostic" : "ClassNotFound"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r3"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r3"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [
+          {
+            "diagnostic" : "ClassNotFound"
+          },
+          {
+            "diagnostic" : "ClassNotFound"
+          },
+          {
+            "diagnostic" : "ClassNotFound"
+          }
+        ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<outer:Holder xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:outer=\"http://sapwood.example/conformance/nested/1.0.0\"/>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r3"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [
+            {
+              "diagnostic" : "ClassNotFound"
+            },
+            {
+              "diagnostic" : "ClassNotFound"
+            },
+            {
+              "diagnostic" : "ClassNotFound"
+            }
+          ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r3"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r3"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "h" : {
+      "eClass" : "Holder",
+      "container" : null,
+      "features" : {
+        "items" : [
+          {
+            "unnamed" : "Base"
+          },
+          {
+            "ref" : "leaf"
+          },
+          {
+            "ref" : "deep"
+          }
+        ],
+        "link" : {
+          "ref" : "deep"
+        },
+        "leaf" : {
+          "unnamed" : "Leaf"
+        },
+        "mode" : {
+          "uri" : "http://sapwood.example/conformance/nested/1.0.0#//inner/Mode/OFF"
+        }
+      }
+    },
+    "leaf" : {
+      "eClass" : "Leaf",
+      "container" : {
+        "ref" : "h",
+        "feature" : "items"
+      },
+      "features" : {
+        "name" : "leaf",
+        "size" : 2,
+        "mode" : {
+          "uri" : "http://sapwood.example/conformance/nested/1.0.0#//inner/Mode/OFF"
+        }
+      }
+    },
+    "deep" : {
+      "eClass" : "Deep",
+      "container" : {
+        "ref" : "h",
+        "feature" : "items"
+      },
+      "features" : {
+        "name" : "deep",
+        "peer" : {
+          "unnamed" : "Base"
+        },
+        "twin" : {
+          "unnamed" : "Deep"
+        }
+      }
+    },
+    "sb" : {
+      "eClass" : "Base",
+      "container" : null,
+      "features" : {
+        "other" : {
+          "ref" : "leaf"
+        }
+      }
+    }
+  },
+  "resources" : {
+    "r1" : {
+      "uri" : "mem:/docs/r1.xmi",
+      "contents" : [
+        {
+          "ref" : "h"
+        },
+        {
+          "ref" : "sb"
+        },
+        {
+          "unnamed" : "Deep"
+        }
+      ]
+    },
+    "r2" : {
+      "uri" : "mem:/docs/r2.xmi",
+      "contents" : [
+        {
+          "unnamed" : "Holder"
+        },
+        {
+          "unnamed" : "Leaf"
+        }
+      ]
+    },
+    "r3" : {
+      "uri" : "mem:/docs/r3.xmi",
+      "contents" : [
+        {
+          "unnamed" : "Holder"
+        }
+      ]
+    }
+  }
+}

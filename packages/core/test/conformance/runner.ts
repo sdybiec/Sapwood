@@ -42,6 +42,8 @@ export interface Scenario {
   /** The add-on package the scenario needs, such as `xmi`; absent for the core's own scenarios. */
   readonly requires?: string;
   readonly metamodel?: string;
+  /** False leaves the metamodel's nested packages out of the resource set's registry. */
+  readonly nestedPackages?: boolean;
   readonly steps: readonly Step[];
 }
 
@@ -94,13 +96,14 @@ export class ScenarioRunner {
       throw new Error(`no fixture reader for ${path}`);
     },
     extensions: StepExtensions = {},
+    known: readonly EPackage[] = metamodel === null ? [] : [metamodel],
   ) {
     this.#extensions = extensions;
     this.#readFixture = readFixture;
     this.#registry = registry;
-    if (metamodel !== null) {
-      // Loading a document finds its classes through the resource set's package registry.
-      this.#resourceSet.packageRegistry.register(metamodel);
+    // Loading a document finds its classes through the resource set's package registry.
+    for (const pkg of known) {
+      this.#resourceSet.packageRegistry.register(pkg);
     }
     this.#metamodel = metamodel;
   }

@@ -53,6 +53,11 @@ function expected(scenario: Scenario): Trace {
   return trace;
 }
 
+/** The packages nested in a package, at any depth, that have a namespace. */
+export function nestedPackages(pkg: EPackage): EPackage[] {
+  return [...pkg.eSubpackages].flatMap((each) => [...(each.nsURI !== null ? [each] : []), ...nestedPackages(each)]);
+}
+
 const metamodels = new Map<string, EPackage>();
 const registry = new PackageRegistry(globalRegistry);
 
@@ -61,6 +66,10 @@ function metamodel(path: string): EPackage {
   if (pkg === undefined) {
     pkg = loadTree(readJson<TreeNode>(join(ROOT, path.replace(/\.ecore$/, ".json"))), registry);
     registry.register(pkg);
+    // A registry holds one package for each namespace; nested ones are registered like any other.
+    for (const nested of nestedPackages(pkg)) {
+      registry.register(nested);
+    }
     metamodels.set(path, pkg);
   }
   return pkg;
@@ -86,7 +95,8 @@ export function defineConformanceTests(requires: string | null = null, extension
       for (const scenario of scenarios) {
         it(scenario.id, async () => {
           const pkg = scenario.metamodel !== undefined ? metamodel(scenario.metamodel) : null;
-          const actual = await new ScenarioRunner(registry, pkg, (path) => readJson(join(ROOT, path)), extensions).run(scenario);
+          const known = pkg === null ? [] : [pkg, ...(scenario.nestedPackages === false ? [] : nestedPackages(pkg))];
+          const actual = await new ScenarioRunner(registry, pkg, (path) => readJson(join(ROOT, path)), extensions, known).run(scenario);
           const want = expected(scenario);
           scenario.steps.forEach((step, i) => {
             const wanted = want.steps[i] as StepTrace;

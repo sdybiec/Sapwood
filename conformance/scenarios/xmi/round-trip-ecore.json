@@ -122,6 +122,25 @@
       "op": "saveXmi",
       "resource": "ecore",
       "file": "fixtures/xmi/Ecore.ecore"
+    },
+    {
+      "op": "createResource",
+      "as": "nested",
+      "uri": "mem:/fixtures/xmi/nested.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "nested",
+      "file": "fixtures/xmi/nested.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "nested"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "nested",
+      "file": "fixtures/xmi/nested.ecore"
     }
   ]
 }

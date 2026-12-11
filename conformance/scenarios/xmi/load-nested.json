@@ -1,0 +1,119 @@
+{
+  "id": "xmi/load-nested",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Reading documents with objects of nested packages: each package by its own namespace, under other prefixes, and a nested class asked for through the outer package's namespace.",
+  "metamodel": "metamodels/nested.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/docs/r1.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r1",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:deep=\"http://sapwood.example/conformance/nested/1.0.0/inner/deep\" xmlns:inner=\"http://sapwood.example/conformance/nested/1.0.0/inner\" xmlns:outer=\"http://sapwood.example/conformance/nested/1.0.0\" xmlns:side=\"http://sapwood.example/conformance/nested/1.0.0/side\">",
+        "  <outer:Holder link=\"/0/@items.2\" mode=\"OFF\">",
+        "    <items name=\"plain\"/>",
+        "    <items xsi:type=\"inner:Leaf\" name=\"leaf\" size=\"2\" mode=\"OFF\"/>",
+        "    <items xsi:type=\"deep:Deep\" name=\"deep\" peer=\"/0/@items.0\" twin=\"/2\"/>",
+        "    <leaf/>",
+        "  </outer:Holder>",
+        "  <side:Base other=\"/0/@items.1\"/>",
+        "  <deep:Deep/>",
+        "</xmi:XMI>"
+      ],
+      "names": {
+        "h": "/0",
+        "leaf": "/0/@items.1",
+        "deep": "/0/@items.2",
+        "sb": "/1"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r1"
+    },
+    {
+      "op": "get",
+      "target": "h",
+      "feature": "mode"
+    },
+    {
+      "op": "get",
+      "target": "leaf",
+      "feature": "mode"
+    },
+    {
+      "op": "get",
+      "target": "deep",
+      "feature": "twin"
+    },
+    {
+      "op": "get",
+      "target": "sb",
+      "feature": "other"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r1"
+    },
+    {
+      "op": "createResource",
+      "as": "r2",
+      "uri": "mem:/docs/r2.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r2",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:a=\"http://sapwood.example/conformance/nested/1.0.0/inner/deep\" xmlns=\"http://sapwood.example/conformance/nested/1.0.0/inner\" xmlns:b=\"http://sapwood.example/conformance/nested/1.0.0\">",
+        "  <b:Holder>",
+        "    <items xsi:type=\"Leaf\" name=\"by default\"/>",
+        "    <items xsi:type=\"a:Deep\"/>",
+        "  </b:Holder>",
+        "  <Leaf/>",
+        "</xmi:XMI>"
+      ]
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r2"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2"
+    },
+    {
+      "op": "createResource",
+      "as": "r3",
+      "uri": "mem:/docs/r3.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r3",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:outer=\"http://sapwood.example/conformance/nested/1.0.0\">",
+        "  <outer:Leaf/>",
+        "  <outer:inner.Leaf/>",
+        "  <outer:Holder>",
+        "    <items xsi:type=\"outer:Deep\"/>",
+        "  </outer:Holder>",
+        "</xmi:XMI>"
+      ]
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r3"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r3"
+    }
+  ]
+}

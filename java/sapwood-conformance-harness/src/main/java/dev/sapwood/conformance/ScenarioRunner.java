@@ -91,6 +91,14 @@ final class ScenarioRunner {
       metamodel = metamodels.load(scenario.get("metamodel").asText());
       // Loading a document finds its classes through the resource set's package registry.
       resourceSet.getPackageRegistry().put(metamodel.getNsURI(), metamodel);
+      // "nestedPackages": false leaves nested packages out of the registry, as Java EMF does by itself.
+      if (scenario.path("nestedPackages").asBoolean(true)) {
+        for (java.util.Iterator<EObject> all = metamodel.eAllContents(); all.hasNext(); ) {
+          if (all.next() instanceof EPackage nested && nested.getNsURI() != null) {
+            resourceSet.getPackageRegistry().put(nested.getNsURI(), nested);
+          }
+        }
+      }
     }
     ObjectNode trace = mapper.createObjectNode();
     trace.put("scenario", scenario.get("id").asText());

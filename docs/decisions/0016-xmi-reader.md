@@ -35,7 +35,7 @@ Phase 2's gate is a byte-for-byte XMI round trip with Java EMF, so `@sapwood/xmi
 
 ## Not done
 
-- Feature maps, `xmi:Extension`, nested packages and annotations in documents.
+- Feature maps, `xmi:Extension` and annotations in documents. Nested packages are recorded in `xmi/load-nested` (ADR 0015).
 - Load options (Java EMF's `OPTION_RECORD_UNKNOWN_FEATURE` and the like): none is recorded.
 - Other encodings, and UTF-16 without a byte order mark.
 - `ResourceFormat.write` cannot store UTF-16, so a resource loaded from a UTF-16 document needs an explicit `encoding` to be saved through a resource set.

@@ -47,6 +47,7 @@ final class XmiFixtures {
     fixtures.catalog();
     fixtures.samples();
     fixtures.library();
+    fixtures.nested();
     Path dir = metamodels.root().resolve("fixtures").resolve("xmi");
     Files.createDirectories(dir);
     for (Map.Entry<String, byte[]> file : fixtures.files.entrySet()) {
@@ -209,6 +210,33 @@ final class XmiFixtures {
     resource.getContents().add(sample);
     resource.getContents().add(make(pkg, "Sample"));
     save(resource, Map.of(XMLResource.OPTION_ENCODING, "UTF-8"));
+  }
+
+  /** Objects of a package and of the packages nested in it. */
+  private void nested() throws IOException {
+    EPackage outer = metamodels.load("metamodels/nested.ecore");
+    EPackage inner = outer.getESubpackages().get(0);
+    EPackage deep = inner.getESubpackages().get(0);
+    EPackage side = outer.getESubpackages().get(1);
+    Resource resource = resourceSet().createResource(uri("nested.xmi"));
+    EObject holder = make(outer, "Holder", "mode", "OFF");
+    EObject plain = make(outer, "Base", "name", "plain");
+    EObject leaf = make(inner, "Leaf", "name", "leaf", "size", "2", "mode", "OFF");
+    EObject deepest = make(deep, "Deep", "name", "deep");
+    add(holder, "items", plain);
+    add(holder, "items", leaf);
+    add(holder, "items", deepest);
+    add(holder, "leaf", make(inner, "Leaf"));
+    add(holder, "link", deepest);
+    EObject twin = make(deep, "Deep");
+    add(deepest, "peer", plain);
+    add(deepest, "twin", twin);
+    EObject sideBase = make(side, "Base");
+    add(sideBase, "other", leaf);
+    resource.getContents().add(holder);
+    resource.getContents().add(sideBase);
+    resource.getContents().add(twin);
+    save(resource, null);
   }
 
   /** References with opposites, unsettable features and many-valued attributes. */

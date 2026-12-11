@@ -1,0 +1,28 @@
+{
+  "id": "xmi/round-trip-nested",
+  "level": 2,
+  "requires": "xmi",
+  "description": "An instance document Java EMF wrote with objects of nested packages, read and written again. The saved bytes equal the file's.",
+  "metamodel": "metamodels/nested.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "n",
+      "uri": "mem:/fixtures/xmi/nested.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "n",
+      "file": "fixtures/xmi/nested.xmi"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "n"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "n",
+      "file": "fixtures/xmi/nested.xmi"
+    }
+  ]
+}

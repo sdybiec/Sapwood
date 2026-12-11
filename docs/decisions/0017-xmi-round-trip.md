@@ -24,7 +24,7 @@ All ten files come back byte for byte, `Ecore.ecore` included, with its annotati
 
 ## Not covered
 
-- Feature maps, nested packages, `xmi:Extension` and annotations that hold contents or references.
+- Feature maps, `xmi:Extension` and annotations that hold contents or references. Nested packages were added afterwards: `nested.ecore` and `nested.xmi` (`xmi/round-trip-nested`).
 - Files written by real projects, with other save options or older EMF versions.
 - A document saved after it was changed; only load, resolve and save are compared.
 
