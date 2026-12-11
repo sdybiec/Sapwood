@@ -130,6 +130,8 @@ export class ScenarioRunner {
       }
       case "isProxy":
         return this.#target(step).eIsProxy();
+      case "proxyUri":
+        return this.#standIns(this.#target(step).eProxyURI()?.toString() ?? null);
       case "contents":
         return this.#encode(this.#target(step).eContents());
       case "allContents":
@@ -250,6 +252,7 @@ export class ScenarioRunner {
         this.#resource(step).unload();
         return undefined;
       case "setUri":
+        // A null URI reaches the resource as it is: deviation D6 refuses it.
         this.#resource(step).uri = step["uri"] as string;
         return undefined;
       case "resourceUri":
@@ -596,7 +599,7 @@ export class ScenarioRunner {
           container === null
             ? null
             : { ref: this.#names.get(container) ?? null, feature: object.eContainingFeature()?.name ?? null },
-        ...(object.eIsProxy() ? { proxy: object.eProxyURI()?.toString() } : {}),
+        ...(object.eIsProxy() ? { proxy: this.#standIns(object.eProxyURI()?.toString()) } : {}),
         features,
       };
     }

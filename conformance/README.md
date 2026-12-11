@@ -79,6 +79,7 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | `load` | `resource`, `json`, optional `names`, optional `options` | none. Reads the emfjson document into the resource. `options` as for `save`; only `OPTION_USE_ID` matters. `names` maps a name to the fragment of a loaded object, so later steps can use it and its notifications are recorded |
 | `createProxy` | `class`, `uri`, `as` | none |
 | `isProxy` | `target` | boolean |
+| `proxyUri` | `target` | the proxy URI as text, or null |
 | `resolve` | `target`, `feature` | the feature's value after resolving the proxies it holds |
 | `resolveAll` | optional `resource` | none |
 | `featureIds` | `class`, optional `package` | feature names in feature ID order |

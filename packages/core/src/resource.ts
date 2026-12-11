@@ -227,6 +227,9 @@ export class Resource {
         internalSetProxyURI(object, uri);
       }
       object.eAdapters().clear();
+      // An unloaded object's ID is forgotten for good: it gets a new one if it returns to a
+      // resource that generates IDs (`resources/unload-generated-ids`).
+      detachedIDs.delete(object);
     }
     this.#loaded = false;
     this.#notify(EventType.SET, RESOURCE__IS_LOADED, true, false, NO_INDEX, false, false);
@@ -342,6 +345,11 @@ export class Resource {
   }
 
   set uri(value: URI | string) {
+    // A resource always has a URI. Java EMF accepts null and then throws NullPointerException
+    // from lookups in the resource set and from unload (`resources/no-uri`, deviation D6).
+    if (value === null || value === undefined) {
+      throw illegalArgument("a resource's URI cannot be null");
+    }
     const old = this.#uri;
     this.#uri = toURI(value);
     this.#notify(EventType.SET, RESOURCE__URI, old, this.#uri, NO_INDEX, true, old.equals(this.#uri));

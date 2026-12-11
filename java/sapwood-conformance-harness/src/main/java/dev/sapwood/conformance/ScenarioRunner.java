@@ -118,7 +118,7 @@ final class ScenarioRunner {
       resources.forEach(
           (name, resource) -> {
             ObjectNode node = all.putObject(name);
-            node.put("uri", resource.getURI().toString());
+            node.put("uri", resource.getURI() == null ? null : resource.getURI().toString());
             node.set("contents", encode(resource.getContents()));
           });
     }
@@ -193,6 +193,10 @@ final class ScenarioRunner {
       }
       case "isProxy" -> {
         return mapper.getNodeFactory().booleanNode(target(step).eIsProxy());
+      }
+      case "proxyUri" -> {
+        URI uri = ((InternalEObject) target(step)).eProxyURI();
+        return generated(uri == null ? null : uri.toString());
       }
       case "createResource" -> {
         URI uri = URI.createURI(step.get("uri").asText());
@@ -1265,7 +1269,7 @@ final class ScenarioRunner {
             container.put("feature", object.eContainingFeature().getName());
           }
           if (object.eIsProxy()) {
-            node.put("proxy", ((InternalEObject) object).eProxyURI().toString());
+            node.put("proxy", standIn(((InternalEObject) object).eProxyURI().toString()));
           }
           ObjectNode features = node.putObject("features");
           for (EStructuralFeature feature : object.eClass().getEAllStructuralFeatures()) {

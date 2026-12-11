@@ -308,6 +308,14 @@ describe("resource IDs", () => {
 });
 
 describe("resource URIs", () => {
+  it("refuses a null URI (deviation D6)", () => {
+    const resource = newSet(new MemoryURIHandler()).createResource("mem:/dir/a.json");
+    expect(() => {
+      resource.uri = null as unknown as string;
+    }).toThrow(SapwoodError);
+    expect(resource.uri.toString()).toBe("mem:/dir/a.json");
+  });
+
   it("holds its URI as a URI, given one or its text", () => {
     const set = newSet(new MemoryURIHandler());
     const byText = set.createResource("mem:/dir/a.json");
