@@ -6,7 +6,7 @@
 
 Sapwood for TypeScript: a clean-room implementation of Ecore for browsers, Node.js, web workers and JavaScript mobile shells. Load `.ecore` metamodels at runtime, create and edit models with EMF's semantics, and exchange them with Java EMF without loss.
 
-> **Status:** phase 1 (core runtime), in progress. Not ready for use; the API will change.
+> **Status:** the core runtime passed its phase 1 gate in December 2026; phase 2 (interchange) is in progress. Not ready for use; the API will change.
 
 ## What's in the core
 

@@ -4,6 +4,8 @@ Scope (specification, Roadmap): bootstrap, EObject, EList, containment and oppos
 
 Gate: bootstrap, containment, opposite and list scenarios pass.
 
+**Gate passed on 2026-12-11**, declared by the user. All 116 scenarios pass against traces recorded on Java EMF 2.44.0, among them the four families the gate names: 5 bootstrap, 10 containment, 6 opposite and 12 list scenarios. Six deviations are accepted (`conformance/deviations.md`). Phase 1 is complete; work continues in [phase-2.md](phase-2.md).
+
 Phase 0 already built much of this as a spike; see [phase-0.md](phase-0.md). This table tracks what phase 1 adds.
 
 | Item | Status | Evidence |
@@ -33,7 +35,7 @@ All scenarios pass: 116 scenarios, all recorded on Java EMF 2.44.0; the nineteen
 
 ## Decisions waiting
 
-From the specification's open questions:
+From the specification's open questions; they did not block the gate and carry over to phase 2:
 
 - **First consuming project**: which project adopts the runtime first. The specification asks for this before phase 1 work goes far, because it tests the public API.
 - **EMF baseline**: the oracle is Java EMF 2.44.0 (XMI 2.41.0) and emfjson-jackson 2.3.0 today; how behavior changes in later releases are tracked is open.
