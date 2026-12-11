@@ -1,6 +1,6 @@
 # 0014 · Data type conversion and the `Decimal` type
 
-Date: 2026-12-11 · Status: accepted, except the points marked proposed
+Date: 2026-12-11 · Status: accepted, except the point marked proposed
 
 ## Context
 
@@ -18,11 +18,14 @@ Phase 2 starts with `EFactory.createFromString` and `convertToString`, because t
 - **A data type without an instance class** reads every literal as null, as on Java EMF.
 - **Custom data types**: `EFactory.setConversion(dataType, { createFromString, convertToString })` registers a conversion for a type the runtime does not know. Without one, a literal of such a type is refused.
 
+### Confirmed by the user on 2026-12-11
+
+- **`Decimal`** is the in-memory type of `EBigDecimal`: a minimal built-in value (`unscaledValue: bigint`, `scale: number`), immutable, with `parse`, `toString`, `equals` and `toNumber`, and no arithmetic. It keeps the core free of dependencies, and its text is what `java.math.BigDecimal.toString()` documents, so literals round-trip exactly. This answers the specification's open "Decimal type" question, and the specification now says so.
+- **Deviation D7**: `EJavaClass` values are class names, `EJavaObject` has no literal form, and a data type whose instance class the runtime does not know is refused instead of read as null.
+
 ### Proposed, for the user to confirm
 
-- **`Decimal`** is the in-memory type of `EBigDecimal`: a minimal built-in value (`unscaledValue: bigint`, `scale: number`), immutable, with `parse`, `toString`, `equals` and `toNumber`, and no arithmetic. It keeps the core free of dependencies, and its text is what `java.math.BigDecimal.toString()` documents, so literals round-trip exactly. This answers the specification's open "Decimal type" question; the specification is not edited yet.
 - **Dates are written in UTC** (`+0000`). Java EMF writes the JVM's time zone with its offset, so the instant survives either way, but a file Java wrote in another zone does not come back byte for byte. A literal without an offset is read as UTC; Java reads it in the JVM's zone. The recorder runs in UTC (`-Dsapwood.timeZone` overrides it for probing).
-- **Deviation D7**: `EJavaClass` values are class names, `EJavaObject` has no literal form, and a data type whose instance class the runtime does not know is refused instead of read as null.
 
 ## Consequences
 

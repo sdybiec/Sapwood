@@ -198,7 +198,7 @@ The runtime reads and writes XMI 2.x and emfjson so that Java EMF loads its outp
 ### Data type conversion
 
 - Each `EPackage` has an `EFactory` with `createFromString(dataType, literal)` and `convertToString(dataType, value)`. No layer stores a raw string in a typed attribute.
-- Built-in mappings: `EString` → string; `EBoolean` → boolean; `EInt`, `EShort`, `EByte`, `EFloat`, `EDouble` → number; `ELong` and `EBigInteger` → bigint; `EBigDecimal` → a decimal library type (to be chosen) whose literals match Java's `BigDecimal.toString()`; `EDate` → `Date` using EMF's date literal format; `EChar` → one-character string; `EByteArray` → `Uint8Array`; enums → frozen `EEnumLiteral` instances.
+- Built-in mappings: `EString` → string; `EBoolean` → boolean; `EInt`, `EShort`, `EByte`, `EFloat`, `EDouble` → number; `ELong` and `EBigInteger` → bigint; `EBigDecimal` → `Decimal`, a minimal immutable value built into the core (an unscaled `bigint` and a scale, no arithmetic) whose literals match Java's `BigDecimal.toString()`; `EDate` → `Date` using EMF's date literal format; `EChar` → one-character string; `EByteArray` → `Uint8Array`; enums → frozen `EEnumLiteral` instances.
 - Literal formats are tested against Java EMF on edge values: `NaN`, infinities, `-0`, long and short limits, dates near time-zone boundaries.
 - Custom data types register conversion functions; generated code emits them from the genmodel's instance type names.
 
@@ -460,7 +460,7 @@ The first two decisions shape phase 1 and should be settled before work starts.
 - [ ] **Package boundaries**: is the editing domain part of the core or a separate package, as drafted here?
 - [ ] **Bindery interface**: does the TypeScript Bindery interface live in this project or in Bindery?
 - [ ] **EMF baseline**: which Java EMF release is the oracle, and how are its behavior changes tracked?
-- [ ] **Decimal type** for `EBigDecimal`: which library, or a minimal built-in one, given the core's no-dependency rule?
+- [x] **Decimal type** for `EBigDecimal`: a minimal built-in `Decimal` in the core (ADR 0014).
 - [ ] **OCL**: leave out, or evaluate a TypeScript OCL engine as a later add-on?
 - [ ] **Governance**: when, if ever, to propose Sapwood to Eclipse EMF Cloud.
 

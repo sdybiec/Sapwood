@@ -50,4 +50,4 @@ The number D2 was used for a proposed deviation that was withdrawn (cross-resour
 - **Java EMF**: `EJavaClass` loads the named class and fails for a name it cannot load. `EJavaObject` is written with Java serialization, null included (`ACED000570`). A data type of a dynamic package whose instance class cannot be loaded reads every literal as null. Recorded on Java EMF 2.44.0.
 - **Sapwood**: an `EJavaClass` value is the class name, unchecked. `EJavaObject` has no literal form: null is written as null and any literal is refused. A data type whose instance class the runtime has no conversion for is refused with `IllegalArgument` until one is registered with `EFactory.setConversion`; reading it as null would drop data silently.
 - **Reason**: there are no Java classes and no Java serialization outside a JVM, and "cannot be loaded" is true of every class there.
-- **Status**: proposed (December 2026). Pending confirmation.
+- **Status**: accepted (December 2026).

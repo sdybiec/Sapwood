@@ -8,8 +8,8 @@ Phase 1 is complete; see [phase-1.md](phase-1.md). This table tracks what phase 
 
 | Item | Package | Status | Evidence |
 | --- | --- | --- | --- |
-| `EFactory` data types: `createFromString` and `convertToString` for every built-in type, on edge literals | `core` | Done | `datatypes/*` (7 scenarios, about 400 literals); ADR 0014; deviation D7 (proposed) |
-| Single precision for `EFloat`; an in-memory type for `EBigDecimal` | `core` | Partly | Literals are rounded to single precision and `Decimal` holds `EBigDecimal` (proposed; ADR 0014). Open: rounding values set through `eSet`; `Decimal` in emfjson |
+| `EFactory` data types: `createFromString` and `convertToString` for every built-in type, on edge literals | `core` | Done | `datatypes/*` (7 scenarios, about 400 literals); ADR 0014; deviation D7 |
+| Single precision for `EFloat`; an in-memory type for `EBigDecimal` | `core` | Partly | Literals are rounded to single precision and `Decimal` holds `EBigDecimal` (ADR 0014). Open: rounding values set through `eSet`; `Decimal` in emfjson |
 | Custom data types: registered conversion functions | `core` | Done | `EFactory.setConversion`; `packages/core/test/datatypes.test.ts` |
 | XMI writer | `xmi` | Open | |
 | XMI reader (streaming, no DTD or external entities) | `xmi` | Open | |
@@ -34,9 +34,7 @@ Phase 1 is complete; see [phase-1.md](phase-1.md). This table tracks what phase 
 
 From the specification's open questions:
 
-- **Decimal type** for `EBigDecimal`: a minimal built-in `Decimal` is in place as a proposal (ADR 0014); confirm it or name a library.
 - **Time zone of `EDate` literals**: Sapwood writes UTC; Java EMF writes the JVM's zone. This decides whether a file Java wrote outside UTC round-trips byte for byte.
-- **Deviation D7** (Java-only data types): proposed.
 - **First consuming project**: which project adopts the runtime first.
 - **Metamodel export**: whether the generator reads Cambium's `.evolution` model or Cambium's build emits the npm package. Needed before the code generator.
 - **EMF baseline**: how behavior changes in later Java EMF releases are tracked.
