@@ -141,7 +141,8 @@ These rules are where the ecore.js prototype failed; they are normative.
 - A change made through a member or through the map notifies on both features, one notification each, in Java EMF's order as recorded by the feature map scenarios: the member first, then the map, except a move, which the map reports first.
 - `eContents` and `eCrossReferences` list a map's values in the map's order, at the map feature's place. Fragments address an object through its member.
 - XMI writes each entry as an element named after its feature, in the map's order; a non-containment reference in a map is always an `href`. emfjson has no form for a feature map: saving one that has entries is refused.
-- Covered so far: maps whose members are declared features of the class. Mixed content and wildcards follow Java EMF once recorded; until then the runtime does not support them.
+- A class of kind `mixed` keeps its element features in its `:mixed` map, which also takes text, comments and CDATA sections as entries of three features of their own (`MixedContent`). XMI writes them between the elements. As on Java EMF with default options, the XMI reader keeps the elements and drops the text between them.
+- Covered so far: maps whose members are declared features of the class. Wildcards, and reading mixed text with extended metadata, follow Java EMF once recorded; until then the runtime does not support them.
 - A member's list returns the value it replaced, not a feature map entry (deviation D9).
 
 ## Notifications, adapters and change recording
@@ -398,7 +399,7 @@ Recorded traces let the TypeScript suite run in CI without a JVM. The reference 
 | Containment | Move between containers; move between resources; cycle rejected; remove clears container |
 | Opposites | Set one end, single and many; replace an end; opposite plus containment |
 | Lists | Duplicates in unique lists; move; out-of-range index; `ADD_MANY` and `REMOVE_MANY` |
-| Feature maps | Change through a member and through the map; single-valued members; batch and clear; contents order |
+| Feature maps | Change through a member and through the map; single-valued members; batch and clear; contents order; text, comments and CDATA in mixed content |
 | Unsettable and defaults | `eIsSet` before and after set-to-default and unset |
 | Notifications | Event order across opposite and containment updates; touch events |
 | Data types | Edge literals for every built-in type; enums; custom types |

@@ -164,14 +164,15 @@ interface ClassCache {
   readonly operationIds: ReadonlyMap<EOperation, number>;
   /** For each feature that belongs to a feature map, that map; null when the class has no map. */
   readonly groups: ReadonlyMap<EStructuralFeature, EStructuralFeature> | null;
+  readonly mixed: EStructuralFeature | null;
 }
 
 /** The annotation source of extended metadata, which says which features belong to a feature map. */
 const EXTENDED_META_DATA = "http:///org/eclipse/emf/ecore/util/ExtendedMetaData";
 const FEATURE_MAP_ENTRY_CLASS = "org.eclipse.emf.ecore.util.FeatureMap$Entry";
 
-function extendedMetaData(feature: EStructuralFeature, key: string): string | null {
-  const annotation = feature.getEAnnotation(EXTENDED_META_DATA);
+function extendedMetaData(element: EStructuralFeature | EClass, key: string): string | null {
+  const annotation = element.getEAnnotation(EXTENDED_META_DATA);
   if (annotation === null) {
     return null;
   }
@@ -298,6 +299,15 @@ export class EClass extends EClassifier {
   eGroupOf(feature: EStructuralFeature): EStructuralFeature | null {
     const groups = this.#computed().groups;
     return groups === null ? null : (groups.get(feature) ?? null);
+  }
+
+  /**
+   * The feature map that holds this class's mixed content, or null: the map named ":mixed" of a
+   * class whose own extended metadata says kind "mixed". Its element features belong to that
+   * map, which also takes text, comments and CDATA as entries.
+   */
+  get eMixedFeature(): EStructuralFeature | null {
+    return this.#computed().mixed;
   }
 
   getEStructuralFeature(nameOrID: string | number): EStructuralFeature | null {
@@ -461,7 +471,23 @@ export class EClass extends EClassifier {
         }
       }
     }
-    const cache: ClassCache = { allSuperTypes, allGenericSuperTypes, allFeatures, ids, byName, allOperations, operationIds, groups };
+    // A class of kind "mixed" keeps its element features in its ":mixed" map, with the text
+    // between them. As recorded, the kind is the class's own: a subclass does not inherit it.
+    let mixed: EStructuralFeature | null = null;
+    if (groups !== null && extendedMetaData(this, "kind") === "mixed") {
+      mixed =
+        maps.find(
+          (candidate) => extendedMetaData(candidate, "kind") === "elementWildcard" && extendedMetaData(candidate, "name") === ":mixed",
+        ) ?? null;
+      if (mixed !== null) {
+        for (const feature of allFeatures) {
+          if (!feature.isFeatureMap && !groups.has(feature) && extendedMetaData(feature, "kind") === "element") {
+            groups.set(feature, mixed);
+          }
+        }
+      }
+    }
+    const cache: ClassCache = { allSuperTypes, allGenericSuperTypes, allFeatures, ids, byName, allOperations, operationIds, groups, mixed };
     if (this.eFrozen) {
       this.#cache = cache;
     }

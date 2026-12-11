@@ -1,0 +1,2240 @@
+{
+  "scenario" : "xmi/save-mixed",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "one",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "p"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s3"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "Hello ",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "Hello "
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "bold",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "bold",
+            "value" : {
+              "ref" : "s1"
+            }
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : " and <b> & ",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : " and <b> & "
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "code",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : "x < y",
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "code",
+            "value" : "x < y"
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "SET",
+          "feature" : "comment",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : " a comment ",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#comment",
+            "value" : " a comment "
+          },
+          "position" : 4,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "SET",
+          "feature" : "cDATA",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "raw <stuff> ]] here",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#cdata",
+            "value" : "raw <stuff> ]] here"
+          },
+          "position" : 5,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "bold",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "bold",
+            "value" : {
+              "ref" : "s2"
+            }
+          },
+          "position" : 6,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "SET",
+          "feature" : "see",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s3"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "see",
+            "value" : {
+              "ref" : "s3"
+            }
+          },
+          "position" : 7,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "sub",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "q"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "sub",
+            "value" : {
+              "ref" : "q"
+            }
+          },
+          "position" : 8,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "q"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "inner",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "q"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "inner"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "SET",
+          "feature" : "lang",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "en",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">",
+          "  <mixed:Para lang=\"en\">",
+          "Hello     <bold text=\"one\"/>",
+          " and &lt;b> &amp;     <code>x &lt; y</code>",
+          "<!-- a comment --><![CDATA[raw <stuff> ]] here]]>    <bold/>",
+          "    <see href=\"#/1\"/>",
+          "    <sub>",
+          "inner    </sub>",
+          "  </mixed:Para>",
+          "  <mixed:Span/>",
+          "</xmi:XMI>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\"",
+          "    xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">",
+          "  <mixed:Para lang=\"en\">",
+          "Hello     <bold text=\"one\"/>",
+          " and &lt;b> &amp;     <code>x &lt; y</code>",
+          "<!-- a comment --><![CDATA[raw <stuff> ]] here]]>    <bold/>",
+          "    <see href=\"#/1\"/>",
+          "    <sub>",
+          "inner    </sub>",
+          "  </mixed:Para>",
+          "  <mixed:Span/>",
+          "</xmi:XMI>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "plain",
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s4"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "tags",
+          "featureID" : 8,
+          "oldValue" : null,
+          "newValue" : "t1",
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "SET",
+          "feature" : "note",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : "n",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "tail",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "tail"
+          },
+          "position" : 9,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">",
+          "  <mixed:Para lang=\"en\" note=\"n\">",
+          "Hello     <bold text=\"one\"/>",
+          " and &lt;b> &amp;     <code>x &lt; y</code>",
+          "<!-- a comment --><![CDATA[raw <stuff> ]] here]]>    <bold/>",
+          "    <see href=\"#/1\"/>",
+          "    <sub>",
+          "inner    </sub>",
+          "tail    <plain/>",
+          "    <tags>t1</tags>",
+          "  </mixed:Para>",
+          "  <mixed:Span/>",
+          "</xmi:XMI>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "bold",
+          "featureID" : 2,
+          "oldValue" : [
+            {
+              "ref" : "s1"
+            },
+            {
+              "ref" : "s2"
+            }
+          ],
+          "newValue" : [
+            0,
+            1
+          ],
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : [
+            {
+              "entry" : "bold",
+              "value" : {
+                "ref" : "s1"
+              }
+            },
+            {
+              "entry" : "bold",
+              "value" : {
+                "ref" : "s2"
+              }
+            }
+          ],
+          "newValue" : [
+            1,
+            6
+          ],
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : "Hello ",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "code",
+          "featureID" : 3,
+          "oldValue" : "x < y",
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "SET",
+          "feature" : "see",
+          "featureID" : 5,
+          "oldValue" : {
+            "ref" : "s3"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "sub",
+          "featureID" : 4,
+          "oldValue" : {
+            "ref" : "q"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : [
+            {
+              "entry" : "#text",
+              "value" : "Hello "
+            },
+            {
+              "entry" : "#text",
+              "value" : " and <b> & "
+            },
+            {
+              "entry" : "code",
+              "value" : "x < y"
+            },
+            {
+              "entry" : "#comment",
+              "value" : " a comment "
+            },
+            {
+              "entry" : "#cdata",
+              "value" : "raw <stuff> ]] here"
+            },
+            {
+              "entry" : "see",
+              "value" : {
+                "ref" : "s3"
+              }
+            },
+            {
+              "entry" : "sub",
+              "value" : {
+                "ref" : "q"
+              }
+            },
+            {
+              "entry" : "#text",
+              "value" : "tail"
+            }
+          ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">",
+          "  <mixed:Para lang=\"en\" note=\"n\">",
+          "    <plain/>",
+          "    <tags>t1</tags>",
+          "  </mixed:Para>",
+          "  <mixed:Span/>",
+          "</xmi:XMI>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "g"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : ""
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<mixed:Para xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">",
+          "</mixed:Para>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "a\nb\r\nc\td \"q\" 'r' > ]]> é",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "a\nb\r\nc\td \"q\" 'r' > ]]> é"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "comment",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "x -- y - ",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#comment",
+            "value" : "x -- y - "
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "comment",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#comment",
+            "value" : ""
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "cDATA",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "a ]]> b",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#cdata",
+            "value" : "a ]]> b"
+          },
+          "position" : 4,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "cDATA",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#cdata",
+            "value" : ""
+          },
+          "position" : 5,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "   ",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "   "
+          },
+          "position" : 6,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<mixed:Para xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">",
+          "a",
+          "b&#xD;",
+          "c\td &quot;q&quot; 'r' > ]]&gt; &#xe9;<!--x -- y - --><!----><![CDATA[a ]]> b]]><![CDATA[]]>   </mixed:Para>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "comment",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "é",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#comment",
+            "value" : "é"
+          },
+          "position" : 7,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "cDATA",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "é",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#cdata",
+            "value" : "é"
+          },
+          "position" : 8,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<mixed:Para xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\"",
+          "    xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">",
+          "a",
+          "b&#xD;",
+          "c\td &quot;q&quot; 'r' > ]]&gt; é<!--x -- y - --><!----><![CDATA[a ]]> b]]><![CDATA[]]>   <!--é--><![CDATA[é]]></mixed:Para>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : "",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : [
+            {
+              "entry" : "#text",
+              "value" : ""
+            },
+            {
+              "entry" : "#text",
+              "value" : "a\nb\r\nc\td \"q\" 'r' > ]]> é"
+            },
+            {
+              "entry" : "#comment",
+              "value" : "x -- y - "
+            },
+            {
+              "entry" : "#comment",
+              "value" : ""
+            },
+            {
+              "entry" : "#cdata",
+              "value" : "a ]]> b"
+            },
+            {
+              "entry" : "#cdata",
+              "value" : ""
+            },
+            {
+              "entry" : "#text",
+              "value" : "   "
+            },
+            {
+              "entry" : "#comment",
+              "value" : "é"
+            },
+            {
+              "entry" : "#cdata",
+              "value" : "é"
+            }
+          ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "only text",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "only text"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<mixed:Para xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">",
+          "only text</mixed:Para>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : "only text",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : {
+            "entry" : "#text",
+            "value" : "only text"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "comment",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "only comment",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#comment",
+            "value" : "only comment"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<mixed:Para xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">",
+          "<!--only comment--></mixed:Para>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "comment",
+          "featureID" : -1,
+          "oldValue" : "only comment",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : {
+            "entry" : "#comment",
+            "value" : "only comment"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "code",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : "c1",
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "code",
+            "value" : "c1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "code",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : "",
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "code",
+            "value" : ""
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "t",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "t"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "code",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : "c2",
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "code",
+            "value" : "c2"
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "code",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : "c3",
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "code",
+            "value" : "c3"
+          },
+          "position" : 4,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<mixed:Para xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">",
+          "  <code>c1</code>",
+          "  <code></code>",
+          "t  <code>c2</code>",
+          "  <code>c3</code>",
+          "</mixed:Para>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<mixed:Para xmi:version=\"2.0\"",
+          "    xmlns:xmi=\"http://www.omg.org/XMI\"",
+          "    xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">",
+          "  <code>c1</code>",
+          "  <code></code>",
+          "t  <code>c2</code>",
+          "  <code>c3</code>",
+          "</mixed:Para>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "code",
+          "featureID" : 3,
+          "oldValue" : [
+            "c1",
+            "",
+            "c2",
+            "c3"
+          ],
+          "newValue" : [
+            0,
+            1,
+            2,
+            3
+          ],
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : "t",
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : [
+            {
+              "entry" : "code",
+              "value" : "c1"
+            },
+            {
+              "entry" : "code",
+              "value" : ""
+            },
+            {
+              "entry" : "#text",
+              "value" : "t"
+            },
+            {
+              "entry" : "code",
+              "value" : "c2"
+            },
+            {
+              "entry" : "code",
+              "value" : "c3"
+            }
+          ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "some text before ",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "some text before "
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "bold",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "bold",
+            "value" : {
+              "ref" : "s1"
+            }
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : 0,
+          "oldValue" : "one",
+          "newValue" : "a long enough value",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : " after",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : " after"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "sub",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "sub",
+            "value" : {
+              "ref" : "h"
+            }
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h"
+          },
+          "eventType" : "SET",
+          "feature" : "lang",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "a long enough value",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "in",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "in"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<mixed:Para xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\"",
+          "    xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">",
+          "some text before   <bold text=\"a long enough value\"/>",
+          " after  <sub lang=\"a long enough value\">",
+          "in  </sub>",
+          "</mixed:Para>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<mixed:Para xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">some text before <bold text=\"a long enough value\"/> after<sub lang=\"a long enough value\">in</sub></mixed:Para>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "p" : {
+      "eClass" : "Para",
+      "container" : null,
+      "features" : {
+        "lang" : "en",
+        "plain" : [
+          {
+            "ref" : "s4"
+          }
+        ],
+        "note" : "n",
+        "tags" : [
+          "t1"
+        ]
+      }
+    },
+    "q" : {
+      "eClass" : "Para",
+      "container" : null,
+      "features" : {
+        "mixed" : [
+          {
+            "entry" : "#text",
+            "value" : "inner"
+          }
+        ]
+      }
+    },
+    "g" : {
+      "eClass" : "Para",
+      "container" : null,
+      "features" : {
+        "mixed" : [
+          {
+            "entry" : "#text",
+            "value" : "some text before "
+          },
+          {
+            "entry" : "bold",
+            "value" : {
+              "ref" : "s1"
+            }
+          },
+          {
+            "entry" : "#text",
+            "value" : " after"
+          },
+          {
+            "entry" : "sub",
+            "value" : {
+              "ref" : "h"
+            }
+          }
+        ],
+        "bold" : [
+          {
+            "ref" : "s1"
+          }
+        ],
+        "sub" : [
+          {
+            "ref" : "h"
+          }
+        ]
+      }
+    },
+    "h" : {
+      "eClass" : "Para",
+      "container" : {
+        "ref" : "g",
+        "feature" : "sub"
+      },
+      "features" : {
+        "mixed" : [
+          {
+            "entry" : "#text",
+            "value" : "in"
+          }
+        ],
+        "lang" : "a long enough value"
+      }
+    },
+    "s1" : {
+      "eClass" : "Span",
+      "container" : {
+        "ref" : "g",
+        "feature" : "bold"
+      },
+      "features" : {
+        "text" : "a long enough value"
+      }
+    },
+    "s2" : {
+      "eClass" : "Span",
+      "container" : null,
+      "features" : { }
+    },
+    "s3" : {
+      "eClass" : "Span",
+      "container" : null,
+      "features" : { }
+    },
+    "s4" : {
+      "eClass" : "Span",
+      "container" : {
+        "ref" : "p",
+        "feature" : "plain"
+      },
+      "features" : { }
+    }
+  },
+  "resources" : {
+    "r" : {
+      "uri" : "mem:/docs/p.xmi",
+      "contents" : [
+        {
+          "ref" : "p"
+        },
+        {
+          "ref" : "s3"
+        }
+      ]
+    },
+    "r2" : {
+      "uri" : "mem:/docs/g.xmi",
+      "contents" : [
+        {
+          "ref" : "g"
+        }
+      ]
+    }
+  }
+}

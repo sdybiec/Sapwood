@@ -1,0 +1,320 @@
+{
+  "id": "xmi/load-mixed",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Reading mixed content from XMI with default options: as on Java EMF, the elements become entries of the mixed feature map, and text, comments, CDATA and processing instructions between them are not kept.",
+  "metamodel": "metamodels/mixed.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "d1",
+      "uri": "mem:/docs/d1.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "d1",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+        "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">",
+        "  <mixed:Para lang=\"en\">",
+        "Hello     <bold text=\"one\"/>",
+        " and &lt;b> &amp;     <code>x &lt; y</code>",
+        "<!-- a comment --><![CDATA[raw <stuff> ]] here]]>    <bold/>",
+        "    <see href=\"#/1\"/>",
+        "    <sub>",
+        "inner    </sub>",
+        "  </mixed:Para>",
+        "  <mixed:Span/>",
+        "</xmi:XMI>"
+      ],
+      "names": {
+        "d1p": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "d1"
+    },
+    {
+      "op": "get",
+      "target": "d1p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "d1p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "d1p",
+      "feature": "code"
+    },
+    {
+      "op": "get",
+      "target": "d1p",
+      "feature": "see"
+    },
+    {
+      "op": "get",
+      "target": "d1p",
+      "feature": "sub"
+    },
+    {
+      "op": "resolve",
+      "target": "d1p",
+      "feature": "see"
+    },
+    {
+      "op": "get",
+      "target": "d1p",
+      "feature": "mixed"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "d1"
+    },
+    {
+      "op": "createResource",
+      "as": "d2",
+      "uri": "mem:/docs/d2.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "d2",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+        "<mixed:Para xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">a &amp; b &#x41;&#66; &lt;&gt;&quot;&apos;<code>c &amp; d<!--in code--><![CDATA[ e]]></code><?pi some data?>z</mixed:Para>"
+      ],
+      "names": {
+        "d2p": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "d2"
+    },
+    {
+      "op": "get",
+      "target": "d2p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "d2p",
+      "feature": "code"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "d2"
+    },
+    {
+      "op": "createResource",
+      "as": "d3",
+      "uri": "mem:/docs/d3.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "d3",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+        "<mixed:Para xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">",
+        "  <bold/>",
+        "  <code>k</code>",
+        "</mixed:Para>"
+      ],
+      "names": {
+        "d3p": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "d3"
+    },
+    {
+      "op": "get",
+      "target": "d3p",
+      "feature": "mixed"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "d3"
+    },
+    {
+      "op": "createResource",
+      "as": "d4",
+      "uri": "mem:/docs/d4.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "d4",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+        "<mixed:Para xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\"><!----><![CDATA[]]><code/><code></code></mixed:Para>"
+      ],
+      "names": {
+        "d4p": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "d4"
+    },
+    {
+      "op": "get",
+      "target": "d4p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "d4p",
+      "feature": "code"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "d4"
+    },
+    {
+      "op": "createResource",
+      "as": "d5",
+      "uri": "mem:/docs/d5.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "d5",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+        "<!-- before -->",
+        "<mixed:Span xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\" text=\"t\"> stray <!-- c --><![CDATA[x]]></mixed:Span>",
+        "<!-- after -->"
+      ],
+      "names": {
+        "d5p": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "d5"
+    },
+    {
+      "op": "get",
+      "target": "d5p",
+      "feature": "text"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "d5"
+    },
+    {
+      "op": "createResource",
+      "as": "d6",
+      "uri": "mem:/docs/d6.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "d6",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+        "<mixed:Para xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\" note=\"n\">x<plain text=\"p1\"/>y<tags>t1</tags><tags>t2</tags>z<bold/></mixed:Para>"
+      ],
+      "names": {
+        "d6p": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "d6"
+    },
+    {
+      "op": "get",
+      "target": "d6p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "d6p",
+      "feature": "plain"
+    },
+    {
+      "op": "get",
+      "target": "d6p",
+      "feature": "tags"
+    },
+    {
+      "op": "get",
+      "target": "d6p",
+      "feature": "note"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "d6"
+    },
+    {
+      "op": "createResource",
+      "as": "d7",
+      "uri": "mem:/docs/d7.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "d7",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+        "<mixed:Para xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\" code=\"q\" lang=\"en\">text here <bold text=\"a long enough value\"/> more</mixed:Para>"
+      ],
+      "names": {
+        "d7p": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "d7"
+    },
+    {
+      "op": "get",
+      "target": "d7p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "d7p",
+      "feature": "code"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "d7",
+      "options": {
+        "ENCODING": "UTF-8",
+        "LINE_WIDTH": 30
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "d8",
+      "uri": "mem:/docs/d8.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "d8",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<mixed:Para xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">&#xe9;<!--&#xe9; é--><![CDATA[é &amp;]]><bold/></mixed:Para>"
+      ],
+      "names": {
+        "d8p": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "d8"
+    },
+    {
+      "op": "get",
+      "target": "d8p",
+      "feature": "mixed"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "d8"
+    }
+  ]
+}

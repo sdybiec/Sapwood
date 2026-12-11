@@ -3,6 +3,9 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
   create,
+  createCDATAEntry,
+  createCommentEntry,
+  createTextEntry,
   globalRegistry,
   MemoryURIHandler,
   PackageRegistry,
@@ -10,6 +13,9 @@ import {
   SapwoodError,
   URI,
   type EClass,
+  type FeatureMap,
+  type FeatureMapEntry,
+  type Resource,
 } from "@sapwood/core";
 import { loadTree, type TreeNode } from "../../core/test/conformance/tree.js";
 import { createXmiFormat, saveXmi, xmiFormat } from "../src/index.js";
@@ -124,5 +130,36 @@ describe("saveXmi with schemaLocation", () => {
     } finally {
       stored.contents.remove(catalog);
     }
+  });
+});
+
+describe("saveXmi with mixed content", () => {
+  const mixedPath = fileURLToPath(new URL("../../../conformance/metamodels/mixed.json", import.meta.url));
+  const mixed = loadTree(JSON.parse(readFileSync(mixedPath, "utf8")) as TreeNode, new PackageRegistry(globalRegistry));
+
+  function para(...entries: FeatureMapEntry[]): Resource {
+    const set = new ResourceSet();
+    set.packageRegistry.register(mixed);
+    const resource = set.createResource("mem:/p.xmi");
+    const object = create(mixed.getEClassifier("Para") as EClass);
+    (object.eGet("mixed") as FeatureMap).addAll(entries);
+    resource.contents.add(object);
+    return resource;
+  }
+
+  it("refuses a comment or CDATA section the encoding cannot hold", () => {
+    // Text is written with a character reference; a comment and a CDATA section cannot use one.
+    // Java EMF writes a byte that reads back as another character.
+    expect(saveXmi(para(createTextEntry("é")))).toContain("&#xe9;</mixed:Para>");
+    for (const entry of [createCommentEntry("é"), createCDATAEntry("é")]) {
+      const resource = para(createTextEntry("a"), entry);
+      expect(() => saveXmi(resource)).toThrow(SapwoodError);
+      expect(saveXmi(resource, { encoding: "UTF-8" })).toContain("é");
+    }
+  });
+
+  it("writes a comment and a CDATA section as they are, as Java EMF does", () => {
+    // Neither is escaped, so "--" and "]]>" give a document no XML reader takes back.
+    expect(saveXmi(para(createCommentEntry("a -- b"), createCDATAEntry("c ]]> d")))).toContain("<!--a -- b--><![CDATA[c ]]> d]]></mixed:Para>");
   });
 });

@@ -160,6 +160,25 @@
       "op": "saveXmi",
       "resource": "groups",
       "file": "fixtures/xmi/groups.ecore"
+    },
+    {
+      "op": "createResource",
+      "as": "mixed",
+      "uri": "mem:/fixtures/xmi/mixed.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "mixed",
+      "file": "fixtures/xmi/mixed.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "mixed"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "mixed",
+      "file": "fixtures/xmi/mixed.ecore"
     }
   ]
 }

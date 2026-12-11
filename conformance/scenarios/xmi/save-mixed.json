@@ -1,0 +1,507 @@
+{
+  "id": "xmi/save-mixed",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Mixed content in XMI: text, comments and CDATA are written between the elements of the map, which keep their own lines and indentation; escaping, encodings and line width.",
+  "metamodel": "metamodels/mixed.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Para",
+      "as": "p"
+    },
+    {
+      "op": "create",
+      "class": "Para",
+      "as": "q"
+    },
+    {
+      "op": "create",
+      "class": "Para",
+      "as": "g"
+    },
+    {
+      "op": "create",
+      "class": "Para",
+      "as": "h"
+    },
+    {
+      "op": "create",
+      "class": "Span",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Span",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Span",
+      "as": "s3"
+    },
+    {
+      "op": "create",
+      "class": "Span",
+      "as": "s4"
+    },
+    {
+      "op": "set",
+      "target": "s1",
+      "feature": "text",
+      "value": "one"
+    },
+    {
+      "op": "createResource",
+      "as": "r",
+      "uri": "mem:/docs/p.xmi"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r",
+      "value": {
+        "ref": "p"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r",
+      "value": {
+        "ref": "s3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "Hello "
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "bold",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": " and <b> & "
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "code",
+      "value": "x < y"
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#comment",
+        "value": " a comment "
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#cdata",
+        "value": "raw <stuff> ]] here"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "bold",
+        "value": {
+          "ref": "s2"
+        }
+      }
+    },
+    {
+      "op": "set",
+      "target": "p",
+      "feature": "see",
+      "value": {
+        "ref": "s3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "sub",
+      "value": {
+        "ref": "q"
+      }
+    },
+    {
+      "op": "add",
+      "target": "q",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "inner"
+      }
+    },
+    {
+      "op": "set",
+      "target": "p",
+      "feature": "lang",
+      "value": "en"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r",
+      "options": {
+        "ENCODING": "UTF-8",
+        "LINE_WIDTH": 30
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "plain",
+      "value": {
+        "ref": "s4"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "tags",
+      "value": "t1"
+    },
+    {
+      "op": "set",
+      "target": "p",
+      "feature": "note",
+      "value": "n"
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "tail"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r"
+    },
+    {
+      "op": "clear",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "clear",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r"
+    },
+    {
+      "op": "createResource",
+      "as": "r2",
+      "uri": "mem:/docs/g.xmi"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r2",
+      "value": {
+        "ref": "g"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": ""
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2"
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "a\nb\r\nc\td \"q\" 'r' > ]]> é"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "mixed",
+      "value": {
+        "entry": "#comment",
+        "value": "x -- y - "
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "mixed",
+      "value": {
+        "entry": "#comment",
+        "value": ""
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "mixed",
+      "value": {
+        "entry": "#cdata",
+        "value": "a ]]> b"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "mixed",
+      "value": {
+        "entry": "#cdata",
+        "value": ""
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "   "
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2"
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "mixed",
+      "value": {
+        "entry": "#comment",
+        "value": "é"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "mixed",
+      "value": {
+        "entry": "#cdata",
+        "value": "é"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2",
+      "options": {
+        "ENCODING": "UTF-8",
+        "LINE_WIDTH": 40
+      }
+    },
+    {
+      "op": "clear",
+      "target": "g",
+      "feature": "mixed"
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "only text"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2"
+    },
+    {
+      "op": "clear",
+      "target": "g",
+      "feature": "mixed"
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "mixed",
+      "value": {
+        "entry": "#comment",
+        "value": "only comment"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2"
+    },
+    {
+      "op": "clear",
+      "target": "g",
+      "feature": "mixed"
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "mixed",
+      "value": {
+        "entry": "code",
+        "value": "c1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "mixed",
+      "value": {
+        "entry": "code",
+        "value": ""
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "t"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "mixed",
+      "value": {
+        "entry": "code",
+        "value": "c2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "mixed",
+      "value": {
+        "entry": "code",
+        "value": "c3"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2",
+      "options": {
+        "ENCODING": "UTF-8",
+        "LINE_WIDTH": 20
+      }
+    },
+    {
+      "op": "clear",
+      "target": "g",
+      "feature": "mixed"
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "some text before "
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "bold",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "s1",
+      "feature": "text",
+      "value": "a long enough value"
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": " after"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "sub",
+      "value": {
+        "ref": "h"
+      }
+    },
+    {
+      "op": "set",
+      "target": "h",
+      "feature": "lang",
+      "value": "a long enough value"
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "in"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2",
+      "options": {
+        "ENCODING": "UTF-8",
+        "LINE_WIDTH": 30
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2",
+      "options": {
+        "FORMATTED": false
+      }
+    }
+  ]
+}
