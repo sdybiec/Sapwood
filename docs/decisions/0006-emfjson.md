@@ -25,7 +25,7 @@ The specification makes emfjson the default format for sync and local persistenc
 
 **Sapwood never resolves while saving.** emfjson-jackson resolves a proxy it meets while saving when the target is loaded, and sends `RESOLVE`. Sapwood writes the proxy's URI and resolves nothing (ADR 0004). The scenarios avoid the case; the written document is the same.
 
-**Where Sapwood is stricter.** emfjson-jackson's handling of malformed documents is not something to reproduce: several cases drop data silently, and a document with `null` in place of a list, or `null` inside one, sent it into an endless loop during recording. These cases are not in the suite. Sapwood's own behavior, covered by `packages/core/test/emfjson.test.ts`:
+**Where Sapwood is stricter.** emfjson-jackson's handling of malformed documents is not something to reproduce: several cases drop data silently, and a document with `null` in place of a list, or `null` inside one, sent it into an endless loop during recording. These cases are not in the suite. This is accepted as deviation D3 in `conformance/deviations.md` (December 2026). Sapwood's own behavior, covered by `packages/core/test/emfjson.test.ts`:
 
 | Document | emfjson-jackson 2.3.0 (observed once) | Sapwood |
 | --- | --- | --- |
