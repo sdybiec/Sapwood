@@ -15,7 +15,7 @@ The specification is `docs/spec/sapwood-spec.md`. When code and spec disagree, t
 
 1. **Conformance first.** For any core behavior, add or extend a scenario in `conformance/scenarios/`, then make it pass. A feature without a scenario is not done.
 2. **Small, reviewable steps.** One behavior per commit where practical. Run `npm test` and `npm run typecheck` before committing.
-3. **Follow the roadmap.** Current phase: **1 (core runtime)**. Its scope: bootstrap, EObject, EList, containment and opposites, notifications, emfjson, and the two conformance harnesses; status is in `docs/roadmap/phase-1.md`. Don't start later-phase packages until phase 1's gate passes.
+3. **Follow the roadmap.** Current phase: **2 (interchange)**. Its scope: XMI reader and writer, `EFactory` data types, proxies, the change model, the TypeScript code generator, version detection and the multi-version registry; status is in `docs/roadmap/phase-2.md`. Its gate is a byte-for-byte XMI round trip with Java EMF. Phases 0 and 1 are complete. Don't start later-phase packages (editing, sync, UI bindings) until phase 2's gate passes.
 4. **Record decisions.** Non-obvious design decisions go in `docs/decisions/NNNN-title.md` (short ADRs: context, decision, consequences).
 
 ## TypeScript conventions

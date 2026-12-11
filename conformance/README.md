@@ -90,6 +90,7 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | `setModified`, `setTrackingModification` | `resource`, `value` | none |
 | `isModified`, `isTrackingModification` | `resource` | boolean |
 | `unload` | `resource` | none |
+| `convert` | `dataType` (a metamodel URI), `literal` | `{ "value", "literal" }`: the literal read as a value of the data type by `createFromString`, and that value written back by `convertToString`. A value with no neutral form is `"opaque": true` |
 | `setUri`, `resourceUri` | `resource`, and `uri` to set | sets the resource's URI; `resourceUri` gives it as text |
 | `findResource` | `uri` | `{ "resource": name }` for the resource the set has under that URI, or null. Never loads or creates |
 | `comparePackage` | `resource`, `nsURI`, optional `ignoreAnnotations` (sources), `classifiersByName`, `detailsByKey` | `{ "equal": boolean, "differences": [...] }`: whether the package the resource holds has the same canonical tree as the registered one, with at most ten differences as text |
@@ -123,7 +124,7 @@ A step may carry `"unordered": true` when Java EMF's notification order within i
 ```
 
 - Every step records the notifications delivered during it, to adapters on every named object, in delivery order. `featureID` is the feature's ID in the notifier's class. `position` is `-1` for `NO_INDEX`.
-- A step that throws records `"error": { "kind": ... }` instead of a result. Kinds are neutral: `IndexOutOfBounds`, `IllegalArgument`, `WrongType`, `Unsupported`, `IllegalState`.
+- A step that throws records `"error": { "kind": ... }` instead of a result. Kinds are neutral: `IndexOutOfBounds`, `IllegalArgument`, `WrongType`, `Unsupported`, `IllegalState`. Java EMF's `WrappedException` around a `ParseException` (a literal that does not parse) is recorded as `IllegalArgument`.
 - `final` lists every named object's class, container and the value of each feature for which `eIsSet` is true, plus its proxy URI if it is a proxy.
 - Resources notify too: their notifier is `{ "resource": name }`, `feature` is null and `featureID` is Java EMF's resource feature ID. `resources` lists each resource's URI and final contents.
 

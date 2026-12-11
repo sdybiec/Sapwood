@@ -1,0 +1,233 @@
+{
+ "id": "datatypes/booleans-strings-chars",
+ "level": 1,
+ "description": "Literals of EBoolean, EString and EChar read and written back.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBoolean",
+   "literal": "true"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBoolean",
+   "literal": "false"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBoolean",
+   "literal": "TRUE"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBoolean",
+   "literal": "True"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBoolean",
+   "literal": "yes"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBoolean",
+   "literal": "1"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBoolean",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBoolean",
+   "literal": " true"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBoolean",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBooleanObject",
+   "literal": "true"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBooleanObject",
+   "literal": "false"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBooleanObject",
+   "literal": "TRUE"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBooleanObject",
+   "literal": "no"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBooleanObject",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBooleanObject",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EString",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EString",
+   "literal": "abc"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EString",
+   "literal": " x "
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EString",
+   "literal": "line\nbreak"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EString",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": "a"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": "ab"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": "é"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": "97"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": "0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": " "
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": "\u0000"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": "\\u0041"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ECharacterObject",
+   "literal": "a"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ECharacterObject",
+   "literal": "ab"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ECharacterObject",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ECharacterObject",
+   "literal": "97"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ECharacterObject",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": "-1"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": "65"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": "+65"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": "65535"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": "65536"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": "1.5"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": "٣"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": "9"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": "12a"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EChar",
+   "literal": "a1"
+  }
+ ]
+}

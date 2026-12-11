@@ -31,7 +31,7 @@ public final class RecordTraces {
     }
     // emfjson-jackson writes and reads dates in the JVM's time zone; pin it so traces do not
     // depend on the machine that records them.
-    java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("UTC"));
+    java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone(System.getProperty("sapwood.timeZone", "UTC")));
     Path root = Path.of(args[0]).toAbsolutePath().normalize();
     ObjectMapper mapper = new ObjectMapper();
     DefaultPrettyPrinter printer = new DefaultPrettyPrinter();

@@ -578,5 +578,72 @@
         ]
       }
     }
+  },
+  {
+    "id": "D7",
+    "scenario": "datatypes/bytes-and-others",
+    "reason": "Data types that stand for Java classes have no Java behind them here. See deviations.md.",
+    "steps": {
+      "11": {
+        "result": {
+          "value": "java.lang.String",
+          "literal": "java.lang.String"
+        },
+        "notifications": []
+      },
+      "12": {
+        "result": {
+          "value": "int",
+          "literal": "int"
+        },
+        "notifications": []
+      },
+      "13": {
+        "result": {
+          "value": "nope",
+          "literal": "nope"
+        },
+        "notifications": []
+      },
+      "14": {
+        "result": {
+          "value": "",
+          "literal": ""
+        },
+        "notifications": []
+      },
+      "17": {
+        "error": {
+          "kind": "IllegalArgument"
+        },
+        "notifications": []
+      },
+      "18": {
+        "result": {
+          "value": null,
+          "literal": null
+        },
+        "notifications": []
+      }
+    }
+  },
+  {
+    "id": "D7",
+    "scenario": "datatypes/dynamic",
+    "reason": "Data types that stand for Java classes have no Java behind them here. See deviations.md.",
+    "steps": {
+      "92": {
+        "error": {
+          "kind": "IllegalArgument"
+        },
+        "notifications": []
+      },
+      "93": {
+        "error": {
+          "kind": "IllegalArgument"
+        },
+        "notifications": []
+      }
+    }
   }
 ]

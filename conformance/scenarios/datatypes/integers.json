@@ -1,0 +1,408 @@
+{
+ "id": "datatypes/integers",
+ "level": 1,
+ "description": "Literals of the integer data types read and written back, at and past their limits.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+   "literal": "0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+   "literal": "-0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+   "literal": "+5"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+   "literal": "42"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+   "literal": "-2147483648"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+   "literal": "2147483647"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+   "literal": "2147483648"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+   "literal": "-2147483649"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+   "literal": "1.0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+   "literal": "0x10"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+   "literal": "010"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+   "literal": " 5"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+   "literal": "5 "
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+   "literal": "1e3"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+   "literal": "1_000"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+   "literal": "٣"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EIntegerObject",
+   "literal": "0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EIntegerObject",
+   "literal": "-0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EIntegerObject",
+   "literal": "+5"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EIntegerObject",
+   "literal": "2147483648"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EIntegerObject",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EIntegerObject",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EShort",
+   "literal": "0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EShort",
+   "literal": "32767"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EShort",
+   "literal": "32768"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EShort",
+   "literal": "-32768"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EShort",
+   "literal": "-32769"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EShort",
+   "literal": "+1"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EShort",
+   "literal": "1.0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EShort",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EShort",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EShortObject",
+   "literal": "32767"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EShortObject",
+   "literal": "32768"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EShortObject",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EShortObject",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByte",
+   "literal": "0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByte",
+   "literal": "127"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByte",
+   "literal": "128"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByte",
+   "literal": "-128"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByte",
+   "literal": "-129"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByte",
+   "literal": "0x7f"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByte",
+   "literal": "+1"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByte",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByte",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteObject",
+   "literal": "127"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteObject",
+   "literal": "128"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteObject",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteObject",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ELong",
+   "literal": "0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ELong",
+   "literal": "-0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ELong",
+   "literal": "+7"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ELong",
+   "literal": "9223372036854775807"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ELong",
+   "literal": "9223372036854775808"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ELong",
+   "literal": "-9223372036854775808"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ELong",
+   "literal": "-9223372036854775809"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ELong",
+   "literal": "5L"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ELong",
+   "literal": "1.0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ELong",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ELong",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ELongObject",
+   "literal": "9223372036854775807"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ELongObject",
+   "literal": "9223372036854775808"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ELongObject",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ELongObject",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigInteger",
+   "literal": "0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigInteger",
+   "literal": "-0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigInteger",
+   "literal": "+5"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigInteger",
+   "literal": "123456789012345678901234567890"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigInteger",
+   "literal": "-123456789012345678901234567890"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigInteger",
+   "literal": "1.0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigInteger",
+   "literal": "1e3"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigInteger",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigInteger",
+   "literal": " 1"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigInteger",
+   "literal": "0x10"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigInteger",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ELong",
+   "literal": "٣"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ELong",
+   "literal": "010"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigInteger",
+   "literal": "٣"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigInteger",
+   "literal": "010"
+  }
+ ]
+}

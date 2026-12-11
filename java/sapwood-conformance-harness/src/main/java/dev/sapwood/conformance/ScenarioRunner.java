@@ -534,6 +534,29 @@ final class ScenarioRunner {
         }
         return result;
       }
+      case "convert" -> {
+        // A literal read as a value of a data type, and that value written back as text.
+        EDataType type = (EDataType) metamodelObject(step.get("dataType").asText());
+        JsonNode literal = step.get("literal");
+        Object value = EcoreUtil.createFromString(type, literal == null || literal.isNull() ? null : literal.asText());
+        ObjectNode result = mapper.createObjectNode();
+        boolean plain =
+            value == null
+                || value instanceof String
+                || value instanceof Boolean
+                || value instanceof Number
+                || value instanceof Character
+                || value instanceof java.util.Date
+                || value instanceof byte[]
+                || value instanceof Enumerator;
+        if (plain) {
+          result.set("value", encode(value));
+        } else {
+          result.put("opaque", true);
+        }
+        result.put("literal", EcoreUtil.convertToString(type, value));
+        return result;
+      }
       case "invoke" -> {
         JsonNode targetNode = step.get("target");
         EObject target =
@@ -1244,6 +1267,11 @@ final class ScenarioRunner {
       return "WrongType";
     }
     if (e instanceof IllegalArgumentException) {
+      return "IllegalArgument";
+    }
+    if (e instanceof org.eclipse.emf.common.util.WrappedException wrapped
+        && wrapped.exception() instanceof java.text.ParseException) {
+      // EMF wraps the checked exception of a literal that does not parse.
       return "IllegalArgument";
     }
     if (e instanceof UnsupportedOperationException) {

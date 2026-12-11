@@ -1,0 +1,553 @@
+{
+ "id": "datatypes/dynamic",
+ "level": 1,
+ "description": "Literals of data types in a dynamic package read and written back: the conversion follows the data type's instance class.",
+ "metamodel": "metamodels/types.ecore",
+ "steps": [
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TInt",
+   "literal": "42"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TInt",
+   "literal": "+5"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TInt",
+   "literal": "0x10"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TInt",
+   "literal": "010"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TInt",
+   "literal": "1.0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TInt",
+   "literal": " 5"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TInt",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TInt",
+   "literal": "٣"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TInt",
+   "literal": "2147483648"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TInt",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TInteger",
+   "literal": "42"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TInteger",
+   "literal": "+5"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TInteger",
+   "literal": "0x10"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TInteger",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TInteger",
+   "literal": "2147483648"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TInteger",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TShort",
+   "literal": "32767"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TShort",
+   "literal": "32768"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TShort",
+   "literal": "+1"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TShort",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TByte",
+   "literal": "127"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TByte",
+   "literal": "128"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TByte",
+   "literal": "0x7f"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TByte",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TLong",
+   "literal": "9223372036854775807"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TLong",
+   "literal": "9223372036854775808"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TLong",
+   "literal": "5L"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TLong",
+   "literal": "+7"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TLong",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TLongObject",
+   "literal": "7"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TLongObject",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TLongObject",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TBigInteger",
+   "literal": "123456789012345678901234567890"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TBigInteger",
+   "literal": "+5"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TBigInteger",
+   "literal": "1.0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TBigInteger",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TDouble",
+   "literal": "1"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TDouble",
+   "literal": "1e10"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TDouble",
+   "literal": " 1.5 "
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TDouble",
+   "literal": "NaN"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TDouble",
+   "literal": "0x1p3"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TDouble",
+   "literal": "1d"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TDouble",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TDouble",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TFloat",
+   "literal": "1.1"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TFloat",
+   "literal": "16777217"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TFloat",
+   "literal": "3.5E38"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TFloat",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TFloat",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TDecimal",
+   "literal": "1.10"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TDecimal",
+   "literal": "1e3"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TDecimal",
+   "literal": "0.0000001"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TDecimal",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TDecimal",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TBoolean",
+   "literal": "true"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TBoolean",
+   "literal": "TRUE"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TBoolean",
+   "literal": "yes"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TBoolean",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TBoolean",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TBooleanObject",
+   "literal": "false"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TBooleanObject",
+   "literal": "True"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TBooleanObject",
+   "literal": "no"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TBooleanObject",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TChar",
+   "literal": "a"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TChar",
+   "literal": "ab"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TChar",
+   "literal": "97"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TChar",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TChar",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TCharacter",
+   "literal": "a"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TCharacter",
+   "literal": "ab"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TCharacter",
+   "literal": "97"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TCharacter",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TCharacter",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TString",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TString",
+   "literal": "abc"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TString",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TDate",
+   "literal": "2020-09-13T12:26:40.123+0000"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TDate",
+   "literal": "2020-09-13"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TDate",
+   "literal": "1600000000000"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TDate",
+   "literal": "garbage"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TDate",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TBytes",
+   "literal": "0AFF"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TBytes",
+   "literal": "0af"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TBytes",
+   "literal": "GG"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TBytes",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TBytes",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TObject",
+   "literal": "x"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TObject",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TObject",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TUuid",
+   "literal": "123e4567-e89b-12d3-a456-426614174000"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TUuid",
+   "literal": "x"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TUuid",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TMissing",
+   "literal": "x"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TMissing",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TMissing",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TNone",
+   "literal": "x"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TNone",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TNone",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TTransient",
+   "literal": "x"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//TTransient",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//Tone",
+   "literal": "LOW"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//Tone",
+   "literal": "MID"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//Tone",
+   "literal": "high!"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//Tone",
+   "literal": "HIGH"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//Tone",
+   "literal": "Mid"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//Tone",
+   "literal": "low"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//Tone",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//Tone",
+   "literal": "x"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://sapwood.example/conformance/types/1.0.0#//Tone",
+   "literal": null
+  }
+ ]
+}

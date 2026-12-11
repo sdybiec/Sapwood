@@ -1,0 +1,745 @@
+{
+  "scenario" : "datatypes/dynamic",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "result" : {
+        "value" : 42,
+        "literal" : "42"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : 5,
+        "literal" : "5"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : 10,
+        "literal" : "10"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : 3,
+        "literal" : "3"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : 42,
+        "literal" : "42"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : 5,
+        "literal" : "5"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : 32767,
+        "literal" : "32767"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : 1,
+        "literal" : "1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : 127,
+        "literal" : "127"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "9223372036854775807",
+        "literal" : "9223372036854775807"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "7",
+        "literal" : "7"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "7",
+        "literal" : "7"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "123456789012345678901234567890",
+        "literal" : "123456789012345678901234567890"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "5",
+        "literal" : "5"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : 1.0,
+        "literal" : "1.0"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : 1.0E10,
+        "literal" : "1.0E10"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : 1.5,
+        "literal" : "1.5"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "NaN",
+        "literal" : "NaN"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : 8.0,
+        "literal" : "8.0"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : 1.0,
+        "literal" : "1.0"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : 1.100000023841858,
+        "literal" : "1.1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : 1.6777216E7,
+        "literal" : "1.6777216E7"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "Infinity",
+        "literal" : "Infinity"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "1.10",
+        "literal" : "1.10"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "1E+3",
+        "literal" : "1E+3"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "1E-7",
+        "literal" : "1E-7"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : true,
+        "literal" : "true"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : true,
+        "literal" : "true"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : false,
+        "literal" : "false"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : false,
+        "literal" : "false"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : false,
+        "literal" : "false"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : true,
+        "literal" : "true"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : false,
+        "literal" : "false"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "a",
+        "literal" : "97"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "a",
+        "literal" : "97"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "a",
+        "literal" : "97"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IndexOutOfBounds"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "a",
+        "literal" : "97"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "a",
+        "literal" : "97"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "a",
+        "literal" : "97"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IndexOutOfBounds"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "",
+        "literal" : ""
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "abc",
+        "literal" : "abc"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1600000000123
+        },
+        "literal" : "2020-09-13T12:26:40.123+0000"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1599955200000
+        },
+        "literal" : "2020-09-13T00:00:00.000+0000"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "x",
+        "literal" : "x"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "uri" : "http://sapwood.example/conformance/types/1.0.0#//Tone/LOW"
+        },
+        "literal" : "LOW"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "uri" : "http://sapwood.example/conformance/types/1.0.0#//Tone/MID"
+        },
+        "literal" : "MID"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "uri" : "http://sapwood.example/conformance/types/1.0.0#//Tone/HIGH"
+        },
+        "literal" : "high!"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

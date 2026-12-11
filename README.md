@@ -9,7 +9,7 @@
 
 Sapwood makes EMF a cross-platform modeling architecture rather than a Java-specific runtime dependency. Ecore defines the model, a portable protocol defines changes, and Java and TypeScript provide interoperable implementations of the required semantics. That keeps most of EMF's value while opening it to browser-based, mobile and offline-first applications.
 
-> **Status:** phase 1 (core runtime), in progress. Nothing is published yet. The specification is in [`docs/spec/sapwood-spec.md`](docs/spec/sapwood-spec.md).
+> **Status:** phase 2 (interchange), in progress; the phase 1 gate (core runtime) passed in December 2026. Nothing is published yet. The specification is in [`docs/spec/sapwood-spec.md`](docs/spec/sapwood-spec.md).
 
 ## The three layers
 
@@ -25,13 +25,13 @@ Sapwood for TypeScript is a clean-room implementation of Ecore: a small core wit
 
 | Package | Contents | Runs on | Status |
 | --- | --- | --- | --- |
-| [`@sapwood/core`](packages/core) | Ecore bootstrap, EObject, EList, notifications, resources, URIs, emfjson | Browser, Node.js, workers | Phase 1 |
-| `@sapwood/xmi` | XMI reader and writer | Browser, Node.js | Planned |
-| `@sapwood/change` | Change recorder, Sapwood Protocol change format, transactions | Browser, Node.js | Planned |
+| [`@sapwood/core`](packages/core) | Ecore bootstrap, EObject, EList, notifications, resources, URIs, emfjson | Browser, Node.js, workers | Phase 1 complete |
+| `@sapwood/xmi` | XMI reader and writer | Browser, Node.js | Phase 2 |
+| `@sapwood/change` | Change recorder, Sapwood Protocol change format, transactions | Browser, Node.js | Phase 2 |
 | `@sapwood/edit` | Editing domain, commands, command stack, validation | Browser, Node.js | Planned |
 | `@sapwood/sync` | Sync client, local cache, pending queue | Browser | Planned |
 | `@sapwood/react`, `@sapwood/signals` | UI bindings | Browser | Planned |
-| `@sapwood/codegen` | Generator CLI and build plugins | Node.js | Planned |
+| `@sapwood/codegen` | Generator CLI and build plugins | Node.js | Phase 2 |
 | `@sapwood/modelhub` | EMF.cloud Model Hub adapter | Node.js, Theia | Planned |
 
 The Java side lives in [`java/`](java): Sapwood for Java (the protocol adapter over Java EMF) and the reference server that the conformance suite runs against. It is test infrastructure for now and is not published.
