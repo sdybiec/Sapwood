@@ -42,4 +42,4 @@ The number D2 was used for a proposed deviation that was withdrawn (cross-resour
 - **Java EMF**: `setURI(null)` is accepted and notifies. The resource then has no URI. Its fragments and `getEObject` still work, and a reference to one of its objects from another resource is saved as a bare fragment (`#/0/@main`), which reads back as an object of the referring resource. Any lookup in the resource set (`getResource`) throws `NullPointerException` while such a resource is in it, and so does `unload`, which stops halfway: the roots are removed but the objects are not turned into proxies. Recorded on Java EMF 2.44.0 and emfjson-jackson 2.3.0; the unload is left out of the scenario because of the state it leaves.
 - **Sapwood**: assigning null throws `IllegalArgument` and changes nothing. `Resource.uri` is typed as never null.
 - **Reason**: Java EMF does not work without a URI: lookups and unload fail, and saved references silently point at the wrong resource. There is no behavior here worth reproducing.
-- **Status**: proposed (December 2026). Sapwood already behaves this way; waiting for the user to accept it.
+- **Status**: accepted (December 2026).
