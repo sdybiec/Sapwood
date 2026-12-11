@@ -15,7 +15,7 @@ import {
   type Resource,
 } from "@sapwood/core";
 import { loadTree, type TreeNode } from "../../core/test/conformance/tree.js";
-import { createXmiFormat, loadXmi, saveXmi, xmiFormat } from "../src/index.js";
+import { createXmiFormat, ecoreFormat, loadXmi, saveXmi, xmiFormat } from "../src/index.js";
 
 // What the reader makes of a document is recorded on Java EMF, in the `xmi/load-*` scenarios. These
 // tests cover what is Sapwood's own or what Java EMF does badly (docs/decisions/0016).
@@ -137,6 +137,28 @@ describe("xmiFormat", () => {
     expect(saveXmi(made).startsWith('<?xml version="1.0" encoding="UTF-16"?>')).toBe(true);
     expect(() => xmiFormat.write(made)).toThrow(SapwoodError);
     expect(new TextDecoder().decode(createXmiFormat({ encoding: "UTF-8" }).write(made))).toContain('encoding="UTF-8"');
+  });
+});
+
+describe("ecoreFormat", () => {
+  it("stores a metamodel as Java EMF does, through a resource set", async () => {
+    const file = fileURLToPath(new URL("../../../conformance/fixtures/xmi/library.ecore", import.meta.url));
+    const written = readFileSync(file);
+    const store = new MemoryURIHandler();
+    await store.write(URI.createURI("mem:/m/library.ecore"), written);
+    const set = new ResourceSet();
+    set.uriConverter.handlers.push(store);
+    set.resourceFormats.register("ecore", ecoreFormat);
+    const made = set.createResource("mem:/m/library.ecore");
+
+    await made.load();
+    expect(made.errors).toEqual([]);
+    const pkg = made.contents.get(0);
+    expect(pkg.eGet(pkg.eClass().getEStructuralFeature("name")!)).toBe("library");
+
+    await store.delete(URI.createURI("mem:/m/library.ecore"));
+    await made.save();
+    expect(Buffer.from((await store.read(URI.createURI("mem:/m/library.ecore"))).contents).equals(written)).toBe(true);
   });
 });
 

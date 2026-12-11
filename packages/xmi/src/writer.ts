@@ -185,6 +185,13 @@ class Settings {
 /** The XMI format with the default options: an ASCII document. */
 export const xmiFormat: ResourceFormat = createXmiFormat();
 
+/**
+ * The format Java EMF gives `.ecore` files: XMI in UTF-8, lines wrapped at 80 characters and
+ * references written as URIs in attributes
+ * (`xmi/round-trip-ecore`). Register it for the `ecore` extension.
+ */
+export const ecoreFormat: ResourceFormat = createXmiFormat({ encoding: "UTF-8", lineWidth: 80, useEncodedAttributeStyle: true });
+
 interface Element {
   readonly name: string;
   readonly attributes: string[];

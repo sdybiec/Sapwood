@@ -14,7 +14,7 @@ Phase 1 is complete; see [phase-1.md](phase-1.md). This table tracks what phase 
 | XMI writer | `xmi` | Partly | `@sapwood/xmi`: sixteen `xmi/save-*` scenarios, with ten save options including UTF-8, line width and `xsi:schemaLocation` (ADR 0015). Open: nested packages, derived features, feature maps |
 | XMI reader (streaming, no DTD or external entities) | `xmi` | Partly | `loadXmi`: twelve `xmi/load-*` scenarios covering values, IDs, `href`, opposites, namespaces, malformed documents and encodings (ADR 0016, deviation D8). Open: feature maps, `xmi:Extension`, load options, nested packages |
 | XMI: `xmi:id`, `xsi:type`, `href`, multiple roots, annotations, save options | `xmi` | Open | |
-| XMI round trip of Java-written files, byte for byte (the gate) | `xmi` | Open | |
+| XMI round trip of Java-written files, byte for byte (the gate) | `xmi` | Partly | Three `xmi/round-trip-*` scenarios: `Ecore.ecore`, the five conformance metamodels and four instance documents come back byte for byte, also after proxies are resolved (ADR 0017). Not covered: feature maps, nested packages, `xmi:Extension`, files from real projects. The gate is not declared |
 | Proxies across XMI documents: `href`, unresolvable references survive a save | `xmi` | Open | Async resolution itself is done in the core (ADR 0004) |
 | Change model: `ChangeRecorder`, `ChangeDescription`, apply and reverse | `change` | Open | |
 | Change model: the Sapwood Protocol change format; transactions | `change` | Open | |

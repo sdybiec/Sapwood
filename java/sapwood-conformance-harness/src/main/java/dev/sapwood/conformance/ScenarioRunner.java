@@ -70,6 +70,20 @@ final class ScenarioRunner {
         .getResourceFactoryRegistry()
         .getExtensionToFactoryMap()
         .put("json", new JsonResourceFactory());
+    // A resource whose URI ends in .ecore is saved the way Java EMF saves metamodels.
+    resourceSet
+        .getResourceFactoryRegistry()
+        .getExtensionToFactoryMap()
+        .put("ecore", new org.eclipse.emf.ecore.xmi.impl.EcoreResourceFactoryImpl());
+  }
+
+  /** The bytes of a fixture file, by its path in the conformance directory. */
+  private byte[] fixtureBytes(JsonNode step) {
+    try {
+      return java.nio.file.Files.readAllBytes(metamodels.root().resolve(step.get("file").asText()));
+    } catch (java.io.IOException e) {
+      throw new HarnessError("cannot read fixture " + step.get("file") + ": " + e.getMessage());
+    }
   }
 
   ObjectNode run(JsonNode scenario) {
@@ -281,6 +295,12 @@ final class ScenarioRunner {
           }
           throw e;
         }
+        if (step.hasNonNull("file")) {
+          // A whole file is compared byte for byte in place of being recorded.
+          ObjectNode same = mapper.createObjectNode();
+          same.put("sameAsFile", java.util.Arrays.equals(out.toByteArray(), fixtureBytes(step)));
+          return same;
+        }
         // Without the option, the document is in the encoding the resource holds: the default, or
         // the one of the document it was loaded from.
         String held =
@@ -300,9 +320,12 @@ final class ScenarioRunner {
         // Reads an XMI document, given line by line, into the resource. "names" as for "load".
         Resource resource = resource(step);
         java.util.List<String> lines = new java.util.ArrayList<>();
-        step.get("xml").forEach(line -> lines.add(line.asText()));
+        step.path("xml").forEach(line -> lines.add(line.asText()));
         String encoding = step.path("encoding").asText("UTF-8");
-        byte[] bytes = String.join("\n", lines).getBytes(java.nio.charset.Charset.forName(encoding));
+        byte[] bytes =
+            step.hasNonNull("file")
+                ? fixtureBytes(step)
+                : String.join("\n", lines).getBytes(java.nio.charset.Charset.forName(encoding));
         java.util.Map<String, Object> options = new java.util.HashMap<>();
         step.path("options")
             .fields()

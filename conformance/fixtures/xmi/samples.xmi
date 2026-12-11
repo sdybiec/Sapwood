@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:catalog="http://sapwood.example/conformance/catalog/1.0.0">
+  <catalog:Sample flag="true" count="-42" small="300" tiny="-7" big="9007199254740993" ratio="1.0E10" part="1.1" letter="233" when="2020-09-13T12:26:40.123+0000" data="00FF10" huge="123456789012345678901234567890" boxedInt="0" boxedFlag="false" boxedBig="-1" boxedRatio="NaN" level="high!" start="LOW" limit="8">
+    <counts>3</counts>
+    <counts>1</counts>
+    <counts>2</counts>
+    <bigs>-9223372036854775808</bigs>
+    <whens>1999-12-31T23:59:59.000+0000</whens>
+    <ratios>0.5</ratios>
+    <ratios>0.5</ratios>
+    <ratios>-Infinity</ratios>
+    <levels>MID</levels>
+    <levels>high!</levels>
+  </catalog:Sample>
+  <catalog:Sample/>
+</xmi:XMI>

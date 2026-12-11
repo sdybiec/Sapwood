@@ -1,0 +1,84 @@
+{
+  "id": "xmi/round-trip-catalog",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Instance documents Java EMF wrote, read and written again: two documents that refer to each other, and one with every data type. The saved bytes equal the file's, before and after the proxies are resolved.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "a",
+      "uri": "mem:/fixtures/xmi/catalog-a.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "a",
+      "file": "fixtures/xmi/catalog-a.xmi"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "a"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "a",
+      "file": "fixtures/xmi/catalog-a.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "b",
+      "uri": "mem:/fixtures/xmi/catalog-b.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "b",
+      "file": "fixtures/xmi/catalog-b.xmi"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "b"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "b",
+      "file": "fixtures/xmi/catalog-b.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "s",
+      "uri": "mem:/fixtures/xmi/samples.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "s",
+      "file": "fixtures/xmi/samples.xmi"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "s"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "s",
+      "file": "fixtures/xmi/samples.xmi"
+    },
+    {
+      "op": "resolveAll",
+      "resource": "a"
+    },
+    {
+      "op": "resolveAll",
+      "resource": "b"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "a",
+      "file": "fixtures/xmi/catalog-a.xmi"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "b",
+      "file": "fixtures/xmi/catalog-b.xmi"
+    }
+  ]
+}

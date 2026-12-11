@@ -2,14 +2,15 @@
 
 XMI for **Sapwood for TypeScript**, interchangeable with Java EMF. One model. Every platform.
 
-Status: phase 2, in progress. The writer and the reader are here; the round trip of Java-written files is not yet checked.
+Status: phase 2, in progress. The writer and the reader are here, and files Java EMF wrote come back byte for byte: `Ecore.ecore`, the conformance metamodels and instance documents (`conformance/fixtures/xmi`).
 
 ```ts
 import { ResourceSet } from "@sapwood/core";
-import { createXmiFormat, loadXmi, saveXmi, xmiFormat } from "@sapwood/xmi";
+import { createXmiFormat, ecoreFormat, loadXmi, saveXmi, xmiFormat } from "@sapwood/xmi";
 
 const set = new ResourceSet();
 set.resourceFormats.register("xmi", xmiFormat);
+set.resourceFormats.register("ecore", ecoreFormat); // metamodels, as Java EMF stores them
 
 const text = saveXmi(resource); // the document Java EMF would write
 await resource.save();          // the same, through the set's URI handlers

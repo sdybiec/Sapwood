@@ -1,0 +1,28 @@
+{
+  "id": "xmi/round-trip-library",
+  "level": 2,
+  "requires": "xmi",
+  "description": "An instance document Java EMF wrote, with opposites, a null value and many-valued attributes, read and written again. The saved bytes equal the file's.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "l",
+      "uri": "mem:/fixtures/xmi/library.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "l",
+      "file": "fixtures/xmi/library.xmi"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "l"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "l",
+      "file": "fixtures/xmi/library.xmi"
+    }
+  ]
+}

@@ -91,7 +91,8 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | `isModified`, `isTrackingModification` | `resource` | boolean |
 | `unload` | `resource` | none |
 | `convert` | `dataType` (a metamodel URI), `literal` | `{ "value", "literal" }`: the literal read as a value of the data type by `createFromString`, and that value written back by `convertToString`. A value with no neutral form is `"opaque": true` |
-| `loadXmi` | `resource`, `xml` (the document's lines), optional `encoding` (the bytes the document is handed over as: `UTF-8` by default, `UTF-16`, `ISO-8859-1`), optional `names` as for `load` | none. Reads the XMI document into the resource; a document that leaves errors fails with `IllegalArgument` after its notifications. Needs `"requires": "xmi"` |
+| `loadXmi` | `resource`, `xml` (the document's lines) or `file` (a path in this directory, read as bytes), optional `encoding` (the bytes the document is handed over as: `UTF-8` by default, `UTF-16`, `ISO-8859-1`), optional `names` as for `load` | none. Reads the XMI document into the resource; a document that leaves errors fails with `IllegalArgument` after its notifications. Needs `"requires": "xmi"` |
+| `saveXmi` with `file` | `resource`, `file` | `{ "sameAsFile": boolean }`: whether the saved bytes equal the file's. A resource whose URI ends in `.ecore` is saved as Java EMF's Ecore resource factory saves it |
 | `diagnostics` | `resource` | `{ "errors": [...], "warnings": [...] }`, each entry `{ "diagnostic": kind }` |
 | `saveXmi` | `resource`, optional `options` (Java EMF's XMI option names with boolean, number or text values, such as `ENCODING`, `LINE_WIDTH`, `KEEP_DEFAULT_CONTENT`) | `{ "xml": [line, …] }`: the XMI document the resource is saved as, split at line breaks, so a document that ends with one has `""` as its last line. Generated IDs stand as `"<id:n>"`. Needs `"requires": "xmi"` |
 | `setMetamodelUri` | `uri` (null to undo) | none. Says where the scenario's metamodel is stored, for what a saved document says about its location. On Java EMF the metamodel's resource gets this URI in place of the namespace URI; in Sapwood the package becomes a root of a resource with it. The run undoes it at its end, and steps that read metamodel URIs should not follow it |
@@ -101,7 +102,7 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | `isLoaded` | `resource` | boolean |
 | `adapterCount` | `target` | how many adapters the object has, the recorder included |
 
-`load` and `save` take `"file"`, a path in this directory, in place of a document: `load` reads the document from the file, and `save` answers `{ "sameAsFile": boolean }`. `fixtures/Ecore.json` is Java EMF's `Ecore.ecore` as emfjson-jackson writes it; the recorder regenerates it on every run.
+`load` and `save` take `"file"`, a path in this directory, in place of a document: `load` reads the document from the file, and `save` answers `{ "sameAsFile": boolean }`. `fixtures/Ecore.json` is Java EMF's `Ecore.ecore` as emfjson-jackson writes it; the recorder regenerates it on every run. `fixtures/xmi/` holds XMI files Java EMF wrote, also regenerated on every run: `Ecore.ecore` from the EMF jar and the suite's metamodels, read and saved again, and instance documents built by `XmiFixtures.java`. The `xmi/round-trip-*` scenarios load each one and save it back.
 
 `save` and `load` need a resource whose URI ends in `.json`; on Java EMF that makes it an emfjson-jackson resource. Sapwood runs them as `saveEmfJson` and `loadEmfJson`. emfjson-jackson can resolve a loaded proxy while saving and Sapwood never does, so scenarios do not save a resource that holds one. See [ADR 0006](../docs/decisions/0006-emfjson.md).
 
