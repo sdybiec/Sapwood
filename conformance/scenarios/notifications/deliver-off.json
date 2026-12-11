@@ -1,0 +1,176 @@
+{
+ "id": "notifications/deliver-off",
+ "level": 1,
+ "description": "Switching delivery off on one object silences that object only: the other end of an opposite and the container still notify.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "create",
+   "class": "Writer",
+   "as": "w1"
+  },
+  {
+   "op": "create",
+   "class": "Writer",
+   "as": "w2"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b1"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b2"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b3"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s1"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s2"
+  },
+  {
+   "op": "setDeliver",
+   "target": "w1",
+   "value": false
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "author",
+   "value": {
+    "ref": "w1"
+   }
+  },
+  {
+   "op": "addAll",
+   "target": "w1",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b2"
+    },
+    {
+     "ref": "b3"
+    }
+   ]
+  },
+  {
+   "op": "set",
+   "target": "b2",
+   "feature": "author",
+   "value": {
+    "ref": "w2"
+   }
+  },
+  {
+   "op": "clear",
+   "target": "w1",
+   "feature": "books"
+  },
+  {
+   "op": "deliver",
+   "target": "w1"
+  },
+  {
+   "op": "setDeliver",
+   "target": "w1",
+   "value": true
+  },
+  {
+   "op": "setDeliver",
+   "target": "b1",
+   "value": false
+  },
+  {
+   "op": "add",
+   "target": "w1",
+   "feature": "books",
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "w2",
+   "feature": "books",
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s1",
+   "feature": "books",
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s2",
+   "feature": "books",
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "title",
+   "value": "quiet"
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "tags",
+   "value": "t"
+  },
+  {
+   "op": "setDeliver",
+   "target": "b1",
+   "value": true
+  },
+  {
+   "op": "setDeliver",
+   "target": "s2",
+   "value": false
+  },
+  {
+   "op": "add",
+   "target": "s1",
+   "feature": "books",
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s2",
+   "feature": "books",
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "clear",
+   "target": "s2",
+   "feature": "books"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "title"
+  }
+ ]
+}

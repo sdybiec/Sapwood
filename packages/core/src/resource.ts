@@ -11,6 +11,7 @@ import {
   internalListOf,
   internalOnRemoveRoot,
   internalSetDirectResource,
+  deferInBatch,
   internalSetProxyURI,
   internalSlotsOf,
   notify,
@@ -369,6 +370,9 @@ export class Resource {
     wasSet: boolean,
     isTouch: boolean,
   ): void {
+    if (deferInBatch(() => this.#notify(type, featureID, oldValue, newValue, position, wasSet, isTouch))) {
+      return;
+    }
     if (this.#deliver && this.#adapters.size > 0) {
       deliver(this.#adapters.toArray(), {
         eventType: type,

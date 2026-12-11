@@ -1,0 +1,363 @@
+{
+ "id": "notifications/touch-and-no-change",
+ "level": 1,
+ "description": "Which operations that change nothing still notify, as a touch or otherwise, and which stay silent.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "create",
+   "class": "Writer",
+   "as": "w1"
+  },
+  {
+   "op": "create",
+   "class": "Writer",
+   "as": "w2"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b1"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b2"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b3"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s1"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s2"
+  },
+  {
+   "op": "create",
+   "class": "Cover",
+   "as": "cv"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "title",
+   "value": "x"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "title",
+   "value": "x"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "title",
+   "value": null
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "title",
+   "value": null
+  },
+  {
+   "op": "unset",
+   "target": "b1",
+   "feature": "title"
+  },
+  {
+   "op": "unset",
+   "target": "b1",
+   "feature": "pages"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "pages",
+   "value": 0
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "isbn",
+   "value": null
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "isbn",
+   "value": null
+  },
+  {
+   "op": "unset",
+   "target": "b1",
+   "feature": "isbn"
+  },
+  {
+   "op": "unset",
+   "target": "b1",
+   "feature": "isbn"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "cover",
+   "value": {
+    "ref": "cv"
+   }
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "cover",
+   "value": {
+    "ref": "cv"
+   }
+  },
+  {
+   "op": "unset",
+   "target": "b1",
+   "feature": "cover"
+  },
+  {
+   "op": "unset",
+   "target": "b1",
+   "feature": "cover"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "cover",
+   "value": null
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "author",
+   "value": {
+    "ref": "w1"
+   }
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "author",
+   "value": {
+    "ref": "w1"
+   }
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "author",
+   "value": null
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "author",
+   "value": null
+  },
+  {
+   "op": "unset",
+   "target": "b1",
+   "feature": "author"
+  },
+  {
+   "op": "add",
+   "target": "s1",
+   "feature": "books",
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "shelf",
+   "value": {
+    "ref": "s1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s1",
+   "feature": "books",
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s1",
+   "feature": "books",
+   "value": {
+    "ref": "b1"
+   },
+   "index": 0
+  },
+  {
+   "op": "setAt",
+   "target": "s1",
+   "feature": "books",
+   "index": 0,
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "move",
+   "target": "s1",
+   "feature": "books",
+   "from": 0,
+   "to": 0
+  },
+  {
+   "op": "addAll",
+   "target": "s1",
+   "feature": "books",
+   "values": []
+  },
+  {
+   "op": "addAll",
+   "target": "s1",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b1"
+    }
+   ]
+  },
+  {
+   "op": "addAll",
+   "target": "s1",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b1"
+    },
+    {
+     "ref": "b2"
+    }
+   ]
+  },
+  {
+   "op": "removeAll",
+   "target": "s1",
+   "feature": "books",
+   "values": []
+  },
+  {
+   "op": "removeAll",
+   "target": "s1",
+   "feature": "books",
+   "values": [
+    {
+     "ref": "b3"
+    }
+   ]
+  },
+  {
+   "op": "remove",
+   "target": "s1",
+   "feature": "books",
+   "value": {
+    "ref": "b3"
+   }
+  },
+  {
+   "op": "clear",
+   "target": "s2",
+   "feature": "books"
+  },
+  {
+   "op": "unset",
+   "target": "s2",
+   "feature": "books"
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "tags",
+   "value": "a"
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "tags",
+   "value": "a"
+  },
+  {
+   "op": "setAt",
+   "target": "b1",
+   "feature": "tags",
+   "index": 0,
+   "value": "a"
+  },
+  {
+   "op": "addAll",
+   "target": "b1",
+   "feature": "tags",
+   "values": [
+    "a",
+    "a"
+   ]
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "notes",
+   "value": "n"
+  },
+  {
+   "op": "setAt",
+   "target": "b1",
+   "feature": "notes",
+   "index": 0,
+   "value": "n"
+  },
+  {
+   "op": "clear",
+   "target": "b2",
+   "feature": "notes"
+  },
+  {
+   "op": "clear",
+   "target": "b2",
+   "feature": "tags"
+  },
+  {
+   "op": "add",
+   "target": "w1",
+   "feature": "books",
+   "value": {
+    "ref": "b2"
+   }
+  },
+  {
+   "op": "setAt",
+   "target": "w1",
+   "feature": "books",
+   "index": 1,
+   "value": {
+    "ref": "b2"
+   }
+  },
+  {
+   "op": "set",
+   "target": "b2",
+   "feature": "author",
+   "value": {
+    "ref": "w1"
+   }
+  }
+ ]
+}
