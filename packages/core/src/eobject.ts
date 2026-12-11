@@ -1,5 +1,6 @@
 import type { EClass, EOperation, EReference, EStructuralFeature } from "./ecore/metaobjects.js";
-import { EListImpl, type EList } from "./elist.js";
+import { EListImpl, type EList, type InternalList } from "./elist.js";
+import { FeatureMapImpl } from "./feature-map.js";
 import { illegalArgument, unsupported, wrongType } from "./errors.js";
 import { AdapterList, EventType, NO_INDEX, type Adapter, type Notification } from "./notification.js";
 import type { Resource } from "./resource.js";
@@ -70,7 +71,7 @@ let setContainer: (o: BasicEObject, container: BasicEObject | null, feature: ERe
 let setEClass: (o: BasicEObject, eClass: EClass) => void;
 let setFrozen: (o: BasicEObject) => void;
 let isFrozen: (o: BasicEObject) => boolean;
-let listOf: (o: BasicEObject, id: number, feature: EStructuralFeature) => EListImpl<unknown>;
+let listOf: (o: BasicEObject, id: number, feature: EStructuralFeature) => InternalList<unknown>;
 let directResourceOf: (o: BasicEObject) => Resource | null;
 let setDirectResource: (o: BasicEObject, resource: Resource | null) => void;
 let setProxyURI: (o: BasicEObject, uri: URI | string | null) => void;
@@ -123,9 +124,16 @@ export class BasicEObject implements EObject {
       o.#proxyURI = typeof uri === "string" ? URI.createURI(uri) : uri;
     };
     listOf = (o, id, feature) => {
-      let list = o.#slots[id] as EListImpl<unknown> | undefined;
+      let list = o.#slots[id] as InternalList<unknown> | undefined;
       if (list === undefined) {
-        list = new EListImpl<unknown>(o, feature);
+        // The values of a feature that belongs to a feature map live in the map.
+        const map = o.#eClass === null ? null : groupOf(o, feature);
+        if (map !== null) {
+          return map.memberList(feature);
+        }
+        list = feature.isFeatureMap
+          ? (new FeatureMapImpl(o, feature) as unknown as InternalList<unknown>)
+          : new EListImpl<unknown>(o, feature);
         o.#slots[id] = list;
       }
       return list;
@@ -168,6 +176,10 @@ export class BasicEObject implements EObject {
         ? this.#container
         : null;
     }
+    const map = groupOf(this, feature);
+    if (map !== null) {
+      return map.singleGet(feature);
+    }
     const value = this.#slots[id];
     return value === undefined ? feature.defaultValue : value;
   }
@@ -205,7 +217,10 @@ export class BasicEObject implements EObject {
     if (!feature.many && this.eCustomSet(id, feature, feature.isReference ? null : feature.defaultValue)) {
       return;
     }
-    if (feature.many) {
+    const map = feature.many ? null : groupOf(this, feature);
+    if (map !== null) {
+      map.singleUnset(feature);
+    } else if (feature.many) {
       this.eListView(id, feature, listOf(this, id, feature)).clear();
     } else if (feature.unsettable) {
       unsetSingle(this, id, feature);
@@ -241,11 +256,24 @@ export class BasicEObject implements EObject {
     return this.#referenced((reference) => !reference.containment && !reference.container);
   }
 
-  /** As recorded in `contents/*`: the values of the chosen references that are set, in feature order. */
+  /**
+   * As recorded in `contents/*`: the values of the chosen references that are set, in feature
+   * order. The values a feature map holds are listed in the map's place, in its order
+   * (`featuremaps/group-members`).
+   */
   #referenced(chosen: (reference: EReference) => boolean): EObject[] {
     const result: EObject[] = [];
-    for (const feature of this.eClass().eAllStructuralFeatures) {
-      if (!feature.isReference || !chosen(feature as EReference) || !this.eIsSet(feature)) {
+    const eClass = this.eClass();
+    for (const feature of eClass.eAllStructuralFeatures) {
+      if (feature.isFeatureMap) {
+        for (const entry of this.eSlotItems<{ eStructuralFeature: EStructuralFeature; value: unknown }>(eClass.getFeatureID(feature))) {
+          if (entry.eStructuralFeature.isReference && chosen(entry.eStructuralFeature as EReference)) {
+            result.push(entry.value as EObject);
+          }
+        }
+        continue;
+      }
+      if (!feature.isReference || !chosen(feature as EReference) || eClass.eGroupOf(feature) !== null || !this.eIsSet(feature)) {
         continue;
       }
       const value = this.eGet(feature);
@@ -368,7 +396,7 @@ export class BasicEObject implements EObject {
    * The list callers see for a many-valued feature. A class overrides this when changes to the
    * list have to keep another feature in step; `list` is the stored one.
    */
-  protected eListView(_id: number, _feature: EStructuralFeature, list: EListImpl<unknown>): EList<unknown> {
+  protected eListView(_id: number, _feature: EStructuralFeature, list: InternalList<unknown>): EList<unknown> {
     return list;
   }
 
@@ -472,7 +500,20 @@ function isContainerReference(feature: EStructuralFeature): feature is EReferenc
   return feature.isReference && (feature as EReference).container;
 }
 
+/** The feature map that holds the values of `feature` in this object, or null for an ordinary feature. */
+function groupOf(object: BasicEObject, feature: EStructuralFeature): FeatureMapImpl | null {
+  const eClass = object.eClass();
+  const map = eClass.eGroupOf(feature);
+  return map === null ? null : (listOf(object, eClass.getFeatureID(map), map) as unknown as FeatureMapImpl);
+}
+
+export { groupOf as internalGroupOf };
+
 function isSetInSlot(object: BasicEObject, id: number, feature: EStructuralFeature): boolean {
+  const map = groupOf(object, feature);
+  if (map !== null) {
+    return map.memberCount(feature) > 0;
+  }
   if (feature.many) {
     const list = slotsOf(object)[id] as EListImpl<unknown> | undefined;
     return list !== undefined && list.size > 0;
@@ -682,6 +723,11 @@ export function deliver(adapters: readonly Adapter[], notification: Notification
 // Single-valued features
 
 export function setSingle(object: BasicEObject, id: number, feature: EStructuralFeature, value: unknown): void {
+  const map = groupOf(object, feature);
+  if (map !== null) {
+    map.singleSet(feature, value);
+    return;
+  }
   const slots = slotsOf(object);
   const wasSet = isSetInSlot(object, id, feature);
 
@@ -800,6 +846,11 @@ export function inverseAdd(owner: BasicEObject, reference: EReference, value: Ba
     listOf(value, value.eClass().getFeatureID(opposite), opposite).basicAdd(owner);
     return;
   }
+  const map = groupOf(value, opposite);
+  if (map !== null) {
+    map.memberBasicAdd(opposite, owner);
+    return;
+  }
   const id = value.eClass().getFeatureID(opposite);
   const slots = slotsOf(value);
   const old = (slots[id] ?? null) as BasicEObject | null;
@@ -838,6 +889,11 @@ function removeFromOpposite(value: BasicEObject, feature: EReference, owner: Bas
   const id = value.eClass().getFeatureID(feature);
   if (feature.many) {
     listOf(value, id, feature).basicRemove(owner);
+    return;
+  }
+  const map = groupOf(value, feature);
+  if (map !== null) {
+    map.memberBasicRemove(feature, owner);
     return;
   }
   const slots = slotsOf(value);
@@ -957,6 +1013,11 @@ function basicRemoveFromContainer(child: BasicEObject, container: BasicEObject, 
     listOf(container, id, feature).basicRemove(child);
     return;
   }
+  const map = groupOf(container, feature);
+  if (map !== null) {
+    map.memberBasicRemove(feature, child);
+    return;
+  }
   const slots = slotsOf(container);
   if (slots[id] === child) {
     slots[id] = null;
@@ -969,6 +1030,16 @@ function basicAddToFeature(container: BasicEObject, feature: EReference, child: 
   const id = container.eClass().getFeatureID(feature);
   if (feature.many) {
     listOf(container, id, feature).basicAdd(child);
+    return;
+  }
+  const map = groupOf(container, feature);
+  if (map !== null) {
+    const old = map.singleGet(feature) as BasicEObject | null;
+    if (old !== null) {
+      setContainer(old, null, null);
+      notifyContainerReferenceCleared(old, feature, container);
+    }
+    map.memberBasicAdd(feature, child);
     return;
   }
   const slots = slotsOf(container);

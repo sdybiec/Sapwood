@@ -38,6 +38,12 @@ final class Metamodels {
           // A registered package is addressed by its namespace URI, not by where its file is.
           resource.setURI(URI.createURI(pkg.getNsURI()));
           resourceSet.getPackageRegistry().put(pkg.getNsURI(), pkg);
+          // Java EMF registers one package at a time; an application registers nested ones too.
+          for (java.util.Iterator<org.eclipse.emf.ecore.EObject> all = pkg.eAllContents(); all.hasNext(); ) {
+            if (all.next() instanceof EPackage nested && nested.getNsURI() != null) {
+              resourceSet.getPackageRegistry().put(nested.getNsURI(), nested);
+            }
+          }
           return pkg;
         });
   }

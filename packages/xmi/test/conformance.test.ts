@@ -1,5 +1,15 @@
 import { defineConformanceTests } from "../../core/test/conformance/harness.js";
-import { loadXmi, saveXmi, type XmiSaveOptions } from "../src/index.js";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { ecoreFormat, loadXmi, saveXmi, xmiFormat, type XmiSaveOptions } from "../src/index.js";
+
+/** The bytes of a fixture file, by its path in the conformance directory. */
+function fixture(path: string): Uint8Array {
+  return readFileSync(fileURLToPath(new URL(`../../../conformance/${path}`, import.meta.url)));
+}
+
+/** Where the first difference between two documents is, for a failing round trip. */
+let firstDifference = "";
 
 // Java EMF's option names, as scenarios give them, and Sapwood's.
 const OPTIONS: Readonly<Record<string, keyof XmiSaveOptions>> = {
@@ -48,13 +58,33 @@ defineConformanceTests("xmi", {
   loadXmi: (step, context) => {
     const resource = context.resource(step["resource"] as string);
     try {
-      loadXmi(resource, encode((step["xml"] as string[]).join("\n"), (step["encoding"] as string | undefined) ?? "UTF-8"));
+      loadXmi(
+        resource,
+        step["file"] !== undefined
+          ? fixture(step["file"] as string)
+          : encode((step["xml"] as string[]).join("\n"), (step["encoding"] as string | undefined) ?? "UTF-8"),
+      );
     } finally {
       context.bind(resource, step["names"] as Record<string, string> | undefined);
     }
     return undefined;
   },
   saveXmi: (step, context) => {
+    if (step["file"] !== undefined) {
+      // A whole file is compared byte for byte; `.ecore` resources save as Java EMF's do.
+      const resource = context.resource(step["resource"] as string);
+      const saved = (resource.uri.fileExtension === "ecore" ? ecoreFormat : xmiFormat).write(resource);
+      const wanted = fixture(step["file"] as string);
+      const same = saved.length === wanted.length && saved.every((byte, i) => byte === wanted[i]);
+      if (!same) {
+        const got = new TextDecoder().decode(saved).split("\n");
+        const want = new TextDecoder().decode(wanted).split("\n");
+        const at = want.findIndex((line, i) => line !== got[i]);
+        firstDifference = `line ${at + 1}:\n  file : ${want[at]}\n  saved: ${got[at]}`;
+        console.log(`${step["file"] as string} ${firstDifference}`);
+      }
+      return { sameAsFile: same };
+    }
     const text = saveXmi(context.resource(step["resource"] as string), options(step["options"] as Record<string, unknown> | undefined));
     return { xml: context.standInAll(text).split("\n") };
   },

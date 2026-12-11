@@ -1,0 +1,294 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "groups",
+  "nsURI" : "http://sapwood.example/conformance/groups/1.0.0",
+  "nsPrefix" : "groups",
+  "eClassifiers" : [
+    {
+      "$id" : "//Part",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Part",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Part/name",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "name",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Bolt",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Bolt",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Part"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Bolt/size",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "size",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Kit",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Kit",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Kit/title",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "title",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Kit/contents",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//Kit/contents/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Kit/contents/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "kind",
+                  "value" : "group"
+                },
+                {
+                  "$id" : "//Kit/contents/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "name",
+                  "value" : "contents:1"
+                }
+              ]
+            }
+          ],
+          "name" : "contents",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EFeatureMapEntry"
+          }
+        },
+        {
+          "$id" : "//Kit/parts",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "eAnnotations" : [
+            {
+              "$id" : "//Kit/parts/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Kit/parts/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "kind",
+                  "value" : "element"
+                },
+                {
+                  "$id" : "//Kit/parts/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "name",
+                  "value" : "parts"
+                },
+                {
+                  "$id" : "//Kit/parts/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "group",
+                  "value" : "#contents:1"
+                }
+              ]
+            }
+          ],
+          "name" : "parts",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Part"
+          },
+          "volatile" : true,
+          "transient" : true,
+          "derived" : true,
+          "containment" : true
+        },
+        {
+          "$id" : "//Kit/labels",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//Kit/labels/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Kit/labels/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "kind",
+                  "value" : "element"
+                },
+                {
+                  "$id" : "//Kit/labels/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "name",
+                  "value" : "labels"
+                },
+                {
+                  "$id" : "//Kit/labels/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "group",
+                  "value" : "#contents:1"
+                }
+              ]
+            }
+          ],
+          "name" : "labels",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "volatile" : true,
+          "transient" : true,
+          "derived" : true
+        },
+        {
+          "$id" : "//Kit/spare",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "eAnnotations" : [
+            {
+              "$id" : "//Kit/spare/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Kit/spare/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "kind",
+                  "value" : "element"
+                },
+                {
+                  "$id" : "//Kit/spare/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "name",
+                  "value" : "spare"
+                },
+                {
+                  "$id" : "//Kit/spare/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "group",
+                  "value" : "#contents:1"
+                }
+              ]
+            }
+          ],
+          "name" : "spare",
+          "eType" : {
+            "$ref" : "//Part"
+          },
+          "volatile" : true,
+          "transient" : true,
+          "derived" : true,
+          "containment" : true
+        },
+        {
+          "$id" : "//Kit/uses",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "eAnnotations" : [
+            {
+              "$id" : "//Kit/uses/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Kit/uses/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "kind",
+                  "value" : "element"
+                },
+                {
+                  "$id" : "//Kit/uses/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "name",
+                  "value" : "uses"
+                },
+                {
+                  "$id" : "//Kit/uses/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "group",
+                  "value" : "#contents:1"
+                }
+              ]
+            }
+          ],
+          "name" : "uses",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Part"
+          },
+          "volatile" : true,
+          "transient" : true,
+          "derived" : true
+        },
+        {
+          "$id" : "//Kit/note",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//Kit/note/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Kit/note/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "kind",
+                  "value" : "element"
+                },
+                {
+                  "$id" : "//Kit/note/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "name",
+                  "value" : "note"
+                },
+                {
+                  "$id" : "//Kit/note/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "group",
+                  "value" : "#contents:1"
+                }
+              ]
+            }
+          ],
+          "name" : "note",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "volatile" : true,
+          "transient" : true,
+          "derived" : true
+        },
+        {
+          "$id" : "//Kit/extra",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "extra",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Part"
+          },
+          "containment" : true
+        }
+      ]
+    }
+  ]
+}

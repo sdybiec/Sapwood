@@ -1,4 +1,4 @@
-import { ReadonlyEList, type EList, type EListImpl } from "../elist.js";
+import { ReadonlyEList, type EList, type EListImpl, type InternalList } from "../elist.js";
 import {
   BasicEObject,
   checkReferenceValue,
@@ -162,6 +162,25 @@ interface ClassCache {
   readonly byName: ReadonlyMap<string, EStructuralFeature>;
   readonly allOperations: readonly EOperation[];
   readonly operationIds: ReadonlyMap<EOperation, number>;
+  /** For each feature that belongs to a feature map, that map; null when the class has no map. */
+  readonly groups: ReadonlyMap<EStructuralFeature, EStructuralFeature> | null;
+}
+
+/** The annotation source of extended metadata, which says which features belong to a feature map. */
+const EXTENDED_META_DATA = "http:///org/eclipse/emf/ecore/util/ExtendedMetaData";
+const FEATURE_MAP_ENTRY_CLASS = "org.eclipse.emf.ecore.util.FeatureMap$Entry";
+
+function extendedMetaData(feature: EStructuralFeature, key: string): string | null {
+  const annotation = feature.getEAnnotation(EXTENDED_META_DATA);
+  if (annotation === null) {
+    return null;
+  }
+  for (const detail of annotation.eDetailItems()) {
+    if (detail.eGet("key") === key) {
+      return (detail.eGet("value") ?? null) as string | null;
+    }
+  }
+  return null;
 }
 
 export class EClass extends EClassifier {
@@ -189,7 +208,7 @@ export class EClass extends EClassifier {
     });
   }
 
-  protected override eListView(id: number, feature: EStructuralFeature, list: EListImpl<unknown>): EList<unknown> {
+  protected override eListView(id: number, feature: EStructuralFeature, list: InternalList<unknown>): EList<unknown> {
     if (id === F.ECLASS__ESUPER_TYPES) {
       return this.eTypeLists().plainView;
     }
@@ -270,6 +289,15 @@ export class EClass extends EClassifier {
   /** The feature's ID in this class, or -1. */
   getFeatureID(feature: EStructuralFeature): number {
     return this.#computed().ids.get(feature) ?? -1;
+  }
+
+  /**
+   * The feature map a feature of this class belongs to, or null. A feature belongs to a map when
+   * its extended metadata names the map as its `group`: its values are then entries of the map.
+   */
+  eGroupOf(feature: EStructuralFeature): EStructuralFeature | null {
+    const groups = this.#computed().groups;
+    return groups === null ? null : (groups.get(feature) ?? null);
   }
 
   getEStructuralFeature(nameOrID: string | number): EStructuralFeature | null {
@@ -416,7 +444,24 @@ export class EClass extends EClassifier {
     }
     const operationIds = new Map<EOperation, number>();
     allOperations.forEach((operation, i) => operationIds.set(operation, i));
-    const cache: ClassCache = { allSuperTypes, allGenericSuperTypes, allFeatures, ids, byName, allOperations, operationIds };
+    let groups: Map<EStructuralFeature, EStructuralFeature> | null = null;
+    const maps = allFeatures.filter((feature) => feature.isFeatureMap);
+    if (maps.length > 0) {
+      groups = new Map();
+      for (const feature of allFeatures) {
+        const group = feature.isFeatureMap ? null : extendedMetaData(feature, "group");
+        if (group === null) {
+          continue;
+        }
+        // "#name" names a map of the same namespace by its extended metadata name.
+        const name = group.slice(group.lastIndexOf("#") + 1);
+        const map = maps.find((candidate) => (extendedMetaData(candidate, "name") ?? candidate.name) === name);
+        if (map !== undefined) {
+          groups.set(feature, map);
+        }
+      }
+    }
+    const cache: ClassCache = { allSuperTypes, allGenericSuperTypes, allFeatures, ids, byName, allOperations, operationIds, groups };
     if (this.eFrozen) {
       this.#cache = cache;
     }
@@ -566,6 +611,11 @@ export class EAnnotation extends EModelElement {
   get source(): string | null {
     return (this.eSlot(F.EANNOTATION__SOURCE) ?? null) as string | null;
   }
+
+  /** The details, read without creating the list. Internal. */
+  eDetailItems(): readonly BasicEObject[] {
+    return this.eSlotItems<BasicEObject>(F.EANNOTATION__DETAILS);
+  }
 }
 
 /**
@@ -614,7 +664,7 @@ export class ETypeParameter extends ENamedElement {
     return result;
   }
 
-  protected override eListView(id: number, feature: EStructuralFeature, list: EListImpl<unknown>): EList<unknown> {
+  protected override eListView(id: number, feature: EStructuralFeature, list: InternalList<unknown>): EList<unknown> {
     if (id !== F.ETYPE_PARAMETER__EBOUNDS) {
       return super.eListView(id, feature, list);
     }
@@ -929,6 +979,12 @@ export class ETypedElement extends ENamedElement {
     return (this.eSlot(F.ETYPED_ELEMENT__ETYPE) ?? null) as EClassifier | null;
   }
 
+  /** Whether this is a feature map: a many-valued attribute whose values are feature map entries. */
+  get isFeatureMap(): boolean {
+    const type = this.eSlot(F.ETYPED_ELEMENT__ETYPE) as EClassifier | null | undefined;
+    return type != null && type.instanceClassName === FEATURE_MAP_ENTRY_CLASS && this.many;
+  }
+
   /** The type as a generic type. Every element with a type has one; `eType` is its raw type. */
   get eGenericType(): EGenericType | null {
     return (this.eSlot(F.ETYPED_ELEMENT__EGENERIC_TYPE) ?? null) as EGenericType | null;
@@ -1234,7 +1290,7 @@ export class EOperation extends ETypedElement {
     return typeLists(this, F.EOPERATION__EEXCEPTIONS, F.EOPERATION__EGENERIC_EXCEPTIONS, (generic) => generic.eRawType);
   }
 
-  protected override eListView(id: number, feature: EStructuralFeature, list: EListImpl<unknown>): EList<unknown> {
+  protected override eListView(id: number, feature: EStructuralFeature, list: InternalList<unknown>): EList<unknown> {
     if (id === F.EOPERATION__EEXCEPTIONS) {
       return this.eTypeLists().plainView;
     }

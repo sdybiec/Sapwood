@@ -1,0 +1,1574 @@
+{
+  "scenario" : "xmi/load-groups",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "d1"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Kit"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "labels",
+          "value" : "y"
+        },
+        {
+          "entry" : "parts",
+          "value" : {
+            "unnamed" : "Part"
+          }
+        },
+        {
+          "entry" : "labels",
+          "value" : "x"
+        },
+        {
+          "entry" : "parts",
+          "value" : {
+            "unnamed" : "Bolt"
+          }
+        },
+        {
+          "entry" : "spare",
+          "value" : {
+            "unnamed" : "Part"
+          }
+        },
+        {
+          "entry" : "note",
+          "value" : "hi"
+        },
+        {
+          "entry" : "uses",
+          "value" : {
+            "unnamed" : "Part",
+            "proxy" : "mem:/docs/d1.xmi#//@parts.0"
+          }
+        },
+        {
+          "entry" : "labels",
+          "value" : ""
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Part"
+        },
+        {
+          "unnamed" : "Bolt"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Part",
+          "proxy" : "mem:/docs/d1.xmi#//@parts.0"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "unnamed" : "Part"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : "hi",
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Part"
+        }
+      ],
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d1k"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "uses",
+          "featureID" : 5,
+          "oldValue" : {
+            "unnamed" : "Part",
+            "proxy" : "mem:/docs/d1.xmi#//@parts.0"
+          },
+          "newValue" : {
+            "unnamed" : "Part"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : true
+        },
+        {
+          "notifier" : {
+            "ref" : "d1k"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "contents",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "uses",
+            "value" : {
+              "unnamed" : "Part",
+              "proxy" : "mem:/docs/d1.xmi#//@parts.0"
+            }
+          },
+          "newValue" : {
+            "entry" : "uses",
+            "value" : {
+              "unnamed" : "Part"
+            }
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "labels",
+          "value" : "y"
+        },
+        {
+          "entry" : "parts",
+          "value" : {
+            "unnamed" : "Part"
+          }
+        },
+        {
+          "entry" : "labels",
+          "value" : "x"
+        },
+        {
+          "entry" : "parts",
+          "value" : {
+            "unnamed" : "Bolt"
+          }
+        },
+        {
+          "entry" : "spare",
+          "value" : {
+            "unnamed" : "Part"
+          }
+        },
+        {
+          "entry" : "note",
+          "value" : "hi"
+        },
+        {
+          "entry" : "uses",
+          "value" : {
+            "unnamed" : "Part"
+          }
+        },
+        {
+          "entry" : "labels",
+          "value" : ""
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Part"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<groups:Kit xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:groups=\"http://sapwood.example/conformance/groups/1.0.0\" title=\"t\">",
+          "  <labels>y</labels>",
+          "  <parts name=\"one\"/>",
+          "  <labels>x</labels>",
+          "  <parts xsi:type=\"groups:Bolt\" size=\"4\"/>",
+          "  <spare/>",
+          "  <note>hi</note>",
+          "  <uses href=\"#//@parts.0\"/>",
+          "  <labels></labels>",
+          "  <extra name=\"e\"/>",
+          "</groups:Kit>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "d1"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d1"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "d2"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Kit"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "labels",
+          "value" : "a"
+        },
+        {
+          "entry" : "labels",
+          "value" : "b"
+        },
+        {
+          "entry" : "note",
+          "value" : "attr"
+        },
+        {
+          "entry" : "parts",
+          "value" : {
+            "unnamed" : "Part"
+          }
+        },
+        {
+          "entry" : "spare",
+          "value" : {
+            "unnamed" : "Part"
+          }
+        },
+        {
+          "entry" : "parts",
+          "value" : {
+            "unnamed" : "Part"
+          }
+        },
+        {
+          "entry" : "uses",
+          "value" : {
+            "unnamed" : "Part"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Part"
+        },
+        {
+          "unnamed" : "Part"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Part"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "unnamed" : "Part"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : "attr",
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<groups:Kit xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:groups=\"http://sapwood.example/conformance/groups/1.0.0\">",
+          "  <labels>a</labels>",
+          "  <labels>b</labels>",
+          "  <note>attr</note>",
+          "  <parts name=\"one\"/>",
+          "  <spare name=\"two\"/>",
+          "  <parts name=\"three\"/>",
+          "  <uses href=\"#//@parts.0\"/>",
+          "</groups:Kit>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "d2"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d2"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "d3"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Kit"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d3"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "diagnostic" : "IllegalValue"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d3"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d3"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [
+          {
+            "diagnostic" : "IllegalValue"
+          }
+        ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "labels",
+          "value" : "z"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<groups:Kit xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:groups=\"http://sapwood.example/conformance/groups/1.0.0\">",
+          "  <labels>z</labels>",
+          "</groups:Kit>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "d3"
+          },
+          "eventType" : "REMOVE",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : {
+            "diagnostic" : "IllegalValue"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d3"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d3"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "other"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "other"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "o0"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "other"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "o1"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "d4"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Kit"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d4"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d4"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "uses",
+          "value" : {
+            "unnamed" : "Part",
+            "proxy" : "mem:/docs/other.xmi#/"
+          }
+        },
+        {
+          "entry" : "parts",
+          "value" : {
+            "unnamed" : "Part",
+            "proxy" : "mem:/docs/other.xmi#/1"
+          }
+        },
+        {
+          "entry" : "labels",
+          "value" : ""
+        },
+        {
+          "entry" : "uses",
+          "value" : {
+            "unnamed" : "Part",
+            "proxy" : "mem:/docs/d4.xmi#//@spare"
+          }
+        },
+        {
+          "entry" : "spare",
+          "value" : {
+            "unnamed" : "Part"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Part",
+          "proxy" : "mem:/docs/other.xmi#/1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Part",
+          "proxy" : "mem:/docs/other.xmi#/"
+        },
+        {
+          "unnamed" : "Part",
+          "proxy" : "mem:/docs/d4.xmi#//@spare"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "unnamed" : "Part"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "o1"
+        }
+      ],
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d4k"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "parts",
+          "featureID" : 2,
+          "oldValue" : {
+            "unnamed" : "Part",
+            "proxy" : "mem:/docs/other.xmi#/1"
+          },
+          "newValue" : {
+            "ref" : "o1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : true
+        },
+        {
+          "notifier" : {
+            "ref" : "d4k"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "contents",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "parts",
+            "value" : {
+              "unnamed" : "Part",
+              "proxy" : "mem:/docs/other.xmi#/1"
+            }
+          },
+          "newValue" : {
+            "entry" : "parts",
+            "value" : {
+              "ref" : "o1"
+            }
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "uses",
+          "value" : {
+            "unnamed" : "Part",
+            "proxy" : "mem:/docs/other.xmi#/"
+          }
+        },
+        {
+          "entry" : "parts",
+          "value" : {
+            "ref" : "o1"
+          }
+        },
+        {
+          "entry" : "labels",
+          "value" : ""
+        },
+        {
+          "entry" : "uses",
+          "value" : {
+            "unnamed" : "Part",
+            "proxy" : "mem:/docs/d4.xmi#//@spare"
+          }
+        },
+        {
+          "entry" : "spare",
+          "value" : {
+            "unnamed" : "Part"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "container" : null,
+        "feature" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "resource" : "other"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "o0"
+        },
+        {
+          "unnamed" : "Part"
+        }
+      ],
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d4k"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "uses",
+          "featureID" : 5,
+          "oldValue" : {
+            "unnamed" : "Part",
+            "proxy" : "mem:/docs/other.xmi#/"
+          },
+          "newValue" : {
+            "ref" : "o0"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : true
+        },
+        {
+          "notifier" : {
+            "ref" : "d4k"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "contents",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "uses",
+            "value" : {
+              "unnamed" : "Part",
+              "proxy" : "mem:/docs/other.xmi#/"
+            }
+          },
+          "newValue" : {
+            "entry" : "uses",
+            "value" : {
+              "ref" : "o0"
+            }
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : true
+        },
+        {
+          "notifier" : {
+            "ref" : "d4k"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "uses",
+          "featureID" : 5,
+          "oldValue" : {
+            "unnamed" : "Part",
+            "proxy" : "mem:/docs/d4.xmi#//@spare"
+          },
+          "newValue" : {
+            "unnamed" : "Part"
+          },
+          "position" : 1,
+          "wasSet" : false,
+          "touch" : true
+        },
+        {
+          "notifier" : {
+            "ref" : "d4k"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "contents",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "uses",
+            "value" : {
+              "unnamed" : "Part",
+              "proxy" : "mem:/docs/d4.xmi#//@spare"
+            }
+          },
+          "newValue" : {
+            "entry" : "uses",
+            "value" : {
+              "unnamed" : "Part"
+            }
+          },
+          "position" : 1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "uses",
+          "value" : {
+            "ref" : "o0"
+          }
+        },
+        {
+          "entry" : "parts",
+          "value" : {
+            "ref" : "o1"
+          }
+        },
+        {
+          "entry" : "labels",
+          "value" : ""
+        },
+        {
+          "entry" : "uses",
+          "value" : {
+            "unnamed" : "Part"
+          }
+        },
+        {
+          "entry" : "spare",
+          "value" : {
+            "unnamed" : "Part"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "o1"
+        },
+        {
+          "unnamed" : "Part"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "o0"
+        },
+        {
+          "unnamed" : "Part"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<groups:Kit xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:groups=\"http://sapwood.example/conformance/groups/1.0.0\">",
+          "  <uses href=\"other.xmi#/0\"/>",
+          "  <parts href=\"other.xmi#/1\"/>",
+          "  <labels></labels>",
+          "  <uses href=\"#//@spare\"/>",
+          "  <spare name=\"s\"/>",
+          "</groups:Kit>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "d4"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d4"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d4"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "d5"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Kit"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d5"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d5"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "note",
+          "value" : "b"
+        },
+        {
+          "entry" : "labels",
+          "value" : "l"
+        },
+        {
+          "entry" : "labels",
+          "value" : "l"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : "b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<groups:Kit xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:groups=\"http://sapwood.example/conformance/groups/1.0.0\">",
+          "  <note>b</note>",
+          "  <labels>l</labels>",
+          "  <labels>l</labels>",
+          "</groups:Kit>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "d5"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d5"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d5"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "d1k" : {
+      "eClass" : "Kit",
+      "container" : null,
+      "features" : {
+        "title" : "t",
+        "contents" : [
+          {
+            "entry" : "labels",
+            "value" : "y"
+          },
+          {
+            "entry" : "parts",
+            "value" : {
+              "unnamed" : "Part"
+            }
+          },
+          {
+            "entry" : "labels",
+            "value" : "x"
+          },
+          {
+            "entry" : "parts",
+            "value" : {
+              "unnamed" : "Bolt"
+            }
+          },
+          {
+            "entry" : "spare",
+            "value" : {
+              "unnamed" : "Part"
+            }
+          },
+          {
+            "entry" : "note",
+            "value" : "hi"
+          },
+          {
+            "entry" : "uses",
+            "value" : {
+              "unnamed" : "Part"
+            }
+          },
+          {
+            "entry" : "labels",
+            "value" : ""
+          }
+        ],
+        "parts" : [
+          {
+            "unnamed" : "Part"
+          },
+          {
+            "unnamed" : "Bolt"
+          }
+        ],
+        "labels" : [
+          "y",
+          "x",
+          ""
+        ],
+        "spare" : {
+          "unnamed" : "Part"
+        },
+        "uses" : [
+          {
+            "unnamed" : "Part"
+          }
+        ],
+        "note" : "hi",
+        "extra" : [
+          {
+            "unnamed" : "Part"
+          }
+        ]
+      }
+    },
+    "d2k" : {
+      "eClass" : "Kit",
+      "container" : null,
+      "features" : {
+        "contents" : [
+          {
+            "entry" : "labels",
+            "value" : "a"
+          },
+          {
+            "entry" : "labels",
+            "value" : "b"
+          },
+          {
+            "entry" : "note",
+            "value" : "attr"
+          },
+          {
+            "entry" : "parts",
+            "value" : {
+              "unnamed" : "Part"
+            }
+          },
+          {
+            "entry" : "spare",
+            "value" : {
+              "unnamed" : "Part"
+            }
+          },
+          {
+            "entry" : "parts",
+            "value" : {
+              "unnamed" : "Part"
+            }
+          },
+          {
+            "entry" : "uses",
+            "value" : {
+              "unnamed" : "Part"
+            }
+          }
+        ],
+        "parts" : [
+          {
+            "unnamed" : "Part"
+          },
+          {
+            "unnamed" : "Part"
+          }
+        ],
+        "labels" : [
+          "a",
+          "b"
+        ],
+        "spare" : {
+          "unnamed" : "Part"
+        },
+        "uses" : [
+          {
+            "unnamed" : "Part"
+          }
+        ],
+        "note" : "attr"
+      }
+    },
+    "d3k" : {
+      "eClass" : "Kit",
+      "container" : null,
+      "features" : {
+        "contents" : [
+          {
+            "entry" : "labels",
+            "value" : "z"
+          }
+        ],
+        "labels" : [
+          "z"
+        ]
+      }
+    },
+    "o0" : {
+      "eClass" : "Part",
+      "container" : null,
+      "features" : { }
+    },
+    "o1" : {
+      "eClass" : "Part",
+      "container" : null,
+      "features" : { }
+    },
+    "d4k" : {
+      "eClass" : "Kit",
+      "container" : null,
+      "features" : {
+        "contents" : [
+          {
+            "entry" : "uses",
+            "value" : {
+              "ref" : "o0"
+            }
+          },
+          {
+            "entry" : "parts",
+            "value" : {
+              "ref" : "o1"
+            }
+          },
+          {
+            "entry" : "labels",
+            "value" : ""
+          },
+          {
+            "entry" : "uses",
+            "value" : {
+              "unnamed" : "Part"
+            }
+          },
+          {
+            "entry" : "spare",
+            "value" : {
+              "unnamed" : "Part"
+            }
+          }
+        ],
+        "parts" : [
+          {
+            "ref" : "o1"
+          }
+        ],
+        "labels" : [
+          ""
+        ],
+        "spare" : {
+          "unnamed" : "Part"
+        },
+        "uses" : [
+          {
+            "ref" : "o0"
+          },
+          {
+            "unnamed" : "Part"
+          }
+        ]
+      }
+    },
+    "d5k" : {
+      "eClass" : "Kit",
+      "container" : null,
+      "features" : {
+        "contents" : [
+          {
+            "entry" : "note",
+            "value" : "b"
+          },
+          {
+            "entry" : "labels",
+            "value" : "l"
+          },
+          {
+            "entry" : "labels",
+            "value" : "l"
+          }
+        ],
+        "labels" : [
+          "l",
+          "l"
+        ],
+        "note" : "b"
+      }
+    }
+  },
+  "resources" : {
+    "d1" : {
+      "uri" : "mem:/docs/d1.xmi",
+      "contents" : [
+        {
+          "ref" : "d1k"
+        }
+      ]
+    },
+    "d2" : {
+      "uri" : "mem:/docs/d2.xmi",
+      "contents" : [
+        {
+          "ref" : "d2k"
+        }
+      ]
+    },
+    "d3" : {
+      "uri" : "mem:/docs/d3.xmi",
+      "contents" : [
+        {
+          "ref" : "d3k"
+        }
+      ]
+    },
+    "other" : {
+      "uri" : "mem:/docs/other.xmi",
+      "contents" : [
+        {
+          "ref" : "o0"
+        },
+        {
+          "ref" : "o1"
+        }
+      ]
+    },
+    "d4" : {
+      "uri" : "mem:/docs/d4.xmi",
+      "contents" : [
+        {
+          "ref" : "d4k"
+        }
+      ]
+    },
+    "d5" : {
+      "uri" : "mem:/docs/d5.xmi",
+      "contents" : [
+        {
+          "ref" : "d5k"
+        }
+      ]
+    }
+  }
+}

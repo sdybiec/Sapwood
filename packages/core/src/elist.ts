@@ -41,8 +41,18 @@ export interface EList<T> extends Iterable<T> {
   clear(): void;
 }
 
+/** What the object model needs of the list behind a many-valued feature. Internal. */
+export interface InternalList<T> extends EList<T> {
+  /** Appends without inverse updates. */
+  basicAdd(value: T): void;
+  /** Removes without inverse updates. */
+  basicRemove(value: T): void;
+  /** Replaces a proxy with its target in place. */
+  basicResolve(index: number, target: T): void;
+}
+
 /** The list behind a many-valued feature of a {@link BasicEObject}. Internal. */
-export class EListImpl<T> implements EList<T> {
+export class EListImpl<T> implements InternalList<T> {
   readonly #owner: BasicEObject;
   readonly #feature: EStructuralFeature;
   #items: T[] = [];

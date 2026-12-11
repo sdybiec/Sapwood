@@ -1,0 +1,118 @@
+{
+  "scenario" : "xmi/round-trip-library",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "l"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Library"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "l"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "l"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "sameAsFile" : true
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "l"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "l"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "l"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : { },
+  "resources" : {
+    "l" : {
+      "uri" : "mem:/fixtures/xmi/library.xmi",
+      "contents" : [
+        {
+          "unnamed" : "Library"
+        }
+      ]
+    }
+  }
+}

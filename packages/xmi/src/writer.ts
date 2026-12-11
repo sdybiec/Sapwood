@@ -5,6 +5,7 @@ import {
   type EClass,
   type EDataType,
   type EFactory,
+  type FeatureMapEntry,
   type EList,
   type EObject,
   type EPackage,
@@ -185,6 +186,13 @@ class Settings {
 /** The XMI format with the default options: an ASCII document. */
 export const xmiFormat: ResourceFormat = createXmiFormat();
 
+/**
+ * The format Java EMF gives `.ecore` files: XMI in UTF-8, lines wrapped at 80 characters and
+ * references written as URIs in attributes
+ * (`xmi/round-trip-ecore`). Register it for the `ecore` extension.
+ */
+export const ecoreFormat: ResourceFormat = createXmiFormat({ encoding: "UTF-8", lineWidth: 80, useEncodedAttributeStyle: true });
+
 interface Element {
   readonly name: string;
   readonly attributes: string[];
@@ -256,10 +264,27 @@ class Writer {
    */
   #locationOf(pkg: EPackage): string | null {
     const resource = formatSupport.directResourceOf(pkg);
-    if (resource === null || resource.uri.toString() === pkg.nsURI) {
+    if (resource !== null) {
+      return resource.uri.toString() === pkg.nsURI ? null : this.#relative(resource.uri).toString();
+    }
+    // A nested package is where its outermost package is stored, at its own fragment
+    // (`xmi/save-nested`).
+    if (pkg.eContainer() === null) {
       return null;
     }
-    return this.#relative(resource.uri).toString();
+    // A registered package that is in no resource counts as stored under its namespace, which is
+    // where Java EMF has it.
+    const stored = pkg.eResource();
+    const root = rootOf(pkg).nsURI;
+    if (stored === null) {
+      const names: string[] = [];
+      for (let each: EObject | null = pkg; each !== null && each.eContainer() !== null; each = each.eContainer()) {
+        names.unshift((each as EPackage).name ?? "");
+      }
+      return root === null ? null : `${root}#//${names.join("/")}`;
+    }
+    const base = stored.uri.toString() === root ? stored.uri : this.#relative(stored.uri);
+    return `${base.toString()}#${stored.getURIFragment(pkg) ?? ""}`;
   }
 
   #qualifiedName(eClass: EClass): string {
@@ -294,7 +319,9 @@ class Writer {
           continue;
         }
       }
-      if (!feature.isReference) {
+      if (feature.isFeatureMap) {
+        this.#featureMap(object, feature, children);
+      } else if (!feature.isReference) {
         this.#attribute(object, feature as EAttribute, attributes, children);
       } else if ((feature as EReference).containment) {
         this.#contained(object, feature as EReference, children);
@@ -331,6 +358,43 @@ class Writer {
       children.push(nil());
     } else {
       attributes.push(`${name}="${this.#escapeAttribute(text)}"`);
+    }
+  }
+
+  /**
+   * A feature map: one element for each entry, in the map's order, named after the feature the
+   * entry belongs to (`xmi/save-groups`). A reference to an object is always an `href`, also to
+   * one of this resource.
+   */
+  #featureMap(object: EObject, map: EStructuralFeature, children: Element[]): void {
+    for (const entry of object.eGet(map) as EList<FeatureMapEntry>) {
+      const feature = entry.eStructuralFeature;
+      const name = feature.name as string;
+      if (!feature.isReference) {
+        const type = (feature as EAttribute).eAttributeType as EDataType;
+        const factory = type.ePackage?.eGet("eFactoryInstance") as EFactory;
+        const text = factory.convertToString(type, entry.value);
+        if (text === null) {
+          this.#usesXsi = true;
+          children.push({ name, attributes: [`xsi:nil="true"`], children: [] });
+        } else {
+          children.push({ name, attributes: [], children: [], text: this.#escapeText(text) });
+        }
+        continue;
+      }
+      const reference = feature as EReference;
+      const target = entry.value as EObject;
+      if (reference.containment) {
+        const type = this.#typeOf(target, reference);
+        if (target.eIsProxy() || formatSupport.directResourceOf(target) !== null) {
+          children.push(this.#href(name, target, type));
+        } else {
+          children.push(this.#object(target, name, type));
+        }
+      } else if (!this.#isDangling(target)) {
+        const inThisDocument = !target.eIsProxy() && target.eResource() === this.#resource;
+        children.push(this.#href(name, target, inThisDocument ? null : this.#typeOf(target, reference)));
+      }
     }
   }
 
@@ -531,4 +595,13 @@ function escape(value: string, attribute: boolean, settings: Settings): string {
     }
   }
   return out;
+}
+
+/** The outermost package a package is nested in, or the package itself. */
+function rootOf(pkg: EPackage): EPackage {
+  let root: EObject = pkg;
+  for (let outer = root.eContainer(); outer !== null; outer = outer.eContainer()) {
+    root = outer;
+  }
+  return root as EPackage;
 }

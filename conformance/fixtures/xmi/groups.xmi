@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="ASCII"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:groups="http://sapwood.example/conformance/groups/1.0.0">
+  <groups:Kit title="Tool kit">
+    <labels>first</labels>
+    <parts name="one"/>
+    <labels>a &lt; b &amp; c</labels>
+    <parts xsi:type="groups:Bolt" name="M4 &lt;coarse>" size="4"/>
+    <spare/>
+    <uses href="#/0/@parts.1"/>
+    <labels></labels>
+    <note>see the manual</note>
+    <parts name="last"/>
+    <extra name="extra"/>
+  </groups:Kit>
+  <groups:Kit/>
+</xmi:XMI>

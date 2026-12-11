@@ -1,0 +1,165 @@
+{
+  "id": "xmi/round-trip-ecore",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Files Java EMF wrote, read and written again: Ecore.ecore and the suite's metamodels. The saved bytes equal the file's.",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "ecore",
+      "uri": "mem:/fixtures/xmi/Ecore.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "ecore",
+      "file": "fixtures/xmi/Ecore.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "ecore"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "ecore",
+      "file": "fixtures/xmi/Ecore.ecore"
+    },
+    {
+      "op": "createResource",
+      "as": "catalog",
+      "uri": "mem:/fixtures/xmi/catalog.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "catalog",
+      "file": "fixtures/xmi/catalog.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "catalog"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "catalog",
+      "file": "fixtures/xmi/catalog.ecore"
+    },
+    {
+      "op": "createResource",
+      "as": "library",
+      "uri": "mem:/fixtures/xmi/library.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "library",
+      "file": "fixtures/xmi/library.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "library"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "library",
+      "file": "fixtures/xmi/library.ecore"
+    },
+    {
+      "op": "createResource",
+      "as": "types",
+      "uri": "mem:/fixtures/xmi/types.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "types",
+      "file": "fixtures/xmi/types.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "types"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "types",
+      "file": "fixtures/xmi/types.ecore"
+    },
+    {
+      "op": "createResource",
+      "as": "shapes",
+      "uri": "mem:/fixtures/xmi/shapes.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "shapes",
+      "file": "fixtures/xmi/shapes.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "shapes"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "shapes",
+      "file": "fixtures/xmi/shapes.ecore"
+    },
+    {
+      "op": "createResource",
+      "as": "inheritance",
+      "uri": "mem:/fixtures/xmi/inheritance.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "inheritance",
+      "file": "fixtures/xmi/inheritance.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "inheritance"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "inheritance",
+      "file": "fixtures/xmi/inheritance.ecore"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "ecore",
+      "file": "fixtures/xmi/Ecore.ecore"
+    },
+    {
+      "op": "createResource",
+      "as": "nested",
+      "uri": "mem:/fixtures/xmi/nested.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "nested",
+      "file": "fixtures/xmi/nested.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "nested"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "nested",
+      "file": "fixtures/xmi/nested.ecore"
+    },
+    {
+      "op": "createResource",
+      "as": "groups",
+      "uri": "mem:/fixtures/xmi/groups.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "groups",
+      "file": "fixtures/xmi/groups.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "groups"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "groups",
+      "file": "fixtures/xmi/groups.ecore"
+    }
+  ]
+}

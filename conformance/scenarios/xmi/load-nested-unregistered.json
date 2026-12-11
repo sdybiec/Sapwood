@@ -1,0 +1,58 @@
+{
+  "id": "xmi/load-nested-unregistered",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Reading a document with objects of a nested package when only the outer package is registered.",
+  "metamodel": "metamodels/nested.ecore",
+  "nestedPackages": false,
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/docs/r1.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r1",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:inner=\"http://sapwood.example/conformance/nested/1.0.0/inner\" xmlns:outer=\"http://sapwood.example/conformance/nested/1.0.0\">",
+        "  <outer:Holder>",
+        "    <items xsi:type=\"inner:Leaf\" name=\"leaf\"/>",
+        "    <leaf/>",
+        "  </outer:Holder>",
+        "  <inner:Leaf/>",
+        "</xmi:XMI>"
+      ]
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r1"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r1"
+    },
+    {
+      "op": "create",
+      "class": "Holder",
+      "as": "h"
+    },
+    {
+      "op": "createResource",
+      "as": "w",
+      "uri": "mem:/docs/w.xmi"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "w",
+      "value": {
+        "ref": "h"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "w"
+    }
+  ]
+}

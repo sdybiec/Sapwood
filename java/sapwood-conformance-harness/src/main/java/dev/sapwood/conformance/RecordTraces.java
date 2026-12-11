@@ -48,6 +48,9 @@ public final class RecordTraces {
 
     write(writer, root.resolve("fixtures").resolve("Ecore.json"), EcoreFixture.asEmfJson(mapper));
     System.out.println("fixture fixtures/Ecore.json");
+    for (String name : XmiFixtures.write(metamodels, list(root.resolve("metamodels"), ".ecore"))) {
+      System.out.println("fixture fixtures/xmi/" + name);
+    }
 
     Path scenarios = root.resolve("scenarios");
     for (Path scenarioFile : list(scenarios, ".json")) {

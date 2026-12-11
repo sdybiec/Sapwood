@@ -1,0 +1,186 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "outer",
+  "nsURI" : "http://sapwood.example/conformance/nested/1.0.0",
+  "nsPrefix" : "outer",
+  "eClassifiers" : [
+    {
+      "$id" : "//Base",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Base",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Base/name",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "name",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Holder",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Holder",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Holder/items",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "items",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Base"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//Holder/link",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "link",
+          "eType" : {
+            "$ref" : "//Base"
+          }
+        },
+        {
+          "$id" : "//Holder/leaf",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "leaf",
+          "eType" : {
+            "$ref" : "//inner/Leaf"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//Holder/mode",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "mode",
+          "eType" : {
+            "$ref" : "//inner/Mode"
+          }
+        }
+      ]
+    }
+  ],
+  "eSubpackages" : [
+    {
+      "$id" : "//inner",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+      "name" : "inner",
+      "nsURI" : "http://sapwood.example/conformance/nested/1.0.0/inner",
+      "nsPrefix" : "inner",
+      "eClassifiers" : [
+        {
+          "$id" : "//inner/Leaf",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+          "name" : "Leaf",
+          "eSuperTypes" : [
+            {
+              "$ref" : "//Base"
+            }
+          ],
+          "eStructuralFeatures" : [
+            {
+              "$id" : "//inner/Leaf/size",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+              "name" : "size",
+              "eType" : {
+                "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+              }
+            },
+            {
+              "$id" : "//inner/Leaf/mode",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+              "name" : "mode",
+              "eType" : {
+                "$ref" : "//inner/Mode"
+              }
+            }
+          ]
+        },
+        {
+          "$id" : "//inner/Mode",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+          "name" : "Mode",
+          "eLiterals" : [
+            {
+              "$id" : "//inner/Mode/ON",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+              "name" : "ON"
+            },
+            {
+              "$id" : "//inner/Mode/OFF",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+              "name" : "OFF",
+              "value" : 1
+            }
+          ]
+        }
+      ],
+      "eSubpackages" : [
+        {
+          "$id" : "//inner/deep",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+          "name" : "deep",
+          "nsURI" : "http://sapwood.example/conformance/nested/1.0.0/inner/deep",
+          "nsPrefix" : "deep",
+          "eClassifiers" : [
+            {
+              "$id" : "//inner/deep/Deep",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+              "name" : "Deep",
+              "eSuperTypes" : [
+                {
+                  "$ref" : "//inner/Leaf"
+                }
+              ],
+              "eStructuralFeatures" : [
+                {
+                  "$id" : "//inner/deep/Deep/peer",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                  "name" : "peer",
+                  "eType" : {
+                    "$ref" : "//Base"
+                  }
+                },
+                {
+                  "$id" : "//inner/deep/Deep/twin",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+                  "name" : "twin",
+                  "eType" : {
+                    "$ref" : "//inner/deep/Deep"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "$id" : "//side",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+      "name" : "side",
+      "nsURI" : "http://sapwood.example/conformance/nested/1.0.0/side",
+      "nsPrefix" : "side",
+      "eClassifiers" : [
+        {
+          "$id" : "//side/Base",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+          "name" : "Base",
+          "eStructuralFeatures" : [
+            {
+              "$id" : "//side/Base/other",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+              "name" : "other",
+              "eType" : {
+                "$ref" : "//Base"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

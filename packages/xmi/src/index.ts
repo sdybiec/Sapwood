@@ -6,4 +6,4 @@
  */
 export { loadXmi } from "./reader.js";
 export { XmlError } from "./xml.js";
-export { createXmiFormat, saveXmi, xmiFormat, XMI_NS_URI, XSI_NS_URI, type XmiSaveOptions } from "./writer.js";
+export { createXmiFormat, ecoreFormat, saveXmi, xmiFormat, XMI_NS_URI, XSI_NS_URI, type XmiSaveOptions } from "./writer.js";

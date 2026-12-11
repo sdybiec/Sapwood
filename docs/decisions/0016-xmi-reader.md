@@ -1,6 +1,6 @@
 # 0016 · The XMI reader
 
-Date: 2026-12-11 · Status: accepted (deviation D8 proposed)
+Date: 2026-12-11 · Status: accepted
 
 ## Context
 
@@ -28,14 +28,14 @@ Phase 2's gate is a byte-for-byte XMI round trip with Java EMF, so `@sapwood/xmi
 
 ## Where Sapwood differs from Java EMF
 
-- **D8 (proposed): a document type declaration is refused.** Java EMF accepts `<!DOCTYPE …>` and expands the entities it declares. The specification says no DTD, so Sapwood reports an `XMI` error and reads nothing. `xmi/load-doctype` records Java EMF; `conformance/deviations.md` has the entry.
+- **D8 (accepted): a document type declaration is refused.** Java EMF accepts `<!DOCTYPE …>` and expands the entities it declares. The specification says no DTD, so Sapwood reports an `XMI` error and reads nothing. `xmi/load-doctype` records Java EMF; `conformance/deviations.md` has the entry.
 - **A root that names an enum or a data type**: Java EMF throws a `ClassCastException` and leaves no diagnostic. Sapwood reports `ClassNotFound`. Not in the suite; unit test.
 - **Bytes the declared encoding cannot hold**: Java EMF reads them as U+FFFD without notice. Sapwood reports an `XMI` error, as it does for an encoding it does not know. Unit tests.
 - **Duplicates in a list with an opposite**: Java EMF can leave the same object twice on both sides. Sapwood's lists refuse that state; the scenario leaves those documents out.
 
 ## Not done
 
-- Feature maps, `xmi:Extension`, nested packages and annotations in documents.
+- Mixed content and wildcards, `xmi:Extension` and annotations in documents. Group feature maps are recorded in `xmi/load-groups` (ADR 0018). Nested packages are recorded in `xmi/load-nested` (ADR 0015).
 - Load options (Java EMF's `OPTION_RECORD_UNKNOWN_FEATURE` and the like): none is recorded.
 - Other encodings, and UTF-16 without a byte order mark.
 - `ResourceFormat.write` cannot store UTF-16, so a resource loaded from a UTF-16 document needs an explicit `encoding` to be saved through a resource set.

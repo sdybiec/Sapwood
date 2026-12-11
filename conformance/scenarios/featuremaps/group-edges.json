@@ -1,0 +1,436 @@
+{
+  "id": "featuremaps/group-edges",
+  "level": 1,
+  "description": "Edges of a group feature map: a single-valued attribute member, moving and inserting entries through the map, batch removal through the map, and insert positions at the end of a member.",
+  "metamodel": "metamodels/groups.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Kit",
+      "as": "k"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p1"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p2"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p3"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p4"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p5"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "isSet",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "set",
+      "target": "k",
+      "feature": "note",
+      "value": "n1"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "isSet",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "set",
+      "target": "k",
+      "feature": "note",
+      "value": "n1"
+    },
+    {
+      "op": "set",
+      "target": "k",
+      "feature": "note",
+      "value": "n2"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "contents",
+      "value": {
+        "entry": "note",
+        "value": "n3"
+      }
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "unset",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "unset",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "set",
+      "target": "k",
+      "feature": "note",
+      "value": null
+    },
+    {
+      "op": "set",
+      "target": "k",
+      "feature": "note",
+      "value": "n4"
+    },
+    {
+      "op": "set",
+      "target": "k",
+      "feature": "note",
+      "value": null
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "parts",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "labels",
+      "value": "a"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "parts",
+      "value": {
+        "ref": "p2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "k",
+      "feature": "spare",
+      "value": {
+        "ref": "p3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "labels",
+      "value": "b"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "contents",
+      "value": {
+        "entry": "spare",
+        "value": {
+          "ref": "p3"
+        }
+      }
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "move",
+      "target": "k",
+      "feature": "contents",
+      "from": 3,
+      "to": 0
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "move",
+      "target": "k",
+      "feature": "contents",
+      "from": 2,
+      "to": 3
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "move",
+      "target": "k",
+      "feature": "contents",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "contents",
+      "value": {
+        "entry": "parts",
+        "value": {
+          "ref": "p4"
+        }
+      },
+      "index": 0
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "contents",
+      "value": {
+        "entry": "labels",
+        "value": "c"
+      },
+      "index": 3
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "removeAll",
+      "target": "k",
+      "feature": "contents",
+      "values": [
+        {
+          "entry": "labels",
+          "value": "a"
+        },
+        {
+          "entry": "parts",
+          "value": {
+            "ref": "p1"
+          }
+        }
+      ]
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "removeAll",
+      "target": "k",
+      "feature": "parts",
+      "values": [
+        {
+          "ref": "p2"
+        }
+      ]
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "removeAll",
+      "target": "k",
+      "feature": "parts",
+      "values": [
+        {
+          "ref": "p1"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "uses",
+      "value": {
+        "ref": "p1"
+      },
+      "index": 0
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "addAll",
+      "target": "k",
+      "feature": "labels",
+      "values": [
+        "x",
+        "y"
+      ],
+      "index": 2
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "addAll",
+      "target": "k",
+      "feature": "labels",
+      "values": [
+        "x",
+        "w"
+      ]
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "addAll",
+      "target": "k",
+      "feature": "labels",
+      "values": [
+        "x"
+      ]
+    },
+    {
+      "op": "addAll",
+      "target": "k",
+      "feature": "contents",
+      "values": [
+        {
+          "entry": "parts",
+          "value": {
+            "ref": "p1"
+          }
+        },
+        {
+          "entry": "labels",
+          "value": "v"
+        },
+        {
+          "entry": "parts",
+          "value": {
+            "ref": "p2"
+          }
+        },
+        {
+          "entry": "labels",
+          "value": "x"
+        }
+      ]
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "removeAt",
+      "target": "k",
+      "feature": "contents",
+      "index": 0
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "container",
+      "target": "p3"
+    },
+    {
+      "op": "createProxy",
+      "class": "Part",
+      "uri": "mem:/nowhere.xmi#/",
+      "as": "px"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "uses",
+      "value": {
+        "ref": "px"
+      }
+    },
+    {
+      "op": "resolve",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "crossReferences",
+      "target": "k"
+    }
+  ]
+}

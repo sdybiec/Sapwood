@@ -1,0 +1,28 @@
+{
+  "id": "xmi/round-trip-groups",
+  "level": 2,
+  "requires": "xmi",
+  "description": "An instance document Java EMF wrote with a group feature map, read and written again. The saved bytes equal the file's.",
+  "metamodel": "metamodels/groups.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "g",
+      "uri": "mem:/fixtures/xmi/groups.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "g",
+      "file": "fixtures/xmi/groups.xmi"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "g"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "g",
+      "file": "fixtures/xmi/groups.xmi"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="outer" nsURI="http://sapwood.example/conformance/nested/1.0.0"
+    nsPrefix="outer">
+  <eClassifiers xsi:type="ecore:EClass" name="Base">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Holder">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="items" upperBound="-1" eType="#//Base" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="link" eType="#//Base"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="leaf" eType="#//inner/Leaf" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="mode" eType="#//inner/Mode"/>
+  </eClassifiers>
+  <eSubpackages name="inner" nsURI="http://sapwood.example/conformance/nested/1.0.0/inner" nsPrefix="inner">
+    <eClassifiers xsi:type="ecore:EClass" name="Leaf" eSuperTypes="#//Base">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="size" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="mode" eType="#//inner/Mode"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EEnum" name="Mode">
+      <eLiterals name="ON"/>
+      <eLiterals name="OFF" value="1"/>
+    </eClassifiers>
+    <eSubpackages name="deep" nsURI="http://sapwood.example/conformance/nested/1.0.0/inner/deep" nsPrefix="deep">
+      <eClassifiers xsi:type="ecore:EClass" name="Deep" eSuperTypes="#//inner/Leaf">
+        <eStructuralFeatures xsi:type="ecore:EReference" name="peer" eType="#//Base"/>
+        <eStructuralFeatures xsi:type="ecore:EReference" name="twin" eType="#//inner/deep/Deep"/>
+      </eClassifiers>
+    </eSubpackages>
+  </eSubpackages>
+  <eSubpackages name="side" nsURI="http://sapwood.example/conformance/nested/1.0.0/side" nsPrefix="side">
+    <eClassifiers xsi:type="ecore:EClass" name="Base">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="other" eType="#//Base"/>
+    </eClassifiers>
+  </eSubpackages>
+</ecore:EPackage>

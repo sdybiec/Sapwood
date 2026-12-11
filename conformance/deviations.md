@@ -58,4 +58,12 @@ The number D2 was used for a proposed deviation that was withdrawn (cross-resour
 - **Java EMF**: an XMI document with `<!DOCTYPE …>` is read, and entities its internal subset declares are expanded in attribute values and text. Recorded on Java EMF 2.44.0.
 - **Sapwood**: the document is refused with an `XMI` error in the resource's errors and nothing of it is read; the load throws `IllegalArgument` and the resource is loaded and empty.
 - **Reason**: the specification asks for a reader with no DTD and no external entities, which closes entity expansion and external fetches as ways to attack a reader. XMI documents written by EMF never have a document type declaration.
-- **Status**: proposed (December 2026).
+- **Status**: accepted (December 2026).
+
+## D9 · A member's list returns the value it replaced
+
+- **Scenario**: `featuremaps/group-changes`, steps 20, 24 and 26.
+- **Java EMF**: `set(index, value)` on the list of a feature that belongs to a feature map returns the replaced feature map entry, although the list's elements are the values. Recorded on Java EMF 2.44.0.
+- **Sapwood**: the list returns the replaced value, as every other list does. The notifications are Java EMF's.
+- **Reason**: an entry is not an element of that list; returning one breaks the list's type and looks like an accident of how Java EMF builds the list.
+- **Status**: proposed.

@@ -70,6 +70,20 @@ final class ScenarioRunner {
         .getResourceFactoryRegistry()
         .getExtensionToFactoryMap()
         .put("json", new JsonResourceFactory());
+    // A resource whose URI ends in .ecore is saved the way Java EMF saves metamodels.
+    resourceSet
+        .getResourceFactoryRegistry()
+        .getExtensionToFactoryMap()
+        .put("ecore", new org.eclipse.emf.ecore.xmi.impl.EcoreResourceFactoryImpl());
+  }
+
+  /** The bytes of a fixture file, by its path in the conformance directory. */
+  private byte[] fixtureBytes(JsonNode step) {
+    try {
+      return java.nio.file.Files.readAllBytes(metamodels.root().resolve(step.get("file").asText()));
+    } catch (java.io.IOException e) {
+      throw new HarnessError("cannot read fixture " + step.get("file") + ": " + e.getMessage());
+    }
   }
 
   ObjectNode run(JsonNode scenario) {
@@ -77,6 +91,14 @@ final class ScenarioRunner {
       metamodel = metamodels.load(scenario.get("metamodel").asText());
       // Loading a document finds its classes through the resource set's package registry.
       resourceSet.getPackageRegistry().put(metamodel.getNsURI(), metamodel);
+      // "nestedPackages": false leaves nested packages out of the registry, as Java EMF does by itself.
+      if (scenario.path("nestedPackages").asBoolean(true)) {
+        for (java.util.Iterator<EObject> all = metamodel.eAllContents(); all.hasNext(); ) {
+          if (all.next() instanceof EPackage nested && nested.getNsURI() != null) {
+            resourceSet.getPackageRegistry().put(nested.getNsURI(), nested);
+          }
+        }
+      }
     }
     ObjectNode trace = mapper.createObjectNode();
     trace.put("scenario", scenario.get("id").asText());
@@ -281,6 +303,12 @@ final class ScenarioRunner {
           }
           throw e;
         }
+        if (step.hasNonNull("file")) {
+          // A whole file is compared byte for byte in place of being recorded.
+          ObjectNode same = mapper.createObjectNode();
+          same.put("sameAsFile", java.util.Arrays.equals(out.toByteArray(), fixtureBytes(step)));
+          return same;
+        }
         // Without the option, the document is in the encoding the resource holds: the default, or
         // the one of the document it was loaded from.
         String held =
@@ -300,9 +328,12 @@ final class ScenarioRunner {
         // Reads an XMI document, given line by line, into the resource. "names" as for "load".
         Resource resource = resource(step);
         java.util.List<String> lines = new java.util.ArrayList<>();
-        step.get("xml").forEach(line -> lines.add(line.asText()));
+        step.path("xml").forEach(line -> lines.add(line.asText()));
         String encoding = step.path("encoding").asText("UTF-8");
-        byte[] bytes = String.join("\n", lines).getBytes(java.nio.charset.Charset.forName(encoding));
+        byte[] bytes =
+            step.hasNonNull("file")
+                ? fixtureBytes(step)
+                : String.join("\n", lines).getBytes(java.nio.charset.Charset.forName(encoding));
         java.util.Map<String, Object> options = new java.util.HashMap<>();
         step.path("options")
             .fields()
@@ -1154,6 +1185,15 @@ final class ScenarioRunner {
     if (value.isArray()) {
       return decodeAll(value, feature);
     }
+    if (value.isObject() && value.has("entry")) {
+      // An entry for a feature map: { "entry": feature name, "value": value }.
+      String name = value.get("entry").asText();
+      EStructuralFeature of = MIXED.containsKey(name) ? MIXED.get(name) : feature.getEContainingClass().getEStructuralFeature(name);
+      if (of == null) {
+        throw new HarnessError("no feature " + name + " for an entry");
+      }
+      return org.eclipse.emf.ecore.util.FeatureMapUtil.createEntry(of, decode(value.get("value"), of));
+    }
     if (value.isObject() && value.has("ref")) {
       return object(value.get("ref").asText());
     }
@@ -1174,6 +1214,20 @@ final class ScenarioRunner {
     List<Object> result = new ArrayList<>();
     values.forEach(v -> result.add(decode(v, feature)));
     return result;
+  }
+
+  private static final java.util.Map<String, EStructuralFeature> MIXED =
+      java.util.Map.of(
+          "#text", org.eclipse.emf.ecore.xml.type.XMLTypePackage.Literals.XML_TYPE_DOCUMENT_ROOT__TEXT,
+          "#comment", org.eclipse.emf.ecore.xml.type.XMLTypePackage.Literals.XML_TYPE_DOCUMENT_ROOT__COMMENT,
+          "#cdata", org.eclipse.emf.ecore.xml.type.XMLTypePackage.Literals.XML_TYPE_DOCUMENT_ROOT__CDATA);
+
+  private static String entryName(EStructuralFeature feature) {
+    return MIXED.entrySet().stream()
+        .filter(each -> each.getValue() == feature)
+        .map(java.util.Map.Entry::getKey)
+        .findFirst()
+        .orElse(feature.getName());
   }
 
   private JsonNode encode(Object value) {
@@ -1206,6 +1260,15 @@ final class ScenarioRunner {
         }
       }
       return ref;
+    }
+    if (value instanceof org.eclipse.emf.ecore.util.FeatureMap.Entry entry) {
+      // An entry of a feature map: the feature it is for and the value. Text, comments and CDATA
+      // of mixed content are entries for features of Java EMF's XML type package, named "#text",
+      // "#comment" and "#cdata" here.
+      ObjectNode node = mapper.createObjectNode();
+      node.put("entry", entryName(entry.getEStructuralFeature()));
+      node.set("value", encode(entry.getValue()));
+      return node;
     }
     if (value instanceof Resource.Diagnostic diagnostic) {
       // A diagnostic's text holds object identities; its kind is what can be compared.

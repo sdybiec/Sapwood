@@ -11,7 +11,7 @@ Sapwood for TypeScript: a clean-room implementation of Ecore for browsers, Node.
 ## What's in the core
 
 - Reflective Ecore: the Ecore metamodel built from itself, dynamic objects, feature IDs
-- EMF semantics for containment, opposite references, multiplicity, uniqueness and unsettable features
+- EMF semantics for containment, opposite references, multiplicity, uniqueness, unsettable features and group feature maps
 - Typed notifications and adapters
 - Resources, resource sets, URIs and asynchronous proxy resolution
 - emfjson reading and writing

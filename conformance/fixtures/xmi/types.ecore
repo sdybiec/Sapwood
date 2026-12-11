@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="types" nsURI="http://sapwood.example/conformance/types/1.0.0"
+    nsPrefix="types">
+  <eClassifiers xsi:type="ecore:EDataType" name="TInt" instanceClassName="int"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TInteger" instanceClassName="java.lang.Integer"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TShort" instanceClassName="short"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TByte" instanceClassName="java.lang.Byte"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TLong" instanceClassName="long"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TLongObject" instanceClassName="java.lang.Long"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TBigInteger" instanceClassName="java.math.BigInteger"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TDouble" instanceClassName="double"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TFloat" instanceClassName="java.lang.Float"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TDecimal" instanceClassName="java.math.BigDecimal"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TBoolean" instanceClassName="boolean"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TBooleanObject" instanceClassName="java.lang.Boolean"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TChar" instanceClassName="char"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TCharacter" instanceClassName="java.lang.Character"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TString" instanceClassName="java.lang.String"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TDate" instanceClassName="java.util.Date"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TBytes" instanceClassName="byte[]"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TObject" instanceClassName="java.lang.Object"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TUuid" instanceClassName="java.util.UUID"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TMissing" instanceClassName="com.example.Missing"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TNone"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="TTransient" instanceClassName="java.lang.String"
+      serializable="false"/>
+  <eClassifiers xsi:type="ecore:EEnum" name="Tone">
+    <eLiterals name="LOW"/>
+    <eLiterals name="MID" value="1"/>
+    <eLiterals name="HIGH" value="5" literal="high!"/>
+    <eLiterals name="Mid" value="7" literal="LOW"/>
+  </eClassifiers>
+</ecore:EPackage>

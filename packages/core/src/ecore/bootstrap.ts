@@ -1,4 +1,5 @@
 import { BasicEObject, internalListOf, internalSetContainer, internalSetEClass, internalSlotsOf } from "../eobject.js";
+import type { EListImpl } from "../elist.js";
 import * as F from "./feature-ids.js";
 import {
   EAnnotation,
@@ -95,7 +96,7 @@ export function bootstrapEcore(spec: PackageSpec = ECORE_SPEC): EPackage {
     }
   };
   const push = (owner: BasicEObject, id: number, listFeature: EStructuralFeature, value: BasicEObject, contain: boolean): void => {
-    internalListOf(owner, id, listFeature).bootstrapPush(value);
+    (internalListOf(owner, id, listFeature) as EListImpl<unknown>).bootstrapPush(value);
     if (contain) {
       internalSetContainer(value, owner, listFeature as EReference);
     }

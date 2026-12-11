@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ASCII"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:deep="http://sapwood.example/conformance/nested/1.0.0/inner/deep" xmlns:inner="http://sapwood.example/conformance/nested/1.0.0/inner" xmlns:outer="http://sapwood.example/conformance/nested/1.0.0" xmlns:side="http://sapwood.example/conformance/nested/1.0.0/side">
+  <outer:Holder link="/0/@items.2" mode="OFF">
+    <items name="plain"/>
+    <items xsi:type="inner:Leaf" name="leaf" size="2" mode="OFF"/>
+    <items xsi:type="deep:Deep" name="deep" peer="/0/@items.0" twin="/2"/>
+    <leaf/>
+  </outer:Holder>
+  <side:Base other="/0/@items.1"/>
+  <deep:Deep/>
+</xmi:XMI>

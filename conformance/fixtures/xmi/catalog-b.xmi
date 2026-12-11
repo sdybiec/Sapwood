@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="ASCII"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:catalog="http://sapwood.example/conformance/catalog/1.0.0">
+  <catalog:Box>
+    <pick xsi:type="catalog:Note" href="catalog-a.xmi#_note"/>
+    <items xsi:type="catalog:Note" name="far away"/>
+    <notes href="catalog-a.xmi#/0/@main/@steps.0"/>
+    <notes href="catalog-a.xmi#/1/@notes.0"/>
+  </catalog:Box>
+  <catalog:Counter number="9"/>
+  <catalog:Tag key="elsewhere">
+    <see href="catalog-a.xmi#two words"/>
+  </catalog:Tag>
+</xmi:XMI>

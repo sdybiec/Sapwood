@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="ASCII"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:catalog="http://sapwood.example/conformance/catalog/1.0.0">
+  <catalog:Box pick="/0/@main/@steps.0" size="3">
+    <main xsi:type="catalog:Task" name="plan &lt;the> &quot;week&quot; &amp; more" done="true">
+      <steps xsi:type="catalog:Note" name="first" text="line one&#xA;line two&#x9;tabbed"/>
+      <steps xsi:type="catalog:Task" xmi:id="_nested" name="nested">
+        <steps xsi:type="catalog:Note" name="deep" text=" padded "/>
+      </steps>
+    </main>
+    <items xsi:type="catalog:Note" xmi:id="_note" name="caf&#xe9; &#x4e2d;&#x6587; &#x1f600;" text=""/>
+    <items xsi:type="catalog:Task" name="todo"/>
+    <first name="the first"/>
+    <notes href="#_note"/>
+    <notes href="#/0/@main/@steps.0"/>
+    <notes href="catalog-b.xmi#/0/@items.0"/>
+  </catalog:Box>
+  <catalog:Tag key="root" label="all tags" best="/1/@notes.0">
+    <parts key="one">
+      <see href="catalog-b.xmi#elsewhere"/>
+    </parts>
+    <parts key="two words" label="second" see="one root"/>
+    <notes name="tagged"/>
+  </catalog:Tag>
+  <catalog:Counter number="1">
+    <next href="catalog-b.xmi#9"/>
+    <inner number="2" next="1"/>
+  </catalog:Counter>
+</xmi:XMI>

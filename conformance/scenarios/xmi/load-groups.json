@@ -1,0 +1,363 @@
+{
+  "id": "xmi/load-groups",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Reading a group feature map from XMI: member elements become entries in document order, with references, the attribute form, repeated single-valued members and proxies resolved afterwards.",
+  "metamodel": "metamodels/groups.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "d1",
+      "uri": "mem:/docs/d1.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "d1",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<groups:Kit xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:groups=\"http://sapwood.example/conformance/groups/1.0.0\" title=\"t\">",
+        "  <labels>y</labels>",
+        "  <parts name=\"one\"/>",
+        "  <labels>x</labels>",
+        "  <parts xsi:type=\"groups:Bolt\" size=\"4\"/>",
+        "  <spare/>",
+        "  <note>hi</note>",
+        "  <uses href=\"#//@parts.0\"/>",
+        "  <extra name=\"e\"/>",
+        "  <labels></labels>",
+        "</groups:Kit>"
+      ],
+      "names": {
+        "d1k": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "d1"
+    },
+    {
+      "op": "get",
+      "target": "d1k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "d1k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "d1k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "d1k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "d1k",
+      "feature": "note"
+    },
+    {
+      "op": "resolve",
+      "target": "d1k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "d1k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "d1k",
+      "feature": "uses"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "d1"
+    },
+    {
+      "op": "createResource",
+      "as": "d2",
+      "uri": "mem:/docs/d2.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "d2",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<groups:Kit xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:groups=\"http://sapwood.example/conformance/groups/1.0.0\" labels=\"a b\" uses=\"//@parts.0\" note=\"attr\">",
+        "  <parts name=\"one\"/>",
+        "  <spare/>",
+        "  <spare name=\"two\"/>",
+        "  <parts name=\"three\"/>",
+        "</groups:Kit>"
+      ],
+      "names": {
+        "d2k": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "d2"
+    },
+    {
+      "op": "get",
+      "target": "d2k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "d2k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "d2k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "d2k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "d2k",
+      "feature": "note"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "d2"
+    },
+    {
+      "op": "createResource",
+      "as": "d3",
+      "uri": "mem:/docs/d3.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "d3",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<groups:Kit xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:groups=\"http://sapwood.example/conformance/groups/1.0.0\">",
+        "  <contents/>",
+        "  <labels>z</labels>",
+        "</groups:Kit>"
+      ],
+      "names": {
+        "d3k": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "d3"
+    },
+    {
+      "op": "get",
+      "target": "d3k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "d3k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "d3k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "d3k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "d3k",
+      "feature": "note"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "d3"
+    },
+    {
+      "op": "createResource",
+      "as": "other",
+      "uri": "mem:/docs/other.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "o0"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "o1"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "other",
+      "value": {
+        "ref": "o0"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "other",
+      "value": {
+        "ref": "o1"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "d4",
+      "uri": "mem:/docs/d4.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "d4",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<groups:Kit xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:groups=\"http://sapwood.example/conformance/groups/1.0.0\">",
+        "  <uses href=\"other.xmi#/\"/>",
+        "  <parts href=\"other.xmi#/1\"/>",
+        "  <labels/>",
+        "  <uses href=\"#//@spare\"/>",
+        "  <spare name=\"s\"/>",
+        "</groups:Kit>"
+      ],
+      "names": {
+        "d4k": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "d4"
+    },
+    {
+      "op": "get",
+      "target": "d4k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "d4k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "d4k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "d4k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "d4k",
+      "feature": "note"
+    },
+    {
+      "op": "resolve",
+      "target": "d4k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "d4k",
+      "feature": "contents"
+    },
+    {
+      "op": "container",
+      "target": "o1"
+    },
+    {
+      "op": "resourceOf",
+      "target": "o1"
+    },
+    {
+      "op": "resolve",
+      "target": "d4k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "d4k",
+      "feature": "contents"
+    },
+    {
+      "op": "contents",
+      "target": "d4k"
+    },
+    {
+      "op": "crossReferences",
+      "target": "d4k"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "d4"
+    },
+    {
+      "op": "createResource",
+      "as": "d5",
+      "uri": "mem:/docs/d5.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "d5",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<groups:Kit xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:groups=\"http://sapwood.example/conformance/groups/1.0.0\">",
+        "  <note>a</note>",
+        "  <labels>l</labels>",
+        "  <note>b</note>",
+        "  <labels>l</labels>",
+        "</groups:Kit>"
+      ],
+      "names": {
+        "d5k": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "d5"
+    },
+    {
+      "op": "get",
+      "target": "d5k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "d5k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "d5k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "d5k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "d5k",
+      "feature": "note"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "d5"
+    }
+  ]
+}

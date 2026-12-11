@@ -1,4 +1,5 @@
 import { EListImpl, type EList } from "./elist.js";
+import { MemberList } from "./feature-map.js";
 import { internalDirectResourceOf, type BasicEObject, type EObject } from "./eobject.js";
 import { illegalArgument } from "./errors.js";
 import {
@@ -38,13 +39,18 @@ export const formatSupport = {
   },
   /**
    * Inserts a value in a feature's list without the uniqueness check, as Java EMF does while it
-   * reads a document; everything else is as `addAt`.
+   * reads a document; everything else is as `addAt`. A list the class computes, such as Ecore's
+   * `eSuperTypes`, keeps its own checks.
    */
   insertUnchecked<T>(list: EList<T>, index: number, value: T): void {
-    if (!(list instanceof EListImpl)) {
-      throw illegalArgument("the list is not a feature's list");
+    if (list instanceof EListImpl) {
+      list.uncheckedAddAt(index, value);
+    } else if (list instanceof MemberList && index === list.size) {
+      // The values of a feature that belongs to a feature map: a new one goes to the map's end.
+      list.loadAppend(value);
+    } else {
+      list.addAt(index, value);
     }
-    list.uncheckedAddAt(index, value);
   },
   /** The resource an object is a root of, or null; an object can be a root and contained at once. */
   directResourceOf(object: EObject): Resource | null {
