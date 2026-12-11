@@ -1,0 +1,102 @@
+{
+  "id": "xmi/save-two-packages",
+  "level": 2,
+  "requires": "xmi",
+  "description": "XMI as Java EMF writes it for a document with objects of two packages: the namespace declarations are in the order of their prefixes, whichever package is used first.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/b.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Box",
+      "as": "m"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "an"
+    },
+    {
+      "op": "create",
+      "class": "Box",
+      "as": "m2"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "an2"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "m"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "an"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rB",
+      "value": {
+        "ref": "an2"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rB",
+      "value": {
+        "ref": "m2"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rB"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rB",
+      "options": {
+        "LINE_WIDTH": 70
+      }
+    },
+    {
+      "op": "setMetamodelUri",
+      "uri": "mem:/m.ecore"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "SCHEMA_LOCATION": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rB",
+      "options": {
+        "SCHEMA_LOCATION": true
+      }
+    }
+  ]
+}

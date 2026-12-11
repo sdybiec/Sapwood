@@ -109,3 +109,24 @@ describe("saveXmi options Sapwood refuses", () => {
     expect(made.errors.length).toBe(before);
   });
 });
+
+describe("saveXmi with schemaLocation", () => {
+  it("writes nothing for a package that is stored nowhere, and escapes a location that needs it", () => {
+    const set = new ResourceSet();
+    set.packageRegistry.register(catalog);
+    const resource = set.createResource("mem:/a.xmi");
+    resource.contents.add(create(eClass("Note")));
+    expect(saveXmi(resource, { schemaLocation: true })).not.toContain("schemaLocation");
+
+    // Java EMF writes such a location raw, which is not XML; Sapwood escapes it.
+    const stored = new ResourceSet().createResource("mem:/m&<x>.ecore");
+    stored.contents.add(catalog);
+    try {
+      expect(saveXmi(resource, { schemaLocation: true })).toContain(
+        'xsi:schemaLocation="http://sapwood.example/conformance/catalog/1.0.0 m&amp;&lt;x>.ecore"',
+      );
+    } finally {
+      stored.contents.remove(catalog);
+    }
+  });
+});

@@ -12,6 +12,7 @@ const OPTIONS: Readonly<Record<string, keyof XmiSaveOptions>> = {
   SAVE_TYPE_INFORMATION: "saveTypeInformation",
   USE_ENCODED_ATTRIBUTE_STYLE: "useEncodedAttributeStyle",
   PROCESS_DANGLING_HREF: "processDanglingHref",
+  SCHEMA_LOCATION: "schemaLocation",
 };
 
 function options(given: Record<string, unknown> | undefined): XmiSaveOptions {

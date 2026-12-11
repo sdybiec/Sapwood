@@ -11,7 +11,7 @@ Phase 2 needs an XMI writer whose output equals Java EMF's byte for byte. The sp
 - **Implemented to recordings.** Ten `xmi/save-*` scenarios record the document Java EMF's XMI resource writes with its default options, line by line. The writer reproduces them; no rule in it comes from anywhere else. `conformance/README.md` describes the `saveXmi` step.
 - **What the recordings show**, in short:
   - The header is `<?xml version="1.0" encoding="ASCII"?>`. A single root is the document element; no root or several roots sit under `xmi:XMI`. Indentation is two spaces and the document ends with a line break.
-  - `xmlns:xsi` is declared only when `xsi:type` or `xsi:nil` appears. Package namespaces follow, in the order their classes are first written.
+  - `xmlns:xsi` is declared only when `xsi:type` or `xsi:nil` appears. Package namespaces follow, in the order of their prefixes.
   - An object's features are written in feature order when set and not transient: single-valued attributes as XML attributes; many-valued attributes as one element each; an unsettable attribute set to null as `xsi:nil="true"`.
   - A cross-reference is one XML attribute of fragments when every target is an object of the same resource. Otherwise every target is an element with an `href`, relative to the resource where possible. A contained proxy, or a contained object that is a root of its own resource, is an `href` element too.
   - `xsi:type` is written when an object's class differs from the reference's type. `xmi:id` is written for an object the resource holds an ID for.
@@ -48,11 +48,20 @@ Four more scenarios (`xmi/save-encoding`, `save-options`, `save-options-content`
 - `lineWidth` with `formatted: false`. Java EMF combines them, but only one width is recorded, so it is `Unsupported`.
 - `createXmiFormat` with `UTF-16`: the recording holds the text, not the bytes.
 
+**Schema location and namespace order (added 2026-12-11).** Two more scenarios, `xmi/save-schema-location` and `xmi/save-two-packages`:
+
+- `SCHEMA_LOCATION` (`schemaLocation`) writes `xsi:schemaLocation="nsURI location"` as the last attribute of the header, and declares `xmlns:xsi` for it. It is written for a package stored in a resource whose URI is not the package's namespace URI. The location is relative to the document where the two URIs allow it, as an `href` is, and absolute otherwise.
+- Namespace declarations for packages are in the order of their prefixes, not of first use. The first version of the writer had first use, which no recording covered; it is corrected.
+- In Sapwood a package has a location only when it is a root of a resource. A registered package usually is in none, and then nothing is written. A nested package, or one that is not a root, is not recorded and gets no location.
+- With several located packages the pairs follow the order of the prefixes. That order is not recorded: a scenario has one metamodel besides Ecore, and Ecore has no location.
+- Java EMF writes the location raw, so a `&` or `<` in it makes the document unreadable. Sapwood escapes it like any attribute value.
+- The scenario step `setMetamodelUri` moves the scenario's metamodel for these recordings; `conformance/README.md` describes it.
+
 **Recorded and not built:**
 
 - `ESCAPE_USING_CDATA`: Java EMF writes a character the encoding cannot hold raw inside the CDATA section, which corrupts an ASCII document.
 - `SKIP_ESCAPE`: writes values raw, so `&` and `<` make the document unreadable.
-- `SCHEMA_LOCATION` and `SKIP_ESCAPE_URI` changed nothing in the harness's setup; `xsi:schemaLocation` needs a scenario whose package lives in a resource.
+- `SKIP_ESCAPE_URI` changed nothing in the recordings.
 
 A side finding: clearing a resource's errors reports `wasSet` true when there were errors. The core now does the same.
 
@@ -60,6 +69,6 @@ A side finding: clearing a resource's errors reports `wasSet` true when there we
 
 - The writer never resolves proxies; a proxy is written by its URI.
 - Reading is not implemented: `xmiFormat.read` throws `Unsupported` until the reader lands.
-- Not recorded yet: several packages or nested packages in one document, a package without a prefix, null entries in a many-valued attribute, derived features, feature maps, and `.ecore`-style references to data types in other documents.
+- Not recorded yet: nested packages, three or more packages in one document, a package without a prefix, null entries in a many-valued attribute, derived features, feature maps, and `.ecore`-style references to data types in other documents.
 - In element text only `]]>` is recorded with `>` escaped; the writer escapes `>` there after `]]` and nowhere else.
 - `EDate` values are written in UTC (ADR 0014); a file Java EMF wrote in another time zone will not come back byte for byte until that is decided.
