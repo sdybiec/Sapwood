@@ -1,0 +1,339 @@
+{
+ "id": "resources/contents-batch",
+ "level": 1,
+ "description": "Batch and reordering operations on a resource's contents: addAll, move, set, removeAt, removeAll and clear.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "rA",
+   "uri": "mem:/a.xmi"
+  },
+  {
+   "op": "createResource",
+   "as": "rB",
+   "uri": "mem:/b.xmi"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s1"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s2"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s3"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s4"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s5"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s6"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s7"
+  },
+  {
+   "op": "resourceAddAll",
+   "resource": "rA",
+   "values": []
+  },
+  {
+   "op": "isLoaded",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceAddAll",
+   "resource": "rA",
+   "values": [
+    {
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "op": "resourceAddAll",
+   "resource": "rA",
+   "values": [
+    {
+     "ref": "s2"
+    },
+    {
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "op": "resourceAddAll",
+   "resource": "rA",
+   "values": [
+    {
+     "ref": "s2"
+    },
+    {
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "op": "resourceAddAll",
+   "resource": "rA",
+   "values": [
+    {
+     "ref": "s3"
+    },
+    {
+     "ref": "s4"
+    },
+    {
+     "ref": "s4"
+    }
+   ]
+  },
+  {
+   "op": "resourceContents",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceAddAll",
+   "resource": "rA",
+   "values": [
+    {
+     "ref": "s5"
+    },
+    {
+     "ref": "s6"
+    }
+   ],
+   "index": 1
+  },
+  {
+   "op": "resourceContents",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceAddAll",
+   "resource": "rA",
+   "values": [
+    {
+     "ref": "s7"
+    }
+   ],
+   "index": 9
+  },
+  {
+   "op": "resourceAddAll",
+   "resource": "rA",
+   "values": [],
+   "index": 9
+  },
+  {
+   "op": "resourceMove",
+   "resource": "rA",
+   "to": 0,
+   "from": 5
+  },
+  {
+   "op": "resourceMove",
+   "resource": "rA",
+   "to": 3,
+   "from": 1
+  },
+  {
+   "op": "resourceMove",
+   "resource": "rA",
+   "to": 2,
+   "from": 2
+  },
+  {
+   "op": "resourceMove",
+   "resource": "rA",
+   "to": 6,
+   "from": 0
+  },
+  {
+   "op": "resourceMove",
+   "resource": "rA",
+   "to": 0,
+   "from": 6
+  },
+  {
+   "op": "resourceContents",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceSetAt",
+   "resource": "rA",
+   "index": 1,
+   "value": {
+    "ref": "s7"
+   }
+  },
+  {
+   "op": "resourceOf",
+   "target": "s7"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceSetAt",
+   "resource": "rA",
+   "index": 0,
+   "value": {
+    "ref": "s7"
+   }
+  },
+  {
+   "op": "resourceSetAt",
+   "resource": "rA",
+   "index": 1,
+   "value": {
+    "ref": "s7"
+   }
+  },
+  {
+   "op": "resourceSetAt",
+   "resource": "rA",
+   "index": 9,
+   "value": {
+    "ref": "s7"
+   }
+  },
+  {
+   "op": "resourceContents",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceRemoveAt",
+   "resource": "rA",
+   "index": 0
+  },
+  {
+   "op": "resourceRemoveAt",
+   "resource": "rA",
+   "index": 9
+  },
+  {
+   "op": "resourceContents",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceRemoveAll",
+   "resource": "rA",
+   "values": []
+  },
+  {
+   "op": "resourceRemoveAll",
+   "resource": "rA",
+   "values": [
+    {
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "op": "resourceRemoveAll",
+   "resource": "rA",
+   "values": [
+    {
+     "ref": "s7"
+    }
+   ]
+  },
+  {
+   "op": "resourceContents",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceRemoveAll",
+   "resource": "rA",
+   "values": [
+    {
+     "ref": "s3"
+    },
+    {
+     "ref": "s1"
+    },
+    {
+     "ref": "s2"
+    }
+   ]
+  },
+  {
+   "op": "resourceContents",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceOf",
+   "target": "s3"
+  },
+  {
+   "op": "resourceClear",
+   "resource": "rA"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceClear",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "s1"
+   }
+  },
+  {
+   "op": "resourceClear",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceAddAll",
+   "resource": "rA",
+   "values": [
+    {
+     "ref": "s1"
+    },
+    {
+     "ref": "s2"
+    },
+    {
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "op": "resourceClear",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceOf",
+   "target": "s2"
+  }
+ ]
+}

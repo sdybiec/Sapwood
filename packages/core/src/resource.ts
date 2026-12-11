@@ -11,6 +11,7 @@ import {
   internalListOf,
   internalOnRemoveRoot,
   internalSetDirectResource,
+  batchingInverseUpdates,
   deferInBatch,
   internalSetProxyURI,
   internalSlotsOf,
@@ -370,8 +371,26 @@ export class Resource {
     wasSet: boolean,
     isTouch: boolean,
   ): void {
-    if (deferInBatch(() => this.#notify(type, featureID, oldValue, newValue, position, wasSet, isTouch))) {
-      return;
+    // A batch add elsewhere holds this resource's notifications back and merges the removals of
+    // its roots, as for an object's list. The modified state is reported at once
+    // (`resources/contents-batch-moves`).
+    if (featureID !== RESOURCE__IS_MODIFIED) {
+      const send = (): void => this.#notify(type, featureID, oldValue, newValue, position, wasSet, isTouch);
+      const removal =
+        type === EventType.REMOVE && featureID === RESOURCE__CONTENTS
+          ? {
+              notifier: this,
+              feature: RESOURCE__CONTENTS,
+              value: oldValue,
+              position,
+              wasSet,
+              sendMany: (values: unknown[], indices: number[], at: number, set: boolean): void =>
+                this.#notify(EventType.REMOVE_MANY, RESOURCE__CONTENTS, values, indices, at, set, false),
+            }
+          : undefined;
+      if (deferInBatch(send, removal)) {
+        return;
+      }
     }
     if (this.#deliver && this.#adapters.size > 0) {
       deliver(this.#adapters.toArray(), {
@@ -680,13 +699,7 @@ class ResourceContents implements EList<EObject> {
     const wasSet = this.#items.length > 0;
     this.markLoaded();
     this.#markModified();
-    const old = internalDirectResourceOf(value);
-    if (old !== null) {
-      removeRoot(old, value);
-    }
-    if (leavesContainerForResource(value)) {
-      detachFromContainer(value);
-    }
+    this.#takeOver(value);
     internalSetDirectResource(value, this.#resource);
     this.#items.splice(index, 0, value);
     this.#notify(EventType.ADD, RESOURCE__CONTENTS, null, value, index, wasSet);
@@ -742,24 +755,118 @@ class ResourceContents implements EList<EObject> {
     }
   }
 
-  // Batch and reordering operations on resource contents wait for their conformance scenarios.
-  addAll(): boolean {
-    throw unsupported("addAll on resource contents is not implemented yet");
+  // Batch and reordering operations, as recorded in `resources/contents-batch` and
+  // `resources/contents-batch-moves`. A resource that tracks modification is marked once for each
+  // root that joins or leaves, before anything else is reported; a move does not mark it.
+
+  addAll(values: Iterable<EObject>): boolean {
+    return this.addAllAt(this.#items.length, values);
   }
-  addAllAt(): boolean {
-    throw unsupported("addAllAt on resource contents is not implemented yet");
+
+  addAllAt(index: number, values: Iterable<EObject>): boolean {
+    this.#checkIndex(index, this.#items.length);
+    const added: BasicEObject[] = [];
+    for (const value of values) {
+      if (!(value instanceof BasicEObject)) {
+        throw wrongType("resource contents take model objects");
+      }
+      if (!this.contains(value) && !added.includes(value)) {
+        added.push(value);
+      }
+    }
+    if (added.length === 0) {
+      return false;
+    }
+    if (added.length === 1) {
+      this.addAt(index, added[0] as BasicEObject);
+      return true;
+    }
+    const wasSet = this.#items.length > 0;
+    this.markLoaded();
+    added.forEach(() => this.#markModified());
+    // Roots taken from one other resource leave it with a single REMOVE_MANY.
+    batchingInverseUpdates(() => {
+      for (const value of added) {
+        this.#takeOver(value);
+      }
+    });
+    for (const value of added) {
+      internalSetDirectResource(value, this.#resource);
+    }
+    this.#items.splice(index, 0, ...added);
+    this.#notify(EventType.ADD_MANY, RESOURCE__CONTENTS, null, added, index, wasSet);
+    return true;
   }
-  set(): EObject {
-    throw unsupported("set on resource contents is not implemented yet");
+
+  set(index: number, value: EObject): EObject {
+    this.#checkIndex(index, this.#items.length - 1);
+    if (!(value instanceof BasicEObject)) {
+      throw wrongType("resource contents take model objects");
+    }
+    const old = this.#items[index] as BasicEObject;
+    if (old === value) {
+      this.#notify(EventType.SET, RESOURCE__CONTENTS, old, value, index, true, true);
+      return old;
+    }
+    if (this.contains(value)) {
+      throw illegalArgument("the resource already contains the object");
+    }
+    this.#markModified();
+    this.#takeOver(value);
+    internalSetDirectResource(old, null);
+    internalSetDirectResource(value, this.#resource);
+    this.#items[index] = value;
+    this.#notify(EventType.SET, RESOURCE__CONTENTS, old, value, index, true);
+    return old;
   }
-  removeAll(): boolean {
-    throw unsupported("removeAll on resource contents is not implemented yet");
+
+  removeAll(values: Iterable<EObject>): boolean {
+    const targets = new Set<EObject>(values);
+    const indices = [...this.#items.keys()].filter((i) => targets.has(this.#items[i] as EObject));
+    if (indices.length === 0) {
+      return false;
+    }
+    if (indices.length === 1) {
+      this.removeAt(indices[0] as number);
+      return true;
+    }
+    const removed = indices.map((i) => this.#items[i] as BasicEObject);
+    for (const value of removed) {
+      this.#markModified();
+      internalSetDirectResource(value, null);
+    }
+    this.#items = this.#items.filter((item) => !targets.has(item));
+    this.#notify(EventType.REMOVE_MANY, RESOURCE__CONTENTS, removed, indices, indices[0] as number, true);
+    return true;
   }
-  move(): EObject {
-    throw unsupported("move on resource contents is not implemented yet");
+
+  move(newPosition: number, oldPosition: number): EObject {
+    const last = this.#items.length - 1;
+    this.#checkIndex(oldPosition, last);
+    this.#checkIndex(newPosition, last);
+    const [value] = this.#items.splice(oldPosition, 1) as [BasicEObject];
+    this.#items.splice(newPosition, 0, value);
+    this.#notify(EventType.MOVE, RESOURCE__CONTENTS, oldPosition, value, newPosition, true, oldPosition === newPosition);
+    return value;
   }
+
   clear(): void {
-    throw unsupported("clear on resource contents is not implemented yet");
+    if (this.#items.length === 0) {
+      this.#notify(EventType.REMOVE_MANY, RESOURCE__CONTENTS, [], null, NO_INDEX, false);
+      return;
+    }
+    this.removeEverything();
+  }
+
+  /** Takes an object that is about to become a root here out of its old resource and, where containment says so, its container. */
+  #takeOver(value: BasicEObject): void {
+    const old = internalDirectResourceOf(value);
+    if (old !== null) {
+      removeRoot(old, value);
+    }
+    if (leavesContainerForResource(value)) {
+      detachFromContainer(value);
+    }
   }
 
   #checkIndex(index: number, max: number): void {

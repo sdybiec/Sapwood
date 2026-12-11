@@ -532,7 +532,19 @@ export function holdingNotifications<T>(notifier: BasicEObject, action: () => T,
 interface Deferred {
   readonly send: () => void;
   /** Set for the removal of one element from a list. */
-  readonly removal?: { notifier: BasicEObject; feature: EStructuralFeature; value: unknown; position: number; wasSet: boolean };
+  readonly removal?: BatchRemoval;
+}
+
+/** One element removed from a list during a batch: an object's feature or a resource's contents. Internal. */
+export interface BatchRemoval {
+  /** The notifier and the list on it; removals with the same two are merged. */
+  readonly notifier: object;
+  readonly feature: unknown;
+  readonly value: unknown;
+  readonly position: number;
+  readonly wasSet: boolean;
+  /** Sends the merged `REMOVE_MANY`. */
+  readonly sendMany: (values: unknown[], indices: number[], position: number, wasSet: boolean) => void;
 }
 
 let batch: Deferred[] | null = null;
@@ -586,10 +598,7 @@ export function batchingInverseUpdates(action: () => void): void {
     removed.sort((a, b) => a.index - b.index);
     // Java EMF's position: the lower index of the first two removals, whatever follows.
     const position = Math.min(inOrder[0] as number, inOrder[1] as number);
-    notify(
-      first.notifier,
-      EventType.REMOVE_MANY,
-      first.feature,
+    first.sendMany(
       removed.map((each) => each.value),
       removed.map((each) => each.index),
       position,
@@ -599,11 +608,11 @@ export function batchingInverseUpdates(action: () => void): void {
 }
 
 /** Holds a notification that is not an object's (a resource's) until the batch is delivered. Internal. */
-export function deferInBatch(send: () => void): boolean {
+export function deferInBatch(send: () => void, removal?: BatchRemoval): boolean {
   if (batch === null) {
     return false;
   }
-  batch.push({ send });
+  batch.push(removal === undefined ? { send } : { send, removal });
   return true;
 }
 
@@ -621,7 +630,19 @@ export function notify(
   if (batch !== null) {
     const send = (): void => notify(notifier, eventType, feature, oldValue, newValue, position, wasSet, isTouch);
     batch.push(
-      eventType === EventType.REMOVE && feature.many ? { send, removal: { notifier, feature, value: oldValue, position, wasSet } } : { send },
+      eventType === EventType.REMOVE && feature.many
+        ? {
+            send,
+            removal: {
+              notifier,
+              feature,
+              value: oldValue,
+              position,
+              wasSet,
+              sendMany: (values, indices, at, set) => notify(notifier, EventType.REMOVE_MANY, feature, values, indices, at, set),
+            },
+          }
+        : { send },
     );
     return;
   }

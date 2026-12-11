@@ -69,6 +69,9 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | `setDeliver`, `deliver` | `target` or `resource`, `value` (for `setDeliver`) | none; a boolean |
 | `createResource` | `uri`, `as`, optional `uuids` | none. With `"uuids": true` the resource generates an ID for every object that joins it |
 | `resourceAdd`, `resourceRemove` | `resource`, `value`, optional `index` (add) | boolean (add only without `index`) |
+| `resourceAddAll`, `resourceRemoveAll` | `resource`, `values`, optional `index` (add) | boolean |
+| `resourceSetAt`, `resourceRemoveAt`, `resourceMove` | `resource`, and `index` with `value`, `index`, or `to` with `from` | the old or moved root |
+| `resourceClear`, `resourceContents` | `resource` | none; the roots |
 | `resourceOf`, `fragment` | `target` | `{ "resource": name }` or null; the object's fragment (its ID or its path) or null |
 | `objectAt` | `resource`, `fragment` | the object or null. `fragment` is text, or `{ "idOf": name }` for the ID that object has in the resource at that moment |
 | `setId`, `idOf` | `resource`, `target`, `id` (for `setId`; null clears it) | none; the ID the resource holds for the object, or null |
