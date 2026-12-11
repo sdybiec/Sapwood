@@ -5,6 +5,7 @@ import {
   type EClass,
   type EDataType,
   type EFactory,
+  type FeatureMapEntry,
   type EList,
   type EObject,
   type EPackage,
@@ -318,7 +319,9 @@ class Writer {
           continue;
         }
       }
-      if (!feature.isReference) {
+      if (feature.isFeatureMap) {
+        this.#featureMap(object, feature, children);
+      } else if (!feature.isReference) {
         this.#attribute(object, feature as EAttribute, attributes, children);
       } else if ((feature as EReference).containment) {
         this.#contained(object, feature as EReference, children);
@@ -355,6 +358,43 @@ class Writer {
       children.push(nil());
     } else {
       attributes.push(`${name}="${this.#escapeAttribute(text)}"`);
+    }
+  }
+
+  /**
+   * A feature map: one element for each entry, in the map's order, named after the feature the
+   * entry belongs to (`xmi/save-groups`). A reference to an object is always an `href`, also to
+   * one of this resource.
+   */
+  #featureMap(object: EObject, map: EStructuralFeature, children: Element[]): void {
+    for (const entry of object.eGet(map) as EList<FeatureMapEntry>) {
+      const feature = entry.eStructuralFeature;
+      const name = feature.name as string;
+      if (!feature.isReference) {
+        const type = (feature as EAttribute).eAttributeType as EDataType;
+        const factory = type.ePackage?.eGet("eFactoryInstance") as EFactory;
+        const text = factory.convertToString(type, entry.value);
+        if (text === null) {
+          this.#usesXsi = true;
+          children.push({ name, attributes: [`xsi:nil="true"`], children: [] });
+        } else {
+          children.push({ name, attributes: [], children: [], text: this.#escapeText(text) });
+        }
+        continue;
+      }
+      const reference = feature as EReference;
+      const target = entry.value as EObject;
+      if (reference.containment) {
+        const type = this.#typeOf(target, reference);
+        if (target.eIsProxy() || formatSupport.directResourceOf(target) !== null) {
+          children.push(this.#href(name, target, type));
+        } else {
+          children.push(this.#object(target, name, type));
+        }
+      } else if (!this.#isDangling(target)) {
+        const inThisDocument = !target.eIsProxy() && target.eResource() === this.#resource;
+        children.push(this.#href(name, target, inThisDocument ? null : this.#typeOf(target, reference)));
+      }
     }
   }
 

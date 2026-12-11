@@ -141,6 +141,25 @@
       "op": "saveXmi",
       "resource": "nested",
       "file": "fixtures/xmi/nested.ecore"
+    },
+    {
+      "op": "createResource",
+      "as": "groups",
+      "uri": "mem:/fixtures/xmi/groups.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "groups",
+      "file": "fixtures/xmi/groups.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "groups"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "groups",
+      "file": "fixtures/xmi/groups.ecore"
     }
   ]
 }

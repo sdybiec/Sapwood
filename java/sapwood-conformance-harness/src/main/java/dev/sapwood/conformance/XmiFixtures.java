@@ -48,6 +48,7 @@ final class XmiFixtures {
     fixtures.samples();
     fixtures.library();
     fixtures.nested();
+    fixtures.groups();
     Path dir = metamodels.root().resolve("fixtures").resolve("xmi");
     Files.createDirectories(dir);
     for (Map.Entry<String, byte[]> file : fixtures.files.entrySet()) {
@@ -236,6 +237,29 @@ final class XmiFixtures {
     resource.getContents().add(holder);
     resource.getContents().add(sideBase);
     resource.getContents().add(twin);
+    save(resource, null);
+  }
+
+  /** A group feature map: its entries are written in the order they were added. */
+  private void groups() throws IOException {
+    EPackage pkg = metamodels.load("metamodels/groups.ecore");
+    Resource resource = resourceSet().createResource(uri("groups.xmi"));
+    EObject kit = make(pkg, "Kit", "title", "Tool kit");
+    EObject one = make(pkg, "Part", "name", "one");
+    EObject bolt = make(pkg, "Bolt", "name", "M4 <coarse>", "size", "4");
+    add(kit, "labels", "first");
+    add(kit, "parts", one);
+    add(kit, "labels", "a < b & c");
+    add(kit, "parts", bolt);
+    kit.eSet(kit.eClass().getEStructuralFeature("spare"), make(pkg, "Part"));
+    add(kit, "uses", bolt);
+    add(kit, "labels", "");
+    kit.eSet(kit.eClass().getEStructuralFeature("note"), "see the manual");
+    add(kit, "extra", make(pkg, "Part", "name", "extra"));
+    add(kit, "parts", make(pkg, "Part", "name", "last"));
+    EObject empty = make(pkg, "Kit");
+    resource.getContents().add(kit);
+    resource.getContents().add(empty);
     save(resource, null);
   }
 

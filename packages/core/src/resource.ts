@@ -8,6 +8,7 @@ import {
   resolveContainment,
   internalDirectResourceOf,
   internalOnResourceChange,
+  internalGroupOf,
   internalListOf,
   internalOnRemoveRoot,
   internalSetDirectResource,
@@ -18,6 +19,7 @@ import {
   notify,
   type EObject,
 } from "./eobject.js";
+import { isFeatureMapEntry } from "./feature-map.js";
 import { illegalArgument, indexOutOfBounds, SapwoodError, unsupported, wrongType } from "./errors.js";
 import { AdapterList, EventType, NO_INDEX, type Adapter } from "./notification.js";
 import { namedChild, namedSegment, positionalSegment } from "./ecore/fragments.js";
@@ -650,6 +652,10 @@ export class Resource {
         const list = current.eGet(feature) as EList<unknown>;
         const index = dot < 0 ? NaN : Number(segment.slice(dot + 1));
         next = Number.isInteger(index) && index >= 0 && index < list.size ? list.get(index) : null;
+        if (isFeatureMapEntry(next)) {
+          // A feature map addressed directly gives the object its entry holds (`xmi/save-groups`).
+          next = next.value;
+        }
       } else {
         next = current.eGet(feature);
       }
@@ -1082,8 +1088,11 @@ export class ResourceSet {
       }
       return found as BasicEObject;
     };
+    // As recorded (`xmi/load-groups`), the target of a containment proxy held in a feature map
+    // gains no container.
+    const map = internalGroupOf(object, feature);
     const adopt = (proxy: BasicEObject, found: BasicEObject): void => {
-      if ((feature as EReference).containment) {
+      if ((feature as EReference).containment && map === null) {
         resolveContainment(object, feature as EReference, proxy, found);
         brought?.push(found);
       }
@@ -1101,6 +1110,16 @@ export class ResourceSet {
           }
         }
       });
+      return;
+    }
+    if (map !== null) {
+      const value = map.singleGet(feature);
+      if (value instanceof BasicEObject && value.eIsProxy()) {
+        const found = target(value);
+        if (found !== null) {
+          map.memberBasicResolve(feature, 0, found);
+        }
+      }
       return;
     }
     const slots = internalSlotsOf(object);
@@ -1162,6 +1181,10 @@ function resolvable(feature: EStructuralFeature): feature is EReference {
 }
 
 function heldValues(object: BasicEObject, feature: EStructuralFeature): BasicEObject[] {
+  const map = internalGroupOf(object, feature);
+  if (map !== null) {
+    return map.memberValues(feature).filter((value): value is BasicEObject => value instanceof BasicEObject);
+  }
   const id = object.eClass().getFeatureID(feature);
   const value = internalSlotsOf(object)[id];
   if (feature.many) {

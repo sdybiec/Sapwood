@@ -1185,6 +1185,15 @@ final class ScenarioRunner {
     if (value.isArray()) {
       return decodeAll(value, feature);
     }
+    if (value.isObject() && value.has("entry")) {
+      // An entry for a feature map: { "entry": feature name, "value": value }.
+      String name = value.get("entry").asText();
+      EStructuralFeature of = MIXED.containsKey(name) ? MIXED.get(name) : feature.getEContainingClass().getEStructuralFeature(name);
+      if (of == null) {
+        throw new HarnessError("no feature " + name + " for an entry");
+      }
+      return org.eclipse.emf.ecore.util.FeatureMapUtil.createEntry(of, decode(value.get("value"), of));
+    }
     if (value.isObject() && value.has("ref")) {
       return object(value.get("ref").asText());
     }
@@ -1205,6 +1214,20 @@ final class ScenarioRunner {
     List<Object> result = new ArrayList<>();
     values.forEach(v -> result.add(decode(v, feature)));
     return result;
+  }
+
+  private static final java.util.Map<String, EStructuralFeature> MIXED =
+      java.util.Map.of(
+          "#text", org.eclipse.emf.ecore.xml.type.XMLTypePackage.Literals.XML_TYPE_DOCUMENT_ROOT__TEXT,
+          "#comment", org.eclipse.emf.ecore.xml.type.XMLTypePackage.Literals.XML_TYPE_DOCUMENT_ROOT__COMMENT,
+          "#cdata", org.eclipse.emf.ecore.xml.type.XMLTypePackage.Literals.XML_TYPE_DOCUMENT_ROOT__CDATA);
+
+  private static String entryName(EStructuralFeature feature) {
+    return MIXED.entrySet().stream()
+        .filter(each -> each.getValue() == feature)
+        .map(java.util.Map.Entry::getKey)
+        .findFirst()
+        .orElse(feature.getName());
   }
 
   private JsonNode encode(Object value) {
@@ -1237,6 +1260,15 @@ final class ScenarioRunner {
         }
       }
       return ref;
+    }
+    if (value instanceof org.eclipse.emf.ecore.util.FeatureMap.Entry entry) {
+      // An entry of a feature map: the feature it is for and the value. Text, comments and CDATA
+      // of mixed content are entries for features of Java EMF's XML type package, named "#text",
+      // "#comment" and "#cdata" here.
+      ObjectNode node = mapper.createObjectNode();
+      node.put("entry", entryName(entry.getEStructuralFeature()));
+      node.set("value", encode(entry.getValue()));
+      return node;
     }
     if (value instanceof Resource.Diagnostic diagnostic) {
       // A diagnostic's text holds object identities; its kind is what can be compared.

@@ -892,5 +892,143 @@
         "contents": []
       }
     }
+  },
+  {
+    "id": "D9",
+    "scenario": "featuremaps/group-changes",
+    "reason": "Replacing a value in the list of a feature that belongs to a feature map returns the replaced value, not a feature map entry. See deviations.md.",
+    "steps": {
+      "20": {
+        "result": {
+          "ref": "p2"
+        },
+        "notifications": [
+          {
+            "notifier": {
+              "ref": "k"
+            },
+            "eventType": "SET",
+            "feature": "parts",
+            "featureID": 2,
+            "oldValue": {
+              "ref": "p2"
+            },
+            "newValue": {
+              "ref": "p6"
+            },
+            "position": 1,
+            "wasSet": true,
+            "touch": false
+          },
+          {
+            "notifier": {
+              "ref": "k"
+            },
+            "eventType": "SET",
+            "feature": "contents",
+            "featureID": 1,
+            "oldValue": {
+              "entry": "parts",
+              "value": {
+                "ref": "p2"
+              }
+            },
+            "newValue": {
+              "entry": "parts",
+              "value": {
+                "ref": "p6"
+              }
+            },
+            "position": 2,
+            "wasSet": true,
+            "touch": false
+          }
+        ]
+      },
+      "24": {
+        "result": "c",
+        "notifications": [
+          {
+            "notifier": {
+              "ref": "k"
+            },
+            "eventType": "SET",
+            "feature": "labels",
+            "featureID": 3,
+            "oldValue": "c",
+            "newValue": "z",
+            "position": 2,
+            "wasSet": true,
+            "touch": false
+          },
+          {
+            "notifier": {
+              "ref": "k"
+            },
+            "eventType": "SET",
+            "feature": "contents",
+            "featureID": 1,
+            "oldValue": {
+              "entry": "labels",
+              "value": "c"
+            },
+            "newValue": {
+              "entry": "labels",
+              "value": "z"
+            },
+            "position": 5,
+            "wasSet": true,
+            "touch": false
+          }
+        ]
+      },
+      "26": {
+        "result": {
+          "ref": "p1"
+        },
+        "notifications": [
+          {
+            "notifier": {
+              "ref": "k"
+            },
+            "eventType": "SET",
+            "feature": "parts",
+            "featureID": 2,
+            "oldValue": {
+              "ref": "p1"
+            },
+            "newValue": {
+              "ref": "p1"
+            },
+            "position": 0,
+            "wasSet": true,
+            "touch": true
+          },
+          {
+            "notifier": {
+              "ref": "k"
+            },
+            "eventType": "SET",
+            "feature": "contents",
+            "featureID": 1,
+            "oldValue": {
+              "entry": "parts",
+              "value": {
+                "ref": "p1"
+              }
+            },
+            "newValue": {
+              "entry": "parts",
+              "value": {
+                "ref": "p1"
+              }
+            },
+            "position": 1,
+            "wasSet": true,
+            "touch": true
+          }
+        ]
+      }
+    }
   }
 ]

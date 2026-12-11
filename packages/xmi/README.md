@@ -26,3 +26,5 @@ await other.load();             // the same, through the set's URI handlers
 The reader builds what Java EMF builds from the same document, problems included: each is an error in `resource.errors`, and a load that left any throws after reading what it could. A document type declaration is refused. A resource remembers the encoding, XML version and XMI version of the document it was loaded from and saves with them unless the options say otherwise. Design notes are in `docs/decisions/0016-xmi-reader.md`.
 
 The writer produces what Java EMF's XMI resource writes, with its default options or with the save options listed in ADR 0015, checked line by line against recordings in the conformance suite (`conformance/scenarios/xmi`). Design notes are in `docs/decisions/0015-xmi-writer.md`.
+
+Group feature maps are read and written in the map's order (`docs/decisions/0018-feature-maps.md`). Mixed content, wildcards and `xmi:Extension` are not supported yet.

@@ -1,0 +1,730 @@
+{
+  "id": "featuremaps/group-changes",
+  "level": 1,
+  "description": "Changing a group feature map through its members and through the map itself: replacing, moving, removing, batch operations, clearing, setting whole lists, and contained objects moving between members.",
+  "metamodel": "metamodels/groups.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Kit",
+      "as": "k"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p1"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p2"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p3"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p4"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p5"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p6"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p7"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p8"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p9"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "labels",
+      "value": "a"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "parts",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "parts",
+      "value": {
+        "ref": "p2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "labels",
+      "value": "b"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "parts",
+      "value": {
+        "ref": "p3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "labels",
+      "value": "c"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "uses",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "parts",
+      "value": {
+        "ref": "p4"
+      }
+    },
+    {
+      "op": "set",
+      "target": "k",
+      "feature": "spare",
+      "value": {
+        "ref": "p5"
+      }
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "setAt",
+      "target": "k",
+      "feature": "parts",
+      "index": 1,
+      "value": {
+        "ref": "p6"
+      }
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "container",
+      "target": "p2"
+    },
+    {
+      "op": "container",
+      "target": "p6"
+    },
+    {
+      "op": "setAt",
+      "target": "k",
+      "feature": "labels",
+      "index": 2,
+      "value": "z"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "setAt",
+      "target": "k",
+      "feature": "parts",
+      "index": 0,
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "move",
+      "target": "k",
+      "feature": "parts",
+      "from": 0,
+      "to": 2
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "move",
+      "target": "k",
+      "feature": "parts",
+      "from": 3,
+      "to": 0
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "move",
+      "target": "k",
+      "feature": "labels",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "op": "move",
+      "target": "k",
+      "feature": "contents",
+      "from": 0,
+      "to": 4
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "move",
+      "target": "k",
+      "feature": "contents",
+      "from": 5,
+      "to": 1
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "removeAt",
+      "target": "k",
+      "feature": "contents",
+      "index": 1
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "remove",
+      "target": "k",
+      "feature": "contents",
+      "value": {
+        "entry": "labels",
+        "value": "a"
+      }
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "remove",
+      "target": "k",
+      "feature": "contents",
+      "value": {
+        "entry": "labels",
+        "value": "nope"
+      }
+    },
+    {
+      "op": "remove",
+      "target": "k",
+      "feature": "labels",
+      "value": "z"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "remove",
+      "target": "k",
+      "feature": "labels",
+      "value": "nope"
+    },
+    {
+      "op": "removeAt",
+      "target": "k",
+      "feature": "parts",
+      "index": 1
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "remove",
+      "target": "k",
+      "feature": "parts",
+      "value": {
+        "ref": "p4"
+      }
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "container",
+      "target": "p4"
+    },
+    {
+      "op": "addAll",
+      "target": "k",
+      "feature": "labels",
+      "values": [
+        "m",
+        "n"
+      ]
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "addAll",
+      "target": "k",
+      "feature": "labels",
+      "values": [
+        "x",
+        "y"
+      ],
+      "index": 1
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "addAll",
+      "target": "k",
+      "feature": "contents",
+      "values": [
+        {
+          "entry": "labels",
+          "value": "o"
+        },
+        {
+          "entry": "parts",
+          "value": {
+            "ref": "p2"
+          }
+        },
+        {
+          "entry": "uses",
+          "value": {
+            "ref": "p2"
+          }
+        }
+      ]
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "addAll",
+      "target": "k",
+      "feature": "parts",
+      "values": [
+        {
+          "ref": "p7"
+        },
+        {
+          "ref": "p8"
+        }
+      ]
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "removeAll",
+      "target": "k",
+      "feature": "labels",
+      "values": [
+        "x",
+        "n"
+      ]
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "clear",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "uses",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "clear",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "isSet",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "container",
+      "target": "p7"
+    },
+    {
+      "op": "unset",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "clear",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "clear",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "isSet",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "container",
+      "target": "p5"
+    },
+    {
+      "op": "clear",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "set",
+      "target": "k",
+      "feature": "parts",
+      "value": [
+        {
+          "ref": "p1"
+        },
+        {
+          "ref": "p2"
+        }
+      ]
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "set",
+      "target": "k",
+      "feature": "parts",
+      "value": [
+        {
+          "ref": "p3"
+        },
+        {
+          "ref": "p2"
+        },
+        {
+          "ref": "p4"
+        }
+      ]
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "set",
+      "target": "k",
+      "feature": "labels",
+      "value": [
+        "s"
+      ]
+    },
+    {
+      "op": "set",
+      "target": "k",
+      "feature": "spare",
+      "value": {
+        "ref": "p5"
+      }
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "uses",
+      "value": {
+        "ref": "p3"
+      }
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "set",
+      "target": "k",
+      "feature": "contents",
+      "value": [
+        {
+          "entry": "labels",
+          "value": "q"
+        },
+        {
+          "entry": "parts",
+          "value": {
+            "ref": "p6"
+          }
+        },
+        {
+          "entry": "parts",
+          "value": {
+            "ref": "p7"
+          }
+        },
+        {
+          "entry": "spare",
+          "value": {
+            "ref": "p8"
+          }
+        }
+      ]
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "clear",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "set",
+      "target": "k",
+      "feature": "contents",
+      "value": [
+        {
+          "entry": "labels",
+          "value": "q"
+        },
+        {
+          "entry": "parts",
+          "value": {
+            "ref": "p3"
+          }
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "target": "k",
+      "feature": "spare",
+      "value": {
+        "ref": "p3"
+      }
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "container",
+      "target": "p3"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "parts",
+      "value": {
+        "ref": "p3"
+      }
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "extra",
+      "value": {
+        "ref": "p3"
+      }
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "container",
+      "target": "p3"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "contents",
+      "value": {
+        "entry": "parts",
+        "value": {
+          "ref": "p3"
+        }
+      }
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "create",
+      "class": "Kit",
+      "as": "k2"
+    },
+    {
+      "op": "add",
+      "target": "k2",
+      "feature": "parts",
+      "value": {
+        "ref": "p3"
+      }
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "container",
+      "target": "p3"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { EListImpl, type EList } from "./elist.js";
+import { MemberList } from "./feature-map.js";
 import { internalDirectResourceOf, type BasicEObject, type EObject } from "./eobject.js";
 import { illegalArgument } from "./errors.js";
 import {
@@ -44,6 +45,9 @@ export const formatSupport = {
   insertUnchecked<T>(list: EList<T>, index: number, value: T): void {
     if (list instanceof EListImpl) {
       list.uncheckedAddAt(index, value);
+    } else if (list instanceof MemberList && index === list.size) {
+      // The values of a feature that belongs to a feature map: a new one goes to the map's end.
+      list.loadAppend(value);
     } else {
       list.addAt(index, value);
     }

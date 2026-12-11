@@ -112,7 +112,7 @@ A scenario's metamodel is registered in its resource set with the packages neste
 
 Generated IDs are random, so a trace never holds one: in `fragment`, `idOf` and `save` results each stands as `"<id:n>"`, numbered in order of first appearance in the scenario.
 
-Values: JSON strings, numbers and booleans for attributes, `{ "ref": "name" }` for objects, arrays for many-valued features, `null`. `{ "uri": "nsURI#fragment" }` stands for an object of a registered metamodel, such as an Ecore data type or an enum literal. For attributes of other types: a string is a literal the runtime converts with the attribute's data type (`"5"` for an `ELong`, `"NaN"` for an `EDouble`), and is how a long, a big integer and a non-finite number appear in results; `{ "date": epochMilliseconds }` is a date; `{ "bytes": hex }` is a byte array. In results, an object with no name and no metamodel appears as `{ "unnamed": className }`, with `"proxy": uri` when it is a proxy.
+Values: JSON strings, numbers and booleans for attributes, `{ "ref": "name" }` for objects, arrays for many-valued features, `null`. `{ "uri": "nsURI#fragment" }` stands for an object of a registered metamodel, such as an Ecore data type or an enum literal. For attributes of other types: a string is a literal the runtime converts with the attribute's data type (`"5"` for an `ELong`, `"NaN"` for an `EDouble`), and is how a long, a big integer and a non-finite number appear in results; `{ "date": epochMilliseconds }` is a date; `{ "bytes": hex }` is a byte array; `{ "entry": featureName, "value": value }` is a feature map entry, its feature named in the class of the map. In results, an object with no name and no metamodel appears as `{ "unnamed": className }`, with `"proxy": uri` when it is a proxy.
 
 A step may carry `"unordered": true` when Java EMF's notification order within it changes from run to run (so far only several generic types sharing one type parameter). The recorder writes such a step's notifications sorted, and the comparison sorts both sides.
 
@@ -145,7 +145,7 @@ A step may carry `"unordered": true` when Java EMF's notification order within i
 
 ## Scenario families
 
-Bootstrap, Containment, Opposites, Lists, Unsettable and defaults, Generics, Notifications, Data types, XMI and emfjson, Proxies, Change model, Versions and migration, Sync. See the specification's Conformance testing section for examples in each.
+Bootstrap, Containment, Opposites, Lists, Feature maps, Unsettable and defaults, Generics, Notifications, Data types, XMI and emfjson, Proxies, Change model, Versions and migration, Sync. See the specification's Conformance testing section for examples in each.
 
 ## Scenarios for add-on packages
 

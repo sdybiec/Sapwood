@@ -1,0 +1,256 @@
+{
+  "id": "xmi/save-groups",
+  "level": 2,
+  "requires": "xmi",
+  "description": "A group feature map in XMI: its entries are written as elements in the map's order, in the place of the map feature.",
+  "metamodel": "metamodels/groups.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r",
+      "uri": "mem:/docs/kit.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "other",
+      "uri": "mem:/docs/other.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Kit",
+      "as": "k"
+    },
+    {
+      "op": "create",
+      "class": "Kit",
+      "as": "k2"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p1"
+    },
+    {
+      "op": "create",
+      "class": "Bolt",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p3"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "po"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "pe"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p4"
+    },
+    {
+      "op": "set",
+      "target": "p1",
+      "feature": "name",
+      "value": "one"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "size",
+      "value": 4
+    },
+    {
+      "op": "set",
+      "target": "pe",
+      "feature": "name",
+      "value": "e"
+    },
+    {
+      "op": "set",
+      "target": "k",
+      "feature": "title",
+      "value": "t"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r",
+      "value": {
+        "ref": "k"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r",
+      "value": {
+        "ref": "k2"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "other",
+      "value": {
+        "ref": "po"
+      }
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "extra",
+      "value": {
+        "ref": "pe"
+      }
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "labels",
+      "value": "y"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "parts",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "labels",
+      "value": "a<b & c"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "parts",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "k",
+      "feature": "spare",
+      "value": {
+        "ref": "p3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "uses",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "uses",
+      "value": {
+        "ref": "po"
+      }
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "labels",
+      "value": ""
+    },
+    {
+      "op": "set",
+      "target": "k",
+      "feature": "note",
+      "value": "n"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "labels",
+      "value": "  spaced "
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "uses",
+      "value": {
+        "ref": "p3"
+      }
+    },
+    {
+      "op": "set",
+      "target": "k2",
+      "feature": "spare",
+      "value": {
+        "ref": "p4"
+      }
+    },
+    {
+      "op": "set",
+      "target": "p4",
+      "feature": "name",
+      "value": "four"
+    },
+    {
+      "op": "set",
+      "target": "k2",
+      "feature": "note",
+      "value": ""
+    },
+    {
+      "op": "fragment",
+      "target": "p1"
+    },
+    {
+      "op": "fragment",
+      "target": "b1"
+    },
+    {
+      "op": "fragment",
+      "target": "p3"
+    },
+    {
+      "op": "fragment",
+      "target": "p4"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r",
+      "fragment": "//@parts.1"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r",
+      "fragment": "//@spare"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r",
+      "fragment": "//@contents.1"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r",
+      "options": {
+        "KEEP_DEFAULT_CONTENT": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "other"
+    }
+  ]
+}

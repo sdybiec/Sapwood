@@ -304,6 +304,10 @@ class Writer {
           out[feature.name] = map === null ? this.#references(object, reference) : this.#map(object, reference, map);
         }
       } else if (object.eIsSet(feature)) {
+        if (feature.isFeatureMap) {
+          // emfjson-jackson fails here too; the format has no form for a feature map.
+          throw unsupported(`emfjson cannot hold the feature map '${feature.name}'`);
+        }
         const value = object.eGet(feature);
         out[feature.name] = feature.many ? (value as EList<unknown>).toArray().map(toJson) : toJson(value);
       } else if (this.#defaults && !feature.many && feature.defaultValue != null) {
@@ -404,7 +408,7 @@ class Reader {
         continue;
       }
       const feature = eClass.getEStructuralFeature(key);
-      if (feature === null || !persisted(feature)) {
+      if (feature === null || !persisted(feature) || feature.isFeatureMap) {
         this.#resource.errors.push({ message: `unknown feature '${key}' for class '${eClass.name}'` });
         continue;
       }
