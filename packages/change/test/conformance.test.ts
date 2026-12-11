@@ -1,7 +1,14 @@
 import { defineConformanceTests } from "../../core/test/conformance/harness.js";
 import type { StepContext } from "../../core/test/conformance/runner.js";
 import type { EObject, Resource, ResourceSet } from "@sapwood/core";
-import { ChangeDescription, ChangeRecorder, type FeatureChange, type ListChange } from "../src/index.js";
+import {
+  ChangeDescription,
+  ChangeRecorder,
+  loadChangeDescription,
+  saveChangeDescription,
+  type FeatureChange,
+  type ListChange,
+} from "../src/index.js";
 
 // The scenarios marked `"requires": "change"` run here, on the core's conformance runner, with
 // the steps this package brings. Recorders and descriptions are kept per scenario run, by name.
@@ -71,6 +78,13 @@ defineConformanceTests("change", {
     const description = recorder(context, step["recorder"]).endRecording() as ChangeDescription;
     context.state.set(`change ${step["as"] as string}`, description);
     return describe(description, context);
+  },
+  saveChange: (step, context) => saveChangeDescription(change(context, step["change"]), step["uri"] as string),
+  loadChange: (step, context) => {
+    const document = saveChangeDescription(change(context, step["from"]), step["uri"] as string);
+    const loaded = loadChangeDescription(document, step["uri"] as string, context.resourceSet);
+    context.state.set(`change ${step["as"] as string}`, loaded);
+    return undefined;
   },
   describeChange: (step, context) => describe(change(context, step["change"]), context),
   applyChange: (step, context) => {

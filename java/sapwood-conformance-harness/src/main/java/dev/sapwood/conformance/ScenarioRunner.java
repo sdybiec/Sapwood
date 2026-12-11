@@ -502,6 +502,72 @@ final class ScenarioRunner {
       case "isRecording" -> {
         return mapper.getNodeFactory().booleanNode(recorders.get(step.get("recorder").asText()).isRecording());
       }
+      case "saveChange" -> {
+        // The change description as emfjson-jackson writes it from a resource at `uri`, which
+        // is in the resource set only for the save.
+        org.eclipse.emf.ecore.change.ChangeDescription change = changes.get(step.get("change").asText());
+        JsonResource json =
+            (JsonResource) new JsonResourceFactory().createResource(URI.createURI(step.get("uri").asText()));
+        resourceSet.getResources().add(json);
+        json.getContents().add(change);
+        try {
+          return saveJson(json, step.get("options"));
+        } finally {
+          json.getContents().clear();
+          resourceSet.getResources().remove(json);
+        }
+      }
+      case "loadChange" -> {
+        // Saves the change description `from` as emfjson at `uri` and reads it back as a new
+        // one, named `as`: what a change description is after it crossed the wire.
+        JsonResource out =
+            (JsonResource) new JsonResourceFactory().createResource(URI.createURI(step.get("uri").asText()));
+        resourceSet.getResources().add(out);
+        out.getContents().add(changes.get(step.get("from").asText()));
+        java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+        try {
+          out.save(bytes, null);
+        } catch (java.io.IOException e) {
+          throw new IllegalStateException(e);
+        } finally {
+          out.getContents().clear();
+          resourceSet.getResources().remove(out);
+        }
+        JsonResource in =
+            (JsonResource) new JsonResourceFactory().createResource(URI.createURI(step.get("uri").asText()));
+        resourceSet.getResources().add(in);
+        try {
+          in.load(new java.io.ByteArrayInputStream(bytes.toByteArray()), null);
+          org.eclipse.emf.ecore.util.EcoreUtil.resolveAll(in);
+          org.eclipse.emf.ecore.change.ChangeDescription loaded =
+              (org.eclipse.emf.ecore.change.ChangeDescription) in.getContents().get(0);
+          // Sapwood resolves the references of a description when it reads it. Java EMF would
+          // set proxies and resolve them later, so they are resolved here before it is applied.
+          loaded
+              .getObjectChanges()
+              .forEach(
+                  entry ->
+                      entry
+                          .getValue()
+                          .forEach(
+                              featureChange -> {
+                                EObject value = featureChange.getReferenceValue();
+                                if (value != null) {
+                                  featureChange.setReferenceValue(
+                                      org.eclipse.emf.ecore.util.EcoreUtil.resolve(value, resourceSet));
+                                }
+                                featureChange.getListChanges().forEach(list -> list.getReferenceValues().size());
+                              }));
+          in.getContents().clear();
+          changes.put(step.get("as").asText(), loaded);
+          // Not described here: Java EMF leaves the references in it unresolved until it is applied.
+          return null;
+        } catch (java.io.IOException e) {
+          throw new IllegalStateException(e);
+        } finally {
+          resourceSet.getResources().remove(in);
+        }
+      }
       case "describeChange" -> {
         return encodeChange(changes.get(step.get("change").asText()));
       }

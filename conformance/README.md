@@ -108,6 +108,8 @@ A scenario's metamodel is registered in its resource set with the packages neste
 | `isRecording` | `recorder` | boolean |
 | `describeChange` | `change` | the change description as it is now |
 | `applyChange`, `applyAndReverse` | `change` | the change description after applying it: empty, or reversed |
+| `saveChange` | `change`, `uri` | the change description as emfjson, written from a resource at `uri` |
+| `loadChange` | `from`, `uri`, `as` | none. Writes the description `from` as emfjson at `uri` and reads it back as a new one, named `as`, with its references resolved |
 | `findResource` | `uri` | `{ "resource": name }` for the resource the set has under that URI, or null. Never loads or creates |
 | `comparePackage` | `resource`, `nsURI`, optional `ignoreAnnotations` (sources), `classifiersByName`, `detailsByKey` | `{ "equal": boolean, "differences": [...] }`: whether the package the resource holds has the same canonical tree as the registered one, with at most ten differences as text |
 | `isLoaded` | `resource` | boolean |

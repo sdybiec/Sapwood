@@ -5,3 +5,4 @@
  */
 export { ChangeRecorder } from "./recorder.js";
 export { ChangeDescription, FeatureChange, ListChange, ResourceChange, type ChangeKind } from "./model.js";
+export { CHANGE_NS_URI, changePackage, loadChangeDescription, saveChangeDescription } from "./emfjson.js";
