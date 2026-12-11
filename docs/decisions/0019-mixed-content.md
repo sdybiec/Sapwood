@@ -33,7 +33,14 @@ What Java EMF does was recorded first, on a new metamodel, `mixed.ecore`: `featu
 
 ## Not done
 
-- **Reading mixed content.** Java EMF reads the text when the load asks for extended metadata (`OPTION_EXTENDED_META_DATA`). A probe showed that mode changes more than this: whitespace between elements becomes text, CDATA sections are read as text and comments are dropped, and the document is then saved without formatting inside mixed content. It needs load options, which Sapwood's reader does not have yet.
+- **Reading mixed content.** Java EMF reads the text only when the load asks for extended metadata (`OPTION_EXTENDED_META_DATA`). Probes on Java EMF (December 2026; not part of the suite) showed that this option is a second dialect, not a switch for text:
+  - Text is kept with its whitespace, so indentation becomes text. Text before the end tag of a top-level object is dropped; in a nested mixed element it is kept.
+  - CDATA sections are read as text and comments are dropped, unless `OPTION_USE_LEXICAL_HANDLER` is also set. A processing instruction becomes an entry.
+  - A resource loaded this way is saved this way from then on: nothing is formatted inside a mixed element, features outside feature maps are written before the maps, and a non-containment member of a map is written as text content (`<uses>#//@parts.0</uses>`) in place of `href`.
+  - Documents that load with default options can fail: a member with `kind="element"` given as an XML attribute is `FeatureNotFound`.
+  - Only classes with feature maps are affected; the suite's other documents load and save the same with the option.
+
+  Sapwood's reader and writer have no such mode. It would be a reader and a writer dialect of its own, with scenarios for each rule above, and it is not needed for the round trip with default options.
 - **Wildcards**: entries of features the class does not declare (`elementWildcard` and `attributeWildcard` other than `:mixed`), and processing instructions as entries.
 - **A group map inside a mixed class**, a mixed class that inherits element features, and a subclass of a mixed class that is not mixed itself (on Java EMF its inherited element features fail).
 - **emfjson** has no form for any feature map (ADR 0018).
