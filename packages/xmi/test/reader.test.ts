@@ -1,0 +1,155 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import {
+  create,
+  formatSupport,
+  globalRegistry,
+  MemoryURIHandler,
+  PackageRegistry,
+  ResourceSet,
+  SapwoodError,
+  URI,
+  type EClass,
+  type EList,
+  type Resource,
+} from "@sapwood/core";
+import { loadTree, type TreeNode } from "../../core/test/conformance/tree.js";
+import { createXmiFormat, loadXmi, saveXmi, xmiFormat } from "../src/index.js";
+
+// What the reader makes of a document is recorded on Java EMF, in the `xmi/load-*` scenarios. These
+// tests cover what is Sapwood's own or what Java EMF does badly (docs/decisions/0016).
+
+const path = fileURLToPath(new URL("../../../conformance/metamodels/catalog.json", import.meta.url));
+const catalog = loadTree(JSON.parse(readFileSync(path, "utf8")) as TreeNode, new PackageRegistry(globalRegistry));
+const eClass = (name: string): EClass => catalog.getEClassifier(name) as EClass;
+
+const NS = 'xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:catalog="http://sapwood.example/conformance/catalog/1.0.0"';
+const HEADER = '<?xml version="1.0" encoding="UTF-8"?>\n';
+
+function resource(uri = "mem:/r.xmi"): Resource {
+  const set = new ResourceSet();
+  set.packageRegistry.register(catalog);
+  return set.createResource(uri);
+}
+
+/** Loads a document and answers the kinds of the errors it left, after checking that it threw if any. */
+function kinds(into: Resource, document: string | Uint8Array): string[] {
+  let threw = false;
+  try {
+    loadXmi(into, document);
+  } catch (e) {
+    expect(e).toBeInstanceOf(SapwoodError);
+    expect((e as SapwoodError).kind).toBe("IllegalArgument");
+    threw = true;
+  }
+  const found = into.errors.map((each) => each.kind ?? "none");
+  expect(threw).toBe(found.length > 0);
+  return found;
+}
+
+describe("loadXmi", () => {
+  it("refuses a document type declaration and reads nothing of the document", () => {
+    const plain = resource();
+    expect(kinds(plain, `${HEADER}<!DOCTYPE note>\n<catalog:Note ${NS} name="n"/>\n`)).toEqual(["XMI"]);
+    expect(plain.contents.size).toBe(0);
+    expect(plain.isLoaded).toBe(true);
+
+    const entity = resource();
+    expect(kinds(entity, `${HEADER}<!DOCTYPE note [<!ENTITY who "x">]>\n<catalog:Note ${NS} name="&who;"/>\n`)).toEqual(["XMI"]);
+    expect(entity.contents.size).toBe(0);
+  });
+
+  it("reports a root that names an enum or a data type as a class that is not found", () => {
+    const made = resource();
+    expect(kinds(made, `${HEADER}<catalog:Color ${NS}/>\n`)).toEqual(["ClassNotFound"]);
+    expect(made.contents.size).toBe(0);
+  });
+
+  it("refuses bytes the declared encoding cannot hold", () => {
+    const ascii = new Uint8Array([...new TextEncoder().encode(`<?xml version="1.0" encoding="US-ASCII"?>\n<catalog:Note ${NS} name="caf`), 0xe9, ...new TextEncoder().encode('"/>\n')]);
+    expect(kinds(resource(), ascii)).toEqual(["XMI"]);
+
+    const utf8 = new Uint8Array([...new TextEncoder().encode(`${HEADER}<catalog:Note ${NS} name="caf`), 0xe9, ...new TextEncoder().encode('"/>\n')]);
+    expect(kinds(resource(), utf8)).toEqual(["XMI"]);
+  });
+
+  it("refuses an encoding it does not know", () => {
+    const made = resource();
+    expect(kinds(made, new TextEncoder().encode(`<?xml version="1.0" encoding="Cp1252"?>\n<catalog:Note ${NS}/>\n`))).toEqual(["XMI"]);
+  });
+
+  it("takes text as it is, whatever encoding its declaration names", () => {
+    const made = resource();
+    expect(kinds(made, `<?xml version="1.0" encoding="ISO-8859-1"?>\n<catalog:Note ${NS} text="café \u{1f600}"/>\n`)).toEqual([]);
+    expect(made.contents.get(0).eGet(eClass("Note").getEStructuralFeature("text")!)).toBe("café \u{1f600}");
+  });
+});
+
+describe("xmiFormat", () => {
+  it("reads through a resource set's format registry, and writes back what it read", async () => {
+    const document = `${HEADER}<catalog:Box ${NS}>\n  <first name="in" text="café"/>\n</catalog:Box>\n`;
+    const store = new MemoryURIHandler();
+    await store.write(URI.createURI("mem:/a.xmi"), new TextEncoder().encode(document));
+    const set = new ResourceSet();
+    set.packageRegistry.register(catalog);
+    set.uriConverter.handlers.push(store);
+    set.resourceFormats.register("xmi", xmiFormat);
+    const made = set.createResource("mem:/a.xmi");
+
+    await made.load();
+
+    expect(made.errors).toEqual([]);
+    expect(made.contents.size).toBe(1);
+    expect(made.contents.get(0).eClass()).toBe(eClass("Box"));
+
+    // The encoding of the document that was read is kept, so the bytes come back the same.
+    await made.save();
+    const bytes = (await store.read(URI.createURI("mem:/a.xmi"))).contents;
+    expect(new TextDecoder("utf-8", { fatal: true }).decode(bytes)).toBe(document);
+  });
+
+  it("leaves the errors in the resource when the stored document is wrong", async () => {
+    const store = new MemoryURIHandler();
+    await store.write(URI.createURI("mem:/b.xmi"), new TextEncoder().encode(`${HEADER}<catalog:Note ${NS} nothing="x"/>\n`));
+    const set = new ResourceSet();
+    set.packageRegistry.register(catalog);
+    set.uriConverter.handlers.push(store);
+    set.resourceFormats.register("xmi", createXmiFormat());
+    const made = set.createResource("mem:/b.xmi");
+
+    await expect(made.load()).rejects.toBeInstanceOf(SapwoodError);
+    expect(made.errors.map((each) => each.kind)).toEqual(["FeatureNotFound"]);
+    expect(made.isLoaded).toBe(true);
+    expect(made.contents.size).toBe(1);
+  });
+
+  it("cannot store a document whose kept encoding is UTF-16", () => {
+    const text = `<?xml version="1.0" encoding="UTF-16"?>\n<catalog:Note ${NS} name="n"/>\n`;
+    const bytes = new Uint8Array(2 + text.length * 2);
+    bytes.set([0xfe, 0xff]);
+    for (let i = 0; i < text.length; i++) {
+      bytes[2 + i * 2] = text.charCodeAt(i) >> 8;
+      bytes[3 + i * 2] = text.charCodeAt(i) & 0xff;
+    }
+    const made = resource();
+    expect(kinds(made, bytes)).toEqual([]);
+    expect(saveXmi(made).startsWith('<?xml version="1.0" encoding="UTF-16"?>')).toBe(true);
+    expect(() => xmiFormat.write(made)).toThrow(SapwoodError);
+    expect(new TextDecoder().decode(createXmiFormat({ encoding: "UTF-8" }).write(made))).toContain('encoding="UTF-8"');
+  });
+});
+
+describe("formatSupport.insertUnchecked", () => {
+  it("adds a value a unique list already holds, and still refuses a value of the wrong type", () => {
+    const box = create(eClass("Box"));
+    const note = create(eClass("Note"));
+    const notes = box.eGet(eClass("Box").getEStructuralFeature("notes")!) as EList<unknown>;
+    notes.add(note);
+    expect(notes.add(note)).toBe(false);
+    formatSupport.insertUnchecked(notes, 0, note);
+    expect(notes.size).toBe(2);
+    expect(() => formatSupport.insertUnchecked(notes, 0, box)).toThrow(SapwoodError);
+    expect(() => formatSupport.insertUnchecked(notes, 5, note)).toThrow(SapwoodError);
+  });
+});

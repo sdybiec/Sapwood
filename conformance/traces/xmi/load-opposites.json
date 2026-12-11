@@ -1,0 +1,2192 @@
+{
+  "scenario" : "xmi/load-opposites",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Library"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Library"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b3"
+        },
+        {
+          "ref" : "b1"
+        },
+        {
+          "ref" : "b2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "w1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "w1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "w1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w2"
+        },
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "b2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "b1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "s"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+          "  <shelves>",
+          "    <books title=\"b1\" author=\"//@writers.0\" coauthors=\"//@writers.1 //@writers.0\" translation=\"//@shelves.0/@books.1\"/>",
+          "    <books title=\"b2\" author=\"//@writers.0\" translationOf=\"//@shelves.0/@books.0\"/>",
+          "    <books title=\"b3\" author=\"//@writers.0\"/>",
+          "  </shelves>",
+          "  <writers label=\"w1\" books=\"//@shelves.0/@books.2 //@shelves.0/@books.0 //@shelves.0/@books.1\" coauthored=\"//@shelves.0/@books.0\"/>",
+          "  <writers label=\"w2\" coauthored=\"//@shelves.0/@books.0\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Library"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Library"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b3"
+        },
+        {
+          "ref" : "b1"
+        },
+        {
+          "ref" : "b2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "w1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "w1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "w1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+          "  <shelves>",
+          "    <books title=\"b1\" author=\"//@writers.0\"/>",
+          "    <books title=\"b2\" author=\"//@writers.0\"/>",
+          "    <books title=\"b3\" author=\"//@writers.0\"/>",
+          "  </shelves>",
+          "  <writers label=\"w1\" books=\"//@shelves.0/@books.2 //@shelves.0/@books.0 //@shelves.0/@books.1\"/>",
+          "  <writers label=\"w2\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r3"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Library"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r3"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r3"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Library"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b2"
+        },
+        {
+          "ref" : "b3"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "w1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "w1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+          "  <shelves>",
+          "    <books title=\"b1\"/>",
+          "    <books title=\"b2\" author=\"//@writers.0\"/>",
+          "    <books title=\"b3\" author=\"//@writers.0\"/>",
+          "  </shelves>",
+          "  <writers label=\"w1\" books=\"//@shelves.0/@books.1 //@shelves.0/@books.2\"/>",
+          "  <writers label=\"w2\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r3"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r3"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r3"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r4"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Library"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r4"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r4"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Library"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b1"
+        },
+        {
+          "unnamed" : "Book"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "s"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+          "  <shelves>",
+          "    <books title=\"b1\"/>",
+          "    <books title=\"b2\"/>",
+          "  </shelves>",
+          "  <shelves/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r4"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r4"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r4"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r5"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Library"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r5"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r5"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Library"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b2"
+        },
+        {
+          "ref" : "b2"
+        },
+        {
+          "ref" : "b1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "x",
+        "y",
+        "x",
+        "z",
+        "x",
+        "two words"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "n",
+        "n"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b1"
+        },
+        {
+          "ref" : "b1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+          "  <shelves>",
+          "    <books title=\"b1\" related=\"//@shelves.0/@books.1 //@shelves.0/@books.1 //@shelves.0/@books.0\">",
+          "      <tags>x</tags>",
+          "      <tags>y</tags>",
+          "      <tags>x</tags>",
+          "      <tags>z</tags>",
+          "      <tags>x</tags>",
+          "      <tags>two words</tags>",
+          "      <notes>n</notes>",
+          "      <notes>n</notes>",
+          "    </books>",
+          "    <books title=\"b2\" related=\"//@shelves.0/@books.0 //@shelves.0/@books.0\"/>",
+          "  </shelves>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r5"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r5"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r5"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r6"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Library"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r6"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r6"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Library"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+          "  <shelves>",
+          "    <books title=\"b1\"/>",
+          "    <books title=\"b2\"/>",
+          "    <books title=\"b3\"/>",
+          "  </shelves>",
+          "  <writers label=\"w1\"/>",
+          "  <writers label=\"w2\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r6"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r6"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r6"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r7"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Library"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r7"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r7"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Library"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "w1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+          "  <shelves>",
+          "    <books title=\"b1\"/>",
+          "    <books title=\"b2\" author=\"//@writers.0\"/>",
+          "    <books title=\"b3\"/>",
+          "  </shelves>",
+          "  <writers label=\"w1\" books=\"//@shelves.0/@books.1\"/>",
+          "  <writers label=\"w2\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r7"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r7"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r7"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r8"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Library"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r8"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r8"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Library"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "w1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+          "  <shelves>",
+          "    <books title=\"b1\"/>",
+          "    <books title=\"b2\" author=\"//@writers.0\"/>",
+          "    <books title=\"b3\"/>",
+          "  </shelves>",
+          "  <writers label=\"w1\" books=\"//@shelves.0/@books.1\"/>",
+          "  <writers label=\"w2\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r8"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r8"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r8"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r9"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Library"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r9"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "diagnostic" : "IllegalValue"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r9"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "diagnostic" : "IllegalValue"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r9"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r9"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [
+          {
+            "diagnostic" : "IllegalValue"
+          },
+          {
+            "diagnostic" : "IllegalValue"
+          }
+        ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Library"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b3"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b1"
+        },
+        {
+          "ref" : "b2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "b3"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "b1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+          "  <shelves>",
+          "    <books title=\"b1\" coauthors=\"//@writers.1\" translationOf=\"//@shelves.0/@books.2\"/>",
+          "    <books title=\"b2\" coauthors=\"//@writers.1\"/>",
+          "    <books title=\"b3\" coauthors=\"//@writers.0\" translation=\"//@shelves.0/@books.0\"/>",
+          "  </shelves>",
+          "  <writers label=\"w1\" coauthored=\"//@shelves.0/@books.2\"/>",
+          "  <writers label=\"w2\" coauthored=\"//@shelves.0/@books.0 //@shelves.0/@books.1\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r9"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [
+            {
+              "diagnostic" : "IllegalValue"
+            },
+            {
+              "diagnostic" : "IllegalValue"
+            }
+          ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r9"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r9"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r10"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Library"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r10"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "diagnostic" : "UnresolvedReference"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r10"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "diagnostic" : "IllegalValue"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r10"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "diagnostic" : "IllegalValue"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r10"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "diagnostic" : "UnresolvedReference"
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r10"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "diagnostic" : "IllegalValue"
+          },
+          "position" : 4,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r10"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r10"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [
+          {
+            "diagnostic" : "UnresolvedReference"
+          },
+          {
+            "diagnostic" : "IllegalValue"
+          },
+          {
+            "diagnostic" : "IllegalValue"
+          },
+          {
+            "diagnostic" : "UnresolvedReference"
+          },
+          {
+            "diagnostic" : "IllegalValue"
+          }
+        ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Library"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Book"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+          "  <shelves>",
+          "    <books title=\"b1\" related=\"//@shelves.0/@books.2\"/>",
+          "    <books title=\"b2\" related=\"//@shelves.0/@books.0\"/>",
+          "    <books title=\"b3\"/>",
+          "  </shelves>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r10"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [
+            {
+              "diagnostic" : "UnresolvedReference"
+            },
+            {
+              "diagnostic" : "IllegalValue"
+            },
+            {
+              "diagnostic" : "IllegalValue"
+            },
+            {
+              "diagnostic" : "UnresolvedReference"
+            },
+            {
+              "diagnostic" : "IllegalValue"
+            }
+          ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r10"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r10"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r11"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Library"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r11"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r11"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "l"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "pin"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Shelf",
+          "proxy" : "mem:/docs/other.xmi#/1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "feat"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+          "  <featured href=\"other.xmi#/2\"/>",
+          "  <pinned href=\"other.xmi#/\"/>",
+          "  <archive href=\"other.xmi#/1\"/>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r11"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r11"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r11"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "s" : {
+      "eClass" : "Shelf",
+      "container" : {
+        "ref" : null,
+        "feature" : "shelves"
+      },
+      "features" : {
+        "books" : [
+          {
+            "ref" : "b1"
+          },
+          {
+            "ref" : "b2"
+          },
+          {
+            "ref" : "b3"
+          }
+        ]
+      }
+    },
+    "b1" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : null,
+        "feature" : "books"
+      },
+      "features" : {
+        "title" : "b1",
+        "shelf" : {
+          "unnamed" : "Shelf"
+        },
+        "related" : [
+          {
+            "unnamed" : "Book"
+          }
+        ]
+      }
+    },
+    "b2" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : null,
+        "feature" : "books"
+      },
+      "features" : {
+        "title" : "b2",
+        "shelf" : {
+          "unnamed" : "Shelf"
+        },
+        "related" : [
+          {
+            "ref" : "b1"
+          }
+        ]
+      }
+    },
+    "b3" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : "s",
+        "feature" : "books"
+      },
+      "features" : {
+        "title" : "b3",
+        "shelf" : {
+          "ref" : "s"
+        },
+        "coauthors" : [
+          {
+            "ref" : "w1"
+          }
+        ],
+        "translation" : {
+          "ref" : "b1"
+        }
+      }
+    },
+    "w1" : {
+      "eClass" : "Writer",
+      "container" : {
+        "ref" : null,
+        "feature" : "writers"
+      },
+      "features" : {
+        "label" : "w1",
+        "coauthored" : [
+          {
+            "ref" : "b3"
+          }
+        ]
+      }
+    },
+    "w2" : {
+      "eClass" : "Writer",
+      "container" : {
+        "ref" : null,
+        "feature" : "writers"
+      },
+      "features" : {
+        "label" : "w2",
+        "coauthored" : [
+          {
+            "ref" : "b1"
+          },
+          {
+            "ref" : "b2"
+          }
+        ]
+      }
+    },
+    "t" : {
+      "eClass" : "Shelf",
+      "container" : {
+        "ref" : null,
+        "feature" : "shelves"
+      },
+      "features" : { }
+    },
+    "l" : {
+      "eClass" : "Library",
+      "container" : null,
+      "features" : {
+        "featured" : {
+          "ref" : "feat"
+        },
+        "pinned" : {
+          "ref" : "pin"
+        },
+        "archive" : [
+          {
+            "unnamed" : "Shelf",
+            "proxy" : "mem:/docs/other.xmi#/1"
+          }
+        ]
+      }
+    },
+    "pin" : {
+      "eClass" : "Book",
+      "container" : null,
+      "proxy" : "mem:/docs/other.xmi#/",
+      "features" : { }
+    },
+    "feat" : {
+      "eClass" : "Book",
+      "container" : null,
+      "proxy" : "mem:/docs/other.xmi#/2",
+      "features" : { }
+    }
+  },
+  "resources" : {
+    "r1" : {
+      "uri" : "mem:/docs/d1.xmi",
+      "contents" : [
+        {
+          "unnamed" : "Library"
+        }
+      ]
+    },
+    "r2" : {
+      "uri" : "mem:/docs/d2.xmi",
+      "contents" : [
+        {
+          "unnamed" : "Library"
+        }
+      ]
+    },
+    "r3" : {
+      "uri" : "mem:/docs/d3.xmi",
+      "contents" : [
+        {
+          "unnamed" : "Library"
+        }
+      ]
+    },
+    "r4" : {
+      "uri" : "mem:/docs/d4.xmi",
+      "contents" : [
+        {
+          "unnamed" : "Library"
+        }
+      ]
+    },
+    "r5" : {
+      "uri" : "mem:/docs/d5.xmi",
+      "contents" : [
+        {
+          "unnamed" : "Library"
+        }
+      ]
+    },
+    "r6" : {
+      "uri" : "mem:/docs/d6.xmi",
+      "contents" : [
+        {
+          "unnamed" : "Library"
+        }
+      ]
+    },
+    "r7" : {
+      "uri" : "mem:/docs/d7.xmi",
+      "contents" : [
+        {
+          "unnamed" : "Library"
+        }
+      ]
+    },
+    "r8" : {
+      "uri" : "mem:/docs/d8.xmi",
+      "contents" : [
+        {
+          "unnamed" : "Library"
+        }
+      ]
+    },
+    "r9" : {
+      "uri" : "mem:/docs/d9.xmi",
+      "contents" : [
+        {
+          "unnamed" : "Library"
+        }
+      ]
+    },
+    "r10" : {
+      "uri" : "mem:/docs/d10.xmi",
+      "contents" : [
+        {
+          "unnamed" : "Library"
+        }
+      ]
+    },
+    "r11" : {
+      "uri" : "mem:/docs/d11.xmi",
+      "contents" : [
+        {
+          "ref" : "l"
+        }
+      ]
+    }
+  }
+}

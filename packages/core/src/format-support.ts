@@ -1,4 +1,6 @@
+import { EListImpl, type EList } from "./elist.js";
 import { internalDirectResourceOf, type BasicEObject, type EObject } from "./eobject.js";
+import { illegalArgument } from "./errors.js";
 import {
   internalBeginLoad,
   internalBeginSave,
@@ -33,6 +35,16 @@ export const formatSupport = {
   /** Adds an error to the resource and notifies its adapters. */
   reportError(resource: Resource, diagnostic: ResourceDiagnostic): void {
     internalReportError(resource, diagnostic);
+  },
+  /**
+   * Inserts a value in a feature's list without the uniqueness check, as Java EMF does while it
+   * reads a document; everything else is as `addAt`.
+   */
+  insertUnchecked<T>(list: EList<T>, index: number, value: T): void {
+    if (!(list instanceof EListImpl)) {
+      throw illegalArgument("the list is not a feature's list");
+    }
+    list.uncheckedAddAt(index, value);
   },
   /** The resource an object is a root of, or null; an object can be a root and contained at once. */
   directResourceOf(object: EObject): Resource | null {

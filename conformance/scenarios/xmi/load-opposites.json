@@ -1,0 +1,811 @@
+{
+  "id": "xmi/load-opposites",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Reading references that have opposites, in the order each end gives; duplicates in unique lists; many-valued attributes written in an XML attribute.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/docs/d1.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r1",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+        "  <shelves>",
+        "    <books title=\"b1\" author=\"//@writers.0\" coauthors=\"//@writers.1 //@writers.0\" translation=\"//@shelves.0/@books.1\"/>",
+        "    <books title=\"b2\" author=\"//@writers.0\" translationOf=\"//@shelves.0/@books.0\"/>",
+        "    <books title=\"b3\" author=\"//@writers.0\"/>",
+        "  </shelves>",
+        "  <writers label=\"w1\" books=\"//@shelves.0/@books.2 //@shelves.0/@books.0 //@shelves.0/@books.1\" coauthored=\"//@shelves.0/@books.0\"/>",
+        "  <writers label=\"w2\" coauthored=\"//@shelves.0/@books.0\"/>",
+        "</library:Library>"
+      ],
+      "names": {
+        "s": "//@shelves.0",
+        "b1": "//@shelves.0/@books.0",
+        "b2": "//@shelves.0/@books.1",
+        "b3": "//@shelves.0/@books.2",
+        "w1": "//@writers.0",
+        "w2": "//@writers.1"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r1"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r1"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r1"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "coauthored"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "b3",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "coauthors"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "coauthors"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "translation"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "translationOf"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "shelf"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r1"
+    },
+    {
+      "op": "createResource",
+      "as": "r2",
+      "uri": "mem:/docs/d2.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r2",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+        "  <writers label=\"w1\" books=\"//@shelves.0/@books.2 //@shelves.0/@books.0 //@shelves.0/@books.1\"/>",
+        "  <writers label=\"w2\"/>",
+        "  <shelves>",
+        "    <books title=\"b1\" author=\"//@writers.0\"/>",
+        "    <books title=\"b2\" author=\"//@writers.0\"/>",
+        "    <books title=\"b3\" author=\"//@writers.0\"/>",
+        "  </shelves>",
+        "</library:Library>"
+      ],
+      "names": {
+        "s": "//@shelves.0",
+        "b1": "//@shelves.0/@books.0",
+        "b2": "//@shelves.0/@books.1",
+        "b3": "//@shelves.0/@books.2",
+        "w1": "//@writers.0",
+        "w2": "//@writers.1"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r2"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r2"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r2"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "coauthored"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "b3",
+      "feature": "author"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2"
+    },
+    {
+      "op": "createResource",
+      "as": "r3",
+      "uri": "mem:/docs/d3.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r3",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+        "  <shelves>",
+        "    <books title=\"b1\" author=\"//@writers.0\"/>",
+        "    <books title=\"b2\" author=\"//@writers.1\"/>",
+        "    <books title=\"b3\"/>",
+        "  </shelves>",
+        "  <writers label=\"w1\" books=\"//@shelves.0/@books.1 //@shelves.0/@books.2\"/>",
+        "  <writers label=\"w2\"/>",
+        "</library:Library>"
+      ],
+      "names": {
+        "s": "//@shelves.0",
+        "b1": "//@shelves.0/@books.0",
+        "b2": "//@shelves.0/@books.1",
+        "b3": "//@shelves.0/@books.2",
+        "w1": "//@writers.0",
+        "w2": "//@writers.1"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r3"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r3"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r3"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "coauthored"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "b3",
+      "feature": "author"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r3"
+    },
+    {
+      "op": "createResource",
+      "as": "r4",
+      "uri": "mem:/docs/d4.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r4",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+        "  <shelves>",
+        "    <books title=\"b1\" shelf=\"//@shelves.0\"/>",
+        "    <books title=\"b2\" shelf=\"//@shelves.1\"/>",
+        "  </shelves>",
+        "  <shelves/>",
+        "</library:Library>"
+      ],
+      "names": {
+        "s": "//@shelves.0",
+        "t": "//@shelves.1",
+        "b1": "//@shelves.0/@books.0"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r4"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r4"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r4"
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "t",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "shelf"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r4"
+    },
+    {
+      "op": "createResource",
+      "as": "r5",
+      "uri": "mem:/docs/d5.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r5",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+        "  <shelves>",
+        "    <books title=\"b1\" related=\"//@shelves.0/@books.1 //@shelves.0/@books.1 //@shelves.0/@books.0\" tags=\"x y x\" notes=\"n n\">",
+        "      <tags>z</tags>",
+        "      <tags>x</tags>",
+        "      <tags>two words</tags>",
+        "    </books>",
+        "    <books title=\"b2\" related=\"//@shelves.0/@books.0 //@shelves.0/@books.0\"/>",
+        "  </shelves>",
+        "</library:Library>"
+      ],
+      "names": {
+        "b1": "//@shelves.0/@books.0",
+        "b2": "//@shelves.0/@books.1"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r5"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r5"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r5"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "related"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "tags"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "notes"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "related"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r5"
+    },
+    {
+      "op": "createResource",
+      "as": "r6",
+      "uri": "mem:/docs/d6.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r6",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+        "  <shelves>",
+        "    <books title=\"b1\" author=\"//@writers.0\"/>",
+        "    <books title=\"b2\" author=\"//@writers.0\"/>",
+        "    <books title=\"b3\" author=\"//@writers.1\"/>",
+        "  </shelves>",
+        "  <writers label=\"w1\"/>",
+        "  <writers label=\"w2\"/>",
+        "</library:Library>"
+      ],
+      "names": {
+        "s": "//@shelves.0",
+        "b1": "//@shelves.0/@books.0",
+        "b2": "//@shelves.0/@books.1",
+        "b3": "//@shelves.0/@books.2",
+        "w1": "//@writers.0",
+        "w2": "//@writers.1"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r6"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r6"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r6"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "coauthored"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "b3",
+      "feature": "author"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r6"
+    },
+    {
+      "op": "createResource",
+      "as": "r7",
+      "uri": "mem:/docs/d7.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r7",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+        "  <shelves>",
+        "    <books title=\"b1\" author=\"//@writers.0\"/>",
+        "    <books title=\"b2\" author=\"//@writers.0\"/>",
+        "    <books title=\"b3\" author=\"//@writers.0\"/>",
+        "  </shelves>",
+        "  <writers label=\"w1\" books=\"//@shelves.0/@books.1\"/>",
+        "  <writers label=\"w2\"/>",
+        "</library:Library>"
+      ],
+      "names": {
+        "s": "//@shelves.0",
+        "b1": "//@shelves.0/@books.0",
+        "b2": "//@shelves.0/@books.1",
+        "b3": "//@shelves.0/@books.2",
+        "w1": "//@writers.0",
+        "w2": "//@writers.1"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r7"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r7"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r7"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "coauthored"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "b3",
+      "feature": "author"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r7"
+    },
+    {
+      "op": "createResource",
+      "as": "r8",
+      "uri": "mem:/docs/d8.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r8",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+        "  <writers label=\"w1\" books=\"//@shelves.0/@books.1\"/>",
+        "  <writers label=\"w2\"/>",
+        "  <shelves>",
+        "    <books title=\"b1\" author=\"//@writers.0\"/>",
+        "    <books title=\"b2\" author=\"//@writers.0\"/>",
+        "    <books title=\"b3\" author=\"//@writers.0\"/>",
+        "  </shelves>",
+        "</library:Library>"
+      ],
+      "names": {
+        "s": "//@shelves.0",
+        "b1": "//@shelves.0/@books.0",
+        "b2": "//@shelves.0/@books.1",
+        "b3": "//@shelves.0/@books.2",
+        "w1": "//@writers.0",
+        "w2": "//@writers.1"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r8"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r8"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r8"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "coauthored"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "b3",
+      "feature": "author"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r8"
+    },
+    {
+      "op": "createResource",
+      "as": "r9",
+      "uri": "mem:/docs/d9.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r9",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+        "  <shelves>",
+        "    <books title=\"b1\" coauthors=\"//@writers.0\" translation=\"//@shelves.0/@books.1\"/>",
+        "    <books title=\"b2\" coauthors=\"//@writers.1 //@writers.0\" translationOf=\"//@shelves.0/@books.2\"/>",
+        "    <books title=\"b3\" translation=\"//@shelves.0/@books.0\"/>",
+        "  </shelves>",
+        "  <writers label=\"w1\" coauthored=\"//@shelves.0/@books.2\"/>",
+        "  <writers label=\"w2\" coauthored=\"//@shelves.0/@books.0 //@shelves.0/@books.1\"/>",
+        "</library:Library>"
+      ],
+      "names": {
+        "s": "//@shelves.0",
+        "b1": "//@shelves.0/@books.0",
+        "b2": "//@shelves.0/@books.1",
+        "b3": "//@shelves.0/@books.2",
+        "w1": "//@writers.0",
+        "w2": "//@writers.1"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r9"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r9"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r9"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "coauthors"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "coauthors"
+    },
+    {
+      "op": "get",
+      "target": "b3",
+      "feature": "coauthors"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "coauthored"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "coauthored"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "translation"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "translationOf"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "translation"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "translationOf"
+    },
+    {
+      "op": "get",
+      "target": "b3",
+      "feature": "translation"
+    },
+    {
+      "op": "get",
+      "target": "b3",
+      "feature": "translationOf"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r9"
+    },
+    {
+      "op": "createResource",
+      "as": "r10",
+      "uri": "mem:/docs/d10.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r10",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+        "  <shelves>",
+        "    <books title=\"b1\" related=\"//@shelves.0/@books.2 nope //@shelves.0/@books.0 //@shelves.0/@books.1\"/>",
+        "    <books title=\"b2\" related=\"//@shelves.0/@books.0 nope //@shelves.0/@books.2\"/>",
+        "    <books title=\"b3\"/>",
+        "  </shelves>",
+        "</library:Library>"
+      ],
+      "names": {
+        "b1": "//@shelves.0/@books.0",
+        "b2": "//@shelves.0/@books.1"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r10"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r10"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r10"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "related"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "related"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r10"
+    },
+    {
+      "op": "createResource",
+      "as": "r11",
+      "uri": "mem:/docs/d11.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r11",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+        "  <pinned href=\"other.xmi#/\"/>",
+        "  <archive href=\"other.xmi#/1\"/>",
+        "  <featured href=\"other.xmi#/2\"/>",
+        "</library:Library>"
+      ],
+      "names": {
+        "l": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r11"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r11"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r11"
+    },
+    {
+      "op": "get",
+      "target": "l",
+      "feature": "pinned",
+      "as": "pin"
+    },
+    {
+      "op": "isProxy",
+      "target": "pin"
+    },
+    {
+      "op": "get",
+      "target": "l",
+      "feature": "archive"
+    },
+    {
+      "op": "get",
+      "target": "l",
+      "feature": "featured",
+      "as": "feat"
+    },
+    {
+      "op": "isProxy",
+      "target": "feat"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r11"
+    }
+  ]
+}

@@ -645,5 +645,252 @@
         "notifications": []
       }
     }
+  },
+  {
+    "id": "D8",
+    "scenario": "xmi/load-doctype",
+    "reason": "A document with a document type declaration is refused (spec: no DTD or external entities). See deviations.md.",
+    "steps": {
+      "1": {
+        "notifications": [
+          {
+            "notifier": {
+              "resource": "r1"
+            },
+            "eventType": "ADD",
+            "feature": null,
+            "featureID": 6,
+            "oldValue": null,
+            "newValue": {
+              "diagnostic": "XMI"
+            },
+            "position": 0,
+            "wasSet": false,
+            "touch": false
+          },
+          {
+            "notifier": {
+              "resource": "r1"
+            },
+            "eventType": "SET",
+            "feature": null,
+            "featureID": 4,
+            "oldValue": false,
+            "newValue": true,
+            "position": -1,
+            "wasSet": false,
+            "touch": false
+          },
+          {
+            "notifier": {
+              "resource": "r1"
+            },
+            "eventType": "SET",
+            "feature": null,
+            "featureID": 3,
+            "oldValue": false,
+            "newValue": false,
+            "position": -1,
+            "wasSet": false,
+            "touch": true
+          }
+        ],
+        "error": {
+          "kind": "IllegalArgument"
+        }
+      },
+      "2": {
+        "notifications": [],
+        "result": {
+          "errors": [
+            {
+              "diagnostic": "XMI"
+            }
+          ],
+          "warnings": []
+        }
+      },
+      "4": {
+        "notifications": [],
+        "result": []
+      },
+      "5": {
+        "notifications": [
+          {
+            "notifier": {
+              "resource": "r1"
+            },
+            "eventType": "REMOVE",
+            "feature": null,
+            "featureID": 6,
+            "oldValue": {
+              "diagnostic": "XMI"
+            },
+            "newValue": null,
+            "position": 0,
+            "wasSet": true,
+            "touch": false
+          },
+          {
+            "notifier": {
+              "resource": "r1"
+            },
+            "eventType": "REMOVE_MANY",
+            "feature": null,
+            "featureID": 7,
+            "oldValue": [],
+            "newValue": null,
+            "position": -1,
+            "wasSet": false,
+            "touch": false
+          },
+          {
+            "notifier": {
+              "resource": "r1"
+            },
+            "eventType": "SET",
+            "feature": null,
+            "featureID": 3,
+            "oldValue": false,
+            "newValue": false,
+            "position": -1,
+            "wasSet": false,
+            "touch": true
+          }
+        ],
+        "result": {
+          "xml": [
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+            "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\"/>",
+            ""
+          ]
+        }
+      },
+      "7": {
+        "notifications": [
+          {
+            "notifier": {
+              "resource": "r2"
+            },
+            "eventType": "ADD",
+            "feature": null,
+            "featureID": 6,
+            "oldValue": null,
+            "newValue": {
+              "diagnostic": "XMI"
+            },
+            "position": 0,
+            "wasSet": false,
+            "touch": false
+          },
+          {
+            "notifier": {
+              "resource": "r2"
+            },
+            "eventType": "SET",
+            "feature": null,
+            "featureID": 4,
+            "oldValue": false,
+            "newValue": true,
+            "position": -1,
+            "wasSet": false,
+            "touch": false
+          },
+          {
+            "notifier": {
+              "resource": "r2"
+            },
+            "eventType": "SET",
+            "feature": null,
+            "featureID": 3,
+            "oldValue": false,
+            "newValue": false,
+            "position": -1,
+            "wasSet": false,
+            "touch": true
+          }
+        ],
+        "error": {
+          "kind": "IllegalArgument"
+        }
+      },
+      "8": {
+        "notifications": [],
+        "result": {
+          "errors": [
+            {
+              "diagnostic": "XMI"
+            }
+          ],
+          "warnings": []
+        }
+      },
+      "10": {
+        "notifications": [],
+        "result": []
+      },
+      "11": {
+        "notifications": [
+          {
+            "notifier": {
+              "resource": "r2"
+            },
+            "eventType": "REMOVE",
+            "feature": null,
+            "featureID": 6,
+            "oldValue": {
+              "diagnostic": "XMI"
+            },
+            "newValue": null,
+            "position": 0,
+            "wasSet": true,
+            "touch": false
+          },
+          {
+            "notifier": {
+              "resource": "r2"
+            },
+            "eventType": "REMOVE_MANY",
+            "feature": null,
+            "featureID": 7,
+            "oldValue": [],
+            "newValue": null,
+            "position": -1,
+            "wasSet": false,
+            "touch": false
+          },
+          {
+            "notifier": {
+              "resource": "r2"
+            },
+            "eventType": "SET",
+            "feature": null,
+            "featureID": 3,
+            "oldValue": false,
+            "newValue": false,
+            "position": -1,
+            "wasSet": false,
+            "touch": true
+          }
+        ],
+        "result": {
+          "xml": [
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+            "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\"/>",
+            ""
+          ]
+        }
+      }
+    },
+    "resources": {
+      "r1": {
+        "uri": "mem:/docs/d1.xmi",
+        "contents": []
+      },
+      "r2": {
+        "uri": "mem:/docs/d2.xmi",
+        "contents": []
+      }
+    }
   }
 ]

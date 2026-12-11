@@ -199,13 +199,20 @@ export class Resource {
   }
 
   #clearDiagnostics(): void {
+    // A list of one is cleared with a `REMOVE`, like any list (`xmi/load-errors`).
+    const clear = (list: ResourceDiagnostic[], featureID: number): void => {
+      const old = list.splice(0);
+      if (old.length === 1) {
+        this.#notify(EventType.REMOVE, featureID, old[0], null, 0, true, false);
+      } else {
+        this.#notify(EventType.REMOVE_MANY, featureID, old, null, NO_INDEX, old.length > 0, false);
+      }
+    };
     if (this.#errorsUsed) {
-      const old = this.#errors.splice(0);
-      this.#notify(EventType.REMOVE_MANY, RESOURCE__ERRORS, old, null, NO_INDEX, old.length > 0, false);
+      clear(this.#errors, RESOURCE__ERRORS);
     }
     if (this.#warningsUsed) {
-      const old = this.#warnings.splice(0);
-      this.#notify(EventType.REMOVE_MANY, RESOURCE__WARNINGS, old, null, NO_INDEX, old.length > 0, false);
+      clear(this.#warnings, RESOURCE__WARNINGS);
     }
   }
 

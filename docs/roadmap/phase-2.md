@@ -12,7 +12,7 @@ Phase 1 is complete; see [phase-1.md](phase-1.md). This table tracks what phase 
 | Single precision for `EFloat`; an in-memory type for `EBigDecimal` | `core` | Partly | Literals are rounded to single precision and `Decimal` holds `EBigDecimal` (ADR 0014). Open: rounding values set through `eSet`; `Decimal` in emfjson |
 | Custom data types: registered conversion functions | `core` | Done | `EFactory.setConversion`; `packages/core/test/datatypes.test.ts` |
 | XMI writer | `xmi` | Partly | `@sapwood/xmi`: sixteen `xmi/save-*` scenarios, with ten save options including UTF-8, line width and `xsi:schemaLocation` (ADR 0015). Open: nested packages, derived features, feature maps |
-| XMI reader (streaming, no DTD or external entities) | `xmi` | Open | |
+| XMI reader (streaming, no DTD or external entities) | `xmi` | Partly | `loadXmi`: twelve `xmi/load-*` scenarios covering values, IDs, `href`, opposites, namespaces, malformed documents and encodings (ADR 0016, deviation D8 proposed). Open: feature maps, `xmi:Extension`, load options, nested packages |
 | XMI: `xmi:id`, `xsi:type`, `href`, multiple roots, annotations, save options | `xmi` | Open | |
 | XMI round trip of Java-written files, byte for byte (the gate) | `xmi` | Open | |
 | Proxies across XMI documents: `href`, unresolvable references survive a save | `xmi` | Open | Async resolution itself is done in the core (ADR 0004) |

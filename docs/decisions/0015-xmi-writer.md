@@ -1,6 +1,6 @@
 # 0015 · The XMI writer and the format support API
 
-Date: 2026-12-11 · Status: accepted
+Date: 2026-12-11 · Status: accepted · A loaded resource saves with its document's encoding, XML version and XMI version by default: see ADR 0016
 
 ## Context
 

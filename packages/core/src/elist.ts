@@ -99,6 +99,21 @@ export class EListImpl<T> implements EList<T> {
     if (this.#feature.unique && this.contains(value)) {
       throw illegalArgument("the list is unique and already contains the value");
     }
+    this.#insert(index, value);
+  }
+
+  /**
+   * Inserts like {@link addAt} but without the uniqueness check, as Java EMF does while it reads
+   * a document: a unique list can then hold a value twice. Internal; format readers use it.
+   */
+  uncheckedAddAt(index: number, value: T): void {
+    this.#checkWritable();
+    this.#checkIndex(index, this.#items.length);
+    this.#checkValue(value);
+    this.#insert(index, value);
+  }
+
+  #insert(index: number, value: T): void {
     if (this.#isContainment()) {
       checkNoCycle(this.#owner, value as BasicEObject);
     }
