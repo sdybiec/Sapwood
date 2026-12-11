@@ -199,7 +199,7 @@ Resources and resource sets follow Java EMF, with one deliberate change: all inp
 - Resolution is asynchronous and explicit, through the resource set. `await resolve(proxy)` loads the target resource and returns the target, or the proxy itself when the target cannot be found. It replaces nothing, because a proxy does not know which objects refer to it.
 - `await resolveFeature(object, feature)` resolves the proxies that one reference of one object holds, and `await resolveAll(scope)` does so for a resource, an object and its contents, or the whole resource set. Both replace the proxies in place and send `RESOLVE` notifications. All needed resources load first; the replacements then happen in one synchronous pass.
 - A proxy held in a containment reference resolves the same way. Its target becomes contained by the holder and stays a root of its own resource; a target that already has a container keeps it.
-- A reference that cannot be resolved stays a proxy and is reported in the resource's `errors`. It is never silently dropped, and saving writes the original `href` back unchanged.
+- A reference that cannot be resolved stays a proxy. It is never silently dropped, and saving writes the original `href` back unchanged. As in Java EMF, the resource that holds the reference reports nothing: a proxy that is still a proxy after resolution is the sign, and when the target's document could not be loaded, the target resource's `errors` say why.
 - `resolveProxies=false` references keep Java EMF's meaning: they are never resolved, not by `resolveFeature` and not by `resolveAll` (pinned by the `proxies/resolve-proxies-false` scenario).
 
 ## Data types and serialization

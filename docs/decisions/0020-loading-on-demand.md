@@ -28,5 +28,5 @@ The harnesses gain a `store` step, which puts a document where the resource set 
 
 ## Consequences
 
-- Code that looked in the holder's `errors` for unresolved references finds nothing there now; a proxy that is still a proxy after resolution is the sign, and the target resource's `errors` say why when its load failed.
+- Code that looked in the holder's `errors` for unresolved references finds nothing there now; a proxy that is still a proxy after resolution is the sign, and the target resource's `errors` say why when its load failed. The specification's rule on unresolved references was reworded to say this (December 2026).
 - A failed load is sticky. To try again, unload the resource first.
