@@ -136,7 +136,7 @@ These rules are where the ecore.js prototype failed; they are normative.
 
 ## Notifications, adapters and change recording
 
-Every change to a feature produces one typed `Notification`. A single call can change more than one feature (both ends of an opposite, an old and a new container, `eType` together with `eGenericType`); each of those changes produces its own notification, in the order Java EMF sends them. Every every higher layer (undo, sync, UI bindings, derived-feature caches) is built on that one stream.
+Every change to a feature produces one typed `Notification`. A single call can change more than one feature (both ends of an opposite, an old and a new container, `eType` together with `eGenericType`); each of those changes produces its own notification, in the order Java EMF sends them. Every higher layer (undo, sync, UI bindings, derived-feature caches) is built on that one stream.
 
 ### Notification
 
