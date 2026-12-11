@@ -1,7 +1,12 @@
 import { defineConformanceTests } from "../../core/test/conformance/harness.js";
 import { readFileSync } from "node:fs";
+import { defaultResourceFormats } from "@sapwood/core";
 import { fileURLToPath } from "node:url";
 import { ecoreFormat, loadXmi, saveXmi, xmiFormat, type XmiSaveOptions } from "../src/index.js";
+
+// Documents a scenario stores are read as XMI when a resource is loaded from them, as on the Java
+// harness, where every resource but a `.json` one is an XMI resource.
+defaultResourceFormats.register("xmi", xmiFormat);
 
 /** The bytes of a fixture file, by its path in the conformance directory. */
 function fixture(path: string): Uint8Array {

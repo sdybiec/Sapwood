@@ -1,0 +1,495 @@
+{
+ "id": "xmi/demand-load",
+ "level": 2,
+ "requires": "xmi",
+ "description": "Resolving a proxy loads the document it points into from where the resource set stores documents: the resource is created, loaded and notifies, and the proxy is replaced. A document that is missing, empty, malformed or of an unknown package leaves a loaded resource with an error; a reference that cannot be resolved keeps its proxy and survives a save.",
+ "metamodel": "metamodels/catalog.ecore",
+ "steps": [
+  {
+   "op": "store",
+   "uri": "mem:/docs/other.xmi",
+   "as": "other",
+   "xml": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+    "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+    "  <catalog:Note name=\"a\"/>",
+    "  <catalog:Note name=\"b\"/>",
+    "</xmi:XMI>"
+   ]
+  },
+  {
+   "op": "store",
+   "uri": "mem:/docs/third.xmi",
+   "as": "third",
+   "xml": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+    "<catalog:Box xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+    "  <pick xsi:type=\"catalog:Note\" href=\"other.xmi#/0\"/>",
+    "  <notes href=\"main.xmi#/0/@first\"/>",
+    "  <notes href=\"deep/fourth.xmi#/\"/>",
+    "  <first name=\"third-first\"/>",
+    "</catalog:Box>"
+   ]
+  },
+  {
+   "op": "store",
+   "uri": "mem:/docs/deep/fourth.xmi",
+   "as": "fourth",
+   "xml": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+    "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" name=\"four\"/>"
+   ]
+  },
+  {
+   "op": "store",
+   "uri": "mem:/docs/parts.xmi",
+   "as": "parts",
+   "xml": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+    "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" name=\"part\"/>"
+   ]
+  },
+  {
+   "op": "store",
+   "uri": "mem:/docs/bad.xmi",
+   "as": "bad",
+   "xml": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+    "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" name=\"broken\">"
+   ]
+  },
+  {
+   "op": "store",
+   "uri": "mem:/docs/empty.xmi",
+   "as": "empty",
+   "xml": []
+  },
+  {
+   "op": "store",
+   "uri": "mem:/docs/unknown.xmi",
+   "as": "unknown",
+   "xml": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+    "<nope:Thing xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:nope=\"http://sapwood.example/nope\"/>"
+   ]
+  },
+  {
+   "op": "store",
+   "uri": "mem:/docs/missing.xmi",
+   "as": "missing"
+  },
+  {
+   "op": "createResource",
+   "as": "r1",
+   "uri": "mem:/docs/main.xmi"
+  },
+  {
+   "op": "loadXmi",
+   "resource": "r1",
+   "names": {
+    "b0": "/0",
+    "b1": "/1",
+    "b2": "/2",
+    "b3": "/3",
+    "b4": "/4",
+    "b5": "/5",
+    "b6": "/6"
+   },
+   "xml": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+    "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+    "  <catalog:Box>",
+    "    <pick xsi:type=\"catalog:Note\" href=\"other.xmi#/0\"/>",
+    "    <main xsi:type=\"catalog:Note\" href=\"parts.xmi#/\"/>",
+    "    <first name=\"local\"/>",
+    "  </catalog:Box>",
+    "  <catalog:Box>",
+    "    <pick xsi:type=\"catalog:Note\" href=\"missing.xmi#/\"/>",
+    "  </catalog:Box>",
+    "  <catalog:Box>",
+    "    <pick xsi:type=\"catalog:Note\" href=\"bad.xmi#/\"/>",
+    "  </catalog:Box>",
+    "  <catalog:Box>",
+    "    <pick xsi:type=\"catalog:Note\" href=\"other.xmi#/9\"/>",
+    "  </catalog:Box>",
+    "  <catalog:Box>",
+    "    <pick xsi:type=\"catalog:Note\" href=\"third.xmi#//@first\"/>",
+    "  </catalog:Box>",
+    "  <catalog:Box>",
+    "    <notes href=\"other.xmi#/1\"/>",
+    "    <notes href=\"missing.xmi#/\"/>",
+    "    <notes href=\"third.xmi#//@first\"/>",
+    "    <notes href=\"empty.xmi#/\"/>",
+    "    <notes href=\"other.xmi#/0\"/>",
+    "  </catalog:Box>",
+    "  <catalog:Box>",
+    "    <pick xsi:type=\"catalog:Note\" href=\"unknown.xmi#/\"/>",
+    "  </catalog:Box>",
+    "</xmi:XMI>"
+   ]
+  },
+  {
+   "op": "findResource",
+   "uri": "mem:/docs/other.xmi"
+  },
+  {
+   "op": "resolve",
+   "target": "b0",
+   "feature": "pick"
+  },
+  {
+   "op": "get",
+   "target": "b0",
+   "feature": "pick",
+   "as": "a"
+  },
+  {
+   "op": "isProxy",
+   "target": "a"
+  },
+  {
+   "op": "resourceOf",
+   "target": "a"
+  },
+  {
+   "op": "findResource",
+   "uri": "mem:/docs/other.xmi"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "other"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "other"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "other"
+  },
+  {
+   "op": "resolve",
+   "target": "b0",
+   "feature": "pick"
+  },
+  {
+   "op": "resolve",
+   "target": "b1",
+   "feature": "pick"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "pick",
+   "as": "gone"
+  },
+  {
+   "op": "isProxy",
+   "target": "gone"
+  },
+  {
+   "op": "proxyUri",
+   "target": "gone"
+  },
+  {
+   "op": "findResource",
+   "uri": "mem:/docs/missing.xmi"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "missing"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "missing"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "missing"
+  },
+  {
+   "op": "resolve",
+   "target": "b1",
+   "feature": "pick"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "missing"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "missing"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "missing"
+  },
+  {
+   "op": "resolve",
+   "target": "b2",
+   "feature": "pick"
+  },
+  {
+   "op": "get",
+   "target": "b2",
+   "feature": "pick",
+   "as": "broken"
+  },
+  {
+   "op": "isProxy",
+   "target": "broken"
+  },
+  {
+   "op": "get",
+   "target": "broken",
+   "feature": "name"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "bad"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "bad"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "bad"
+  },
+  {
+   "op": "resolve",
+   "target": "b3",
+   "feature": "pick"
+  },
+  {
+   "op": "get",
+   "target": "b3",
+   "feature": "pick",
+   "as": "nofrag"
+  },
+  {
+   "op": "proxyUri",
+   "target": "nofrag"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "other"
+  },
+  {
+   "op": "resolve",
+   "target": "b4",
+   "feature": "pick"
+  },
+  {
+   "op": "get",
+   "target": "b4",
+   "feature": "pick",
+   "as": "tf"
+  },
+  {
+   "op": "resourceOf",
+   "target": "tf"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "third"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "third"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "third"
+  },
+  {
+   "op": "findResource",
+   "uri": "mem:/docs/deep/fourth.xmi"
+  },
+  {
+   "op": "resolve",
+   "target": "b6",
+   "feature": "pick"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "unknown"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "unknown"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "unknown"
+  },
+  {
+   "op": "resolve",
+   "target": "b5",
+   "feature": "notes",
+   "unordered": true
+  },
+  {
+   "op": "get",
+   "target": "b5",
+   "feature": "notes"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "empty"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "empty"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "empty"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "r1"
+  },
+  {
+   "op": "isModified",
+   "resource": "r1"
+  },
+  {
+   "op": "saveXmi",
+   "resource": "r1"
+  },
+  {
+   "op": "resolve",
+   "target": "b0",
+   "feature": "main"
+  },
+  {
+   "op": "get",
+   "target": "b0",
+   "feature": "main",
+   "as": "part"
+  },
+  {
+   "op": "container",
+   "target": "part"
+  },
+  {
+   "op": "resourceOf",
+   "target": "part"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "parts"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "parts"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "parts"
+  },
+  {
+   "op": "saveXmi",
+   "resource": "r1"
+  },
+  {
+   "op": "resolveAll"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "fourth"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "fourth"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "fourth"
+  },
+  {
+   "op": "saveXmi",
+   "resource": "third"
+  },
+  {
+   "op": "store",
+   "uri": "mem:/docs/missing.xmi",
+   "xml": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+    "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" name=\"found\"/>"
+   ]
+  },
+  {
+   "op": "resolve",
+   "target": "b1",
+   "feature": "pick"
+  },
+  {
+   "op": "isProxy",
+   "target": "gone"
+  },
+  {
+   "op": "unload",
+   "resource": "missing"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "missing"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "missing"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "missing"
+  },
+  {
+   "op": "resolve",
+   "target": "b1",
+   "feature": "pick"
+  },
+  {
+   "op": "isProxy",
+   "target": "gone"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "missing"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "missing"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "missing"
+  },
+  {
+   "op": "unload",
+   "resource": "other"
+  },
+  {
+   "op": "isProxy",
+   "target": "a"
+  },
+  {
+   "op": "resolve",
+   "target": "b0",
+   "feature": "pick"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "other"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "other"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "other"
+  }
+ ]
+}

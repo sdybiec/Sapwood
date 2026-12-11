@@ -94,7 +94,7 @@ describe("asynchronous proxy resolution", () => {
     expect(book.eGet("author")).toBe(proxy);
   });
 
-  it("keeps an unresolvable proxy and reports it on both resources", async () => {
+  it("keeps an unresolvable proxy and reports the failed load on the resource that failed", async () => {
     const { set, book, holder } = setUp();
     const missing = createProxy(eClass("Writer"), "mem:/nowhere#/");
     const badFragment = createProxy(eClass("Book"), "mem:/writers#//@shelves.3");
@@ -102,12 +102,15 @@ describe("asynchronous proxy resolution", () => {
     (book.eGet("related") as EList<EObject>).add(badFragment);
 
     await set.resolveAll(holder);
-    await set.resolveAll(holder); // a second attempt does not repeat the reports
+    await set.resolveAll(holder); // the failed resource counts as loaded and is not tried again
 
     expect(book.eGet("author")).toBe(missing);
     expect((book.eGet("related") as EList<EObject>).toArray()).toEqual([badFragment]);
-    expect(holder.errors.map((e) => e.uri?.toString())).toEqual(["mem:/nowhere#/", "mem:/writers#//@shelves.3"]);
-    expect(set.getResource("mem:/nowhere")?.errors[0]?.message).toBe("cannot open mem:/nowhere");
+    // As on Java EMF, the holder's resource reports nothing; the proxy that stays is the sign.
+    expect(holder.errors).toEqual([]);
+    const failed = set.getResource("mem:/nowhere");
+    expect(failed?.isLoaded).toBe(true);
+    expect(failed?.errors.map((e) => e.message)).toEqual(["cannot open mem:/nowhere"]);
   });
 
   it("does not overwrite a reference that changed while the resource loaded", async () => {
