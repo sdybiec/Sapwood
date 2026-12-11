@@ -1,0 +1,267 @@
+{
+ "id": "resources/tracking-resolve",
+ "level": 1,
+ "description": "A resource that tracks modification: resolving proxies its objects hold, objects a resolution brings in, and changes to IDs.",
+ "metamodel": "metamodels/catalog.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "rA",
+   "uri": "mem:/a.xmi"
+  },
+  {
+   "op": "createResource",
+   "as": "rB",
+   "uri": "mem:/b.xmi"
+  },
+  {
+   "op": "create",
+   "class": "Box",
+   "as": "a"
+  },
+  {
+   "op": "create",
+   "class": "Box",
+   "as": "b"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "n1"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "n2"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "n3"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "inner"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "a"
+   }
+  },
+  {
+   "op": "resourceAddAll",
+   "resource": "rB",
+   "values": [
+    {
+     "ref": "n1"
+    },
+    {
+     "ref": "n2"
+    },
+    {
+     "ref": "n3"
+    }
+   ]
+  },
+  {
+   "op": "createProxy",
+   "class": "Note",
+   "as": "p1",
+   "uri": "mem:/b.xmi#/0"
+  },
+  {
+   "op": "createProxy",
+   "class": "Note",
+   "as": "p2",
+   "uri": "mem:/b.xmi#/1"
+  },
+  {
+   "op": "createProxy",
+   "class": "Note",
+   "as": "p3",
+   "uri": "mem:/b.xmi#/2"
+  },
+  {
+   "op": "createProxy",
+   "class": "Note",
+   "as": "p4",
+   "uri": "mem:/b.xmi#/9"
+  },
+  {
+   "op": "set",
+   "target": "a",
+   "feature": "pick",
+   "value": {
+    "ref": "p1"
+   }
+  },
+  {
+   "op": "set",
+   "target": "a",
+   "feature": "main",
+   "value": {
+    "ref": "p2"
+   }
+  },
+  {
+   "op": "add",
+   "target": "a",
+   "feature": "notes",
+   "value": {
+    "ref": "p3"
+   }
+  },
+  {
+   "op": "add",
+   "target": "a",
+   "feature": "notes",
+   "value": {
+    "ref": "p4"
+   }
+  },
+  {
+   "op": "setTrackingModification",
+   "resource": "rA",
+   "value": true
+  },
+  {
+   "op": "setTrackingModification",
+   "resource": "rB",
+   "value": true
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "adapterCount",
+   "target": "p2"
+  },
+  {
+   "op": "resolve",
+   "target": "a",
+   "feature": "pick"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "isModified",
+   "resource": "rB"
+  },
+  {
+   "op": "resolve",
+   "target": "a",
+   "feature": "notes"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "isModified",
+   "resource": "rB"
+  },
+  {
+   "op": "resolve",
+   "target": "a",
+   "feature": "main"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "isModified",
+   "resource": "rB"
+  },
+  {
+   "op": "container",
+   "target": "n2"
+  },
+  {
+   "op": "resourceOf",
+   "target": "n2"
+  },
+  {
+   "op": "adapterCount",
+   "target": "n2"
+  },
+  {
+   "op": "adapterCount",
+   "target": "p2"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "setModified",
+   "resource": "rB",
+   "value": false
+  },
+  {
+   "op": "set",
+   "target": "n2",
+   "feature": "name",
+   "value": "x"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "isModified",
+   "resource": "rB"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "setModified",
+   "resource": "rB",
+   "value": false
+  },
+  {
+   "op": "setId",
+   "resource": "rA",
+   "target": "a",
+   "id": "A"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setId",
+   "resource": "rA",
+   "target": "a",
+   "id": "A"
+  },
+  {
+   "op": "setId",
+   "resource": "rA",
+   "target": "a",
+   "id": null
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "resolveAll",
+   "resource": "rA"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  }
+ ]
+}

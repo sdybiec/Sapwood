@@ -1,0 +1,211 @@
+{
+ "id": "resources/unload-generated-ids",
+ "level": 1,
+ "description": "Unloading a resource that generates IDs: the proxies it leaves, the IDs it forgets, and what an object gets when it returns.",
+ "metamodel": "metamodels/catalog.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "rA",
+   "uri": "mem:/a.xmi",
+   "uuids": true
+  },
+  {
+   "op": "createResource",
+   "as": "rB",
+   "uri": "mem:/b.xmi"
+  },
+  {
+   "op": "create",
+   "class": "Box",
+   "as": "a"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "n"
+  },
+  {
+   "op": "create",
+   "class": "Tag",
+   "as": "t"
+  },
+  {
+   "op": "create",
+   "class": "Box",
+   "as": "b"
+  },
+  {
+   "op": "create",
+   "class": "Note",
+   "as": "m"
+  },
+  {
+   "op": "set",
+   "target": "a",
+   "feature": "main",
+   "value": {
+    "ref": "n"
+   }
+  },
+  {
+   "op": "set",
+   "target": "t",
+   "feature": "key",
+   "value": "K"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "a"
+   }
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "t"
+   }
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "m"
+   }
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rB",
+   "value": {
+    "ref": "b"
+   }
+  },
+  {
+   "op": "set",
+   "target": "b",
+   "feature": "pick",
+   "value": {
+    "ref": "n"
+   }
+  },
+  {
+   "op": "setId",
+   "resource": "rA",
+   "target": "m",
+   "id": "mine"
+  },
+  {
+   "op": "idOf",
+   "resource": "rA",
+   "target": "a"
+  },
+  {
+   "op": "idOf",
+   "resource": "rA",
+   "target": "n"
+  },
+  {
+   "op": "idOf",
+   "resource": "rA",
+   "target": "t"
+  },
+  {
+   "op": "fragment",
+   "target": "t"
+  },
+  {
+   "op": "unload",
+   "resource": "rA"
+  },
+  {
+   "op": "proxyUri",
+   "target": "a"
+  },
+  {
+   "op": "proxyUri",
+   "target": "n"
+  },
+  {
+   "op": "proxyUri",
+   "target": "t"
+  },
+  {
+   "op": "proxyUri",
+   "target": "m"
+  },
+  {
+   "op": "idOf",
+   "resource": "rA",
+   "target": "a"
+  },
+  {
+   "op": "idOf",
+   "resource": "rA",
+   "target": "n"
+  },
+  {
+   "op": "idOf",
+   "resource": "rA",
+   "target": "m"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "a"
+   }
+  },
+  {
+   "op": "isProxy",
+   "target": "a"
+  },
+  {
+   "op": "idOf",
+   "resource": "rA",
+   "target": "a"
+  },
+  {
+   "op": "idOf",
+   "resource": "rA",
+   "target": "n"
+  },
+  {
+   "op": "fragment",
+   "target": "a"
+  },
+  {
+   "op": "fragment",
+   "target": "n"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "m"
+   }
+  },
+  {
+   "op": "idOf",
+   "resource": "rA",
+   "target": "m"
+  },
+  {
+   "op": "unload",
+   "resource": "rA"
+  },
+  {
+   "op": "proxyUri",
+   "target": "a"
+  },
+  {
+   "op": "proxyUri",
+   "target": "n"
+  },
+  {
+   "op": "proxyUri",
+   "target": "m"
+  }
+ ]
+}

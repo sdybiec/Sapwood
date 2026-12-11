@@ -33,5 +33,6 @@ Recorded in `resources/explicit-ids`, `resources/generated-ids`, `emfjson/save-r
 - **The property is `@id`**, as emfjson-jackson 2.3.0 writes it. The specification said `_id`; it was corrected to `@id` on 2026-12-10, at the author's decision.
 - **Not reproduced**: a plain emfjson-jackson resource starts generating IDs for newly joined objects once any ID has been set in it. Java EMF's XMI resource does not, and Sapwood follows the XMI resource. The emfjson scenarios set IDs after the objects have joined, so the traces do not show it.
 - **Not reproduced**: without `OPTION_USE_ID`, emfjson-jackson ignores `@id` silently. Sapwood reports it in `resource.errors` like any unknown property (ADR 0006).
-- **Not recorded**: unloading a resource, IDs of objects contained across resources, and `xmi:id` in XMI documents, since the core has no XMI reader.
+- **Unloading** is recorded in `resources/unload-generated-ids` (ADR 0011).
+- **Not recorded**: IDs of objects contained across resources, and `xmi:id` in XMI documents, since the core has no XMI reader.
 - A document loaded without IDs into a generating resource stays without them. The synchronization layer needs every object to have one, so it will have to assign them after such a load; that belongs to its phase.
