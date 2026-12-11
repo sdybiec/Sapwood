@@ -270,6 +270,24 @@ export class ScenarioRunner {
         return this.#resource(step).isTrackingModification;
       case "resourceRemove":
         return this.#resource(step).contents.remove(this.#decode(step["value"]) as EObject);
+      case "resourceAddAll": {
+        const contents = this.#resource(step).contents;
+        const values = (step["values"] as unknown[]).map((v) => this.#decode(v) as EObject);
+        return step["index"] !== undefined ? contents.addAllAt(step["index"] as number, values) : contents.addAll(values);
+      }
+      case "resourceRemoveAll":
+        return this.#resource(step).contents.removeAll((step["values"] as unknown[]).map((v) => this.#decode(v) as EObject));
+      case "resourceRemoveAt":
+        return this.#encode(this.#resource(step).contents.removeAt(step["index"] as number));
+      case "resourceSetAt":
+        return this.#encode(this.#resource(step).contents.set(step["index"] as number, this.#decode(step["value"]) as EObject));
+      case "resourceMove":
+        return this.#encode(this.#resource(step).contents.move(step["to"] as number, step["from"] as number));
+      case "resourceClear":
+        this.#resource(step).contents.clear();
+        return undefined;
+      case "resourceContents":
+        return this.#encode(this.#resource(step).contents.toArray());
       case "resourceOf":
         return this.#encode(this.#target(step).eResource());
       case "fragment": {

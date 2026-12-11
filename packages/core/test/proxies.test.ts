@@ -180,4 +180,44 @@ describe("asynchronous proxy resolution", () => {
     expect(byURI.eProxyURI()?.equals(uri)).toBe(true);
     expect(create(eClass("Writer")).eProxyURI()).toBeNull();
   });
+
+  it("resolves a classifier proxy in eClassifier, the raw type and the holder at once (deviation D4)", async () => {
+    const ecore = (name: string): EClass => globalRegistry.getEPackage("http://www.eclipse.org/emf/2002/Ecore")?.getEClassifier(name) as EClass;
+    const list = (object: EObject, feature: string): EList<EObject> => object.eGet(feature) as EList<EObject>;
+    const set = new ResourceSet();
+    const target = create(ecore("EClass"));
+    target.eSet("name", "T");
+    const other = create(ecore("EPackage"));
+    list(other, "eClassifiers").add(target);
+    set.createResource("mem:/b.ecore").contents.add(other);
+
+    const holder = create(ecore("EClass"));
+    const reference = create(ecore("EReference"));
+    list(holder, "eStructuralFeatures").add(reference);
+    set.createResource("mem:/a.ecore").contents.add(holder);
+    list(holder, "eSuperTypes").add(createProxy(ecore("EClass"), "mem:/b.ecore#//T"));
+    reference.eSet("eType", createProxy(ecore("EClass"), "mem:/b.ecore#//T"));
+    const superType = list(holder, "eGenericSuperTypes").get(0);
+    const type = reference.eGet("eGenericType") as EObject;
+
+    // Resolved through the generic type: the holder follows. (The scenario covers the other way.)
+    const events: string[] = [];
+    for (const object of [superType, type, holder, reference]) {
+      object.eAdapters().add({ notifyChanged: (n: Notification) => events.push(`${n.feature?.name} ${n.eventType === EventType.RESOLVE ? "RESOLVE" : n.eventType}`) });
+    }
+    expect(await set.resolveFeature(superType, "eClassifier")).toBe(target);
+    expect(superType.eGet("eRawType")).toBe(target);
+    expect([...list(holder, "eSuperTypes")]).toEqual([target]);
+    expect(await set.resolveFeature(type, "eClassifier")).toBe(target);
+    expect(type.eGet("eRawType")).toBe(target);
+    expect(reference.eGet("eType")).toBe(target);
+    expect(events).toEqual([
+      "eClassifier RESOLVE",
+      "eRawType RESOLVE",
+      "eSuperTypes RESOLVE",
+      "eClassifier RESOLVE",
+      "eRawType RESOLVE",
+      "eType RESOLVE",
+    ]);
+  });
 });

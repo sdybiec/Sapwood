@@ -20,7 +20,7 @@ The specification lists `eInvoke` in the `EObject` contract and says behavior li
 - **`eInvoke(operation, args)`** on every object. `BasicEObject` finds the operation's ID in the object's class and calls `eDerivedInvoke(id, operation, args)`, which a subclass overrides; without behavior it throws `Unsupported`. This is the hook generated code will use.
 - **Errors are not wrapped.** Java EMF wraps what an operation throws in an `InvocationTargetException`; Sapwood throws the error itself. The conformance harness unwraps on the Java side.
 - **Ecore's operations** are methods and properties on the metaobjects (`getOperationID`, `operationCount`, `getEOperation`, `getOverride`, `getFeatureType`, `classifierID`, `featureID`, `operationID`, `isOverrideOf`, `getEAnnotation`, `getEEnumLiteral`, `getEEnumLiteralByLiteral`, and `create`, `createFromString` and `convertToString` on `EFactory`), and `eInvoke` reaches them.
-- **The by-number lookup is reproduced**, since the user's standing choice is to follow Java EMF. It costs nothing, but it is an accident and a candidate for a deviation.
+- **The by-number lookup is not reproduced.** It was at first; on 2026-12-11 the user chose to record a deviation instead. An operation that is not among the object's class's operations is `IllegalArgument` on Ecore's objects, as on dynamic ones (deviation D5 in `conformance/deviations.md`).
 - **`EDataType.isInstance`** now checks the value against how the data type's values are held (number, bigint, boolean, string, `Date`, `Uint8Array`); it accepted anything before.
 
 ## Where Sapwood differs from Java EMF

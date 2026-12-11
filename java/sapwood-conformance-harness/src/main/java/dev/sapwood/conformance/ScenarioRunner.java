@@ -338,6 +338,36 @@ final class ScenarioRunner {
         EObject value = object(step.get("value").get("ref").asText());
         return mapper.getNodeFactory().booleanNode(resource(step).getContents().remove(value));
       }
+      case "resourceAddAll" -> {
+        List<EObject> values = new ArrayList<>();
+        step.get("values").forEach(value -> values.add(object(value.get("ref").asText())));
+        EList<EObject> contents = resource(step).getContents();
+        boolean changed =
+            step.has("index") ? contents.addAll(step.get("index").asInt(), values) : contents.addAll(values);
+        return mapper.getNodeFactory().booleanNode(changed);
+      }
+      case "resourceRemoveAll" -> {
+        List<EObject> values = new ArrayList<>();
+        step.get("values").forEach(value -> values.add(object(value.get("ref").asText())));
+        return mapper.getNodeFactory().booleanNode(resource(step).getContents().removeAll(values));
+      }
+      case "resourceRemoveAt" -> {
+        return encode(resource(step).getContents().remove(step.get("index").asInt()));
+      }
+      case "resourceSetAt" -> {
+        EObject value = object(step.get("value").get("ref").asText());
+        return encode(resource(step).getContents().set(step.get("index").asInt(), value));
+      }
+      case "resourceMove" -> {
+        return encode(resource(step).getContents().move(step.get("to").asInt(), step.get("from").asInt()));
+      }
+      case "resourceClear" -> {
+        resource(step).getContents().clear();
+        return null;
+      }
+      case "resourceContents" -> {
+        return encode(resource(step).getContents());
+      }
       case "resourceOf" -> {
         return encodeResource(target(step).eResource());
       }

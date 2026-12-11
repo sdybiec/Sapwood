@@ -1,0 +1,312 @@
+{
+ "id": "resources/contents-batch-moves",
+ "level": 1,
+ "description": "Batch operations on resource contents that take objects from other resources and containers, with modification tracking.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "rA",
+   "uri": "mem:/a.xmi"
+  },
+  {
+   "op": "createResource",
+   "as": "rB",
+   "uri": "mem:/b.xmi"
+  },
+  {
+   "op": "create",
+   "class": "Library",
+   "as": "lib"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s1"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s2"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s3"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s4"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s5"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "k1"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "k2"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "a1"
+  },
+  {
+   "op": "resourceAddAll",
+   "resource": "rB",
+   "values": [
+    {
+     "ref": "s1"
+    },
+    {
+     "ref": "s2"
+    },
+    {
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "shelves",
+   "value": {
+    "ref": "k1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "archive",
+   "value": {
+    "ref": "a1"
+   }
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "rA",
+   "value": {
+    "ref": "lib"
+   }
+  },
+  {
+   "op": "setTrackingModification",
+   "resource": "rA",
+   "value": true
+  },
+  {
+   "op": "setTrackingModification",
+   "resource": "rB",
+   "value": true
+  },
+  {
+   "op": "resourceAddAll",
+   "resource": "rA",
+   "values": [
+    {
+     "ref": "s1"
+    },
+    {
+     "ref": "s4"
+    },
+    {
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "op": "resourceContents",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "rB"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "isModified",
+   "resource": "rB"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "setModified",
+   "resource": "rB",
+   "value": false
+  },
+  {
+   "op": "resourceAddAll",
+   "resource": "rB",
+   "values": [
+    {
+     "ref": "k1"
+    },
+    {
+     "ref": "a1"
+    }
+   ]
+  },
+  {
+   "op": "container",
+   "target": "k1"
+  },
+  {
+   "op": "container",
+   "target": "a1"
+  },
+  {
+   "op": "get",
+   "target": "lib",
+   "feature": "archive"
+  },
+  {
+   "op": "resourceOf",
+   "target": "k1"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "isModified",
+   "resource": "rB"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "setModified",
+   "resource": "rB",
+   "value": false
+  },
+  {
+   "op": "resourceSetAt",
+   "resource": "rA",
+   "index": 0,
+   "value": {
+    "ref": "s2"
+   }
+  },
+  {
+   "op": "resourceContents",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "rB"
+  },
+  {
+   "op": "resourceOf",
+   "target": "lib"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "isModified",
+   "resource": "rB"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "setModified",
+   "resource": "rB",
+   "value": false
+  },
+  {
+   "op": "resourceMove",
+   "resource": "rA",
+   "to": 0,
+   "from": 2
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "resourceMove",
+   "resource": "rA",
+   "to": 1,
+   "from": 1
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceRemoveAll",
+   "resource": "rA",
+   "values": [
+    {
+     "ref": "s1"
+    },
+    {
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "resourceClear",
+   "resource": "rA"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "setModified",
+   "resource": "rA",
+   "value": false
+  },
+  {
+   "op": "resourceClear",
+   "resource": "rA"
+  },
+  {
+   "op": "isModified",
+   "resource": "rA"
+  },
+  {
+   "op": "resourceClear",
+   "resource": "rB"
+  },
+  {
+   "op": "isModified",
+   "resource": "rB"
+  }
+ ]
+}

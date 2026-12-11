@@ -15,7 +15,7 @@ import { loadTree, type TreeNode } from "./conformance/tree.js";
 
 // What Java EMF does is recorded in the operations scenarios. These tests cover Sapwood's own
 // side (docs/decisions/0013): behavior on a subclass, and the cases where Java EMF throws a
-// NullPointerException or runs by accident.
+// NullPointerException, and deviation D5: an operation of another class is refused.
 
 const path = fileURLToPath(new URL("../../../conformance/metamodels/shapes.json", import.meta.url));
 const shapes = loadTree(JSON.parse(readFileSync(path, "utf8")) as TreeNode, new PackageRegistry(globalRegistry));
@@ -78,8 +78,15 @@ describe("eInvoke", () => {
     const isSuperTypeOf = operation(ecoreClass("EClass"), "isSuperTypeOf");
     expect(kindOf(() => circle.eInvoke(isSuperTypeOf, [null]))).toBe("IllegalArgument");
     expect(kindOf(() => circle.eInvoke(isSuperTypeOf, null))).toBe("IndexOutOfBounds");
-    // EObject.eInvoke has ID 14 in EObject; EClass has no operation with that ID.
     expect(kindOf(() => circle.eInvoke(operation(ecoreClass("EObject"), "eInvoke"), []))).toBe("IllegalArgument");
+  });
+
+  it("refuses, on Ecore's objects, an operation of another class (deviation D5)", () => {
+    // Java EMF runs the operation of EClass that has the same number: getClassifierID for eResource.
+    expect(kindOf(() => circle.eInvoke(operation(ecoreClass("EObject"), "eResource"), []))).toBe("IllegalArgument");
+    expect(kindOf(() => circle.eInvoke(operation(ecoreClass("EEnum"), "getEEnumLiteral"), ["x"]))).toBe("IllegalArgument");
+    // An inherited operation is one of the class's own.
+    expect(circle.eInvoke(operation(ecoreClass("EModelElement"), "getEAnnotation"), ["none"])).toBeNull();
   });
 
   it("creates only classes of the factory's own package", () => {

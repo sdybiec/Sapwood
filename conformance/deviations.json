@@ -59,5 +59,448 @@
         "features": {}
       }
     }
+  },
+  {
+    "id": "D4",
+    "scenario": "generics/proxy-types",
+    "reason": "A classifier proxy resolves in eClassifier, the raw type and the holder's type at once. See deviations.md.",
+    "steps": {
+      "28": {
+        "notifications": [
+          {
+            "notifier": {
+              "ref": "g"
+            },
+            "eventType": "RESOLVE",
+            "feature": "eClassifier",
+            "featureID": 5,
+            "oldValue": {
+              "ref": "pt"
+            },
+            "newValue": {
+              "ref": "t"
+            },
+            "position": -1,
+            "wasSet": false,
+            "touch": true
+          },
+          {
+            "notifier": {
+              "ref": "g"
+            },
+            "eventType": "RESOLVE",
+            "feature": "eRawType",
+            "featureID": 2,
+            "oldValue": {
+              "ref": "pt"
+            },
+            "newValue": {
+              "ref": "t"
+            },
+            "position": -1,
+            "wasSet": false,
+            "touch": true
+          },
+          {
+            "notifier": {
+              "ref": "c"
+            },
+            "eventType": "RESOLVE",
+            "feature": "eSuperTypes",
+            "featureID": 10,
+            "oldValue": {
+              "ref": "pt"
+            },
+            "newValue": {
+              "ref": "t"
+            },
+            "position": 0,
+            "wasSet": false,
+            "touch": true
+          }
+        ],
+        "result": [
+          {
+            "ref": "t"
+          }
+        ]
+      },
+      "29": {
+        "notifications": [],
+        "result": {
+          "ref": "t"
+        }
+      },
+      "31": {
+        "notifications": [],
+        "result": {
+          "ref": "t"
+        }
+      },
+      "33": {
+        "notifications": [
+          {
+            "notifier": {
+              "ref": "gr"
+            },
+            "eventType": "RESOLVE",
+            "feature": "eClassifier",
+            "featureID": 5,
+            "oldValue": {
+              "ref": "pt2"
+            },
+            "newValue": {
+              "ref": "t2"
+            },
+            "position": -1,
+            "wasSet": false,
+            "touch": true
+          },
+          {
+            "notifier": {
+              "ref": "gr"
+            },
+            "eventType": "RESOLVE",
+            "feature": "eRawType",
+            "featureID": 2,
+            "oldValue": {
+              "ref": "pt2"
+            },
+            "newValue": {
+              "ref": "t2"
+            },
+            "position": -1,
+            "wasSet": false,
+            "touch": true
+          },
+          {
+            "notifier": {
+              "ref": "ref"
+            },
+            "eventType": "RESOLVE",
+            "feature": "eType",
+            "featureID": 8,
+            "oldValue": {
+              "ref": "pt2"
+            },
+            "newValue": {
+              "ref": "t2"
+            },
+            "position": -1,
+            "wasSet": false,
+            "touch": true
+          }
+        ],
+        "result": {
+          "ref": "t2"
+        }
+      },
+      "34": {
+        "notifications": [],
+        "result": {
+          "ref": "t2"
+        }
+      },
+      "36": {
+        "notifications": [],
+        "result": {
+          "ref": "t2"
+        }
+      }
+    },
+    "final": {
+      "pa": {
+        "eClass": "EPackage",
+        "container": null,
+        "features": {
+          "eFactoryInstance": {
+            "unnamed": "EFactory"
+          },
+          "eClassifiers": [
+            {
+              "ref": "c"
+            }
+          ]
+        }
+      },
+      "c": {
+        "eClass": "EClass",
+        "container": {
+          "ref": "pa",
+          "feature": "eClassifiers"
+        },
+        "features": {
+          "name": "C",
+          "ePackage": {
+            "ref": "pa"
+          },
+          "eSuperTypes": [
+            {
+              "ref": "t"
+            }
+          ],
+          "eAllAttributes": [
+            {
+              "ref": "a"
+            }
+          ],
+          "eAllReferences": [
+            {
+              "ref": "ref"
+            }
+          ],
+          "eReferences": [
+            {
+              "ref": "ref"
+            }
+          ],
+          "eAttributes": [
+            {
+              "ref": "a"
+            }
+          ],
+          "eAllStructuralFeatures": [
+            {
+              "ref": "a"
+            },
+            {
+              "ref": "ref"
+            }
+          ],
+          "eAllSuperTypes": [
+            {
+              "ref": "t"
+            }
+          ],
+          "eStructuralFeatures": [
+            {
+              "ref": "a"
+            },
+            {
+              "ref": "ref"
+            }
+          ],
+          "eAllGenericSuperTypes": [
+            {
+              "ref": "g"
+            }
+          ]
+        }
+      },
+      "pb": {
+        "eClass": "EPackage",
+        "container": null,
+        "features": {
+          "eFactoryInstance": {
+            "unnamed": "EFactory"
+          },
+          "eClassifiers": [
+            {
+              "ref": "t"
+            },
+            {
+              "ref": "t2"
+            }
+          ]
+        }
+      },
+      "t": {
+        "eClass": "EClass",
+        "container": {
+          "ref": "pb",
+          "feature": "eClassifiers"
+        },
+        "features": {
+          "name": "T",
+          "ePackage": {
+            "ref": "pb"
+          }
+        }
+      },
+      "t2": {
+        "eClass": "EClass",
+        "container": {
+          "ref": "pb",
+          "feature": "eClassifiers"
+        },
+        "features": {
+          "name": "T2",
+          "ePackage": {
+            "ref": "pb"
+          }
+        }
+      },
+      "pt": {
+        "eClass": "EClass",
+        "container": null,
+        "proxy": "mem:/b.ecore#//T",
+        "features": {}
+      },
+      "g": {
+        "eClass": "EGenericType",
+        "container": {
+          "ref": "c",
+          "feature": "eGenericSuperTypes"
+        },
+        "features": {
+          "eRawType": {
+            "ref": "t"
+          },
+          "eClassifier": {
+            "ref": "t"
+          }
+        }
+      },
+      "a": {
+        "eClass": "EAttribute",
+        "container": {
+          "ref": "c",
+          "feature": "eStructuralFeatures"
+        },
+        "features": {
+          "name": "a",
+          "eContainingClass": {
+            "ref": "c"
+          }
+        }
+      },
+      "pt2": {
+        "eClass": "EClass",
+        "container": null,
+        "proxy": "mem:/b.ecore#//T2",
+        "features": {}
+      },
+      "ref": {
+        "eClass": "EReference",
+        "container": {
+          "ref": "c",
+          "feature": "eStructuralFeatures"
+        },
+        "features": {
+          "name": "ref",
+          "eType": {
+            "ref": "t2"
+          },
+          "eContainingClass": {
+            "ref": "c"
+          },
+          "eReferenceType": {
+            "ref": "t2"
+          }
+        }
+      },
+      "gr": {
+        "eClass": "EGenericType",
+        "container": {
+          "ref": "ref",
+          "feature": "eGenericType"
+        },
+        "features": {
+          "eRawType": {
+            "ref": "t2"
+          },
+          "eClassifier": {
+            "ref": "t2"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "D5",
+    "scenario": "operations/invoke-ecore",
+    "reason": "An operation that is not one of the object's class is refused, not run by its number. See deviations.md.",
+    "steps": {
+      "52": {
+        "notifications": [],
+        "error": {
+          "kind": "IllegalArgument"
+        }
+      },
+      "53": {
+        "notifications": [],
+        "error": {
+          "kind": "IllegalArgument"
+        }
+      },
+      "54": {
+        "notifications": [],
+        "error": {
+          "kind": "IllegalArgument"
+        }
+      },
+      "55": {
+        "notifications": [],
+        "error": {
+          "kind": "IllegalArgument"
+        }
+      },
+      "56": {
+        "notifications": [],
+        "error": {
+          "kind": "IllegalArgument"
+        }
+      },
+      "57": {
+        "notifications": [],
+        "error": {
+          "kind": "IllegalArgument"
+        }
+      },
+      "58": {
+        "notifications": [],
+        "error": {
+          "kind": "IllegalArgument"
+        }
+      },
+      "59": {
+        "notifications": [],
+        "error": {
+          "kind": "IllegalArgument"
+        }
+      },
+      "60": {
+        "notifications": [],
+        "error": {
+          "kind": "IllegalArgument"
+        }
+      },
+      "61": {
+        "notifications": [],
+        "error": {
+          "kind": "IllegalArgument"
+        }
+      },
+      "63": {
+        "notifications": [],
+        "error": {
+          "kind": "IllegalArgument"
+        }
+      },
+      "69": {
+        "notifications": [],
+        "error": {
+          "kind": "IllegalArgument"
+        }
+      },
+      "70": {
+        "notifications": [],
+        "error": {
+          "kind": "IllegalArgument"
+        }
+      },
+      "71": {
+        "notifications": [],
+        "error": {
+          "kind": "IllegalArgument"
+        }
+      },
+      "73": {
+        "notifications": [],
+        "error": {
+          "kind": "IllegalArgument"
+        }
+      }
+    }
   }
 ]

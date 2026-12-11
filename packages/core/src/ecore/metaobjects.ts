@@ -799,22 +799,53 @@ export class EGenericType extends BasicEObject {
   }
 
   /**
-   * A proxy for this type's classifier was resolved in the classifier list: the raw type reports
-   * the resolution, while `eClassifier` keeps the proxy until it is resolved itself
-   * (`generics/proxy-types`). Internal.
+   * A classifier proxy resolves in every place that states this type at once: `eClassifier`, the
+   * raw type, and the holder's `eType` or entry in a classifier list. Each sends its own
+   * `RESOLVE`, in that order. Java EMF resolves only the place that was asked and leaves the
+   * others holding the proxy (`generics/proxy-types`); this is deviation D4.
+   *
+   * The holder resolved the proxy and is about to report it: this type follows first. Internal.
    */
-  eRawTypeResolved(proxy: EClassifier, target: EClassifier): void {
-    if (this.eTypeParameter === null && this.eClassifier === proxy) {
+  eResolveClassifier(proxy: EClassifier, target: EClassifier): void {
+    if (this.eClassifier !== proxy) {
+      return;
+    }
+    void this.eRawType;
+    internalSlotsOf(this)[F.EGENERIC_TYPE__ECLASSIFIER] = target;
+    const classifier = this.eClass().getEStructuralFeature(F.EGENERIC_TYPE__ECLASSIFIER) as EStructuralFeature;
+    notify(this, EventType.RESOLVE, classifier, proxy, target, NO_INDEX, false, true);
+    this.#resolveRaw(proxy, target);
+  }
+
+  #resolveRaw(proxy: EClassifier, target: EClassifier): void {
+    if (this.#raw === proxy) {
       this.#raw = target;
       const rawType = this.eClass().getEStructuralFeature(F.EGENERIC_TYPE__ERAW_TYPE) as EStructuralFeature;
       notify(this, EventType.RESOLVE, rawType, proxy, target, NO_INDEX, false, true);
     }
   }
 
-  /** `eClassifier` is about to be resolved: the raw type stays what it was, the proxy. */
+  /** `eClassifier` is about to be resolved: the raw type is worked out while it is still the proxy. */
   override eResolving(id: number): void {
     if (id === F.EGENERIC_TYPE__ECLASSIFIER) {
       void this.eRawType;
+    }
+  }
+
+  /** `eClassifier` was resolved: the raw type follows, then whatever holds this type. */
+  override eResolved(id: number, _index: number, proxy: BasicEObject, target: BasicEObject): void {
+    if (id !== F.EGENERIC_TYPE__ECLASSIFIER) {
+      return;
+    }
+    this.#resolveRaw(proxy as EClassifier, target as EClassifier);
+    const holder = this.eContainer();
+    if (holder instanceof ETypedElement && holder.eGenericType === this) {
+      holder.eTypeResolved(proxy as EClassifier, target as EClassifier);
+    } else if (holder instanceof EClass || holder instanceof EOperation) {
+      const lists = holder.eTypeLists();
+      if (this.eContainmentFeature() === lists.genericFeature) {
+        lists.resolved(this, proxy as EClassifier, target as EClassifier);
+      }
     }
   }
 
@@ -963,6 +994,21 @@ export class ETypedElement extends ENamedElement {
     notify(this, EventType.SET, feature, oldGeneric, generic, NO_INDEX, true);
     this.eSyncType(generic?.eRawType ?? null);
     return true;
+  }
+
+  /** `eType` is about to be resolved: the generic type follows first (deviation D4). */
+  override eResolving(id: number, _index: number, proxy: BasicEObject, target: BasicEObject): void {
+    if (id === F.ETYPED_ELEMENT__ETYPE) {
+      this.eGenericType?.eResolveClassifier(proxy as EClassifier, target as EClassifier);
+    }
+  }
+
+  /** The generic type's classifier was resolved: `eType` follows (deviation D4). Internal. */
+  eTypeResolved(proxy: EClassifier, target: EClassifier): void {
+    if (this.eType === proxy) {
+      internalSlotsOf(this)[F.ETYPED_ELEMENT__ETYPE] = target;
+      notify(this, EventType.RESOLVE, this.eClass().getEStructuralFeature(F.ETYPED_ELEMENT__ETYPE) as EStructuralFeature, proxy, target, NO_INDEX, false, true);
+    }
   }
 
   /** Sets `eType` to follow the generic type, notifying only when it changes. Internal. */
@@ -1187,6 +1233,8 @@ export class EOperation extends ETypedElement {
   override eResolving(id: number, index: number, proxy: BasicEObject, target: BasicEObject): void {
     if (id === F.EOPERATION__EEXCEPTIONS) {
       this.eTypeLists().resolving(index, proxy, target);
+    } else {
+      super.eResolving(id, index, proxy, target);
     }
   }
 
@@ -1343,9 +1391,17 @@ export class TypeLists {
     }
   }
 
-  /** The classifier list is about to replace a proxy: the generic type's raw type reports it first. */
+  /** The classifier list is about to replace a proxy: the generic type follows first (deviation D4). */
   resolving(index: number, proxy: BasicEObject, target: BasicEObject): void {
-    this.generic.get(index).eRawTypeResolved(proxy as EClassifier, target as EClassifier);
+    this.generic.get(index).eResolveClassifier(proxy as EClassifier, target as EClassifier);
+  }
+
+  /** A generic type's classifier was resolved: its classifier entry follows (deviation D4). */
+  resolved(generic: EGenericType, proxy: EClassifier, target: EClassifier): void {
+    const index = this.generic.indexOf(generic);
+    if (index >= 0 && this.plain.get(index) === proxy) {
+      this.plain.basicResolve(index, target);
+    }
   }
 
   /** Clearing empty lists, through either list, reports on the generic list, as recorded. */
@@ -1664,9 +1720,9 @@ class GenericTypeList extends TypeListView<EGenericType> {
  * Invokes one of Ecore's operations on a metaobject, as Java EMF does:
  *
  * - An operation that Ecore does not declare is refused.
- * - The operation is found by its ID in the class that declares it, whatever class that is. For an
- *   operation of the object's own class this is the operation itself. For one of another Ecore
- *   class, such as `EObject`, it is whichever operation of the object's class has that number.
+ * - An operation that is not one of the object's class is refused, as a dynamic object refuses
+ *   it. Java EMF runs whichever operation of the object's class has the same number, by accident
+ *   (`operations/invoke-ecore`); this is deviation D5.
  * - Missing arguments are `IndexOutOfBounds`, arguments of the wrong kind `WrongType`, and extra
  *   arguments are ignored.
  */
@@ -1676,11 +1732,10 @@ function invokeEcore(self: BasicEObject, operation: EOperation, args: readonly u
   if (declaring === null || declaring.ePackage !== eClass.ePackage) {
     throw illegalArgument(`operation '${operation.name}' cannot be invoked on a '${eClass.name}'`);
   }
-  const found = eClass.getEOperation(operation.operationID);
-  if (found === null) {
-    // Java EMF: a NullPointerException.
-    throw illegalArgument(`class '${eClass.name}' has no operation with ID ${operation.operationID}`);
+  if (eClass.getOperationID(operation) < 0) {
+    throw illegalArgument(`operation '${operation.name}' is not an operation of class '${eClass.name}'`);
   }
+  const found = operation;
   const arg = <T>(index: number, check: (value: unknown) => boolean): T => {
     if (index >= args.length) {
       throw indexOutOfBounds(index, args.length);

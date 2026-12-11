@@ -19,3 +19,19 @@ The number D2 was used for a proposed deviation that was withdrawn (cross-resour
 - **Sapwood**: throws `IllegalArgument` for a missing or unknown `eClass` where one is needed, a document that is not an object or array, and a non-list or `null` where a list is expected. A `$ref` with a resource part and no `eClass` becomes a proxy of the reference's type. A property with no persisted feature is skipped and reported in `resource.errors`.
 - **Reason**: silently dropped data is a loss the caller cannot see, and a load that never returns cannot be reproduced at all. Rejecting the document names the problem at the point it occurs.
 - **Status**: accepted (December 2026). The full table is in ADR 0006.
+
+## D4 · A classifier proxy resolves everywhere a type states it
+
+- **Scenario**: `generics/proxy-types`, steps 28, 29, 31, 33, 34 and 36, and the final state.
+- **Java EMF**: a type is stated in up to three places: the holder's `eType` (or its entry in `eSuperTypes` or `eExceptions`), the generic type's `eClassifier`, and the generic type's raw type. Resolving a proxy resolves only the place that was asked. After `eSuperTypes` is resolved, `eClassifier` still holds the proxy; after `eType` is resolved, `eClassifier` and the raw type still hold it; after `eClassifier` is resolved, the raw type still holds it. Recorded on Java EMF 2.44.0.
+- **Sapwood**: resolving any one of them resolves all of them in the same step. Each sends its own `RESOLVE`, always in this order: the generic type's `eClassifier`, its `eRawType`, then the holder's `eType` or list entry. Resolving a place that is already resolved sends nothing.
+- **Reason**: Java EMF's result is an accident of what it caches, not a design: `eType` and `eGenericType.eClassifier` name the same classifier and should never disagree about whether it is a proxy.
+- **Status**: accepted (December 2026). This replaces the decision of 2026-12-10 to reproduce it. The other direction, resolving through the generic type, is covered by `packages/core/test/proxies.test.ts`.
+
+## D5 · An operation of another class is refused on Ecore's objects
+
+- **Scenario**: `operations/invoke-ecore`, steps 52 to 61, 63, 69, 70, 71 and 73.
+- **Java EMF**: `eInvoke` on one of Ecore's own objects finds the operation by its number in the class that declares it, and runs whichever operation of the object's class has that number. `EObject.eResource` (number 2 in `EObject`) invoked on a class runs `getClassifierID` (number 2 in `EClass`); `EObject.eIsProxy` invoked on a factory creates an object. Recorded on Java EMF 2.44.0.
+- **Sapwood**: an operation that is not among the object's class's operations (`eAllOperations`) throws `IllegalArgument` and runs nothing, which is what a dynamic object already does, in Sapwood and in Java EMF. `EObject`'s operations count as another class's, since Ecore's classes do not list `EObject` as a super type.
+- **Reason**: the result depends on how operations happen to be numbered and has nothing to do with the operation that was asked for.
+- **Status**: accepted (December 2026).
