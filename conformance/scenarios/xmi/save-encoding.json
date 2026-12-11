@@ -1,0 +1,314 @@
+{
+  "id": "xmi/save-encoding",
+  "level": 2,
+  "requires": "xmi",
+  "description": "XMI as Java EMF writes it with the ENCODING option: which characters each encoding writes as they are and which as character references, the encoding named in the header, and characters XML cannot hold under XML 1.0 and 1.1.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b3"
+    },
+    {
+      "op": "create",
+      "class": "Cover",
+      "as": "c1"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "s1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b1"
+        },
+        {
+          "ref": "b2"
+        },
+        {
+          "ref": "b3"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "title",
+      "value": "a&b<c>d\"e'f"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "isbn",
+      "value": "x < y & \"z\""
+    },
+    {
+      "op": "addAll",
+      "target": "b1",
+      "feature": "tags",
+      "values": [
+        "a&b<c>d\"e'f",
+        "]]>",
+        "",
+        "  spaced  ",
+        " "
+      ]
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "title",
+      "value": "line\nbreak\ttab\rcr"
+    },
+    {
+      "op": "addAll",
+      "target": "b2",
+      "feature": "tags",
+      "values": [
+        "line\nbreak\ttab\rcr",
+        "\n",
+        "\t"
+      ]
+    },
+    {
+      "op": "set",
+      "target": "b3",
+      "feature": "title",
+      "value": "\u00e9 \u00fc \u4e2d \u00a0 \u007f \u0085 \u2028 \ufffd"
+    },
+    {
+      "op": "addAll",
+      "target": "b3",
+      "feature": "tags",
+      "values": [
+        "\u00e9 \u00fc \u4e2d \u00a0 \u007f \u0085 \u2028 \ufffd",
+        "\ud83d\ude00 astral"
+      ]
+    },
+    {
+      "op": "set",
+      "target": "lib",
+      "feature": "name",
+      "value": "\ud83d\ude00"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "ENCODING": "UTF-8"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "ENCODING": "ISO-8859-1"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "ENCODING": "US-ASCII"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "ENCODING": "ASCII"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "ENCODING": "UTF-16"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "ENCODING": "utf-8"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "ENCODING": "iso-8859-1"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "ENCODING": "ascii"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "ENCODING": "us-ascii"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b3",
+      "feature": "title",
+      "value": "ctl\u0001x"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "ENCODING": "UTF-8"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "XML_VERSION": "1.1"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "XML_VERSION": "1.1",
+        "ENCODING": "UTF-8"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b3",
+      "feature": "title",
+      "value": "\ufffe"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "ENCODING": "UTF-8"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b3",
+      "feature": "title",
+      "value": "\uffff"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "ENCODING": "UTF-8"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b3",
+      "feature": "title",
+      "value": "\ud7ff \ue000 \ufffd"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "ENCODING": "UTF-8"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA"
+    },
+    {
+      "op": "add",
+      "target": "b3",
+      "feature": "tags",
+      "value": "ctl\u0002y"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "XML_VERSION": "1.1"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "XML_VERSION": "1.1",
+        "ENCODING": "UTF-8"
+      }
+    },
+    {
+      "op": "remove",
+      "target": "b3",
+      "feature": "tags",
+      "value": "ctl\u0002y"
+    },
+    {
+      "op": "set",
+      "target": "b3",
+      "feature": "title",
+      "value": "nul\u0000x"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "XML_VERSION": "1.1"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA"
+    }
+  ]
+}

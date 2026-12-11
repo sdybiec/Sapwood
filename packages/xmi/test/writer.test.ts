@@ -12,7 +12,7 @@ import {
   type EClass,
 } from "@sapwood/core";
 import { loadTree, type TreeNode } from "../../core/test/conformance/tree.js";
-import { saveXmi, xmiFormat } from "../src/index.js";
+import { createXmiFormat, saveXmi, xmiFormat } from "../src/index.js";
 
 // What the writer puts in a document is recorded on Java EMF, in the `xmi` scenarios. These tests
 // cover what is Sapwood's own: the format in a resource set's registry, and reading not being there.
@@ -42,8 +42,70 @@ describe("xmiFormat", () => {
     expect(text.startsWith('<?xml version="1.0" encoding="ASCII"?>\n')).toBe(true);
   });
 
+  it("stores UTF-8 when the options ask for it", async () => {
+    const store = new MemoryURIHandler();
+    const set = new ResourceSet();
+    set.packageRegistry.register(catalog);
+    set.uriConverter.handlers.push(store);
+    set.resourceFormats.register("xmi", createXmiFormat({ encoding: "UTF-8" }));
+    const resource = set.createResource("mem:/u.xmi");
+    const note = create(eClass("Note"));
+    note.eSet(eClass("Note").getEStructuralFeature("text")!, "caf\u00e9 \u{1f600}");
+    resource.contents.add(note);
+
+    await resource.save();
+
+    const bytes = (await store.read(URI.createURI("mem:/u.xmi"))).contents;
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    expect(text).toBe(saveXmi(resource, { encoding: "UTF-8" }));
+    expect(text).toContain('text="caf\u00e9 \u{1f600}"');
+    expect(bytes.length).toBeGreaterThan(text.length);
+  });
+
   it("refuses to read", () => {
     const resource = new ResourceSet().createResource("mem:/b.xmi");
     expect(() => xmiFormat.read(resource, new Uint8Array())).toThrow(SapwoodError);
+  });
+});
+
+// Where Sapwood refuses what Java EMF does badly or what is not recorded (docs/decisions/0015).
+describe("saveXmi options Sapwood refuses", () => {
+  const kindOf = (action: () => unknown): string => {
+    try {
+      action();
+    } catch (e) {
+      return e instanceof SapwoodError ? e.kind : String(e);
+    }
+    return "no error";
+  };
+  const resource = (text: string) => {
+    const set = new ResourceSet();
+    set.packageRegistry.register(catalog);
+    const made = set.createResource("mem:/r.xmi");
+    const note = create(eClass("Note"));
+    note.eSet(eClass("Note").getEStructuralFeature("text")!, text);
+    made.contents.add(note);
+    return made;
+  };
+
+  it("refuses an encoding it cannot write without losing characters", () => {
+    expect(kindOf(() => saveXmi(resource("x"), { encoding: "Cp1252" }))).toBe("IllegalArgument");
+    expect(kindOf(() => createXmiFormat({ encoding: "UTF-16" }))).toBe("Unsupported");
+  });
+
+  it("refuses a line width for unformatted output", () => {
+    expect(kindOf(() => saveXmi(resource("x"), { formatted: false, lineWidth: 80 }))).toBe("Unsupported");
+  });
+
+  it("refuses half of a surrogate pair, in any encoding", () => {
+    expect(kindOf(() => saveXmi(resource("a\ud800b"), { encoding: "UTF-8" }))).toBe("IllegalArgument");
+    expect(kindOf(() => saveXmi(resource("a\ud800b")))).toBe("IllegalArgument");
+  });
+
+  it("leaves the resource's diagnostics alone when the options are wrong", () => {
+    const made = resource("x");
+    const before = made.errors.length;
+    expect(kindOf(() => saveXmi(made, { xmlVersion: "2.0" as "1.0" }))).toBe("IllegalArgument");
+    expect(made.errors.length).toBe(before);
   });
 });

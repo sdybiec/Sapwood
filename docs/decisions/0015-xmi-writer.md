@@ -22,11 +22,44 @@ Phase 2 needs an XMI writer whose output equals Java EMF's byte for byte. The sp
 - **Scenarios for add-ons.** A scenario with `"requires": "xmi"` is skipped by the core's conformance test and run by the add-on's, which brings its steps to the core's runner as extensions. The core never depends on an add-on.
 - **`xmiFormat`.** The package exports a `ResourceFormat` to register for an extension, with the content type `application/xmi+xml`. The core registers nothing for `.xmi` itself.
 
+## Save options (added 2026-12-11)
+
+Four more scenarios (`xmi/save-encoding`, `save-options`, `save-options-content`, `save-line-width`) record Java EMF's save options. `saveXmi(resource, options)` takes them under Sapwood's names; `createXmiFormat(options)` makes a format that saves with them.
+
+| Java EMF option | Sapwood | What the recordings show |
+| --- | --- | --- |
+| `ENCODING` | `encoding` | The header names it as given; names match in any case. `ASCII` and `US-ASCII` write characters above U+007F as references, `ISO-8859-1` those above U+00FF, `UTF-8` and `UTF-16` none |
+| `DECLARE_XML` | `declareXml` | `false` leaves the XML declaration out |
+| `XML_VERSION` | `xmlVersion` | The header's version. Under `1.1` a control character is a reference (`&#x1;`) where `1.0` fails; U+0000 fails in both |
+| `FORMATTED` | `formatted` | `false` writes the elements with no line breaks or indentation; the declaration keeps its line and the document its final line break |
+| `LINE_WIDTH` | `lineWidth` | See below |
+| `KEEP_DEFAULT_CONTENT` | `keepDefaultContent` | An attribute that is not set is written when the metamodel gives it a default value literal, unsettable or not. A default the data type implies, such as 0, is not |
+| `SAVE_TYPE_INFORMATION` | `saveTypeInformation` | `xsi:type` on every contained element and every `href` element, not on roots |
+| `USE_ENCODED_ATTRIBUTE_STYLE` | `useEncodedAttributeStyle` | Every cross-reference is an attribute of URIs: `#fragment` in the same document, a document URI otherwise, preceded by the class and a space when it would otherwise be in `xsi:type` |
+| `PROCESS_DANGLING_HREF` | `processDanglingHref` | `THROW` is the default. `RECORD` adds the errors and leaves the references out; `DISCARD` leaves them out silently. A reference left with no targets is not written |
+
+**Line width.** Before each attribute, if the line so far is longer than the width, the attribute starts a new line, indented four spaces past its element; otherwise it follows a space. On the document element the namespace declarations are laid out this way first. The element's own attributes are then laid out as if the declarations were not there, except that the first of them breaks when the declarations' last line is longer than the width. The rule was fitted to recordings of every width from 0 to 300 on three documents and matches all of them; the suite keeps the widths at which the output changes.
+
+**Characters XML cannot hold.** U+FFFE and U+FFFF fail the save, like control characters. Half of a surrogate pair cannot be put in a trace; Sapwood refuses it too.
+
+**Where Sapwood refuses instead of following:**
+
+- An encoding other than the five above. Java EMF accepts any name its JVM knows and writes `?` for what the encoding cannot hold, so the document loses characters without notice. Sapwood throws `IllegalArgument`.
+- `lineWidth` with `formatted: false`. Java EMF combines them, but only one width is recorded, so it is `Unsupported`.
+- `createXmiFormat` with `UTF-16`: the recording holds the text, not the bytes.
+
+**Recorded and not built:**
+
+- `ESCAPE_USING_CDATA`: Java EMF writes a character the encoding cannot hold raw inside the CDATA section, which corrupts an ASCII document.
+- `SKIP_ESCAPE`: writes values raw, so `&` and `<` make the document unreadable.
+- `SCHEMA_LOCATION` and `SKIP_ESCAPE_URI` changed nothing in the harness's setup; `xsi:schemaLocation` needs a scenario whose package lives in a resource.
+
+A side finding: clearing a resource's errors reports `wasSet` true when there were errors. The core now does the same.
+
 ## Consequences
 
 - The writer never resolves proxies; a proxy is written by its URI.
 - Reading is not implemented: `xmiFormat.read` throws `Unsupported` until the reader lands.
-- Only the default options are recorded. Other encodings, `KEEP_DEFAULT_CONTENT`, `SCHEMA_LOCATION`, line width and the rest need scenarios before they are built; UTF-8 in particular, since Java EMF's `.ecore` files use it.
 - Not recorded yet: several packages or nested packages in one document, a package without a prefix, null entries in a many-valued attribute, derived features, feature maps, and `.ecore`-style references to data types in other documents.
 - In element text only `]]>` is recorded with `>` escaped; the writer escapes `>` there after `]]` and nowhere else.
 - `EDate` values are written in UTC (ADR 0014); a file Java EMF wrote in another time zone will not come back byte for byte until that is decided.

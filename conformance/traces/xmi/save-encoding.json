@@ -1,0 +1,1238 @@
+{
+  "scenario" : "xmi/save-encoding",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "lib"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "ADD",
+          "feature" : "shelves",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "shelf",
+          "featureID" : 7,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : [
+            {
+              "ref" : "b1"
+            },
+            {
+              "ref" : "b2"
+            },
+            {
+              "ref" : "b3"
+            }
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "title",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "a&b<c>d\"e'f",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "SET",
+          "feature" : "isbn",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : "x < y & \"z\"",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b1"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : [
+            "a&b<c>d\"e'f",
+            "]]>",
+            "",
+            "  spaced  ",
+            " "
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "SET",
+          "feature" : "title",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "line\nbreak\ttab\rcr",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b2"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : [
+            "line\nbreak\ttab\rcr",
+            "\n",
+            "\t"
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "title",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "é ü 中       �",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : [
+            "é ü 中       �",
+            "😀 astral"
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "lib"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "😀",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"😀\">",
+          "  <shelves>",
+          "    <books title=\"a&amp;b&lt;c>d&quot;e'f\" isbn=\"x &lt; y &amp; &quot;z&quot;\">",
+          "      <tags>a&amp;b&lt;c>d&quot;e'f</tags>",
+          "      <tags>]]&gt;</tags>",
+          "      <tags></tags>",
+          "      <tags>  spaced  </tags>",
+          "      <tags> </tags>",
+          "    </books>",
+          "    <books title=\"line&#xA;break&#x9;tab&#xD;cr\">",
+          "      <tags>line",
+          "break\ttab&#xD;cr</tags>",
+          "      <tags>",
+          "</tags>",
+          "      <tags>\t</tags>",
+          "    </books>",
+          "    <books title=\"é ü 中       �\">",
+          "      <tags>é ü 中       �</tags>",
+          "      <tags>😀 astral</tags>",
+          "    </books>",
+          "  </shelves>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"&#x1f600;\">",
+          "  <shelves>",
+          "    <books title=\"a&amp;b&lt;c>d&quot;e'f\" isbn=\"x &lt; y &amp; &quot;z&quot;\">",
+          "      <tags>a&amp;b&lt;c>d&quot;e'f</tags>",
+          "      <tags>]]&gt;</tags>",
+          "      <tags></tags>",
+          "      <tags>  spaced  </tags>",
+          "      <tags> </tags>",
+          "    </books>",
+          "    <books title=\"line&#xA;break&#x9;tab&#xD;cr\">",
+          "      <tags>line",
+          "break\ttab&#xD;cr</tags>",
+          "      <tags>",
+          "</tags>",
+          "      <tags>\t</tags>",
+          "    </books>",
+          "    <books title=\"é ü &#x4e2d;     &#x2028; &#xfffd;\">",
+          "      <tags>é ü &#x4e2d;     &#x2028; &#xfffd;</tags>",
+          "      <tags>&#x1f600; astral</tags>",
+          "    </books>",
+          "  </shelves>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"US-ASCII\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"&#x1f600;\">",
+          "  <shelves>",
+          "    <books title=\"a&amp;b&lt;c>d&quot;e'f\" isbn=\"x &lt; y &amp; &quot;z&quot;\">",
+          "      <tags>a&amp;b&lt;c>d&quot;e'f</tags>",
+          "      <tags>]]&gt;</tags>",
+          "      <tags></tags>",
+          "      <tags>  spaced  </tags>",
+          "      <tags> </tags>",
+          "    </books>",
+          "    <books title=\"line&#xA;break&#x9;tab&#xD;cr\">",
+          "      <tags>line",
+          "break\ttab&#xD;cr</tags>",
+          "      <tags>",
+          "</tags>",
+          "      <tags>\t</tags>",
+          "    </books>",
+          "    <books title=\"&#xe9; &#xfc; &#x4e2d; &#xa0;  &#x85; &#x2028; &#xfffd;\">",
+          "      <tags>&#xe9; &#xfc; &#x4e2d; &#xa0;  &#x85; &#x2028; &#xfffd;</tags>",
+          "      <tags>&#x1f600; astral</tags>",
+          "    </books>",
+          "  </shelves>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"&#x1f600;\">",
+          "  <shelves>",
+          "    <books title=\"a&amp;b&lt;c>d&quot;e'f\" isbn=\"x &lt; y &amp; &quot;z&quot;\">",
+          "      <tags>a&amp;b&lt;c>d&quot;e'f</tags>",
+          "      <tags>]]&gt;</tags>",
+          "      <tags></tags>",
+          "      <tags>  spaced  </tags>",
+          "      <tags> </tags>",
+          "    </books>",
+          "    <books title=\"line&#xA;break&#x9;tab&#xD;cr\">",
+          "      <tags>line",
+          "break\ttab&#xD;cr</tags>",
+          "      <tags>",
+          "</tags>",
+          "      <tags>\t</tags>",
+          "    </books>",
+          "    <books title=\"&#xe9; &#xfc; &#x4e2d; &#xa0;  &#x85; &#x2028; &#xfffd;\">",
+          "      <tags>&#xe9; &#xfc; &#x4e2d; &#xa0;  &#x85; &#x2028; &#xfffd;</tags>",
+          "      <tags>&#x1f600; astral</tags>",
+          "    </books>",
+          "  </shelves>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-16\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"😀\">",
+          "  <shelves>",
+          "    <books title=\"a&amp;b&lt;c>d&quot;e'f\" isbn=\"x &lt; y &amp; &quot;z&quot;\">",
+          "      <tags>a&amp;b&lt;c>d&quot;e'f</tags>",
+          "      <tags>]]&gt;</tags>",
+          "      <tags></tags>",
+          "      <tags>  spaced  </tags>",
+          "      <tags> </tags>",
+          "    </books>",
+          "    <books title=\"line&#xA;break&#x9;tab&#xD;cr\">",
+          "      <tags>line",
+          "break\ttab&#xD;cr</tags>",
+          "      <tags>",
+          "</tags>",
+          "      <tags>\t</tags>",
+          "    </books>",
+          "    <books title=\"é ü 中       �\">",
+          "      <tags>é ü 中       �</tags>",
+          "      <tags>😀 astral</tags>",
+          "    </books>",
+          "  </shelves>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"😀\">",
+          "  <shelves>",
+          "    <books title=\"a&amp;b&lt;c>d&quot;e'f\" isbn=\"x &lt; y &amp; &quot;z&quot;\">",
+          "      <tags>a&amp;b&lt;c>d&quot;e'f</tags>",
+          "      <tags>]]&gt;</tags>",
+          "      <tags></tags>",
+          "      <tags>  spaced  </tags>",
+          "      <tags> </tags>",
+          "    </books>",
+          "    <books title=\"line&#xA;break&#x9;tab&#xD;cr\">",
+          "      <tags>line",
+          "break\ttab&#xD;cr</tags>",
+          "      <tags>",
+          "</tags>",
+          "      <tags>\t</tags>",
+          "    </books>",
+          "    <books title=\"é ü 中       �\">",
+          "      <tags>é ü 中       �</tags>",
+          "      <tags>😀 astral</tags>",
+          "    </books>",
+          "  </shelves>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"iso-8859-1\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"&#x1f600;\">",
+          "  <shelves>",
+          "    <books title=\"a&amp;b&lt;c>d&quot;e'f\" isbn=\"x &lt; y &amp; &quot;z&quot;\">",
+          "      <tags>a&amp;b&lt;c>d&quot;e'f</tags>",
+          "      <tags>]]&gt;</tags>",
+          "      <tags></tags>",
+          "      <tags>  spaced  </tags>",
+          "      <tags> </tags>",
+          "    </books>",
+          "    <books title=\"line&#xA;break&#x9;tab&#xD;cr\">",
+          "      <tags>line",
+          "break\ttab&#xD;cr</tags>",
+          "      <tags>",
+          "</tags>",
+          "      <tags>\t</tags>",
+          "    </books>",
+          "    <books title=\"é ü &#x4e2d;     &#x2028; &#xfffd;\">",
+          "      <tags>é ü &#x4e2d;     &#x2028; &#xfffd;</tags>",
+          "      <tags>&#x1f600; astral</tags>",
+          "    </books>",
+          "  </shelves>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ascii\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"&#x1f600;\">",
+          "  <shelves>",
+          "    <books title=\"a&amp;b&lt;c>d&quot;e'f\" isbn=\"x &lt; y &amp; &quot;z&quot;\">",
+          "      <tags>a&amp;b&lt;c>d&quot;e'f</tags>",
+          "      <tags>]]&gt;</tags>",
+          "      <tags></tags>",
+          "      <tags>  spaced  </tags>",
+          "      <tags> </tags>",
+          "    </books>",
+          "    <books title=\"line&#xA;break&#x9;tab&#xD;cr\">",
+          "      <tags>line",
+          "break\ttab&#xD;cr</tags>",
+          "      <tags>",
+          "</tags>",
+          "      <tags>\t</tags>",
+          "    </books>",
+          "    <books title=\"&#xe9; &#xfc; &#x4e2d; &#xa0;  &#x85; &#x2028; &#xfffd;\">",
+          "      <tags>&#xe9; &#xfc; &#x4e2d; &#xa0;  &#x85; &#x2028; &#xfffd;</tags>",
+          "      <tags>&#x1f600; astral</tags>",
+          "    </books>",
+          "  </shelves>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"us-ascii\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"&#x1f600;\">",
+          "  <shelves>",
+          "    <books title=\"a&amp;b&lt;c>d&quot;e'f\" isbn=\"x &lt; y &amp; &quot;z&quot;\">",
+          "      <tags>a&amp;b&lt;c>d&quot;e'f</tags>",
+          "      <tags>]]&gt;</tags>",
+          "      <tags></tags>",
+          "      <tags>  spaced  </tags>",
+          "      <tags> </tags>",
+          "    </books>",
+          "    <books title=\"line&#xA;break&#x9;tab&#xD;cr\">",
+          "      <tags>line",
+          "break\ttab&#xD;cr</tags>",
+          "      <tags>",
+          "</tags>",
+          "      <tags>\t</tags>",
+          "    </books>",
+          "    <books title=\"&#xe9; &#xfc; &#x4e2d; &#xa0;  &#x85; &#x2028; &#xfffd;\">",
+          "      <tags>&#xe9; &#xfc; &#x4e2d; &#xa0;  &#x85; &#x2028; &#xfffd;</tags>",
+          "      <tags>&#x1f600; astral</tags>",
+          "    </books>",
+          "  </shelves>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "title",
+          "featureID" : 1,
+          "oldValue" : "é ü 中       �",
+          "newValue" : "ctl\u0001x",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.1\" encoding=\"ASCII\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"&#x1f600;\">",
+          "  <shelves>",
+          "    <books title=\"a&amp;b&lt;c>d&quot;e'f\" isbn=\"x &lt; y &amp; &quot;z&quot;\">",
+          "      <tags>a&amp;b&lt;c>d&quot;e'f</tags>",
+          "      <tags>]]&gt;</tags>",
+          "      <tags></tags>",
+          "      <tags>  spaced  </tags>",
+          "      <tags> </tags>",
+          "    </books>",
+          "    <books title=\"line&#xA;break&#x9;tab&#xD;cr\">",
+          "      <tags>line",
+          "break\ttab&#xD;cr</tags>",
+          "      <tags>",
+          "</tags>",
+          "      <tags>\t</tags>",
+          "    </books>",
+          "    <books title=\"ctl&#x1;x\">",
+          "      <tags>&#xe9; &#xfc; &#x4e2d; &#xa0;  &#x85; &#x2028; &#xfffd;</tags>",
+          "      <tags>&#x1f600; astral</tags>",
+          "    </books>",
+          "  </shelves>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.1\" encoding=\"UTF-8\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"😀\">",
+          "  <shelves>",
+          "    <books title=\"a&amp;b&lt;c>d&quot;e'f\" isbn=\"x &lt; y &amp; &quot;z&quot;\">",
+          "      <tags>a&amp;b&lt;c>d&quot;e'f</tags>",
+          "      <tags>]]&gt;</tags>",
+          "      <tags></tags>",
+          "      <tags>  spaced  </tags>",
+          "      <tags> </tags>",
+          "    </books>",
+          "    <books title=\"line&#xA;break&#x9;tab&#xD;cr\">",
+          "      <tags>line",
+          "break\ttab&#xD;cr</tags>",
+          "      <tags>",
+          "</tags>",
+          "      <tags>\t</tags>",
+          "    </books>",
+          "    <books title=\"ctl&#x1;x\">",
+          "      <tags>é ü 中       �</tags>",
+          "      <tags>😀 astral</tags>",
+          "    </books>",
+          "  </shelves>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "title",
+          "featureID" : 1,
+          "oldValue" : "ctl\u0001x",
+          "newValue" : "￾",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "title",
+          "featureID" : 1,
+          "oldValue" : "￾",
+          "newValue" : "￿",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "title",
+          "featureID" : 1,
+          "oldValue" : "￿",
+          "newValue" : "퟿  �",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"😀\">",
+          "  <shelves>",
+          "    <books title=\"a&amp;b&lt;c>d&quot;e'f\" isbn=\"x &lt; y &amp; &quot;z&quot;\">",
+          "      <tags>a&amp;b&lt;c>d&quot;e'f</tags>",
+          "      <tags>]]&gt;</tags>",
+          "      <tags></tags>",
+          "      <tags>  spaced  </tags>",
+          "      <tags> </tags>",
+          "    </books>",
+          "    <books title=\"line&#xA;break&#x9;tab&#xD;cr\">",
+          "      <tags>line",
+          "break\ttab&#xD;cr</tags>",
+          "      <tags>",
+          "</tags>",
+          "      <tags>\t</tags>",
+          "    </books>",
+          "    <books title=\"퟿  �\">",
+          "      <tags>é ü 中       �</tags>",
+          "      <tags>😀 astral</tags>",
+          "    </books>",
+          "  </shelves>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"&#x1f600;\">",
+          "  <shelves>",
+          "    <books title=\"a&amp;b&lt;c>d&quot;e'f\" isbn=\"x &lt; y &amp; &quot;z&quot;\">",
+          "      <tags>a&amp;b&lt;c>d&quot;e'f</tags>",
+          "      <tags>]]&gt;</tags>",
+          "      <tags></tags>",
+          "      <tags>  spaced  </tags>",
+          "      <tags> </tags>",
+          "    </books>",
+          "    <books title=\"line&#xA;break&#x9;tab&#xD;cr\">",
+          "      <tags>line",
+          "break\ttab&#xD;cr</tags>",
+          "      <tags>",
+          "</tags>",
+          "      <tags>\t</tags>",
+          "    </books>",
+          "    <books title=\"&#xd7ff; &#xe000; &#xfffd;\">",
+          "      <tags>&#xe9; &#xfc; &#x4e2d; &#xa0;  &#x85; &#x2028; &#xfffd;</tags>",
+          "      <tags>&#x1f600; astral</tags>",
+          "    </books>",
+          "  </shelves>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "ADD",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : "ctl\u0002y",
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.1\" encoding=\"ASCII\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"&#x1f600;\">",
+          "  <shelves>",
+          "    <books title=\"a&amp;b&lt;c>d&quot;e'f\" isbn=\"x &lt; y &amp; &quot;z&quot;\">",
+          "      <tags>a&amp;b&lt;c>d&quot;e'f</tags>",
+          "      <tags>]]&gt;</tags>",
+          "      <tags></tags>",
+          "      <tags>  spaced  </tags>",
+          "      <tags> </tags>",
+          "    </books>",
+          "    <books title=\"line&#xA;break&#x9;tab&#xD;cr\">",
+          "      <tags>line",
+          "break\ttab&#xD;cr</tags>",
+          "      <tags>",
+          "</tags>",
+          "      <tags>\t</tags>",
+          "    </books>",
+          "    <books title=\"&#xd7ff; &#xe000; &#xfffd;\">",
+          "      <tags>&#xe9; &#xfc; &#x4e2d; &#xa0;  &#x85; &#x2028; &#xfffd;</tags>",
+          "      <tags>&#x1f600; astral</tags>",
+          "      <tags>ctl&#x2;y</tags>",
+          "    </books>",
+          "  </shelves>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.1\" encoding=\"UTF-8\"?>",
+          "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"😀\">",
+          "  <shelves>",
+          "    <books title=\"a&amp;b&lt;c>d&quot;e'f\" isbn=\"x &lt; y &amp; &quot;z&quot;\">",
+          "      <tags>a&amp;b&lt;c>d&quot;e'f</tags>",
+          "      <tags>]]&gt;</tags>",
+          "      <tags></tags>",
+          "      <tags>  spaced  </tags>",
+          "      <tags> </tags>",
+          "    </books>",
+          "    <books title=\"line&#xA;break&#x9;tab&#xD;cr\">",
+          "      <tags>line",
+          "break\ttab&#xD;cr</tags>",
+          "      <tags>",
+          "</tags>",
+          "      <tags>\t</tags>",
+          "    </books>",
+          "    <books title=\"퟿  �\">",
+          "      <tags>é ü 中       �</tags>",
+          "      <tags>😀 astral</tags>",
+          "      <tags>ctl&#x2;y</tags>",
+          "    </books>",
+          "  </shelves>",
+          "</library:Library>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "rA"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "tags",
+          "featureID" : 5,
+          "oldValue" : "ctl\u0002y",
+          "newValue" : null,
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "b3"
+          },
+          "eventType" : "SET",
+          "feature" : "title",
+          "featureID" : 1,
+          "oldValue" : "퟿  �",
+          "newValue" : "nul\u0000x",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "lib" : {
+      "eClass" : "Library",
+      "container" : null,
+      "features" : {
+        "name" : "😀",
+        "shelves" : [
+          {
+            "ref" : "s1"
+          }
+        ]
+      }
+    },
+    "s1" : {
+      "eClass" : "Shelf",
+      "container" : {
+        "ref" : "lib",
+        "feature" : "shelves"
+      },
+      "features" : {
+        "books" : [
+          {
+            "ref" : "b1"
+          },
+          {
+            "ref" : "b2"
+          },
+          {
+            "ref" : "b3"
+          }
+        ]
+      }
+    },
+    "b1" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : "s1",
+        "feature" : "books"
+      },
+      "features" : {
+        "title" : "a&b<c>d\"e'f",
+        "isbn" : "x < y & \"z\"",
+        "tags" : [
+          "a&b<c>d\"e'f",
+          "]]>",
+          "",
+          "  spaced  ",
+          " "
+        ],
+        "shelf" : {
+          "ref" : "s1"
+        }
+      }
+    },
+    "b2" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : "s1",
+        "feature" : "books"
+      },
+      "features" : {
+        "title" : "line\nbreak\ttab\rcr",
+        "tags" : [
+          "line\nbreak\ttab\rcr",
+          "\n",
+          "\t"
+        ],
+        "shelf" : {
+          "ref" : "s1"
+        }
+      }
+    },
+    "b3" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : "s1",
+        "feature" : "books"
+      },
+      "features" : {
+        "title" : "nul\u0000x",
+        "tags" : [
+          "é ü 中       �",
+          "😀 astral"
+        ],
+        "shelf" : {
+          "ref" : "s1"
+        }
+      }
+    },
+    "c1" : {
+      "eClass" : "Cover",
+      "container" : null,
+      "features" : { }
+    }
+  },
+  "resources" : {
+    "rA" : {
+      "uri" : "mem:/a.xmi",
+      "contents" : [
+        {
+          "ref" : "lib"
+        }
+      ]
+    }
+  }
+}
