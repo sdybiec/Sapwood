@@ -1,0 +1,312 @@
+{
+ "id": "change/emfjson-ids",
+ "level": 2,
+ "requires": "change",
+ "description": "A change description as emfjson for resources that hold IDs: references to objects with an ID use it, and the description read back applies and reverses.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "createResource",
+   "as": "res",
+   "uri": "mem:/models/lib.xmi"
+  },
+  {
+   "op": "createResource",
+   "as": "other",
+   "uri": "mem:/models/other.xmi"
+  },
+  {
+   "op": "create",
+   "class": "Library",
+   "as": "lib"
+  },
+  {
+   "op": "create",
+   "class": "Shelf",
+   "as": "s1"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b1"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "b2"
+  },
+  {
+   "op": "create",
+   "class": "Writer",
+   "as": "w1"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "ob"
+  },
+  {
+   "op": "create",
+   "class": "Book",
+   "as": "n1"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "res",
+   "value": {
+    "ref": "lib"
+   }
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "other",
+   "value": {
+    "ref": "ob"
+   }
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "shelves",
+   "value": {
+    "ref": "s1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s1",
+   "feature": "books",
+   "value": {
+    "ref": "b1"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s1",
+   "feature": "books",
+   "value": {
+    "ref": "b2"
+   }
+  },
+  {
+   "op": "add",
+   "target": "lib",
+   "feature": "writers",
+   "value": {
+    "ref": "w1"
+   }
+  },
+  {
+   "op": "setId",
+   "resource": "res",
+   "target": "lib",
+   "id": "id-lib"
+  },
+  {
+   "op": "setId",
+   "resource": "res",
+   "target": "s1",
+   "id": "id-s1"
+  },
+  {
+   "op": "setId",
+   "resource": "res",
+   "target": "b1",
+   "id": "id-b1"
+  },
+  {
+   "op": "setId",
+   "resource": "res",
+   "target": "b2",
+   "id": "id-b2"
+  },
+  {
+   "op": "setId",
+   "resource": "other",
+   "target": "ob",
+   "id": "id-ob"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "title",
+   "value": "one"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "author",
+   "value": {
+    "ref": "w1"
+   }
+  },
+  {
+   "op": "beginRecording",
+   "as": "rec"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "title",
+   "value": "uno"
+  },
+  {
+   "op": "set",
+   "target": "b1",
+   "feature": "author",
+   "value": null
+  },
+  {
+   "op": "set",
+   "target": "lib",
+   "feature": "featured",
+   "value": {
+    "ref": "b2"
+   }
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "related",
+   "value": {
+    "ref": "ob"
+   }
+  },
+  {
+   "op": "add",
+   "target": "b1",
+   "feature": "related",
+   "value": {
+    "ref": "b2"
+   }
+  },
+  {
+   "op": "add",
+   "target": "s1",
+   "feature": "books",
+   "value": {
+    "ref": "n1"
+   }
+  },
+  {
+   "op": "setId",
+   "resource": "res",
+   "target": "n1",
+   "id": "id-n1"
+  },
+  {
+   "op": "set",
+   "target": "b2",
+   "feature": "title",
+   "value": "two"
+  },
+  {
+   "op": "remove",
+   "target": "s1",
+   "feature": "books",
+   "value": {
+    "ref": "b2"
+   }
+  },
+  {
+   "op": "endRecording",
+   "recorder": "rec",
+   "as": "ch"
+  },
+  {
+   "op": "idOf",
+   "resource": "res",
+   "target": "b2"
+  },
+  {
+   "op": "saveChange",
+   "change": "ch",
+   "uri": "mem:/models/change.json"
+  },
+  {
+   "op": "loadChange",
+   "from": "ch",
+   "uri": "mem:/models/change.json",
+   "as": "wire"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "wire"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "title"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "author"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "related"
+  },
+  {
+   "op": "get",
+   "target": "s1",
+   "feature": "books"
+  },
+  {
+   "op": "get",
+   "target": "lib",
+   "feature": "featured"
+  },
+  {
+   "op": "idOf",
+   "resource": "res",
+   "target": "n1"
+  },
+  {
+   "op": "applyAndReverse",
+   "change": "wire"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "title"
+  },
+  {
+   "op": "get",
+   "target": "b1",
+   "feature": "related"
+  },
+  {
+   "op": "get",
+   "target": "s1",
+   "feature": "books"
+  },
+  {
+   "op": "get",
+   "target": "lib",
+   "feature": "featured"
+  },
+  {
+   "op": "idOf",
+   "resource": "res",
+   "target": "n1"
+  },
+  {
+   "op": "applyChange",
+   "change": "wire"
+  },
+  {
+   "op": "get",
+   "target": "s1",
+   "feature": "books"
+  },
+  {
+   "op": "resourceAdd",
+   "resource": "other",
+   "value": {
+    "ref": "b2"
+   }
+  }
+ ]
+}

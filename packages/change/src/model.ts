@@ -242,6 +242,11 @@ export class ChangeDescription {
   objectsToDetach: EObject[] = [];
   resourceChanges: ResourceChange[] = [];
 
+  /** Whether applying this description would change nothing. */
+  get isEmpty(): boolean {
+    return this.objectChanges.size === 0 && this.resourceChanges.length === 0 && this.objectsToAttach.length === 0 && this.objectsToDetach.length === 0;
+  }
+
   /** Puts the model back, and leaves this description empty. */
   apply(): void {
     this.#apply();

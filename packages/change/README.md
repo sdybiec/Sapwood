@@ -2,7 +2,7 @@
 
 Change recording for **Sapwood for TypeScript**, shaped like Java EMF's change model. One model. Every platform.
 
-Status: phase 2, in progress. Recording, undo, redo and the serialized form are here and checked against traces recorded on Java EMF (`conformance/scenarios/change`). Transactions are not built yet.
+Status: phase 2. Recording, undo, redo and the serialized form are here and checked against traces recorded on Java EMF (`conformance/scenarios/change`). Transactions are Sapwood's own design, covered by unit tests.
 
 ```ts
 import { ChangeRecorder } from "@sapwood/change";
@@ -28,6 +28,25 @@ A `ChangeDescription` holds, as in Java EMF:
 
 `recorder.summarize()` returns the description so far without stopping.
 
+## Transactions
+
+Everything between `beginTransaction()` and `commit()` becomes one description: one undo step and one message to send.
+
+```ts
+import { Transactions } from "@sapwood/change";
+
+const transactions = new Transactions([resourceSet]);
+
+transactions.beginTransaction();
+book.eSet("title", "Sapwood");
+const change = transactions.commit(); // or transactions.rollback()
+
+// The same, with a rollback if the body throws:
+const other = transactions.run(() => book.eSet("pages", 320));
+```
+
+Transactions do not nest, and one without changes commits a description whose `isEmpty` is true.
+
 ## Sending a change
 
 A description is written as the emfjson document Java EMF's own change model gives, so a Java server reads it and applies it with `ChangeDescription.apply()`:
@@ -41,7 +60,7 @@ const received = loadChangeDescription(document, "mem:/models/change.json", reso
 received.apply();
 ```
 
-References to model objects are relative to the URI given. Objects to attach travel in full and arrive as new objects.
+References to model objects are relative to the URI given, and use the object's ID when its resource holds one. Objects to attach travel in full and arrive as new objects, without an ID.
 
 ## Limits
 
@@ -49,4 +68,4 @@ References to model objects are relative to the URI given. Objects to attach tra
 - The description is a plain object, not a model object: an object waiting in `objectsToAttach` has no container, where Java EMF's is contained by the description.
 - Feature maps are not recorded on Java EMF yet.
 
-Design notes: `docs/decisions/0021-change-recording.md` and `0022-change-descriptions-as-emfjson.md`.
+Design notes: `docs/decisions/0021-change-recording.md`, `0022-change-descriptions-as-emfjson.md` and `0023-transactions.md`.

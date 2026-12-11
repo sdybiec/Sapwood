@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { create, EcorePackage, ResourceSet, type EClass, type EList, type EObject, type EPackage } from "@sapwood/core";
-import { ChangeRecorder, loadChangeDescription, saveChangeDescription, type ChangeDescription } from "../src/index.js";
+import { SapwoodError } from "@sapwood/core";
+import { ChangeRecorder, loadChangeDescription, saveChangeDescription, Transactions, type ChangeDescription } from "../src/index.js";
 import { equalize, listEdits, type ListEdit } from "../src/list-diff.js";
 
 /** A package with one class: a node with a name, a list of labels and child nodes. */
@@ -138,5 +139,79 @@ describe("change descriptions as emfjson", () => {
     loadChangeDescription(document, "mem:/m/change.json", set).apply();
     expect(root.eGet("name")).toBe("root");
     expect((root.eGet("labels") as EList<string>).size).toBe(0);
+  });
+});
+
+describe("transactions", () => {
+  const setup = () => {
+    const nodeClass = metamodel();
+    const set = new ResourceSet();
+    const resource = set.createResource("mem:/t.json");
+    const root = create(nodeClass);
+    resource.contents.add(root);
+    return { nodeClass, set, root, transactions: new Transactions([set]) };
+  };
+
+  it("commits everything since beginTransaction as one description", () => {
+    const { nodeClass, root, transactions } = setup();
+    transactions.beginTransaction();
+    expect(transactions.inTransaction).toBe(true);
+    root.eSet("name", "a");
+    const child = create(nodeClass);
+    (root.eGet("children") as EList<EObject>).add(child);
+    child.eSet("name", "b");
+    const change = transactions.commit();
+    expect(transactions.inTransaction).toBe(false);
+    expect(change.isEmpty).toBe(false);
+    change.applyAndReverse();
+    expect(root.eGet("name")).toBeNull();
+    expect((root.eGet("children") as EList<EObject>).size).toBe(0);
+    change.applyAndReverse();
+    expect(root.eGet("name")).toBe("a");
+    expect((root.eGet("children") as EList<EObject>).toArray()).toEqual([child]);
+  });
+
+  it("records nothing outside a transaction and gives an empty description for no change", () => {
+    const { root, transactions } = setup();
+    root.eSet("name", "before");
+    const change = transactions.run(() => {
+      root.eSet("name", "x");
+      root.eSet("name", "before");
+    });
+    expect(change.isEmpty).toBe(true);
+  });
+
+  it("rolls back, also when the body of run throws", () => {
+    const { root, transactions } = setup();
+    transactions.beginTransaction();
+    root.eSet("name", "a");
+    transactions.rollback();
+    expect(root.eGet("name")).toBeNull();
+    expect(() =>
+      transactions.run(() => {
+        root.eSet("name", "b");
+        throw new Error("stop");
+      }),
+    ).toThrow("stop");
+    expect(root.eGet("name")).toBeNull();
+    expect(transactions.inTransaction).toBe(false);
+  });
+
+  it("refuses to nest, and to commit or roll back with none open", () => {
+    const { transactions } = setup();
+    expect(() => transactions.commit()).toThrow(SapwoodError);
+    expect(() => transactions.rollback()).toThrow(SapwoodError);
+    transactions.beginTransaction();
+    expect(() => transactions.beginTransaction()).toThrow(SapwoodError);
+    transactions.commit();
+  });
+
+  it("follows resources that are in the set when each transaction begins", () => {
+    const { nodeClass, set, transactions } = setup();
+    const later = set.createResource("mem:/later.json");
+    const other = create(nodeClass);
+    later.contents.add(other);
+    const change = transactions.run(() => other.eSet("name", "seen"));
+    expect(change.objectChanges.has(other)).toBe(true);
   });
 });
