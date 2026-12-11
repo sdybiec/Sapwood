@@ -1,0 +1,342 @@
+{
+  "id": "xmi/load-ids",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Reading documents whose objects have IDs: ID attributes, xmi:id, and references by ID, by path and with a leading #.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/docs/d1.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r1",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Tag xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" key=\"root\" see=\"b a\" best=\"n1\">",
+        "  <parts key=\"a\" label=\"first\" see=\"root\"/>",
+        "  <parts key=\"b\" see=\"//@parts.0 #a\"/>",
+        "  <notes xmi:id=\"n1\" name=\"note\"/>",
+        "  <notes name=\"plain\"/>",
+        "</catalog:Tag>"
+      ],
+      "names": {
+        "root": "root",
+        "a": "a",
+        "b": "b",
+        "n1": "n1",
+        "n2": "//@notes.1"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r1"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r1"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r1"
+    },
+    {
+      "op": "get",
+      "target": "root",
+      "feature": "see"
+    },
+    {
+      "op": "get",
+      "target": "root",
+      "feature": "best"
+    },
+    {
+      "op": "get",
+      "target": "a",
+      "feature": "see"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "see"
+    },
+    {
+      "op": "idOf",
+      "resource": "r1",
+      "target": "n1"
+    },
+    {
+      "op": "idOf",
+      "resource": "r1",
+      "target": "a"
+    },
+    {
+      "op": "idOf",
+      "resource": "r1",
+      "target": "n2"
+    },
+    {
+      "op": "fragment",
+      "target": "n1"
+    },
+    {
+      "op": "fragment",
+      "target": "a"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@parts.1"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r1"
+    },
+    {
+      "op": "createResource",
+      "as": "r2",
+      "uri": "mem:/docs/d2.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r2",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+        "  <catalog:Note xmi:id=\"_x1\" name=\"one\"/>",
+        "  <catalog:Box xmi:id=\"_b\" pick=\"_x1\" notes=\"_x2 _x1\">",
+        "    <first xmi:id=\"_x2\"/>",
+        "  </catalog:Box>",
+        "  <catalog:Counter number=\"7\" next=\"8\"/>",
+        "  <catalog:Counter number=\"8\" next=\"7\"/>",
+        "</xmi:XMI>"
+      ],
+      "names": {
+        "x1": "_x1",
+        "box": "_b",
+        "c7": "7",
+        "c8": "8"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r2"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r2"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r2"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "pick"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "notes"
+    },
+    {
+      "op": "get",
+      "target": "c7",
+      "feature": "next"
+    },
+    {
+      "op": "get",
+      "target": "c8",
+      "feature": "next"
+    },
+    {
+      "op": "idOf",
+      "resource": "r2",
+      "target": "x1"
+    },
+    {
+      "op": "idOf",
+      "resource": "r2",
+      "target": "c7"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2"
+    },
+    {
+      "op": "createResource",
+      "as": "r3",
+      "uri": "mem:/docs/d3.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r3",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+        "  <catalog:Note xmi:id=\"same\" name=\"one\"/>",
+        "  <catalog:Note xmi:id=\"same\" name=\"two\"/>",
+        "  <catalog:Box pick=\"same\"/>",
+        "</xmi:XMI>"
+      ],
+      "names": {
+        "same1": "/0",
+        "same2": "/1",
+        "box": "/2"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r3"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r3"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r3"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "pick"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r3",
+      "fragment": "same"
+    },
+    {
+      "op": "idOf",
+      "resource": "r3",
+      "target": "same1"
+    },
+    {
+      "op": "idOf",
+      "resource": "r3",
+      "target": "same2"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r3"
+    },
+    {
+      "op": "createResource",
+      "as": "r4",
+      "uri": "mem:/docs/d4.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r4",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+        "  <catalog:Tag key=\"k:1\" see=\"k:1 //@parts.0 odd#one\" best=\"n:1\">",
+        "    <parts key=\"odd#one\"/>",
+        "    <notes xmi:id=\"n:1\"/>",
+        "  </catalog:Tag>",
+        "  <catalog:Tag key=\"dup\" label=\"first\"/>",
+        "  <catalog:Tag key=\"dup\" label=\"second\" see=\"dup\"/>",
+        "  <catalog:Tag key=\"\" see=\"\"/>",
+        "</xmi:XMI>"
+      ],
+      "names": {
+        "k": "/0",
+        "d1": "/1",
+        "d2": "/2",
+        "e": "/3"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r4"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r4"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r4"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "see"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "best"
+    },
+    {
+      "op": "get",
+      "target": "d2",
+      "feature": "see"
+    },
+    {
+      "op": "get",
+      "target": "e",
+      "feature": "see"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r4"
+    },
+    {
+      "op": "createResource",
+      "as": "r5",
+      "uri": "mem:/docs/d5.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r5",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Tag xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" key=\"root\">",
+        "  <parts key=\"a\"/>",
+        "  <parts key=\"b\" see=\"c a root d\"/>",
+        "  <parts key=\"c\" see=\"//@parts.3 //@parts.0 / //@parts.1\"/>",
+        "  <parts key=\"d\"/>",
+        "</catalog:Tag>"
+      ],
+      "names": {
+        "root": "/",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "d": "d"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r5"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r5"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r5"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "see"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "see"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r5"
+    }
+  ]
+}

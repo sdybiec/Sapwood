@@ -15,8 +15,10 @@ import {
   type URI,
 } from "@sapwood/core";
 
-export const XMI_NS_URI = "http://www.omg.org/XMI";
-export const XSI_NS_URI = "http://www.w3.org/2001/XMLSchema-instance";
+import { documentStateOf, XMI_2_1_NS_URI, XMI_NS_URI, XSI_NS_URI } from "./document-state.js";
+import { loadXmi } from "./reader.js";
+
+export { XMI_NS_URI, XSI_NS_URI };
 
 const INDENT = "  ";
 /** How far an attribute that starts a new line is indented past its element. */
@@ -26,12 +28,17 @@ const ATTRIBUTE_INDENT = "    ";
 export interface XmiSaveOptions {
   /**
    * The encoding the header names, which decides the characters written as character references:
-   * `ASCII` or `US-ASCII` (the default is `ASCII`), `ISO-8859-1`, `UTF-8` or `UTF-16`, in any case.
+   * `ASCII` or `US-ASCII`, `ISO-8859-1`, `UTF-8` or `UTF-16`, in any case. The default is the
+   * encoding of the document the resource was read from, and `ASCII` for a resource that was not
+   * read.
    */
   readonly encoding?: string;
   /** Whether the document starts with an XML declaration. Default true. */
   readonly declareXml?: boolean;
-  /** The XML version declared. Version 1.1 writes control characters as references. Default `1.0`. */
+  /**
+   * The XML version declared. Version 1.1 writes control characters as references. The default is
+   * the version of the document the resource was read from, and `1.0` otherwise.
+   */
   readonly xmlVersion?: "1.0" | "1.1";
   /** Whether elements are indented, one to a line. Default true. */
   readonly formatted?: boolean;
@@ -70,30 +77,37 @@ export interface XmiSaveOptions {
  * otherwise; a character XML cannot hold fails it with `IllegalArgument`.
  */
 export function saveXmi(resource: Resource, options: XmiSaveOptions = {}): string {
-  const settings = new Settings(options);
+  return write(resource, options).text;
+}
+
+function write(resource: Resource, options: XmiSaveOptions): { readonly text: string; readonly charset: Charset } {
+  const settings = new Settings(options, resource);
   formatSupport.beginSave(resource);
   const text = new Writer(resource, settings).document();
   formatSupport.endSave(resource);
-  return text;
+  return { text, charset: settings.charset };
 }
 
 /**
- * An XMI format for a resource set's format registry that saves with the given options, for
- * example `createXmiFormat({ encoding: "UTF-8" })`. Reading is not implemented yet.
+ * An XMI format for a resource set's format registry that reads with `loadXmi` and saves with
+ * the given options, for example `createXmiFormat({ encoding: "UTF-8" })`.
  */
 export function createXmiFormat(options: XmiSaveOptions = {}): ResourceFormat {
-  const settings = new Settings(options);
-  if (settings.charset === "utf-16") {
+  if (new Settings(options, null).charset === "utf-16") {
     throw new SapwoodError("Unsupported", "an XMI format cannot store UTF-16; use saveXmi for the text");
   }
   return {
     contentType: "application/xmi+xml",
-    read() {
-      throw new SapwoodError("Unsupported", "reading XMI is not implemented yet");
+    read(resource, contents) {
+      loadXmi(resource, contents);
     },
     write(resource) {
-      const text = saveXmi(resource, options);
-      if (settings.charset === "utf-8") {
+      const { text, charset } = write(resource, options);
+      if (charset === "utf-16") {
+        // The encoding of the document the resource was read from.
+        throw new SapwoodError("Unsupported", "an XMI format cannot store UTF-16; use saveXmi for the text");
+      }
+      if (charset === "utf-8") {
         return new TextEncoder().encode(text);
       }
       // ASCII and ISO-8859-1: every character left in the text is one byte.
@@ -124,6 +138,7 @@ class Settings {
   readonly lastLiteral: number;
   readonly declareXml: boolean;
   readonly xmlVersion: "1.0" | "1.1";
+  readonly xmiVersion: "2.0" | "2.1";
   readonly formatted: boolean;
   readonly lineWidth: number;
   readonly keepDefaultContent: boolean;
@@ -132,8 +147,11 @@ class Settings {
   readonly processDanglingHref: "throw" | "record" | "discard";
   readonly schemaLocation: boolean;
 
-  constructor(options: XmiSaveOptions) {
-    this.encoding = options.encoding ?? "ASCII";
+  /** `resource` is the resource to save, whose document, if it was read, gives the defaults. */
+  constructor(options: XmiSaveOptions, resource: Resource | null) {
+    const read = resource === null ? null : documentStateOf(resource);
+    this.xmiVersion = read?.xmiVersion ?? "2.0";
+    this.encoding = options.encoding ?? read?.encoding ?? "ASCII";
     const charset = CHARSETS[this.encoding.toUpperCase()];
     if (charset === undefined) {
       throw new SapwoodError("IllegalArgument", `the encoding '${this.encoding}' is not supported`);
@@ -141,7 +159,7 @@ class Settings {
     this.charset = charset;
     this.lastLiteral = charset === "ascii" ? 0x7f : charset === "latin-1" ? 0xff : 0x10ffff;
     this.declareXml = options.declareXml ?? true;
-    this.xmlVersion = options.xmlVersion ?? "1.0";
+    this.xmlVersion = options.xmlVersion ?? read?.xmlVersion ?? "1.0";
     if (this.xmlVersion !== "1.0" && this.xmlVersion !== "1.1") {
       throw new SapwoodError("IllegalArgument", `the XML version '${String(this.xmlVersion)}' is not supported`);
     }
@@ -211,7 +229,8 @@ class Writer {
         }
       }
     }
-    const header = [`xmi:version="2.0"`, `xmlns:xmi="${XMI_NS_URI}"`];
+    const xmi = this.#settings.xmiVersion;
+    const header = [`xmi:version="${xmi}"`, `xmlns:xmi="${xmi === "2.1" ? XMI_2_1_NS_URI : XMI_NS_URI}"`];
     if (this.#usesXsi || locations.length > 0) {
       header.push(`xmlns:xsi="${XSI_NS_URI}"`);
     }

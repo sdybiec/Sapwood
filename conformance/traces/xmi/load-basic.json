@@ -1,0 +1,330 @@
+{
+  "scenario" : "xmi/load-basic",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Box"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "box"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "second"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : 4,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "second"
+        },
+        {
+          "unnamed" : "Note"
+        },
+        {
+          "ref" : "first"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "task"
+        },
+        {
+          "ref" : "second"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "main"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "result" : "b",
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "unnamed" : "Task"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : "plain",
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "container" : {
+          "ref" : "box"
+        },
+        "feature" : "items"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "resource" : "r1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "second"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 0,
+          "oldValue" : "second",
+          "newValue" : "renamed",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<catalog:Box xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" pick=\"//@items.1\" size=\"4\" notes=\"//@items.1 //@items.0/@steps.0/@steps.0 //@first\">",
+          "  <main xsi:type=\"catalog:Note\" name=\"a\" text=\"b\"/>",
+          "  <items xsi:type=\"catalog:Task\" done=\"true\">",
+          "    <steps xsi:type=\"catalog:Task\">",
+          "      <steps xsi:type=\"catalog:Note\"/>",
+          "    </steps>",
+          "  </items>",
+          "  <items xsi:type=\"catalog:Note\" name=\"renamed\"/>",
+          "  <first text=\"plain\"/>",
+          "</catalog:Box>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "box" : {
+      "eClass" : "Box",
+      "container" : null,
+      "features" : {
+        "main" : {
+          "ref" : "main"
+        },
+        "pick" : {
+          "ref" : "second"
+        },
+        "size" : 4,
+        "items" : [
+          {
+            "ref" : "task"
+          },
+          {
+            "ref" : "second"
+          }
+        ],
+        "first" : {
+          "ref" : "first"
+        },
+        "notes" : [
+          {
+            "ref" : "second"
+          },
+          {
+            "unnamed" : "Note"
+          },
+          {
+            "ref" : "first"
+          }
+        ]
+      }
+    },
+    "main" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "box",
+        "feature" : "main"
+      },
+      "features" : {
+        "name" : "a",
+        "text" : "b"
+      }
+    },
+    "task" : {
+      "eClass" : "Task",
+      "container" : {
+        "ref" : "box",
+        "feature" : "items"
+      },
+      "features" : {
+        "done" : true,
+        "steps" : [
+          {
+            "unnamed" : "Task"
+          }
+        ]
+      }
+    },
+    "second" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "box",
+        "feature" : "items"
+      },
+      "features" : {
+        "name" : "renamed"
+      }
+    },
+    "first" : {
+      "eClass" : "Note",
+      "container" : {
+        "ref" : "box",
+        "feature" : "first"
+      },
+      "features" : {
+        "text" : "plain"
+      }
+    }
+  },
+  "resources" : {
+    "r1" : {
+      "uri" : "mem:/docs/d1.xmi",
+      "contents" : [
+        {
+          "ref" : "box"
+        }
+      ]
+    }
+  }
+}

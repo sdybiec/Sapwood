@@ -1,0 +1,187 @@
+{
+  "id": "xmi/load-twice",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Reading into a resource that is already loaded, that was unloaded, that has contents, that tracks modification, and that generates IDs.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r",
+      "uri": "mem:/docs/twice.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" name=\"one\"/>"
+      ],
+      "names": {
+        "one": "/"
+      }
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" name=\"two\"/>"
+      ]
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r"
+    },
+    {
+      "op": "unload",
+      "resource": "r"
+    },
+    {
+      "op": "isProxy",
+      "target": "one"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" name=\"two\"/>"
+      ],
+      "names": {
+        "two": "/"
+      }
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r"
+    },
+    {
+      "op": "get",
+      "target": "two",
+      "feature": "name"
+    },
+    {
+      "op": "createResource",
+      "as": "q",
+      "uri": "mem:/docs/filled.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "mine"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "q",
+      "value": {
+        "ref": "mine"
+      }
+    },
+    {
+      "op": "isLoaded",
+      "resource": "q"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "q",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" name=\"one\"/>"
+      ]
+    },
+    {
+      "op": "resourceContents",
+      "resource": "q"
+    },
+    {
+      "op": "createResource",
+      "as": "t",
+      "uri": "mem:/docs/tracking.xmi"
+    },
+    {
+      "op": "setTrackingModification",
+      "resource": "t",
+      "value": true
+    },
+    {
+      "op": "loadXmi",
+      "resource": "t",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" name=\"one\"/>"
+      ],
+      "names": {
+        "tracked": "/"
+      }
+    },
+    {
+      "op": "isModified",
+      "resource": "t"
+    },
+    {
+      "op": "set",
+      "target": "tracked",
+      "feature": "name",
+      "value": "changed"
+    },
+    {
+      "op": "isModified",
+      "resource": "t"
+    },
+    {
+      "op": "createResource",
+      "as": "u",
+      "uri": "mem:/docs/uuids.xmi",
+      "uuids": true
+    },
+    {
+      "op": "loadXmi",
+      "resource": "u",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+        "  <catalog:Note xmi:id=\"given\" name=\"one\"/>",
+        "  <catalog:Note name=\"none\"/>",
+        "  <catalog:Box>",
+        "    <first name=\"in\"/>",
+        "  </catalog:Box>",
+        "</xmi:XMI>"
+      ],
+      "names": {
+        "given": "/0",
+        "none": "/1",
+        "ubox": "/2",
+        "inner": "/2/@first"
+      }
+    },
+    {
+      "op": "idOf",
+      "resource": "u",
+      "target": "given"
+    },
+    {
+      "op": "idOf",
+      "resource": "u",
+      "target": "none"
+    },
+    {
+      "op": "idOf",
+      "resource": "u",
+      "target": "inner"
+    },
+    {
+      "op": "idOf",
+      "resource": "u",
+      "target": "ubox"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "u"
+    }
+  ]
+}

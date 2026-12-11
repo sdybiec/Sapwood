@@ -1,0 +1,161 @@
+{
+  "id": "xmi/load-nil",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Reading xsi:nil on unsettable features: the feature is set to null.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/docs/d1.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r1",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<library:Book xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+        "  <isbn xsi:nil=\"true\"/>",
+        "  <rating xsi:nil=\"true\"/>",
+        "</library:Book>"
+      ],
+      "names": {
+        "b": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r1"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r1"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r1"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "isbn"
+    },
+    {
+      "op": "isSet",
+      "target": "b",
+      "feature": "isbn"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "rating"
+    },
+    {
+      "op": "isSet",
+      "target": "b",
+      "feature": "rating"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r1"
+    },
+    {
+      "op": "createResource",
+      "as": "r2",
+      "uri": "mem:/docs/d2.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r2",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<library:Book xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" isbn=\"\" rating=\"3\"/>"
+      ],
+      "names": {
+        "b": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r2"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r2"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r2"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "isbn"
+    },
+    {
+      "op": "isSet",
+      "target": "b",
+      "feature": "isbn"
+    },
+    {
+      "op": "isSet",
+      "target": "b",
+      "feature": "rating"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2"
+    },
+    {
+      "op": "createResource",
+      "as": "r3",
+      "uri": "mem:/docs/d3.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r3",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<library:Book xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\">",
+        "  <isbn xsi:nil=\"true\">text</isbn>",
+        "  <rating xsi:nil=\"false\">4</rating>",
+        "</library:Book>"
+      ],
+      "names": {
+        "b": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r3"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r3"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r3"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "isbn"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "rating"
+    },
+    {
+      "op": "isSet",
+      "target": "b",
+      "feature": "rating"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r3"
+    }
+  ]
+}

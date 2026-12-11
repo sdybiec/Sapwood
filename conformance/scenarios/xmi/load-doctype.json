@@ -1,0 +1,69 @@
+{
+  "id": "xmi/load-doctype",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Reading documents with a document type declaration. Java EMF reads them and expands the entities they declare.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/docs/d1.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r1",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<!DOCTYPE note>",
+        "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" name=\"plain doctype\"/>"
+      ]
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r1"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r1"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r1"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r1"
+    },
+    {
+      "op": "createResource",
+      "as": "r2",
+      "uri": "mem:/docs/d2.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r2",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<!DOCTYPE note [<!ENTITY who \"entity value\">]>",
+        "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" name=\"&who;\"/>"
+      ]
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r2"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r2"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r2"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2"
+    }
+  ]
+}

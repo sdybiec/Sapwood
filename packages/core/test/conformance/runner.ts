@@ -62,6 +62,8 @@ export interface StepContext {
   resource(name: string): Resource;
   /** A text with every generated ID in it replaced by its stand-in. */
   standInAll(text: string): string;
+  /** Names the objects at these fragments of a resource, as a `load` step's `names` do. */
+  bind(resource: Resource, names: Record<string, string> | undefined): void;
 }
 
 /** Steps an add-on package brings to the runner, by `op`. */
@@ -136,8 +138,11 @@ export class ScenarioRunner {
     return trace;
   }
 
+  /** The adapter that records what named objects and resources notify. */
+  readonly #recorder = { notifyChanged: (n: Notification) => this.#notifications.push(this.#notification(n)) };
+
   async #step(step: Step): Promise<unknown> {
-    const recorder = { notifyChanged: (n: Notification) => this.#notifications.push(this.#notification(n)) };
+    const recorder = this.#recorder;
     switch (step.op) {
       case "create":
       case "createProxy": {
@@ -253,16 +258,12 @@ export class ScenarioRunner {
         loadEmfJson(resource, document as JsonValue, {
           ...(options?.["OPTION_USE_ID"] !== undefined ? { useIds: options["OPTION_USE_ID"] } : {}),
         });
-        for (const [name, fragment] of Object.entries((step["names"] as Record<string, string> | undefined) ?? {})) {
-          const object = resource.getEObject(fragment);
-          if (object === null) {
-            throw new Error(`nothing at ${fragment}`);
-          }
-          this.#objects.set(name, object);
-          this.#names.set(object, name);
-          object.eAdapters().add(recorder);
-        }
+        this.#bind(resource, step["names"] as Record<string, string> | undefined);
         return undefined;
+      }
+      case "diagnostics": {
+        const resource = this.#resource(step);
+        return { errors: this.#encode(resource.errors), warnings: this.#encode(resource.warnings) };
       }
       case "resourceAdd": {
         const contents = this.#resource(step).contents;
@@ -455,8 +456,21 @@ export class ScenarioRunner {
         return extension(step, {
           resource: (name) => this.#resource({ op: step.op, resource: name }),
           standInAll: (text) => this.#standInAll(text),
+          bind: (resource, names) => this.#bind(resource, names),
         });
       }
+    }
+  }
+
+  #bind(resource: Resource, names: Record<string, string> | undefined): void {
+    for (const [name, fragment] of Object.entries(names ?? {})) {
+      const object = resource.getEObject(fragment);
+      if (object === null) {
+        throw new Error(`nothing at ${fragment}`);
+      }
+      this.#objects.set(name, object);
+      this.#names.set(object, name);
+      object.eAdapters().add(this.#recorder);
     }
   }
 

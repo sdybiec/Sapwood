@@ -281,13 +281,66 @@ final class ScenarioRunner {
           }
           throw e;
         }
-        String encoding = options.getOrDefault("ENCODING", "UTF-8").toString();
+        // Without the option, the document is in the encoding the resource holds: the default, or
+        // the one of the document it was loaded from.
+        String held =
+            resource(step) instanceof org.eclipse.emf.ecore.xmi.XMLResource xml && xml.getEncoding() != null
+                ? xml.getEncoding()
+                : "UTF-8";
+        String encoding = options.getOrDefault("ENCODING", held).toString();
         ArrayNode lines = mapper.createArrayNode();
         for (String line : out.toString(java.nio.charset.Charset.forName(encoding)).split("\n", -1)) {
           lines.add(standInAll(line));
         }
         ObjectNode result = mapper.createObjectNode();
         result.set("xml", lines);
+        return result;
+      }
+      case "loadXmi" -> {
+        // Reads an XMI document, given line by line, into the resource. "names" as for "load".
+        Resource resource = resource(step);
+        java.util.List<String> lines = new java.util.ArrayList<>();
+        step.get("xml").forEach(line -> lines.add(line.asText()));
+        String encoding = step.path("encoding").asText("UTF-8");
+        byte[] bytes = String.join("\n", lines).getBytes(java.nio.charset.Charset.forName(encoding));
+        java.util.Map<String, Object> options = new java.util.HashMap<>();
+        step.path("options")
+            .fields()
+            .forEachRemaining(
+                option -> {
+                  JsonNode value = option.getValue();
+                  options.put(
+                      option.getKey(),
+                      value.isBoolean() ? (Object) value.asBoolean() : value.isInt() ? (Object) value.asInt() : value.asText());
+                });
+        try {
+          resource.load(new java.io.ByteArrayInputStream(bytes), options);
+        } catch (java.io.IOException e) {
+          // A document the reader cannot take, or took with errors: "diagnostics" says which.
+          throw new IllegalArgumentException(e);
+        } finally {
+          if (step.hasNonNull("names")) {
+            step.get("names")
+                .fields()
+                .forEachRemaining(
+                    entry -> {
+                      EObject object = resource.getEObject(entry.getValue().asText());
+                      if (object == null) {
+                        throw new HarnessError("nothing at " + entry.getValue().asText());
+                      }
+                      objects.put(entry.getKey(), object);
+                      names.put(object, entry.getKey());
+                      object.eAdapters().add(new Recorder());
+                    });
+          }
+        }
+        return null;
+      }
+      case "diagnostics" -> {
+        // The kinds of the resource's errors and warnings, in order.
+        ObjectNode result = mapper.createObjectNode();
+        result.set("errors", encode(resource(step).getErrors()));
+        result.set("warnings", encode(resource(step).getWarnings()));
         return result;
       }
       case "comparePackage" -> {

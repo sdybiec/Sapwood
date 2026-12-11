@@ -1,0 +1,343 @@
+{
+  "id": "xmi/load-namespaces",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Reading xsi:schemaLocation, and documents that bind the XMI, XSI and package namespaces to other prefixes or use other XMI versions.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/docs/d1.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r1",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" xsi:schemaLocation=\"http://sapwood.example/conformance/catalog/1.0.0 catalog.ecore\" name=\"located\"/>"
+      ]
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r1"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r1"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r1"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r1"
+    },
+    {
+      "op": "createResource",
+      "as": "r2",
+      "uri": "mem:/docs/d2.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r2",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" xsi:schemaLocation=\"http://sapwood.example/conformance/catalog/1.0.0 catalog.ecore http://sapwood.example/nowhere nowhere.ecore\" name=\"two locations\"/>"
+      ]
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r2"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r2"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r2"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2"
+    },
+    {
+      "op": "createResource",
+      "as": "r3",
+      "uri": "mem:/docs/d3.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r3",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" xsi:noNamespaceSchemaLocation=\"none.xsd\" name=\"no namespace location\"/>"
+      ]
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r3"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r3"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r3"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r3"
+    },
+    {
+      "op": "createResource",
+      "as": "r4",
+      "uri": "mem:/docs/d4.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r4",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" xsi:schemaLocation=\"odd\" name=\"odd location\"/>"
+      ]
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r4"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r4"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r4"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r4"
+    },
+    {
+      "op": "createResource",
+      "as": "r5",
+      "uri": "mem:/docs/d5.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r5",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<other:Thing xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:other=\"http://sapwood.example/nowhere\" xsi:schemaLocation=\"http://sapwood.example/nowhere nowhere.ecore\" name=\"x\"/>"
+      ]
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r5"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r5"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r5"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r5"
+    },
+    {
+      "op": "createResource",
+      "as": "r6",
+      "uri": "mem:/docs/d6.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r6",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<c:Box xmlns:c=\"http://sapwood.example/conformance/catalog/1.0.0\" xmlns:x=\"http://www.omg.org/XMI\" xmlns:i=\"http://www.w3.org/2001/XMLSchema-instance\" x:version=\"2.0\" x:id=\"idx\">",
+        "  <main i:type=\"c:Note\" name=\"typed by another prefix\"/>",
+        "</c:Box>"
+      ]
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r6"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r6"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r6"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r6"
+    },
+    {
+      "op": "createResource",
+      "as": "r7",
+      "uri": "mem:/docs/d7.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r7",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<c:Box xmlns:c=\"http://sapwood.example/conformance/catalog/1.0.0\" xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">",
+        "  <main xsi:type=\"c:Note\" name=\"package prefix differs\"/>",
+        "</c:Box>"
+      ]
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r7"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r7"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r7"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r7"
+    },
+    {
+      "op": "createResource",
+      "as": "r8",
+      "uri": "mem:/docs/d8.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r8",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Box xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" xmlns:xmi=\"http://sapwood.example/not-xmi\" xmlns:xsi=\"http://sapwood.example/not-xsi\" xmi:version=\"2.0\" xmi:id=\"idy\">",
+        "  <main xsi:type=\"catalog:Note\" name=\"prefixes bound elsewhere\"/>",
+        "</catalog:Box>"
+      ]
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r8"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r8"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r8"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r8"
+    },
+    {
+      "op": "createResource",
+      "as": "r9",
+      "uri": "mem:/docs/d9.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r9",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Box xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+        "  <catalog:main xsi:type=\"catalog:Note\" name=\"qualified feature element\"/>",
+        "  <first catalog:name=\"qualified attribute\"/>",
+        "</catalog:Box>"
+      ]
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r9"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r9"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r9"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r9"
+    },
+    {
+      "op": "createResource",
+      "as": "r10",
+      "uri": "mem:/docs/d10.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r10",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+        "  <xmi:Documentation exporter=\"someone\"/>",
+        "  <catalog:Note name=\"after an xmi element\"/>",
+        "  <xmi:Extension><anything a=\"1\">text</anything></xmi:Extension>",
+        "</xmi:XMI>"
+      ]
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r10"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r10"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r10"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r10"
+    },
+    {
+      "op": "createResource",
+      "as": "r11",
+      "uri": "mem:/docs/d11.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r11",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Box xmi:version=\"2.1\" xmlns:xmi=\"http://schema.omg.org/spec/XMI/2.1\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" xmi:id=\"v21\">",
+        "  <main xmi:type=\"catalog:Note\" name=\"xmi 2.1\"/>",
+        "</catalog:Box>"
+      ]
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r11"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r11"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r11"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r11"
+    }
+  ]
+}

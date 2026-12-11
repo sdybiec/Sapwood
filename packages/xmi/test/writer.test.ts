@@ -15,7 +15,7 @@ import { loadTree, type TreeNode } from "../../core/test/conformance/tree.js";
 import { createXmiFormat, saveXmi, xmiFormat } from "../src/index.js";
 
 // What the writer puts in a document is recorded on Java EMF, in the `xmi` scenarios. These tests
-// cover what is Sapwood's own: the format in a resource set's registry, and reading not being there.
+// cover what is Sapwood's own: the format in a resource set's registry. Reading is in reader.test.ts.
 
 const path = fileURLToPath(new URL("../../../conformance/metamodels/catalog.json", import.meta.url));
 const catalog = loadTree(JSON.parse(readFileSync(path, "utf8")) as TreeNode, new PackageRegistry(globalRegistry));
@@ -62,10 +62,6 @@ describe("xmiFormat", () => {
     expect(bytes.length).toBeGreaterThan(text.length);
   });
 
-  it("refuses to read", () => {
-    const resource = new ResourceSet().createResource("mem:/b.xmi");
-    expect(() => xmiFormat.read(resource, new Uint8Array())).toThrow(SapwoodError);
-  });
 });
 
 // Where Sapwood refuses what Java EMF does badly or what is not recorded (docs/decisions/0015).

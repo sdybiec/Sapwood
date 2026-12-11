@@ -1,0 +1,127 @@
+{
+  "id": "xmi/load-basic",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Reading a document with one root: attributes, contained objects with xsi:type, and references to objects that come later in the document. The load notifies on the resource only.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/docs/d1.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r1",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Box xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" pick=\"//@items.1\" size=\"4\" notes=\"//@items.1 //@items.0/@steps.0/@steps.0 //@first\">",
+        "  <main xsi:type=\"catalog:Note\" name=\"a\" text=\"b\"/>",
+        "  <items xsi:type=\"catalog:Task\" done=\"true\">",
+        "    <steps xsi:type=\"catalog:Task\">",
+        "      <steps xsi:type=\"catalog:Note\"/>",
+        "    </steps>",
+        "  </items>",
+        "  <items xsi:type=\"catalog:Note\" name=\"second\"/>",
+        "  <first text=\"plain\"/>",
+        "</catalog:Box>"
+      ],
+      "names": {
+        "box": "/",
+        "main": "//@main",
+        "task": "//@items.0",
+        "second": "//@items.1",
+        "first": "//@first"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r1"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r1"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r1"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "pick"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "size"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "notes"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "items"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "main"
+    },
+    {
+      "op": "isSet",
+      "target": "box",
+      "feature": "size"
+    },
+    {
+      "op": "isSet",
+      "target": "box",
+      "feature": "code"
+    },
+    {
+      "op": "get",
+      "target": "main",
+      "feature": "text"
+    },
+    {
+      "op": "get",
+      "target": "task",
+      "feature": "done"
+    },
+    {
+      "op": "get",
+      "target": "task",
+      "feature": "steps"
+    },
+    {
+      "op": "get",
+      "target": "first",
+      "feature": "text"
+    },
+    {
+      "op": "container",
+      "target": "second"
+    },
+    {
+      "op": "resourceOf",
+      "target": "first"
+    },
+    {
+      "op": "isModified",
+      "resource": "r1"
+    },
+    {
+      "op": "set",
+      "target": "second",
+      "feature": "name",
+      "value": "renamed"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r1"
+    }
+  ]
+}

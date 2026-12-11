@@ -1,0 +1,404 @@
+{
+  "id": "xmi/load-hrefs",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Reading references to other documents: href elements and attributes of URIs become proxies, with their URIs resolved against the document; contained objects in other documents too.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/docs/d1.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r1",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Box xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+        "  <pick xsi:type=\"catalog:Note\" href=\"other.xmi#/\"/>",
+        "  <notes href=\"other.xmi#//@items.0\"/>",
+        "  <notes href=\"#//@first\"/>",
+        "  <notes href=\"mem:/far/away.xmi#id\"/>",
+        "  <notes href=\"../up.xmi#/1\"/>",
+        "  <notes href=\"d1.xmi#//@first\"/>",
+        "  <first name=\"local\"/>",
+        "</catalog:Box>"
+      ],
+      "names": {
+        "box": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r1"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r1"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r1"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "pick",
+      "as": "p"
+    },
+    {
+      "op": "isProxy",
+      "target": "p"
+    },
+    {
+      "op": "proxyUri",
+      "target": "p"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "notes"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "notes",
+      "index": 0,
+      "as": "n0"
+    },
+    {
+      "op": "proxyUri",
+      "target": "n0"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "notes",
+      "index": 1,
+      "as": "n1"
+    },
+    {
+      "op": "isProxy",
+      "target": "n1"
+    },
+    {
+      "op": "proxyUri",
+      "target": "n1"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "notes",
+      "index": 2,
+      "as": "n2"
+    },
+    {
+      "op": "proxyUri",
+      "target": "n2"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "notes",
+      "index": 3,
+      "as": "n3"
+    },
+    {
+      "op": "proxyUri",
+      "target": "n3"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "notes",
+      "index": 4,
+      "as": "n4"
+    },
+    {
+      "op": "isProxy",
+      "target": "n4"
+    },
+    {
+      "op": "proxyUri",
+      "target": "n4"
+    },
+    {
+      "op": "resourceOf",
+      "target": "p"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r1"
+    },
+    {
+      "op": "createResource",
+      "as": "r2",
+      "uri": "mem:/docs/d2.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r2",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Box xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" pick=\"catalog:Task other.xmi#/\" notes=\"catalog:Note other.xmi#/1 #//@first //@first other.xmi#/2\">",
+        "  <first/>",
+        "</catalog:Box>"
+      ],
+      "names": {
+        "box": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r2"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r2"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r2"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "pick",
+      "as": "q"
+    },
+    {
+      "op": "isProxy",
+      "target": "q"
+    },
+    {
+      "op": "proxyUri",
+      "target": "q"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "notes"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "notes",
+      "index": 0,
+      "as": "m0"
+    },
+    {
+      "op": "proxyUri",
+      "target": "m0"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "notes",
+      "index": 1,
+      "as": "m1"
+    },
+    {
+      "op": "isProxy",
+      "target": "m1"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "notes",
+      "index": 3,
+      "as": "m3"
+    },
+    {
+      "op": "isProxy",
+      "target": "m3"
+    },
+    {
+      "op": "proxyUri",
+      "target": "m3"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2"
+    },
+    {
+      "op": "createResource",
+      "as": "r3",
+      "uri": "mem:/docs/d3.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r3",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Box xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+        "  <main xsi:type=\"catalog:Note\" href=\"parts.xmi#/\"/>",
+        "  <items xsi:type=\"catalog:Task\" href=\"parts.xmi#/1\"/>",
+        "  <items xsi:type=\"catalog:Note\" name=\"here\"/>",
+        "  <first href=\"parts.xmi#/2\"/>",
+        "</catalog:Box>"
+      ],
+      "names": {
+        "box": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r3"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r3"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r3"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "main",
+      "as": "cm"
+    },
+    {
+      "op": "isProxy",
+      "target": "cm"
+    },
+    {
+      "op": "proxyUri",
+      "target": "cm"
+    },
+    {
+      "op": "container",
+      "target": "cm"
+    },
+    {
+      "op": "resourceOf",
+      "target": "cm"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "items"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "first",
+      "as": "cf"
+    },
+    {
+      "op": "proxyUri",
+      "target": "cf"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r3"
+    },
+    {
+      "op": "createResource",
+      "as": "r4",
+      "uri": "mem:/docs/d4.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r4",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Box xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+        "  <pick href=\"other.xmi#/\"/>",
+        "  <notes xsi:type=\"catalog:Note\" href=\"other.xmi#/\"/>",
+        "  <notes href=\"other.xmi#/\"/>",
+        "  <notes href=\"other.xmi#/1\" name=\"ignored?\">",
+        "    <text>child</text>",
+        "  </notes>",
+        "</catalog:Box>"
+      ],
+      "names": {
+        "box": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r4"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r4"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r4"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "notes"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "notes",
+      "index": 2,
+      "as": "withName"
+    },
+    {
+      "op": "get",
+      "target": "withName",
+      "feature": "name"
+    },
+    {
+      "op": "get",
+      "target": "withName",
+      "feature": "text"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r4"
+    },
+    {
+      "op": "createResource",
+      "as": "r5",
+      "uri": "relative/place.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r5",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Box xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+        "  <pick xsi:type=\"catalog:Note\" href=\"rel.xmi#/\"/>",
+        "</catalog:Box>"
+      ],
+      "names": {
+        "box": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r5"
+    },
+    {
+      "op": "isLoaded",
+      "resource": "r5"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r5"
+    },
+    {
+      "op": "get",
+      "target": "box",
+      "feature": "pick",
+      "as": "rp"
+    },
+    {
+      "op": "proxyUri",
+      "target": "rp"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r5"
+    }
+  ]
+}
