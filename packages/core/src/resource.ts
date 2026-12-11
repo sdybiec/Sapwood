@@ -201,11 +201,11 @@ export class Resource {
   #clearDiagnostics(): void {
     if (this.#errorsUsed) {
       const old = this.#errors.splice(0);
-      this.#notify(EventType.REMOVE_MANY, RESOURCE__ERRORS, old, null, NO_INDEX, false, false);
+      this.#notify(EventType.REMOVE_MANY, RESOURCE__ERRORS, old, null, NO_INDEX, old.length > 0, false);
     }
     if (this.#warningsUsed) {
       const old = this.#warnings.splice(0);
-      this.#notify(EventType.REMOVE_MANY, RESOURCE__WARNINGS, old, null, NO_INDEX, false, false);
+      this.#notify(EventType.REMOVE_MANY, RESOURCE__WARNINGS, old, null, NO_INDEX, old.length > 0, false);
     }
   }
 

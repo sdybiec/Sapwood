@@ -91,7 +91,7 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 | `isModified`, `isTrackingModification` | `resource` | boolean |
 | `unload` | `resource` | none |
 | `convert` | `dataType` (a metamodel URI), `literal` | `{ "value", "literal" }`: the literal read as a value of the data type by `createFromString`, and that value written back by `convertToString`. A value with no neutral form is `"opaque": true` |
-| `saveXmi` | `resource`, optional `options` (Java EMF's XMI option names) | `{ "xml": [line, …] }`: the XMI document the resource is saved as, split at line breaks, so a document that ends with one has `""` as its last line. Generated IDs stand as `"<id:n>"`. Needs `"requires": "xmi"` |
+| `saveXmi` | `resource`, optional `options` (Java EMF's XMI option names with boolean, number or text values, such as `ENCODING`, `LINE_WIDTH`, `KEEP_DEFAULT_CONTENT`) | `{ "xml": [line, …] }`: the XMI document the resource is saved as, split at line breaks, so a document that ends with one has `""` as its last line. Generated IDs stand as `"<id:n>"`. Needs `"requires": "xmi"` |
 | `setUri`, `resourceUri` | `resource`, and `uri` to set | sets the resource's URI; `resourceUri` gives it as text |
 | `findResource` | `uri` | `{ "resource": name }` for the resource the set has under that URI, or null. Never loads or creates |
 | `comparePackage` | `resource`, `nsURI`, optional `ignoreAnnotations` (sources), `classifiersByName`, `detailsByKey` | `{ "equal": boolean, "differences": [...] }`: whether the package the resource holds has the same canonical tree as the registered one, with at most ten differences as text |

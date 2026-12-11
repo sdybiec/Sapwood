@@ -30,5 +30,6 @@ Three things came with it:
 
 - **A Java EMF artifact reproduced**: Java EMF creates the errors and warnings lists when they are first asked for, and a load or save clears, and notifies about, only a list that exists. So a first load sends no such notification, and a load after an unload sends two. Sapwood does the same: reading `resource.errors` or `resource.warnings` counts as asking.
 - An application that holds objects across an unload holds proxies afterwards, without the adapters it put on them.
-- Not recorded: clearing errors that are not empty (Sapwood sends one `REMOVE_MANY` with the old entries), and objects contained across resources.
+- Clearing errors that are not empty is recorded since `xmi/save-options`: one `REMOVE_MANY` with the old entries, with `wasSet` true.
+- Not recorded: objects contained across resources.
 - Unloading a resource that generates IDs (`resources/unload-generated-ids`): the proxies carry the generated or explicit ID as their fragment (a generated ID wins over an ID attribute), and the IDs are forgotten for good. An object that returns gets a new generated ID, also where it had an explicit one, unlike an object that was only removed (ADR 0008).

@@ -19,62 +19,179 @@ export const XMI_NS_URI = "http://www.omg.org/XMI";
 export const XSI_NS_URI = "http://www.w3.org/2001/XMLSchema-instance";
 
 const INDENT = "  ";
+/** How far an attribute that starts a new line is indented past its element. */
+const ATTRIBUTE_INDENT = "    ";
+
+/** What `saveXmi` can be told. Each option does what Java EMF's option of the same name does. */
+export interface XmiSaveOptions {
+  /**
+   * The encoding the header names, which decides the characters written as character references:
+   * `ASCII` or `US-ASCII` (the default is `ASCII`), `ISO-8859-1`, `UTF-8` or `UTF-16`, in any case.
+   */
+  readonly encoding?: string;
+  /** Whether the document starts with an XML declaration. Default true. */
+  readonly declareXml?: boolean;
+  /** The XML version declared. Version 1.1 writes control characters as references. Default `1.0`. */
+  readonly xmlVersion?: "1.0" | "1.1";
+  /** Whether elements are indented, one to a line. Default true. */
+  readonly formatted?: boolean;
+  /**
+   * The line length past which an element's next attribute starts a new line. Default: no limit.
+   * Not available with `formatted: false`.
+   */
+  readonly lineWidth?: number;
+  /** Whether a feature that is not set is written when it has a default value literal. Default false. */
+  readonly keepDefaultContent?: boolean;
+  /** Whether every contained and referred-to object states its class in `xsi:type`. Default false. */
+  readonly saveTypeInformation?: boolean;
+  /**
+   * Whether references into other documents are attributes holding URIs, as in `.ecore` files,
+   * in place of `href` elements. Default false.
+   */
+  readonly useEncodedAttributeStyle?: boolean;
+  /**
+   * What a reference to an object in no resource does: `throw` reports it in `resource.errors` and
+   * fails the save (the default), `record` reports it and leaves the reference out, `discard`
+   * leaves it out silently.
+   */
+  readonly processDanglingHref?: "throw" | "record" | "discard";
+}
 
 /**
- * Writes a resource's contents as an XMI document, as Java EMF's XMI resource writes it with its
- * default options: ASCII, so every character outside ASCII is a character reference. Never resolves
- * proxies. A reference to an object that is in no resource is reported in `resource.errors` and the
- * save fails with `IllegalState`; a character XML cannot hold fails it with `IllegalArgument`.
+ * Writes a resource's contents as an XMI document, as Java EMF's XMI resource writes it. With no
+ * options the document is ASCII, so every character outside ASCII is a character reference. Never
+ * resolves proxies. A reference to an object that is in no resource is reported in
+ * `resource.errors` and the save fails with `IllegalState`, unless `processDanglingHref` says
+ * otherwise; a character XML cannot hold fails it with `IllegalArgument`.
  */
-export function saveXmi(resource: Resource): string {
+export function saveXmi(resource: Resource, options: XmiSaveOptions = {}): string {
+  const settings = new Settings(options);
   formatSupport.beginSave(resource);
-  const text = new Writer(resource).document();
+  const text = new Writer(resource, settings).document();
   formatSupport.endSave(resource);
   return text;
 }
 
-/** The XMI format for a resource set's format registry. Reading is not implemented yet. */
-export const xmiFormat: ResourceFormat = {
-  contentType: "application/xmi+xml",
-  read() {
-    throw new SapwoodError("Unsupported", "reading XMI is not implemented yet");
-  },
-  write(resource) {
-    // The document is ASCII, so each character is one byte.
-    const text = saveXmi(resource);
-    const bytes = new Uint8Array(text.length);
-    for (let i = 0; i < text.length; i++) {
-      bytes[i] = text.charCodeAt(i);
-    }
-    return bytes;
-  },
+/**
+ * An XMI format for a resource set's format registry that saves with the given options, for
+ * example `createXmiFormat({ encoding: "UTF-8" })`. Reading is not implemented yet.
+ */
+export function createXmiFormat(options: XmiSaveOptions = {}): ResourceFormat {
+  const settings = new Settings(options);
+  if (settings.charset === "utf-16") {
+    throw new SapwoodError("Unsupported", "an XMI format cannot store UTF-16; use saveXmi for the text");
+  }
+  return {
+    contentType: "application/xmi+xml",
+    read() {
+      throw new SapwoodError("Unsupported", "reading XMI is not implemented yet");
+    },
+    write(resource) {
+      const text = saveXmi(resource, options);
+      if (settings.charset === "utf-8") {
+        return new TextEncoder().encode(text);
+      }
+      // ASCII and ISO-8859-1: every character left in the text is one byte.
+      const bytes = new Uint8Array(text.length);
+      for (let i = 0; i < text.length; i++) {
+        bytes[i] = text.charCodeAt(i);
+      }
+      return bytes;
+    },
+  };
+}
+
+type Charset = "ascii" | "latin-1" | "utf-8" | "utf-16";
+
+const CHARSETS: Readonly<Record<string, Charset>> = {
+  "ASCII": "ascii",
+  "US-ASCII": "ascii",
+  "ISO-8859-1": "latin-1",
+  "UTF-8": "utf-8",
+  "UTF-16": "utf-16",
 };
+
+/** The options, checked and with their defaults. */
+class Settings {
+  readonly encoding: string;
+  readonly charset: Charset;
+  /** The highest character the encoding writes as it is. */
+  readonly lastLiteral: number;
+  readonly declareXml: boolean;
+  readonly xmlVersion: "1.0" | "1.1";
+  readonly formatted: boolean;
+  readonly lineWidth: number;
+  readonly keepDefaultContent: boolean;
+  readonly saveTypeInformation: boolean;
+  readonly useEncodedAttributeStyle: boolean;
+  readonly processDanglingHref: "throw" | "record" | "discard";
+
+  constructor(options: XmiSaveOptions) {
+    this.encoding = options.encoding ?? "ASCII";
+    const charset = CHARSETS[this.encoding.toUpperCase()];
+    if (charset === undefined) {
+      throw new SapwoodError("IllegalArgument", `the encoding '${this.encoding}' is not supported`);
+    }
+    this.charset = charset;
+    this.lastLiteral = charset === "ascii" ? 0x7f : charset === "latin-1" ? 0xff : 0x10ffff;
+    this.declareXml = options.declareXml ?? true;
+    this.xmlVersion = options.xmlVersion ?? "1.0";
+    if (this.xmlVersion !== "1.0" && this.xmlVersion !== "1.1") {
+      throw new SapwoodError("IllegalArgument", `the XML version '${String(this.xmlVersion)}' is not supported`);
+    }
+    this.formatted = options.formatted ?? true;
+    this.lineWidth = options.lineWidth ?? Number.POSITIVE_INFINITY;
+    if (Number.isNaN(this.lineWidth) || this.lineWidth < 0) {
+      throw new SapwoodError("IllegalArgument", "the line width cannot be negative");
+    }
+    if (!this.formatted && options.lineWidth !== undefined) {
+      throw new SapwoodError("Unsupported", "a line width needs formatted output");
+    }
+    this.keepDefaultContent = options.keepDefaultContent ?? false;
+    this.saveTypeInformation = options.saveTypeInformation ?? false;
+    this.useEncodedAttributeStyle = options.useEncodedAttributeStyle ?? false;
+    this.processDanglingHref = options.processDanglingHref ?? "throw";
+    if (!["throw", "record", "discard"].includes(this.processDanglingHref)) {
+      throw new SapwoodError("IllegalArgument", `'${String(this.processDanglingHref)}' is not a way to process a dangling reference`);
+    }
+  }
+}
+
+/** The XMI format with the default options: an ASCII document. */
+export const xmiFormat: ResourceFormat = createXmiFormat();
 
 interface Element {
   readonly name: string;
   readonly attributes: string[];
-  readonly children: (Element | string)[];
+  readonly children: Element[];
   /** Text content, for a many-valued attribute's value; children are then empty. */
   readonly text?: string;
+  /**
+   * On the document element: how many of the attributes are the header's. They are laid out as one
+   * run and the element's own attributes as another, as Java EMF does.
+   */
+  readonly headerLength?: number;
 }
 
 class Writer {
   readonly #resource: Resource;
+  readonly #settings: Settings;
   readonly #base: URI;
   /** Namespace prefixes in the order their packages are first used. */
   readonly #prefixes = new Map<EPackage, string>();
   #usesXsi = false;
   #dangling = 0;
 
-  constructor(resource: Resource) {
+  constructor(resource: Resource, settings: Settings) {
     this.#resource = resource;
+    this.#settings = settings;
     this.#base = resource.uri;
   }
 
   document(): string {
     const roots = this.#resource.contents.toArray();
     const elements = roots.map((root) => this.#object(root, this.#qualifiedName(root.eClass()), null));
-    if (this.#dangling > 0) {
+    if (this.#dangling > 0 && this.#settings.processDanglingHref === "throw") {
       throw new SapwoodError("IllegalState", "the resource refers to objects that are in no resource");
     }
     const header = [`xmi:version="2.0"`, `xmlns:xmi="${XMI_NS_URI}"`];
@@ -82,16 +199,16 @@ class Writer {
       header.push(`xmlns:xsi="${XSI_NS_URI}"`);
     }
     for (const [pkg, prefix] of this.#prefixes) {
-      header.push(`xmlns:${prefix}="${escapeAttribute(pkg.nsURI ?? "")}"`);
+      header.push(`xmlns:${prefix}="${this.#escapeAttribute(pkg.nsURI ?? "")}"`);
     }
     const only = elements.length === 1 ? (elements[0] as Element) : null;
     const top: Element =
       only !== null
-        ? { name: only.name, attributes: [...header, ...only.attributes], children: only.children }
-        : { name: "xmi:XMI", attributes: header, children: elements };
-    const lines = [`<?xml version="1.0" encoding="ASCII"?>`];
-    render(top, "", lines);
-    return `${lines.join("\n")}\n`;
+        ? { name: only.name, attributes: [...header, ...only.attributes], children: only.children, headerLength: header.length }
+        : { name: "xmi:XMI", attributes: header, children: elements, headerLength: header.length };
+    const settings = this.#settings;
+    const declaration = settings.declareXml ? `<?xml version="${settings.xmlVersion}" encoding="${settings.encoding}"?>\n` : "";
+    return `${declaration}${render(top, "", settings)}\n`;
   }
 
   #qualifiedName(eClass: EClass): string {
@@ -107,17 +224,24 @@ class Writer {
   /** An object as an element: its type and ID, then its features in the order its class lists them. */
   #object(object: EObject, name: string, type: string | null): Element {
     const attributes: string[] = [];
-    const children: (Element | string)[] = [];
+    const children: Element[] = [];
     if (type !== null) {
       attributes.push(this.#type(type));
     }
     const id = this.#resource.getID(object);
     if (id !== null) {
-      attributes.push(`xmi:id="${escapeAttribute(id)}"`);
+      attributes.push(`xmi:id="${this.#escapeAttribute(id)}"`);
     }
     for (const feature of object.eClass().eAllStructuralFeatures) {
-      if (feature.name === null || !persisted(feature) || !object.eIsSet(feature)) {
+      if (feature.name === null || !persisted(feature)) {
         continue;
+      }
+      if (!object.eIsSet(feature)) {
+        // Kept default content is a default the metamodel states, not one the data type implies.
+        const kept = this.#settings.keepDefaultContent && !feature.isReference && feature.defaultValueLiteral !== null;
+        if (!kept) {
+          continue;
+        }
       }
       if (!feature.isReference) {
         this.#attribute(object, feature as EAttribute, attributes, children);
@@ -135,7 +259,7 @@ class Writer {
     return `xsi:type="${qualifiedName}"`;
   }
 
-  #attribute(object: EObject, feature: EAttribute, attributes: string[], children: (Element | string)[]): void {
+  #attribute(object: EObject, feature: EAttribute, attributes: string[], children: Element[]): void {
     const name = feature.name as string;
     const type = feature.eAttributeType as EDataType;
     const factory = type.ePackage?.eGet("eFactoryInstance") as EFactory;
@@ -147,7 +271,7 @@ class Writer {
     if (feature.many) {
       for (const value of object.eGet(feature) as EList<unknown>) {
         const text = literal(value);
-        children.push(text === null ? nil() : { name, attributes: [], children: [], text: escapeText(text) });
+        children.push(text === null ? nil() : { name, attributes: [], children: [], text: this.#escapeText(text) });
       }
       return;
     }
@@ -155,14 +279,20 @@ class Writer {
     if (text === null) {
       children.push(nil());
     } else {
-      attributes.push(`${name}="${escapeAttribute(text)}"`);
+      attributes.push(`${name}="${this.#escapeAttribute(text)}"`);
     }
   }
 
-  #contained(object: EObject, reference: EReference, children: (Element | string)[]): void {
+  /** The class to state for an object a reference holds, or null when the reference's type says it. */
+  #typeOf(object: EObject, reference: EReference): string | null {
+    const stated = this.#settings.saveTypeInformation || object.eClass() !== reference.eReferenceType;
+    return stated ? this.#qualifiedName(object.eClass()) : null;
+  }
+
+  #contained(object: EObject, reference: EReference, children: Element[]): void {
     const name = reference.name as string;
     for (const child of values(object, reference)) {
-      const type = child.eClass() !== reference.eReferenceType ? this.#qualifiedName(child.eClass()) : null;
+      const type = this.#typeOf(child, reference);
       if (child.eIsProxy() || formatSupport.directResourceOf(child) !== null) {
         // A child that is a proxy or a root of a resource of its own is referred to, not written.
         children.push(this.#href(name, child, type));
@@ -174,33 +304,66 @@ class Writer {
 
   /**
    * A cross-reference: one attribute of fragments when every target is an object of this resource,
-   * otherwise one element with an `href` for each target.
+   * otherwise one element with an `href` for each target. In the encoded attribute style it is
+   * always one attribute, of URIs. Targets that are in no resource are left out.
    */
-  #referenced(object: EObject, reference: EReference, attributes: string[], children: (Element | string)[]): void {
+  #referenced(object: EObject, reference: EReference, attributes: string[], children: Element[]): void {
     const name = reference.name as string;
-    const targets = values(object, reference);
+    const targets = values(object, reference).filter((target) => !this.#isDangling(target));
+    if (targets.length === 0) {
+      return;
+    }
+    if (this.#settings.useEncodedAttributeStyle) {
+      const uris = targets.map((target) => {
+        const uri = this.#uriOf(target);
+        // Only a target in another document states its class.
+        const type = uri.startsWith("#") ? null : this.#typeOf(target, reference);
+        return type === null ? uri : `${type} ${uri}`;
+      });
+      attributes.push(`${name}="${this.#escapeAttribute(uris.join(" "))}"`);
+      return;
+    }
     if (targets.every((target) => !target.eIsProxy() && target.eResource() === this.#resource)) {
       const fragments = targets.map((target) => this.#resource.getURIFragment(target) as string);
-      attributes.push(`${name}="${escapeAttribute(fragments.join(" "))}"`);
+      attributes.push(`${name}="${this.#escapeAttribute(fragments.join(" "))}"`);
       return;
     }
     for (const target of targets) {
-      const type = target.eClass() !== reference.eReferenceType ? this.#qualifiedName(target.eClass()) : null;
-      children.push(this.#href(name, target, type));
+      children.push(this.#href(name, target, this.#typeOf(target, reference)));
     }
+  }
+
+  /** Whether the object is in no resource, which is reported as the options say. */
+  #isDangling(target: EObject): boolean {
+    if (target.eIsProxy() || target.eResource() !== null) {
+      return false;
+    }
+    this.#dangling++;
+    if (this.#settings.processDanglingHref !== "discard") {
+      formatSupport.reportError(this.#resource, {
+        kind: "DanglingHREF",
+        message: `an object of class '${target.eClass().name ?? ""}' is referred to but is in no resource`,
+      });
+    }
+    return true;
   }
 
   #href(name: string, target: EObject, type: string | null): Element {
     const attributes = type === null ? [] : [this.#type(type)];
-    const href = this.#uriOf(target);
-    if (href !== null) {
-      attributes.push(`href="${escapeAttribute(href)}"`);
-    }
+    attributes.push(`href="${this.#escapeAttribute(this.#uriOf(target))}"`);
     return { name, attributes, children: [] };
   }
 
-  /** The target's URI as seen from this resource, or null for an object that is in no resource. */
-  #uriOf(target: EObject): string | null {
+  #escapeAttribute(value: string): string {
+    return escape(value, true, this.#settings);
+  }
+
+  #escapeText(value: string): string {
+    return escape(value, false, this.#settings);
+  }
+
+  /** The URI, as seen from this resource, of a proxy or of an object that is in a resource. */
+  #uriOf(target: EObject): string {
     let resourceURI: URI;
     let fragment: string;
     if (target.eIsProxy()) {
@@ -209,15 +372,7 @@ class Writer {
       const text = proxy.toString();
       fragment = text.slice(text.indexOf("#") + 1);
     } else {
-      const resource = target.eResource();
-      if (resource === null) {
-        this.#dangling++;
-        formatSupport.reportError(this.#resource, {
-          kind: "DanglingHREF",
-          message: `an object of class '${target.eClass().name ?? ""}' is referred to but is in no resource`,
-        });
-        return null;
-      }
+      const resource = target.eResource() as Resource;
       resourceURI = resource.uri;
       fragment = resource.getURIFragment(target) as string;
     }
@@ -246,34 +401,64 @@ function persisted(feature: EStructuralFeature): boolean {
   return !feature.transient && !(feature.isReference && (feature as EReference).container);
 }
 
-function render(element: Element, indent: string, lines: string[]): void {
-  const start = `${indent}<${[element.name, ...element.attributes].join(" ")}`;
+/** The element as text, without a line break after it. */
+function render(element: Element, indent: string, settings: Settings): string {
+  const start = `${indent}<${element.name}${attributes(element, indent, settings)}`;
   if (element.text !== undefined) {
-    // Text can hold line breaks of its own; they are part of the value, not of the layout.
-    lines.push(...`${start}>${element.text}</${element.name}>`.split("\n"));
-  } else if (element.children.length === 0) {
-    lines.push(`${start}/>`);
-  } else {
-    lines.push(`${start}>`);
-    for (const child of element.children) {
-      render(child as Element, indent + INDENT, lines);
+    return `${start}>${element.text}</${element.name}>`;
+  }
+  if (element.children.length === 0) {
+    return `${start}/>`;
+  }
+  if (!settings.formatted) {
+    return `${start}>${element.children.map((child) => render(child, "", settings)).join("")}</${element.name}>`;
+  }
+  const children = element.children.map((child) => render(child, indent + INDENT, settings));
+  return `${start}>\n${children.join("\n")}\n${indent}</${element.name}>`;
+}
+
+/**
+ * An element's attributes, each after a space or, once the line is longer than the line width, at
+ * the start of a new line. The document element's own attributes are laid out as if the header's
+ * were not there, except that the first of them follows the header's line.
+ */
+function attributes(element: Element, indent: string, settings: Settings): string {
+  const width = settings.lineWidth;
+  const start = indent.length + 1 + element.name.length;
+  const header = element.headerLength ?? 0;
+  let out = "";
+  let headerLine = start;
+  let line = start;
+  element.attributes.forEach((attribute, index) => {
+    const own = index >= header;
+    const brokenInOwnRun = line > width;
+    if (own) {
+      line = brokenInOwnRun ? indent.length + ATTRIBUTE_INDENT.length + attribute.length : line + 1 + attribute.length;
     }
-    lines.push(`${indent}</${element.name}>`);
-  }
+    const broken = index <= header ? headerLine > width : brokenInOwnRun;
+    if (!own) {
+      headerLine = broken ? indent.length + ATTRIBUTE_INDENT.length + attribute.length : headerLine + 1 + attribute.length;
+    }
+    out += broken ? `\n${indent}${ATTRIBUTE_INDENT}${attribute}` : ` ${attribute}`;
+  });
+  return out;
 }
 
-/** Fails for a character XML 1.0 cannot hold, even as a reference. */
-function check(code: number): void {
-  if (code < 0x20 && code !== 0x9 && code !== 0xa && code !== 0xd) {
-    throw new SapwoodError("IllegalArgument", `the character U+${code.toString(16).toUpperCase().padStart(4, "0")} cannot be written in XML`);
+/** Fails for a character XML cannot hold, even as a reference; says whether it must be a reference. */
+function isControl(code: number, settings: Settings): boolean {
+  const control = code < 0x20 && code !== 0x9 && code !== 0xa && code !== 0xd;
+  const allowed = settings.xmlVersion === "1.1" && code !== 0;
+  if ((control && !allowed) || code === 0xfffe || code === 0xffff || (code >= 0xd800 && code <= 0xdfff)) {
+    throw new SapwoodError("IllegalArgument", `the character U+${code.toString(16).toUpperCase().padStart(4, "0")} cannot be written in XML ${settings.xmlVersion}`);
   }
+  return control;
 }
 
-function escape(value: string, attribute: boolean): string {
+function escape(value: string, attribute: boolean, settings: Settings): string {
   let out = "";
   for (const char of value) {
     const code = char.codePointAt(0) as number;
-    check(code);
+    const control = isControl(code, settings);
     if (char === "&") {
       out += "&amp;";
     } else if (char === "<") {
@@ -288,19 +473,11 @@ function escape(value: string, attribute: boolean): string {
       out += "&#x9;";
     } else if (!attribute && char === ">" && out.endsWith("]]")) {
       out += "&gt;";
-    } else if (code > 0x7e && code !== 0x7f) {
+    } else if (control || code > settings.lastLiteral) {
       out += `&#x${code.toString(16)};`;
     } else {
       out += char;
     }
   }
   return out;
-}
-
-function escapeAttribute(value: string): string {
-  return escape(value, true);
-}
-
-function escapeText(value: string): string {
-  return escape(value, false);
 }

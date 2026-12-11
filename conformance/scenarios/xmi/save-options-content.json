@@ -1,0 +1,509 @@
+{
+  "id": "xmi/save-options-content",
+  "level": 2,
+  "requires": "xmi",
+  "description": "XMI as Java EMF writes it with options that change what is written, on classes with subclasses and default values: KEEP_DEFAULT_CONTENT, SAVE_TYPE_INFORMATION, USE_ENCODED_ATTRIBUTE_STYLE, and LINE_WIDTH with xsi:type and href.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/b.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Box",
+      "as": "box"
+    },
+    {
+      "op": "create",
+      "class": "Box",
+      "as": "box2"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n1"
+    },
+    {
+      "op": "create",
+      "class": "Task",
+      "as": "t1"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n2"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n3"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "box"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rB",
+      "value": {
+        "ref": "box2"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "box2",
+      "feature": "items",
+      "values": [
+        {
+          "ref": "n1"
+        },
+        {
+          "ref": "t1"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "target": "box",
+      "feature": "items",
+      "value": {
+        "ref": "n2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "box",
+      "feature": "pick",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "box",
+      "feature": "pick",
+      "value": {
+        "ref": "t1"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "box",
+      "feature": "notes",
+      "values": [
+        {
+          "ref": "n2"
+        },
+        {
+          "ref": "n1"
+        }
+      ]
+    },
+    {
+      "op": "createProxy",
+      "class": "Task",
+      "as": "pt",
+      "uri": "mem:/c.xmi#//@items.3"
+    },
+    {
+      "op": "set",
+      "target": "box",
+      "feature": "pick",
+      "value": {
+        "ref": "pt"
+      }
+    },
+    {
+      "op": "createProxy",
+      "class": "Note",
+      "as": "pn",
+      "uri": "mem:/c.xmi#/9"
+    },
+    {
+      "op": "add",
+      "target": "box",
+      "feature": "notes",
+      "value": {
+        "ref": "pn"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "rS",
+      "uri": "mem:/s.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Sample",
+      "as": "s"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rS",
+      "value": {
+        "ref": "s"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rS",
+      "options": {
+        "KEEP_DEFAULT_CONTENT": true
+      }
+    },
+    {
+      "op": "set",
+      "target": "s",
+      "feature": "count",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "target": "s",
+      "feature": "boxedInt",
+      "value": null
+    },
+    {
+      "op": "set",
+      "target": "s",
+      "feature": "ratio",
+      "value": 1.5
+    },
+    {
+      "op": "addAll",
+      "target": "s",
+      "feature": "counts",
+      "values": [
+        1,
+        2
+      ]
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rS",
+      "options": {
+        "KEEP_DEFAULT_CONTENT": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rS"
+    },
+    {
+      "op": "set",
+      "target": "s",
+      "feature": "limit",
+      "value": "9"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rS",
+      "options": {
+        "KEEP_DEFAULT_CONTENT": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "KEEP_DEFAULT_CONTENT": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "SAVE_TYPE_INFORMATION": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rB",
+      "options": {
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rB",
+      "options": {
+        "SAVE_TYPE_INFORMATION": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "SAVE_TYPE_INFORMATION": true,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 0,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 7,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 8,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 11,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 12,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 29,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 30,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 48,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 49,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 56,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 57,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 64,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 65,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 67,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 68,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 118,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 119,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 183,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 184,
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 0
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 6
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 7
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 8
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 11
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 12
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 30
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 31
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 56
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 57
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 64
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 65
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 118
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 119
+      }
+    }
+  ]
+}

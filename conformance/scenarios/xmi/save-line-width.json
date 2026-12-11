@@ -1,0 +1,745 @@
+{
+  "id": "xmi/save-line-width",
+  "level": 2,
+  "requires": "xmi",
+  "description": "XMI as Java EMF writes it with the LINE_WIDTH option: where an element's attributes break onto new lines, for a single root with its namespace declarations, for an Ecore package, and for several roots.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b3"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "subShelves",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "s1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b1"
+        },
+        {
+          "ref": "b2"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "target": "s2",
+      "feature": "books",
+      "value": {
+        "ref": "b3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "writers",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "author",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "b1",
+      "feature": "related",
+      "values": [
+        {
+          "ref": "b3"
+        },
+        {
+          "ref": "b2"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "target": "lib",
+      "feature": "featured",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "translation",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "lib",
+      "feature": "pinned",
+      "value": {
+        "ref": "b3"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "title",
+      "value": "a&b<c>\"d\" \u00e9"
+    },
+    {
+      "op": "addAll",
+      "target": "b1",
+      "feature": "tags",
+      "values": [
+        "x<y & z",
+        "plain"
+      ]
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/b.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w9"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rB",
+      "value": {
+        "ref": "w9"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b3",
+      "feature": "author",
+      "value": {
+        "ref": "w9"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 0
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 9
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 10
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 15
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 16
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 28
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 29
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 33
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 34
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 48
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 49
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 51
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 52
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 67
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 68
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 69
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 73
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 74
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 109
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 110
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 133
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 134
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 300
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "rE",
+      "uri": "mem:/e.xmi"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EPackage",
+      "as": "p"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rE",
+      "value": {
+        "ref": "p"
+      }
+    },
+    {
+      "op": "set",
+      "target": "p",
+      "feature": "name",
+      "value": "pk"
+    },
+    {
+      "op": "set",
+      "target": "p",
+      "feature": "nsURI",
+      "value": "urn:x"
+    },
+    {
+      "op": "set",
+      "target": "p",
+      "feature": "nsPrefix",
+      "value": "pk"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "c"
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "eClassifiers",
+      "value": {
+        "ref": "c"
+      }
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "name",
+      "value": "K"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 0
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 12
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 13
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 14
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 15
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 16
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 17
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 24
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 25
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 32
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 33
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 38
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 39
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 54
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 55
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 56
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 57
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 67
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 68
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 121
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 122
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 173
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rE",
+      "options": {
+        "LINE_WIDTH": 174
+      }
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w2"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "b2",
+      "feature": "coauthors",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 0
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 7
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 8
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 11
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 12
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 16
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 17
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 18
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 25
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 26
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 27
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 31
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 32
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 51
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 52
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 53
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 54
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 60
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 61
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 76
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 77
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 113
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "LINE_WIDTH": 114
+      }
+    }
+  ]
+}
