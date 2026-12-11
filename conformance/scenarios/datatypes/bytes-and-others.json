@@ -1,0 +1,223 @@
+{
+ "id": "datatypes/bytes-and-others",
+ "level": 1,
+ "description": "Literals of EByteArray and of the data types without a simple value read and written back.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteArray",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteArray",
+   "literal": "00"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteArray",
+   "literal": "0AFF"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteArray",
+   "literal": "0aff"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteArray",
+   "literal": "0A F"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteArray",
+   "literal": "0AF"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteArray",
+   "literal": "GG"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteArray",
+   "literal": "0x0A"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteArray",
+   "literal": " 0A"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteArray",
+   "literal": "7F80"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteArray",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EJavaClass",
+   "literal": "java.lang.String"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EJavaClass",
+   "literal": "int"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EJavaClass",
+   "literal": "nope"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EJavaClass",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EJavaClass",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject",
+   "literal": "x"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EJavaObject",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EEnumerator",
+   "literal": "x"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EEnumerator",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EResource",
+   "literal": "x"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EResource",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EEList",
+   "literal": "x"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EEList",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EFeatureMapEntry",
+   "literal": "x"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EFeatureMapEntry",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDiagnosticChain",
+   "literal": "x"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDiagnosticChain",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EMap",
+   "literal": "x"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EMap",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ETreeIterator",
+   "literal": "x"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//ETreeIterator",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EFeatureMap",
+   "literal": "x"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EFeatureMap",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EResourceSet",
+   "literal": "x"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EResourceSet",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInvocationTargetException",
+   "literal": "x"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EInvocationTargetException",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteArray",
+   "literal": "A"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteArray",
+   "literal": "abc"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteArray",
+   "literal": "ÿ"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EByteArray",
+   "literal": "٣٣"
+  }
+ ]
+}

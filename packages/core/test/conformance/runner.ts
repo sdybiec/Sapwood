@@ -17,7 +17,10 @@ import {
   ResourceSet,
   SapwoodError,
   URI,
+  Decimal,
   type Adapter,
+  type EDataType,
+  type EFactory,
   type EAttribute,
   type EClass,
   type EOperation,
@@ -180,6 +183,12 @@ export class ScenarioRunner {
         return undefined;
       case "uri":
         return uriCall(step);
+      case "convert": {
+        const dataType = this.#decode({ uri: step["dataType"] }) as EDataType;
+        const factory = dataType.ePackage?.eGet("eFactoryInstance") as EFactory;
+        const value = factory.createFromString(dataType, (step["literal"] as string | null | undefined) ?? null);
+        return { value: this.#encode(value), literal: factory.convertToString(dataType, value) };
+      }
       case "createResource": {
         const resource = this.#resourceSet.createResource(step["uri"] as string, { useUUIDs: step["uuids"] === true });
         const name = step["as"] as string;
@@ -561,6 +570,9 @@ export class ScenarioRunner {
     }
     if (typeof value === "number" && !Number.isFinite(value)) {
       return String(value);
+    }
+    if (value instanceof Decimal) {
+      return value.toString();
     }
     return value;
   }

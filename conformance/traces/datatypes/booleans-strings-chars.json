@@ -1,0 +1,314 @@
+{
+  "scenario" : "datatypes/booleans-strings-chars",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "result" : {
+        "value" : true,
+        "literal" : "true"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : false,
+        "literal" : "false"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : true,
+        "literal" : "true"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : true,
+        "literal" : "true"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : true,
+        "literal" : "true"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : false,
+        "literal" : "false"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : true,
+        "literal" : "true"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "",
+        "literal" : ""
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "abc",
+        "literal" : "abc"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : " x ",
+        "literal" : " x "
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "line\nbreak",
+        "literal" : "line\nbreak"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "a",
+        "literal" : "97"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "a",
+        "literal" : "97"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IndexOutOfBounds"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "é",
+        "literal" : "233"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "a",
+        "literal" : "97"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "\u0000",
+        "literal" : "0"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : " ",
+        "literal" : "32"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "\u0000",
+        "literal" : "0"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "\\",
+        "literal" : "92"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "a",
+        "literal" : "97"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "a",
+        "literal" : "97"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IndexOutOfBounds"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "a",
+        "literal" : "97"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "￿",
+        "literal" : "65535"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "A",
+        "literal" : "65"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "A",
+        "literal" : "65"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "￿",
+        "literal" : "65535"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "\u0000",
+        "literal" : "0"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "1",
+        "literal" : "49"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "\u0003",
+        "literal" : "3"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "\t",
+        "literal" : "9"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "1",
+        "literal" : "49"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "a",
+        "literal" : "97"
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

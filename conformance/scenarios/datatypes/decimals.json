@@ -1,0 +1,223 @@
+{
+ "id": "datatypes/decimals",
+ "level": 1,
+ "description": "Literals of EBigDecimal read and written back.",
+ "metamodel": "metamodels/library.ecore",
+ "steps": [
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "0.0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "-0.0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "0.00"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "1"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "1.10"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "-1.10"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "+1"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "1E+3"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "1e3"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "1E3"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "1E-10"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "0.0000001"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "0.000001"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "123.456e2"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "123.456E-2"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "1E400"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "1E-400"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "12345678901234567890.12345678901234567890"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": ".5"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "5."
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "0E+3"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "0E-7"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "100"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "1.0E2"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": ""
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": " 1"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "NaN"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "Infinity"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "1,5"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": null
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "٣"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "1e"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "1E+"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "-.5"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "-0"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "-0E+2"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "1E2147483647"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "1E-2147483648"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "0.000000"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "0.0000000"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "00123.4500"
+  },
+  {
+   "op": "convert",
+   "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal",
+   "literal": "1d"
+  }
+ ]
+}

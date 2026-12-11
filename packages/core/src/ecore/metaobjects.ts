@@ -14,7 +14,15 @@ import {
 } from "../eobject.js";
 import { illegalArgument, indexOutOfBounds, unsupported, wrongType } from "../errors.js";
 import { EventType, NO_INDEX } from "../notification.js";
-import { createFromString, intrinsicDefault, valueKind } from "./data-types.js";
+import { Decimal } from "../decimal.js";
+import {
+  convertToString,
+  createFromString,
+  type DataTypeConversion,
+  intrinsicDefault,
+  setConversion,
+  valueKind,
+} from "./data-types.js";
 import * as F from "./feature-ids.js";
 
 /** The namespace URI of the Ecore package. */
@@ -454,8 +462,12 @@ export class EDataType extends EClassifier {
         return value instanceof Date;
       case "bytes":
         return value instanceof Uint8Array;
+      case "decimal":
+        return value instanceof Decimal;
+      case "string":
+        return typeof value === "string";
       default:
-        return this.instanceClassName === "java.lang.String" ? typeof value === "string" : value !== undefined && value !== null;
+        return value !== undefined && value !== null;
     }
   }
 }
@@ -515,23 +527,22 @@ export class EFactory extends EModelElement {
   /** Reads a value of a data type of this factory's package from its text. */
   createFromString(dataType: EDataType, literal: string | null): unknown {
     this.#check(dataType);
-    if (literal === null) {
-      return null;
-    }
-    const value = dataType.createFromString(literal);
-    if (!dataType.isInstance(value)) {
-      throw illegalArgument(`'${literal}' is not a value of '${dataType.name}'`);
-    }
-    return value;
+    return createFromString(dataType, literal);
   }
 
   /** Writes a value of a data type of this factory's package as text. */
   convertToString(dataType: EDataType, value: unknown): string | null {
     this.#check(dataType);
-    if (value === null || value === undefined) {
-      return null;
-    }
-    return value instanceof EEnumLiteral ? value.literal : String(value);
+    return convertToString(dataType, value);
+  }
+
+  /**
+   * Gives a data type of this factory's package its own conversion between literals and values, for
+   * a type the runtime does not know; null removes it. Null values never reach the conversion.
+   */
+  setConversion(dataType: EDataType, conversion: DataTypeConversion | null): void {
+    this.#check(dataType);
+    setConversion(dataType, conversion);
   }
 
   #check(dataType: EDataType): void {

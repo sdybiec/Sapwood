@@ -1,0 +1,173 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "types",
+  "nsURI" : "http://sapwood.example/conformance/types/1.0.0",
+  "nsPrefix" : "types",
+  "eClassifiers" : [
+    {
+      "$id" : "//TInt",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TInt",
+      "instanceClassName" : "int"
+    },
+    {
+      "$id" : "//TInteger",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TInteger",
+      "instanceClassName" : "java.lang.Integer"
+    },
+    {
+      "$id" : "//TShort",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TShort",
+      "instanceClassName" : "short"
+    },
+    {
+      "$id" : "//TByte",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TByte",
+      "instanceClassName" : "java.lang.Byte"
+    },
+    {
+      "$id" : "//TLong",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TLong",
+      "instanceClassName" : "long"
+    },
+    {
+      "$id" : "//TLongObject",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TLongObject",
+      "instanceClassName" : "java.lang.Long"
+    },
+    {
+      "$id" : "//TBigInteger",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TBigInteger",
+      "instanceClassName" : "java.math.BigInteger"
+    },
+    {
+      "$id" : "//TDouble",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TDouble",
+      "instanceClassName" : "double"
+    },
+    {
+      "$id" : "//TFloat",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TFloat",
+      "instanceClassName" : "java.lang.Float"
+    },
+    {
+      "$id" : "//TDecimal",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TDecimal",
+      "instanceClassName" : "java.math.BigDecimal"
+    },
+    {
+      "$id" : "//TBoolean",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TBoolean",
+      "instanceClassName" : "boolean"
+    },
+    {
+      "$id" : "//TBooleanObject",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TBooleanObject",
+      "instanceClassName" : "java.lang.Boolean"
+    },
+    {
+      "$id" : "//TChar",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TChar",
+      "instanceClassName" : "char"
+    },
+    {
+      "$id" : "//TCharacter",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TCharacter",
+      "instanceClassName" : "java.lang.Character"
+    },
+    {
+      "$id" : "//TString",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TString",
+      "instanceClassName" : "java.lang.String"
+    },
+    {
+      "$id" : "//TDate",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TDate",
+      "instanceClassName" : "java.util.Date"
+    },
+    {
+      "$id" : "//TBytes",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TBytes",
+      "instanceClassName" : "byte[]"
+    },
+    {
+      "$id" : "//TObject",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TObject",
+      "instanceClassName" : "java.lang.Object"
+    },
+    {
+      "$id" : "//TUuid",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TUuid",
+      "instanceClassName" : "java.util.UUID"
+    },
+    {
+      "$id" : "//TMissing",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TMissing",
+      "instanceClassName" : "com.example.Missing"
+    },
+    {
+      "$id" : "//TNone",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TNone"
+    },
+    {
+      "$id" : "//TTransient",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "name" : "TTransient",
+      "instanceClassName" : "java.lang.String",
+      "serializable" : false
+    },
+    {
+      "$id" : "//Tone",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+      "name" : "Tone",
+      "eLiterals" : [
+        {
+          "$id" : "//Tone/LOW",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "LOW"
+        },
+        {
+          "$id" : "//Tone/MID",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "MID",
+          "value" : 1
+        },
+        {
+          "$id" : "//Tone/HIGH",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "HIGH",
+          "value" : 5,
+          "literal" : "high!"
+        },
+        {
+          "$id" : "//Tone/Mid",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Mid",
+          "value" : 7,
+          "literal" : "LOW"
+        }
+      ]
+    }
+  ]
+}

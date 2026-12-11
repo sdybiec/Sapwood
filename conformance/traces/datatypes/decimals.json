@@ -1,0 +1,299 @@
+{
+  "scenario" : "datatypes/decimals",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "result" : {
+        "value" : "0",
+        "literal" : "0"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "0.0",
+        "literal" : "0.0"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "0.0",
+        "literal" : "0.0"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "0.00",
+        "literal" : "0.00"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "1",
+        "literal" : "1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "1.10",
+        "literal" : "1.10"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "-1.10",
+        "literal" : "-1.10"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "1",
+        "literal" : "1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "1E+3",
+        "literal" : "1E+3"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "1E+3",
+        "literal" : "1E+3"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "1E+3",
+        "literal" : "1E+3"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "1E-10",
+        "literal" : "1E-10"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "1E-7",
+        "literal" : "1E-7"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "0.000001",
+        "literal" : "0.000001"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "12345.6",
+        "literal" : "12345.6"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "1.23456",
+        "literal" : "1.23456"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "1E+400",
+        "literal" : "1E+400"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "1E-400",
+        "literal" : "1E-400"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "12345678901234567890.12345678901234567890",
+        "literal" : "12345678901234567890.12345678901234567890"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "0.5",
+        "literal" : "0.5"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "5",
+        "literal" : "5"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "0E+3",
+        "literal" : "0E+3"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "0E-7",
+        "literal" : "0E-7"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "100",
+        "literal" : "100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "1.0E+2",
+        "literal" : "1.0E+2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : null,
+        "literal" : null
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "3",
+        "literal" : "3"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "-0.5",
+        "literal" : "-0.5"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "0",
+        "literal" : "0"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "0E+2",
+        "literal" : "0E+2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "1E+2147483647",
+        "literal" : "1E+2147483647"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "0.000000",
+        "literal" : "0.000000"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "0E-7",
+        "literal" : "0E-7"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : "123.4500",
+        "literal" : "123.4500"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

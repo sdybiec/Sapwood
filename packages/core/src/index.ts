@@ -78,3 +78,5 @@ export {
   type URIHandler,
 } from "./storage.js";
 export { URI } from "./uri.js";
+export { Decimal } from "./decimal.js";
+export type { DataTypeConversion } from "./ecore/data-types.js";
