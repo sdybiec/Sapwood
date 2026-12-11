@@ -123,7 +123,15 @@ describe("Resource.save and Resource.load", () => {
     expect(await kindOf(() => set.createResource("mem:/a.bin").save())).toBe("Unsupported");
     const missing = set.createResource("mem:/missing.json");
     expect(await kindOf(() => missing.load())).toBe("IllegalArgument");
-    expect(missing.isLoaded).toBe(false);
+    // As on Java EMF, the resource is then loaded and empty, and is not read again until unloaded.
+    expect(missing.isLoaded).toBe(true);
+    expect(missing.errors).toEqual([]);
+    await store.write("mem:/missing.json", new TextEncoder().encode(`{"eClass":"${NS}Note"}`));
+    await missing.load();
+    expect(missing.contents.size).toBe(0);
+    missing.unload();
+    await missing.load();
+    expect(missing.contents.size).toBe(1);
   });
 
   it("counts a resource as loaded when the stored text is refused", async () => {
@@ -235,7 +243,7 @@ describe("resolution through URI handlers", () => {
     expect(reader.getResource("mem:/dir/b.json")?.contents.get(0)).toBe(pick);
   });
 
-  it("leaves a proxy in place and reports it when its resource is not stored", async () => {
+  it("leaves a proxy in place when its resource is not stored, and reports that on the resource", async () => {
     const store = new MemoryURIHandler();
     await store.write("mem:/a.json", new TextEncoder().encode(`{"eClass":"${NS}Box","notes":[{"eClass":"${NS}Note","$ref":"gone.json#/"}]}`));
     const set = newSet(store);
@@ -243,7 +251,10 @@ describe("resolution through URI handlers", () => {
     await r.load();
     await set.resolveAll();
     expect((r.contents.get(0).eGet("notes") as EList<EObject>).get(0).eIsProxy()).toBe(true);
-    expect(r.errors.some((e) => e.uri?.toString() === "mem:/gone.json#/")).toBe(true);
+    expect(r.errors).toEqual([]);
+    const gone = set.getResource("mem:/gone.json");
+    expect(gone?.isLoaded).toBe(true);
+    expect(gone?.errors.map((e) => e.kind)).toEqual(["IO"]);
   });
 });
 

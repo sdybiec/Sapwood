@@ -1,0 +1,255 @@
+{
+ "id": "xmi/load-stored",
+ "level": 2,
+ "requires": "xmi",
+ "description": "Loading a resource from where its URI is stored: a stored document is read; nothing stored, or a document the reader cannot take, fails and leaves the resource with an error.",
+ "metamodel": "metamodels/catalog.ecore",
+ "steps": [
+  {
+   "op": "store",
+   "uri": "mem:/docs/other.xmi",
+   "xml": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+    "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+    "  <catalog:Note name=\"a\"/>",
+    "  <catalog:Note name=\"b\"/>",
+    "</xmi:XMI>"
+   ]
+  },
+  {
+   "op": "store",
+   "uri": "mem:/docs/third.xmi",
+   "xml": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+    "<catalog:Box xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+    "  <pick xsi:type=\"catalog:Note\" href=\"other.xmi#/0\"/>",
+    "  <notes href=\"main.xmi#/0/@first\"/>",
+    "  <notes href=\"deep/fourth.xmi#/\"/>",
+    "  <first name=\"third-first\"/>",
+    "</catalog:Box>"
+   ]
+  },
+  {
+   "op": "store",
+   "uri": "mem:/docs/deep/fourth.xmi",
+   "xml": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+    "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" name=\"four\"/>"
+   ]
+  },
+  {
+   "op": "store",
+   "uri": "mem:/docs/parts.xmi",
+   "xml": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+    "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" name=\"part\"/>"
+   ]
+  },
+  {
+   "op": "store",
+   "uri": "mem:/docs/bad.xmi",
+   "xml": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+    "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" name=\"broken\">"
+   ]
+  },
+  {
+   "op": "store",
+   "uri": "mem:/docs/empty.xmi",
+   "xml": []
+  },
+  {
+   "op": "store",
+   "uri": "mem:/docs/unknown.xmi",
+   "xml": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+    "<nope:Thing xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:nope=\"http://sapwood.example/nope\"/>"
+   ]
+  },
+  {
+   "op": "createResource",
+   "as": "r",
+   "uri": "mem:/docs/third.xmi"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "r"
+  },
+  {
+   "op": "loadStored",
+   "resource": "r",
+   "names": {
+    "box": "/"
+   }
+  },
+  {
+   "op": "isLoaded",
+   "resource": "r"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "r"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "r"
+  },
+  {
+   "op": "get",
+   "target": "box",
+   "feature": "notes"
+  },
+  {
+   "op": "findResource",
+   "uri": "mem:/docs/other.xmi"
+  },
+  {
+   "op": "loadStored",
+   "resource": "r"
+  },
+  {
+   "op": "createResource",
+   "as": "m",
+   "uri": "mem:/docs/missing.xmi"
+  },
+  {
+   "op": "loadStored",
+   "resource": "m"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "m"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "m"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "m"
+  },
+  {
+   "op": "loadStored",
+   "resource": "m"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "m"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "m"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "m"
+  },
+  {
+   "op": "store",
+   "uri": "mem:/docs/missing.xmi",
+   "xml": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+    "<catalog:Note xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" name=\"found\"/>"
+   ]
+  },
+  {
+   "op": "loadStored",
+   "resource": "m"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "m"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "m"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "m"
+  },
+  {
+   "op": "createResource",
+   "as": "b",
+   "uri": "mem:/docs/bad.xmi"
+  },
+  {
+   "op": "loadStored",
+   "resource": "b"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "b"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "b"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "b"
+  },
+  {
+   "op": "createResource",
+   "as": "e",
+   "uri": "mem:/docs/empty.xmi"
+  },
+  {
+   "op": "loadStored",
+   "resource": "e"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "e"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "e"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "e"
+  },
+  {
+   "op": "createResource",
+   "as": "u",
+   "uri": "mem:/docs/unknown.xmi"
+  },
+  {
+   "op": "loadStored",
+   "resource": "u"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "u"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "u"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "u"
+  },
+  {
+   "op": "unload",
+   "resource": "r"
+  },
+  {
+   "op": "loadStored",
+   "resource": "r"
+  },
+  {
+   "op": "isLoaded",
+   "resource": "r"
+  },
+  {
+   "op": "diagnostics",
+   "resource": "r"
+  },
+  {
+   "op": "resourceContents",
+   "resource": "r"
+  }
+ ]
+}

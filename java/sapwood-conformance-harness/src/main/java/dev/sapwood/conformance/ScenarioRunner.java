@@ -56,6 +56,10 @@ final class ScenarioRunner {
   private final ResourceSet resourceSet = new ResourceSetImpl();
   private final Map<String, Adapter> adapters = new LinkedHashMap<>();
   private final Map<Adapter, String> adapterNames = new IdentityHashMap<>();
+  /** Documents a "store" step stored, by URI; null until the first such step. */
+  private Map<String, byte[]> stored;
+  /** The names "store" steps gave to resources that demand loading creates, by URI. */
+  private final Map<String, String> demandNames = new LinkedHashMap<>();
   private EPackage metamodel;
 
   ScenarioRunner(ObjectMapper mapper, Metamodels metamodels) {
@@ -466,6 +470,52 @@ final class ScenarioRunner {
       case "resourceUri" -> {
         URI uri = resource(step).getURI();
         return uri == null ? mapper.nullNode() : mapper.getNodeFactory().textNode(uri.toString());
+      }
+      case "store" -> {
+        // Puts a document where the resource set reads from, so that resolving a proxy can load
+        // it on demand; without "xml" nothing is stored. "as" names the resource that demand
+        // loading creates for this URI, and its notifications are recorded from then on.
+        if (stored == null) {
+          stored = new LinkedHashMap<>();
+          resourceSet.getURIConverter().getURIHandlers().add(0, new StoreHandler());
+          resourceSet.eAdapters().add(new DemandNamer());
+        }
+        String uri = step.get("uri").asText();
+        if (step.has("xml")) {
+          List<String> lines = new ArrayList<>();
+          step.get("xml").forEach(line -> lines.add(line.asText()));
+          stored.put(uri, String.join("\n", lines).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        }
+        if (step.hasNonNull("as")) {
+          demandNames.put(uri, step.get("as").asText());
+        }
+        return null;
+      }
+      case "loadStored" -> {
+        // Loads the resource from where its URI is stored.
+        Resource resource = resource(step);
+        try {
+          resource.load(null);
+        } catch (java.io.IOException e) {
+          // Nothing stored, or a document the reader cannot take: "diagnostics" says which.
+          throw new IllegalArgumentException(e);
+        } finally {
+          if (step.hasNonNull("names")) {
+            step.get("names")
+                .fields()
+                .forEachRemaining(
+                    entry -> {
+                      EObject object = resource.getEObject(entry.getValue().asText());
+                      if (object == null) {
+                        throw new HarnessError("nothing at " + entry.getValue().asText());
+                      }
+                      objects.put(entry.getKey(), object);
+                      names.put(object, entry.getKey());
+                      object.eAdapters().add(new Recorder());
+                    });
+          }
+        }
+        return null;
       }
       case "findResource" -> {
         // Never loads or creates: only a resource the set already has.
@@ -1293,7 +1343,12 @@ final class ScenarioRunner {
     }
     if (value instanceof Resource.Diagnostic diagnostic) {
       // A diagnostic's text holds object identities; its kind is what can be compared.
-      return mapper.createObjectNode().put("diagnostic", diagnostic.getClass().getSimpleName().replaceAll("Exception$", ""));
+      // A document that could not be read at all is "IO", whichever class Java EMF wraps it in.
+      String kind =
+          diagnostic instanceof Throwable thrown && thrown.getCause() instanceof java.io.IOException
+              ? "IO"
+              : diagnostic.getClass().getSimpleName().replaceAll("Exception$", "");
+      return mapper.createObjectNode().put("diagnostic", kind);
     }
     if (value instanceof Collection<?> collection) {
       ArrayNode array = mapper.createArrayNode();
@@ -1350,6 +1405,46 @@ final class ScenarioRunner {
     public void notifyChanged(Notification n) {
       super.notifyChanged(n);
       recorder.notifyChanged(n);
+    }
+  }
+
+  /** Serves every {@code mem:} URI from the documents the scenario stored. */
+  private final class StoreHandler extends org.eclipse.emf.ecore.resource.impl.URIHandlerImpl {
+    @Override
+    public boolean canHandle(URI uri) {
+      return "mem".equals(uri.scheme());
+    }
+
+    @Override
+    public java.io.InputStream createInputStream(URI uri, Map<?, ?> options) throws java.io.IOException {
+      byte[] document = stored.get(uri.toString());
+      if (document == null) {
+        throw new java.io.FileNotFoundException(uri.toString());
+      }
+      return new java.io.ByteArrayInputStream(document);
+    }
+
+    @Override
+    public boolean exists(URI uri, Map<?, ?> options) {
+      return stored.containsKey(uri.toString());
+    }
+  }
+
+  /** Names a resource that demand loading adds to the resource set, and records what it notifies. */
+  private final class DemandNamer extends AdapterImpl {
+    @Override
+    public void notifyChanged(Notification n) {
+      if (n.getEventType() == Notification.ADD
+          && n.getNewValue() instanceof Resource resource
+          && resource.getURI() != null
+          && !resourceNames.containsKey(resource)) {
+        String name = demandNames.get(resource.getURI().toString());
+        if (name != null) {
+          resources.put(name, resource);
+          resourceNames.put(resource, name);
+          resource.eAdapters().add(new Recorder());
+        }
+      }
     }
   }
 

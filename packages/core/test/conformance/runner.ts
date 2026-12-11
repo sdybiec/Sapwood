@@ -11,6 +11,7 @@ import {
   isFeatureMapEntry,
   createProxy,
   loadEmfJson,
+  MemoryURIHandler,
   saveEmfJson,
   stringifyEmfJson,
   type JsonValue,
@@ -91,6 +92,10 @@ export class ScenarioRunner {
   readonly #resourceSet = new ResourceSet();
   /** The resource a `setMetamodelUri` step put the metamodel in. */
   #metamodelResource: Resource | null = null;
+  /** Where `store` steps keep documents; null until the first such step. */
+  #store: MemoryURIHandler | null = null;
+  /** The names `store` steps gave to resources that loading on demand creates, by URI. */
+  readonly #demandNames = new Map<string, string>();
   #notifications: unknown[] = [];
   readonly #adapters = new Map<string, Adapter>();
   readonly #adapterNames = new Map<Adapter, string>();
@@ -327,6 +332,47 @@ export class ScenarioRunner {
         return undefined;
       case "resourceUri":
         return this.#resource(step).uri.toString();
+      case "store": {
+        // Puts a document where the resource set reads from. A resource that resolution creates
+        // for a URI is named, and recorded, when its document is first asked for.
+        if (this.#store === null) {
+          const store = new MemoryURIHandler();
+          this.#store = store;
+          this.#resourceSet.uriConverter.handlers.unshift({
+            canHandle: (uri) => store.canHandle(uri),
+            read: (uri) => {
+              const resource = this.#resourceSet.getResource(uri);
+              const name = this.#demandNames.get(uri.toString());
+              if (resource !== null && name !== undefined && !this.#resourceNames.has(resource)) {
+                this.#resources.set(name, resource);
+                this.#resourceNames.set(resource, name);
+                resource.eAdapters().add(this.#recorder);
+              }
+              return store.read(uri);
+            },
+            write: (uri, contents, contentType) => store.write(uri, contents, contentType),
+            exists: (uri) => store.exists(uri),
+            delete: (uri) => store.delete(uri),
+          });
+        }
+        const uri = step["uri"] as string;
+        if (step["xml"] !== undefined) {
+          await this.#store.write(uri, new TextEncoder().encode((step["xml"] as string[]).join("\n")));
+        }
+        if (step["as"] !== undefined) {
+          this.#demandNames.set(uri, step["as"] as string);
+        }
+        return undefined;
+      }
+      case "loadStored": {
+        const resource = this.#resource(step);
+        try {
+          await resource.load();
+        } finally {
+          this.#bind(resource, step["names"] as Record<string, string> | undefined);
+        }
+        return undefined;
+      }
       case "findResource":
         return this.#encode(this.#resourceSet.getResource(step["uri"] as string));
       case "isLoaded":

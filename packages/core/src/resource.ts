@@ -29,6 +29,7 @@ import {
   ResourceFormatRegistry,
   URIConverter,
   type ResourceFormat,
+  type StoredContents,
   type URIHandler,
 } from "./storage.js";
 import { splitFragment as splitURI, URI } from "./uri.js";
@@ -58,6 +59,9 @@ export interface ResourceDiagnostic {
   /** The URI that could not be loaded or resolved, when there is one. */
   readonly uri?: URI;
 }
+
+/** Errors a URI handler raised while reading a resource's document. */
+const unreadable = new WeakSet<object>();
 
 let removeRoot: (resource: Resource, root: BasicEObject) => void;
 let reportError: (resource: Resource, diagnostic: ResourceDiagnostic) => void;
@@ -527,7 +531,20 @@ export class Resource {
       return;
     }
     const handler = this.#handler();
-    const stored = await handler.read(this.uri);
+    let stored: StoredContents;
+    try {
+      stored = await handler.read(this.uri);
+    } catch (e) {
+      // As recorded on Java EMF: a resource whose document cannot be read is loaded, and empty.
+      if (!this.#loaded) {
+        internalBeginLoad(this);
+        internalEndLoad(this);
+      }
+      if (typeof e === "object" && e !== null) {
+        unreadable.add(e);
+      }
+      throw e;
+    }
     if (this.#loaded) {
       return;
     }
@@ -1079,7 +1096,7 @@ export class ResourceSet {
       const uri = proxy.eProxyURI() as URI;
       const found = this.getEObject(uri);
       if (found === null || found === proxy) {
-        this.#reportUnresolved(object, uri);
+        // As recorded on Java EMF, the proxy stays and nothing is reported.
         return null;
       }
       const type = (feature as EReference).eReferenceType;
@@ -1136,13 +1153,6 @@ export class ResourceSet {
     }
   }
 
-  #reportUnresolved(holder: BasicEObject, uri: URI): void {
-    const errors = holder.eResource()?.errors;
-    if (errors !== undefined && !errors.some((e) => e.uri !== undefined && e.uri.equals(uri))) {
-      errors.push({ message: `unresolved reference '${uri}'`, uri });
-    }
-  }
-
   async #ensureLoaded(uri: string): Promise<void> {
     const existing = this.getResource(uri);
     const load =
@@ -1156,7 +1166,21 @@ export class ResourceSet {
       loading = load(resource)
         .then(() => markLoaded(resource))
         .catch((e: unknown) => {
-          resource.errors.push({ message: e instanceof Error ? e.message : String(e), uri: URI.createURI(uri) });
+          // As recorded on Java EMF: the resource is loaded whatever happened, so it is not tried
+          // again until it is unloaded. A reader has reported its own errors; a document that
+          // could not be read at all is reported here.
+          if (!resource.isLoaded) {
+            internalBeginLoad(resource);
+            internalEndLoad(resource);
+          }
+          const io = typeof e === "object" && e !== null && unreadable.has(e);
+          if (io || resource.errors.length === 0) {
+            reportError(resource, {
+              message: e instanceof Error ? e.message : String(e),
+              ...(io ? { kind: "IO" } : {}),
+              uri: URI.createURI(uri),
+            });
+          }
         })
         .finally(() => this.#loading.delete(uri));
       this.#loading.set(uri, loading);
