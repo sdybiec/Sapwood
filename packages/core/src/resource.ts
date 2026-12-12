@@ -17,8 +17,10 @@ import {
   internalSetFrozen,
   internalSetProxyURI,
   internalSlotsOf,
+  featureOf,
   notify,
   type EObject,
+  type FeatureRef,
 } from "./eobject.js";
 import { isFeatureMapEntry } from "./feature-map.js";
 import { illegalArgument, indexOutOfBounds, SapwoodError, unsupported, wrongType } from "./errors.js";
@@ -1081,9 +1083,8 @@ export class ResourceSet {
    * notifications, and returns the feature's value. The asynchronous counterpart of Java EMF's
    * resolving `eGet`.
    */
-  async resolveFeature(object: EObject, featureOrName: EStructuralFeature | string): Promise<unknown> {
-    const feature =
-      typeof featureOrName === "string" ? object.eClass().getEStructuralFeature(featureOrName) : featureOrName;
+  async resolveFeature(object: EObject, featureOrName: FeatureRef): Promise<unknown> {
+    const feature = featureOf(object, featureOrName);
     if (feature === null) {
       throw illegalArgument(`class '${object.eClass().name}' has no feature '${String(featureOrName)}'`);
     }

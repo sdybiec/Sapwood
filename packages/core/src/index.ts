@@ -13,7 +13,7 @@ export const PROTOCOL_VERSION = "0.0.0";
 export { type EList } from "./elist.js";
 export { createFeatureMapEntry, isFeatureMapEntry, type FeatureMap, type FeatureMapEntry } from "./feature-map.js";
 export { createCDATAEntry, createCommentEntry, createTextEntry, MixedContent } from "./mixed.js";
-export { BasicEObject, type EObject } from "./eobject.js";
+export { BasicEObject, type EObject, type FeatureRef } from "./eobject.js";
 export { SapwoodError, type ErrorKind } from "./errors.js";
 export {
   compareVersions,
@@ -24,7 +24,7 @@ export {
   type Version,
   type VersionedNsURI,
 } from "./versions.js";
-export { create, createProxy } from "./factory.js";
+export { create, createProxy, setInstanceConstructor, type InstanceConstructor } from "./factory.js";
 export { EContentAdapter } from "./content-adapter.js";
 export {
   AdapterList,
