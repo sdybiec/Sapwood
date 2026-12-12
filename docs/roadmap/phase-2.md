@@ -20,7 +20,7 @@ Phase 1 is complete; see [phase-1.md](phase-1.md). This table tracks what phase 
 | Change model: `ChangeRecorder`, `ChangeDescription`, apply and reverse | `change` | Done | `change/*` (9 scenarios), ADR 0021. Open: feature maps and proxies in a recording |
 | Change model: the Sapwood Protocol change format; transactions | `change` | Done | The change description as emfjson, as Java EMF writes it: `change/emfjson`, and with IDs: `change/emfjson-ids` (ADR 0022). Transactions: `Transactions`, Sapwood's own design with unit tests (ADR 0023). Left to the synchronization phase: an object that returns to a resource has lost its ID |
 | `sapwood-java`: protocol adapter over Java EMF's change model | Java | Done | `dev.sapwood.protocol.ChangeFormat` writes and reads the change format and resolves references on read; the harness records `change/emfjson*` through it, with no trace changed (ADR 0022). Session messages belong to the reference server, phase 3 |
-| TypeScript code generator | `codegen` | Partly | `@sapwood/codegen` with a CLI: package module with embedded emfjson metamodel, feature constants, factory, one interface and class per `EClass`, enums as frozen literals, `eGet` and `eSet` typed by feature ID (ADR 0025). The 77 library scenarios pass on the generated classes. Not yet: `.genmodel`, subpackages, operation and derived feature stubs, build-tool plugin. |
+| TypeScript code generator | `codegen` | Partly | `@sapwood/codegen` with a CLI: package module with embedded emfjson metamodel, feature constants, factory, one interface and class per `EClass`, enums as frozen literals, `eGet` and `eSet` typed by feature ID, operations and derived features with hand-written bodies in files the generator never overwrites (ADR 0025). The library and shapes scenarios pass on the generated classes. Not yet: `.genmodel`, subpackages, build-tool plugin. |
 | Version detection from nsURI; multi-version package registry | `core` | Done | `versionOf`, `PackageRegistry.versions` and `require`, `ResourceFormat.rootNsURI` for XMI and emfjson, `VersionMismatch` and `readOnlyOlderVersions` in `Resource.load`; Sapwood's own design with unit tests (ADR 0024) |
 
 ## Order of work
@@ -36,6 +36,6 @@ Phase 1 is complete; see [phase-1.md](phase-1.md). This table tracks what phase 
 From the specification's open questions:
 
 - **Time zone of `EDate` literals**: Sapwood writes UTC; Java EMF writes the JVM's zone. This decides whether a file Java wrote outside UTC round-trips byte for byte.
-- **First consuming project**: which project adopts the runtime first.
-- **Metamodel export**: whether the generator reads Cambium's `.evolution` model or Cambium's build emits the npm package. Needed before the code generator.
+- **First consuming project**: which project adopts the runtime first; narrowed to Bindery or Vellum.
+- **Metamodel export**: decided. Cambium's build exports a plain evolution manifest (versions in order, each `.ecore`, nsURI and hash) and the generator reads it. The manifest's format is to be agreed with Cambium; the generator's manifest input comes after it.
 - **EMF baseline**: how behavior changes in later Java EMF releases are tracked.

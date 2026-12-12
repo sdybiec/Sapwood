@@ -23,7 +23,12 @@ export async function generateFromEcore(ecorePath: string, outDir: string, optio
   const files = generate(await readEcoreFile(ecorePath), options);
   await mkdir(outDir, { recursive: true });
   for (const file of files) {
-    await writeFile(join(outDir, file.path), file.contents);
+    // A file of hand-written bodies is written only when it does not exist yet.
+    await writeFile(join(outDir, file.path), file.contents, file.keep === true ? { flag: "wx" } : {}).catch((e: unknown) => {
+      if (!(file.keep === true && (e as { code?: string }).code === "EEXIST")) {
+        throw e;
+      }
+    });
   }
   return files;
 }
