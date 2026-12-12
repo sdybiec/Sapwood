@@ -2,8 +2,7 @@
 
 import { type EClass, type EOperation, type FeatureRef } from "@sapwood/core";
 import { ShapesFeatures, ShapesOperations, ShapesPackage } from "./shapes-package.js";
-import { CircleImpl } from "./Circle.js";
-import type { Circle } from "./Circle.js";
+import { CircleImpl, type Circle } from "./Circle.js";
 import * as DiscBody from "./Disc.body.js";
 
 /** The 'Disc' class of the 'shapes' package. */

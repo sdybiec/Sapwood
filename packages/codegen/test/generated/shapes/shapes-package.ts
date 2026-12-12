@@ -253,7 +253,11 @@ function load(): EPackage {
       object.eSet("eType", type);
     }
   }
-  globalRegistry.register(pkg);
+  // The package and every package nested in it are registered under their namespace URIs.
+  const all = (p: EPackage): EPackage[] => [p, ...[...p.eSubpackages].flatMap(all)];
+  for (const p of all(pkg)) {
+    globalRegistry.register(p);
+  }
   return pkg;
 }
 

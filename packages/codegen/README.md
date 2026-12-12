@@ -26,4 +26,6 @@ For each package the generator writes:
 
 Generated and dynamic objects share a resource and a change stream: the generated classes subclass the reflective core and store nothing of their own. Design notes are in `docs/decisions/0025-code-generator.md`.
 
-Not yet supported: `.genmodel` files, subpackages, and build-tool plugins.
+A nested package's files go in a folder of its name, and the root's index exports it as a namespace, such as `inner.deep`.
+
+Not yet supported: `.genmodel` files, Cambium's evolution manifest, and build-tool plugins.

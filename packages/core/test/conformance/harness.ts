@@ -112,6 +112,11 @@ export function defineConformanceTests(requires: string | null = null, extension
     if (given !== undefined && (scenario.metamodel === undefined || given[scenario.metamodel] === undefined)) {
       continue;
     }
+    // A scenario whose nested packages are left unregistered does not apply to a given package:
+    // generated code registers every package it holds, as it is loaded.
+    if (given !== undefined && scenario.nestedPackages === false) {
+      continue;
+    }
     const family = relative(join(ROOT, "scenarios"), path).split("/")[0] as string;
     byFamily.set(family, [...(byFamily.get(family) ?? []), scenario]);
   }

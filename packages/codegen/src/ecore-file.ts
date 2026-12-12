@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { ResourceSet, type EPackage } from "@sapwood/core";
 import { loadXmi } from "@sapwood/xmi";
@@ -23,6 +23,7 @@ export async function generateFromEcore(ecorePath: string, outDir: string, optio
   const files = generate(await readEcoreFile(ecorePath), options);
   await mkdir(outDir, { recursive: true });
   for (const file of files) {
+    await mkdir(dirname(join(outDir, file.path)), { recursive: true });
     // A file of hand-written bodies is written only when it does not exist yet.
     await writeFile(join(outDir, file.path), file.contents, file.keep === true ? { flag: "wx" } : {}).catch((e: unknown) => {
       if (!(file.keep === true && (e as { code?: string }).code === "EEXIST")) {

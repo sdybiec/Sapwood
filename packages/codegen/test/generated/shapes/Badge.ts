@@ -2,8 +2,7 @@
 
 import { type EClass, type EOperation, type FeatureRef } from "@sapwood/core";
 import { ShapesFeatures, ShapesOperations, ShapesPackage } from "./shapes-package.js";
-import { NamedImpl } from "./Named.js";
-import type { Named } from "./Named.js";
+import { NamedImpl, type Named } from "./Named.js";
 import type { Shape } from "./Shape.js";
 import * as ShapeBody from "./Shape.body.js";
 
