@@ -11,6 +11,7 @@
   <name>Sapwood for Java (parent)</name>
 
   <modules>
+    <module>sapwood-java</module>
     <module>sapwood-conformance-harness</module>
   </modules>
 
@@ -23,5 +24,6 @@
     <emf.change.version>2.18.0</emf.change.version>
     <jackson.version>2.18.2</jackson.version>
     <emfjson.version>2.3.0</emfjson.version>
+    <junit.version>5.11.4</junit.version>
   </properties>
 </project>

@@ -34,3 +34,7 @@ The serialized form is the document emfjson-jackson writes for a Java EMF `Chang
 
 - `loadChangeDescription` registers the change package in the resource set's package registry.
 - Transactions and the protocol's message envelope are still open.
+
+## Sapwood for Java
+
+The Java side of the format is `dev.sapwood.protocol.ChangeFormat` in the `sapwood-java` module: `write` gives the emfjson document, and `read` gives a description with its references resolved against the resource set, which is the difference described above made into the adapter's job. The harness's `saveChange` and `loadChange` steps call it, and recording through it changed no trace. Its own JUnit tests are not part of CI, which runs no Java.

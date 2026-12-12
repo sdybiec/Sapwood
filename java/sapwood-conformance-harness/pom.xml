@@ -16,6 +16,11 @@
 
   <dependencies>
     <dependency>
+      <groupId>dev.sapwood</groupId>
+      <artifactId>sapwood-java</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
       <groupId>org.eclipse.emf</groupId>
       <artifactId>org.eclipse.emf.ecore</artifactId>
       <version>${emf.ecore.version}</version>
