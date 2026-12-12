@@ -21,7 +21,7 @@ Phase 1 is complete; see [phase-1.md](phase-1.md). This table tracks what phase 
 | Change model: the Sapwood Protocol change format; transactions | `change` | Done | The change description as emfjson, as Java EMF writes it: `change/emfjson`, and with IDs: `change/emfjson-ids` (ADR 0022). Transactions: `Transactions`, Sapwood's own design with unit tests (ADR 0023). Left to the synchronization phase: an object that returns to a resource has lost its ID |
 | `sapwood-java`: protocol adapter over Java EMF's change model | Java | Done | `dev.sapwood.protocol.ChangeFormat` writes and reads the change format and resolves references on read; the harness records `change/emfjson*` through it, with no trace changed (ADR 0022). Session messages belong to the reference server, phase 3 |
 | TypeScript code generator | `codegen` | Open | |
-| Version detection from nsURI; multi-version package registry | `core` | Open | |
+| Version detection from nsURI; multi-version package registry | `core` | Done | `versionOf`, `PackageRegistry.versions` and `require`, `ResourceFormat.rootNsURI` for XMI and emfjson, `VersionMismatch` and `readOnlyOlderVersions` in `Resource.load`; Sapwood's own design with unit tests (ADR 0024) |
 
 ## Order of work
 

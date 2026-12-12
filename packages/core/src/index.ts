@@ -15,6 +15,15 @@ export { createFeatureMapEntry, isFeatureMapEntry, type FeatureMap, type Feature
 export { createCDATAEntry, createCommentEntry, createTextEntry, MixedContent } from "./mixed.js";
 export { BasicEObject, type EObject } from "./eobject.js";
 export { SapwoodError, type ErrorKind } from "./errors.js";
+export {
+  compareVersions,
+  formatVersion,
+  parseVersion,
+  versionOf,
+  VersionMismatch,
+  type Version,
+  type VersionedNsURI,
+} from "./versions.js";
 export { create, createProxy } from "./factory.js";
 export { EContentAdapter } from "./content-adapter.js";
 export {
@@ -37,6 +46,7 @@ export {
   type ResourceDiagnostic,
   type ResourceOptions,
   type ResourceLoader,
+  type LoadOptions,
 } from "./resource.js";
 export { EcorePackage, globalRegistry, PackageRegistry, packageFragment } from "./registry.js";
 export {

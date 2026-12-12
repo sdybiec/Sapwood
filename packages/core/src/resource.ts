@@ -14,6 +14,7 @@ import {
   internalSetDirectResource,
   batchingInverseUpdates,
   deferInBatch,
+  internalSetFrozen,
   internalSetProxyURI,
   internalSlotsOf,
   notify,
@@ -33,6 +34,16 @@ import {
   type URIHandler,
 } from "./storage.js";
 import { splitFragment as splitURI, URI } from "./uri.js";
+import { compareVersions, versionOf, VersionMismatch } from "./versions.js";
+
+/** Options for {@link Resource.load}. */
+export interface LoadOptions {
+  /**
+   * Reads a document older than the version required as a read-only model of its own version,
+   * which must be registered, instead of refusing it.
+   */
+  readonly readOnlyOlderVersions?: boolean;
+}
 
 /** Feature ID of a resource's URI in its notifications, as in Java EMF. */
 export const RESOURCE__URI = 1;
@@ -253,6 +264,7 @@ export class Resource {
       detachedIDs.delete(object);
     }
     this.#loaded = false;
+    this.#readOnly = false;
     this.#notify(EventType.SET, RESOURCE__IS_LOADED, true, false, NO_INDEX, false, false);
     const old = this.#timeStamp;
     this.#timeStamp = -1;
@@ -525,8 +537,13 @@ export class Resource {
    * the format registered for the content type the handler reports, else for the URI. Does nothing when the resource is already loaded. Rejects
    * when nothing serves or holds the URI, leaving the resource as it was, or when the format
    * refuses the stored document, in which case the resource counts as loaded.
+   *
+   * Before reading, the version of the document's root package is checked against the version
+   * the package registry requires for its family ({@link PackageRegistry.require}). An older
+   * document is refused with a `VersionMismatch` and the resource stays not loaded, or, with
+   * `readOnlyOlderVersions`, is read against its own version and made read-only.
    */
-  async load(): Promise<void> {
+  async load(options: LoadOptions = {}): Promise<void> {
     if (this.#loaded) {
       return;
     }
@@ -550,8 +567,44 @@ export class Resource {
     }
     const contentType = stored.contentType ?? null;
     const format = this.#format(contentType);
+    const older = this.#olderVersion(format, stored.contents);
+    if (older !== null && options.readOnlyOlderVersions !== true) {
+      throw older;
+    }
     this.contentType = contentType;
     format.read(this, stored.contents);
+    if (older !== null) {
+      this.#readOnly = true;
+      for (const root of this.#contents) {
+        internalSetFrozen(root as BasicEObject);
+        for (const each of root.eAllContents()) {
+          internalSetFrozen(each as BasicEObject);
+        }
+      }
+    }
+  }
+
+  /**
+   * A resource read from a document older than the version required, with the
+   * `readOnlyOlderVersions` load option. Its contents and objects cannot be changed.
+   */
+  get isReadOnly(): boolean {
+    return this.#readOnly;
+  }
+
+  #readOnly = false;
+
+  /** The mismatch when the stored document is older than the version its family requires. */
+  #olderVersion(format: ResourceFormat, contents: Uint8Array): VersionMismatch | null {
+    const found = format.rootNsURI?.(contents) ?? null;
+    const registry = this.#resourceSet?.packageRegistry ?? globalRegistry;
+    const required = found === null ? null : registry.requiredVersion(found);
+    if (found === null || required === null) {
+      return null;
+    }
+    const a = versionOf(found);
+    const b = versionOf(required);
+    return a !== null && b !== null && compareVersions(a.version, b.version) < 0 ? new VersionMismatch(found, required) : null;
   }
 
   /**
@@ -741,6 +794,7 @@ class ResourceContents implements EList<EObject> {
   }
 
   addAt(index: number, value: EObject): void {
+    this.#checkWritable();
     this.#checkIndex(index, this.#items.length);
     if (!(value instanceof BasicEObject)) {
       throw wrongType("resource contents take model objects");
@@ -767,12 +821,19 @@ class ResourceContents implements EList<EObject> {
   }
 
   removeAt(index: number): EObject {
+    this.#checkWritable();
     this.#checkIndex(index, this.#items.length - 1);
     this.#markModified();
     const [value] = this.#items.splice(index, 1) as [BasicEObject];
     internalSetDirectResource(value, null);
     this.#notify(EventType.REMOVE, RESOURCE__CONTENTS, value, null, index, true);
     return value;
+  }
+
+  #checkWritable(): void {
+    if (this.#resource.isReadOnly) {
+      throw unsupported("the resource is read-only");
+    }
   }
 
   setLoading(loading: boolean): void {
@@ -816,6 +877,7 @@ class ResourceContents implements EList<EObject> {
   }
 
   addAllAt(index: number, values: Iterable<EObject>): boolean {
+    this.#checkWritable();
     this.#checkIndex(index, this.#items.length);
     const added: BasicEObject[] = [];
     for (const value of values) {
@@ -851,6 +913,7 @@ class ResourceContents implements EList<EObject> {
   }
 
   set(index: number, value: EObject): EObject {
+    this.#checkWritable();
     this.#checkIndex(index, this.#items.length - 1);
     if (!(value instanceof BasicEObject)) {
       throw wrongType("resource contents take model objects");
@@ -873,6 +936,7 @@ class ResourceContents implements EList<EObject> {
   }
 
   removeAll(values: Iterable<EObject>): boolean {
+    this.#checkWritable();
     const targets = new Set<EObject>(values);
     const indices = [...this.#items.keys()].filter((i) => targets.has(this.#items[i] as EObject));
     if (indices.length === 0) {
@@ -893,6 +957,7 @@ class ResourceContents implements EList<EObject> {
   }
 
   move(newPosition: number, oldPosition: number): EObject {
+    this.#checkWritable();
     const last = this.#items.length - 1;
     this.#checkIndex(oldPosition, last);
     this.#checkIndex(newPosition, last);
@@ -903,6 +968,7 @@ class ResourceContents implements EList<EObject> {
   }
 
   clear(): void {
+    this.#checkWritable();
     if (this.#items.length === 0) {
       this.#notify(EventType.REMOVE_MANY, RESOURCE__CONTENTS, [], null, NO_INDEX, false);
       return;

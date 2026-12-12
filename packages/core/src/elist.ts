@@ -342,7 +342,7 @@ export class EListImpl<T> implements InternalList<T> {
 
   #checkWritable(): void {
     if (internalIsFrozen(this.#owner)) {
-      throw unsupported("the object belongs to a frozen package");
+      throw unsupported("the object is frozen: it belongs to a registered package or a read-only resource");
     }
   }
 
