@@ -6,13 +6,31 @@ import { AdapterList, EventType, NO_INDEX, type Adapter, type Notification } fro
 import type { Resource } from "./resource.js";
 import { URI } from "./uri.js";
 
+/**
+ * How reflective calls name a feature: the feature itself, its name, or its ID in the object's
+ * class (its index in `eAllStructuralFeatures`, as generated packages number them).
+ */
+export type FeatureRef = EStructuralFeature | string | number;
+
+/** The feature a reference names in an object's class, or null when the class has none. */
+export function featureOf(object: EObject, ref: FeatureRef): EStructuralFeature | null {
+  const eClass = object.eClass();
+  if (typeof ref === "string") {
+    return eClass.getEStructuralFeature(ref);
+  }
+  if (typeof ref === "number") {
+    return Number.isInteger(ref) ? (eClass.eAllStructuralFeatures[ref] ?? null) : null;
+  }
+  return ref;
+}
+
 /** The reflective view of every model object. */
 export interface EObject {
   eClass(): EClass;
-  eGet(feature: EStructuralFeature | string): unknown;
-  eSet(feature: EStructuralFeature | string, value: unknown): void;
-  eIsSet(feature: EStructuralFeature | string): boolean;
-  eUnset(feature: EStructuralFeature | string): void;
+  eGet(feature: FeatureRef): unknown;
+  eSet(feature: FeatureRef, value: unknown): void;
+  eIsSet(feature: FeatureRef): boolean;
+  eUnset(feature: FeatureRef): void;
   eContainer(): EObject | null;
   /** The feature of the container that holds this object. */
   eContainingFeature(): EReference | null;
@@ -160,7 +178,7 @@ export class BasicEObject implements EObject {
   // ---------------------------------------------------------------------------------------------
   // Reflection
 
-  eGet(featureOrName: EStructuralFeature | string): unknown {
+  eGet(featureOrName: FeatureRef): unknown {
     const [id, feature] = this.#resolve(featureOrName);
     if (feature.derived) {
       const computed = this.eDerivedGet(id, feature);
@@ -184,7 +202,7 @@ export class BasicEObject implements EObject {
     return value === undefined ? feature.defaultValue : value;
   }
 
-  eSet(featureOrName: EStructuralFeature | string, value: unknown): void {
+  eSet(featureOrName: FeatureRef, value: unknown): void {
     const [id, feature] = this.#resolve(featureOrName);
     this.#checkWritable(feature);
     if (this.eCustomSet(id, feature, value)) {
@@ -203,7 +221,7 @@ export class BasicEObject implements EObject {
     setSingle(this, id, feature, value);
   }
 
-  eIsSet(featureOrName: EStructuralFeature | string): boolean {
+  eIsSet(featureOrName: FeatureRef): boolean {
     const [id, feature] = this.#resolve(featureOrName);
     if (feature.derived) {
       return this.eDerivedIsSet(id, feature);
@@ -211,7 +229,7 @@ export class BasicEObject implements EObject {
     return isSetInSlot(this, id, feature);
   }
 
-  eUnset(featureOrName: EStructuralFeature | string): void {
+  eUnset(featureOrName: FeatureRef): void {
     const [id, feature] = this.#resolve(featureOrName);
     this.#checkWritable(feature);
     if (!feature.many && this.eCustomSet(id, feature, feature.isReference ? null : feature.defaultValue)) {
@@ -442,8 +460,15 @@ export class BasicEObject implements EObject {
 
   // ---------------------------------------------------------------------------------------------
 
-  #resolve(featureOrName: EStructuralFeature | string): [number, EStructuralFeature] {
+  #resolve(featureOrName: FeatureRef): [number, EStructuralFeature] {
     const eClass = this.eClass();
+    if (typeof featureOrName === "number") {
+      const feature = featureOf(this, featureOrName);
+      if (feature === null) {
+        throw illegalArgument(`class '${eClass.name}' has no feature with ID ${featureOrName}`);
+      }
+      return [featureOrName, feature];
+    }
     if (typeof featureOrName === "string") {
       const feature = eClass.getEStructuralFeature(featureOrName);
       if (feature === null) {

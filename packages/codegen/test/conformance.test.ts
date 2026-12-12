@@ -15,3 +15,17 @@ describe("generated classes in the scenarios", () => {
     expect(LibraryFactory.createBook()).toBeInstanceOf(BookImpl);
   });
 });
+
+describe("typed reflective calls", () => {
+  it("type eGet and eSet by feature ID", () => {
+    const book = LibraryFactory.createBook();
+    book.eSet(LibraryPackage.BOOK__TITLE, "Dune");
+    book.eSet(LibraryPackage.BOOK__PAGES, 412);
+    const title: string | null = book.eGet(LibraryPackage.BOOK__TITLE);
+    const pages: number = book.eGet(LibraryPackage.BOOK__PAGES);
+    const label: string | null = book.eGet(LibraryPackage.BOOK__LABEL);
+    expect([title, pages, label, book.title]).toEqual(["Dune", 412, null, "Dune"]);
+    // A name or an ID the class does not type still works, untyped.
+    expect(book.eGet("title")).toBe("Dune");
+  });
+});

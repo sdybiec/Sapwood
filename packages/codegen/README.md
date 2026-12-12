@@ -13,7 +13,7 @@ import { LibraryFactory, LibraryPackage } from "./generated/index.js";
 
 const book = LibraryFactory.createBook();
 book.title = "Dune";                       // the same notification as eSet
-book.eGet(LibraryPackage.BOOK__TITLE);     // feature IDs, as Java EMF assigns them
+book.eGet(LibraryPackage.BOOK__TITLE);     // string | null: typed by feature ID, as Java EMF numbers them
 ```
 
 For each package the generator writes:
@@ -25,4 +25,4 @@ For each package the generator writes:
 
 Generated and dynamic objects share a resource and a change stream: the generated classes subclass the reflective core and store nothing of their own. Design notes are in `docs/decisions/0025-code-generator.md`.
 
-Not yet supported: `.genmodel` files, subpackages, stubs for operations and derived features, typed `eGet` overloads, and build-tool plugins.
+Not yet supported: `.genmodel` files, subpackages, stubs for operations and derived features, and build-tool plugins.

@@ -3,6 +3,7 @@ import {
   BasicEObject,
   checkReferenceValue,
   detachFromContainer,
+  featureOf,
   holdingNotifications,
   internalIsFrozen,
   internalListOf,
@@ -11,6 +12,7 @@ import {
   notify,
   setSingle,
   type EObject,
+  type FeatureRef,
 } from "../eobject.js";
 import { illegalArgument, indexOutOfBounds, unsupported, wrongType } from "../errors.js";
 import { EventType, NO_INDEX } from "../notification.js";
@@ -77,8 +79,8 @@ export class EPackage extends ENamedElement {
 
   // As recorded on Java EMF (`resources/metamodel-fragments`), a package has a factory from the
   // start. Sapwood makes it when `eFactoryInstance` is first read.
-  #ensureFactory(featureOrName: EStructuralFeature | string): void {
-    const feature = typeof featureOrName === "string" ? this.eClass().getEStructuralFeature(featureOrName) : featureOrName;
+  #ensureFactory(featureOrName: FeatureRef): void {
+    const feature = featureOf(this, featureOrName);
     if (
       feature !== null &&
       this.eClass().getFeatureID(feature) === F.EPACKAGE__EFACTORY_INSTANCE &&
@@ -90,12 +92,12 @@ export class EPackage extends ENamedElement {
     }
   }
 
-  override eGet(featureOrName: EStructuralFeature | string): unknown {
+  override eGet(featureOrName: FeatureRef): unknown {
     this.#ensureFactory(featureOrName);
     return super.eGet(featureOrName);
   }
 
-  override eIsSet(featureOrName: EStructuralFeature | string): boolean {
+  override eIsSet(featureOrName: FeatureRef): boolean {
     this.#ensureFactory(featureOrName);
     return super.eIsSet(featureOrName);
   }
@@ -228,8 +230,8 @@ export class EClass extends EClassifier {
       : super.eReleaseContained(feature, child);
   }
 
-  override eIsSet(featureOrName: EStructuralFeature | string): boolean {
-    const feature = typeof featureOrName === "string" ? this.eClass().getEStructuralFeature(featureOrName) : featureOrName;
+  override eIsSet(featureOrName: FeatureRef): boolean {
+    const feature = featureOf(this, featureOrName);
     const id = feature === null ? -1 : this.eClass().getFeatureID(feature);
     if (id === F.ECLASS__ESUPER_TYPES) {
       return this.eTypeLists().plainIsSet;
@@ -1021,8 +1023,8 @@ export class ETypedElement extends ENamedElement {
    * classifier does (type arguments or a type parameter), and `eType` counts as set otherwise.
    * A type is thus stored once, in one feature or the other.
    */
-  override eIsSet(featureOrName: EStructuralFeature | string): boolean {
-    const feature = typeof featureOrName === "string" ? this.eClass().getEStructuralFeature(featureOrName) : featureOrName;
+  override eIsSet(featureOrName: FeatureRef): boolean {
+    const feature = featureOf(this, featureOrName);
     const id = feature === null ? -1 : this.eClass().getFeatureID(feature);
     if (id !== F.ETYPED_ELEMENT__ETYPE && id !== F.ETYPED_ELEMENT__EGENERIC_TYPE) {
       return super.eIsSet(featureOrName);
@@ -1337,8 +1339,8 @@ export class EOperation extends ETypedElement {
       : super.eReleaseContained(feature, child);
   }
 
-  override eIsSet(featureOrName: EStructuralFeature | string): boolean {
-    const feature = typeof featureOrName === "string" ? this.eClass().getEStructuralFeature(featureOrName) : featureOrName;
+  override eIsSet(featureOrName: FeatureRef): boolean {
+    const feature = featureOf(this, featureOrName);
     const id = feature === null ? -1 : this.eClass().getFeatureID(feature);
     if (id === F.EOPERATION__EEXCEPTIONS) {
       return this.eTypeLists().plainIsSet;

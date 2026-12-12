@@ -317,6 +317,30 @@ class Generator {
       }
       accessors.push("");
     }
+    // Typed overloads by feature ID, for every feature of the class, inherited ones included, so
+    // they stay compatible with those of the supertypes. Other references fall to the last overload.
+    const typed: string[] = [];
+    const setters: string[] = [];
+    c.eAllStructuralFeatures.forEach((f) => {
+      const type = this.#type(f, core, classes);
+      const key = `typeof ${this.#prefix}Package.${constantName(name)}__${constantName(f.name as string)}`;
+      typed.push(`eGet(feature: ${key}): ${type};`);
+      if (!f.many && f.changeable) {
+        setters.push(`eSet(feature: ${key}, value: ${type}): void;`);
+      }
+    });
+    core.add("FeatureRef");
+    const overloads = [
+      ...typed,
+      "eGet(feature: FeatureRef): unknown;",
+      ...setters,
+      "eSet(feature: FeatureRef, value: unknown): void;",
+    ];
+    members.push(...overloads.map((o) => `  ${o}`));
+    accessors.push(...[...typed, "eGet(feature: FeatureRef): unknown;"].map((o) => `  override ${o}`));
+    accessors.push("  override eGet(feature: FeatureRef): unknown {", "    return super.eGet(feature);", "  }", "");
+    accessors.push(...[...setters, "eSet(feature: FeatureRef, value: unknown): void;"].map((o) => `  override ${o}`));
+    accessors.push("  override eSet(feature: FeatureRef, value: unknown): void {", "    super.eSet(feature, value);", "  }");
     classes.delete(name);
     const supers = [...c.eSuperTypes].filter((s) => this.#local(s)).map((s) => s.name as string);
     for (const s of supers) {
