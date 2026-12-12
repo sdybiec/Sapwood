@@ -86,6 +86,12 @@ export interface ResourceFormat {
   write(resource: Resource): Uint8Array;
   /** The content type of what `write` produces, passed to the handler; absent when it has none. */
   readonly contentType?: string;
+  /**
+   * The namespace URI of the document's first root, read from as little of it as it takes, so
+   * that `Resource.load` can check its version before reading the rest. Null when it cannot
+   * tell; a format without this method is not checked.
+   */
+  rootNsURI?(contents: Uint8Array): string | null;
 }
 
 /**

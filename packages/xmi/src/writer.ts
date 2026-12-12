@@ -18,7 +18,7 @@ import {
 } from "@sapwood/core";
 
 import { documentStateOf, XMI_2_1_NS_URI, XMI_NS_URI, XSI_NS_URI } from "./document-state.js";
-import { loadXmi } from "./reader.js";
+import { loadXmi, rootNsURI } from "./reader.js";
 
 export { XMI_NS_URI, XSI_NS_URI };
 
@@ -103,6 +103,7 @@ export function createXmiFormat(options: XmiSaveOptions = {}): ResourceFormat {
     read(resource, contents) {
       loadXmi(resource, contents);
     },
+    rootNsURI,
     write(resource) {
       const { text, charset } = write(resource, options);
       if (charset === "utf-16") {

@@ -3,6 +3,7 @@ import { namedChild, positionalChild } from "./ecore/fragments.js";
 import { ECORE_NS_URI, EPackage } from "./ecore/metaobjects.js";
 import { internalSetFrozen, type BasicEObject, type EObject } from "./eobject.js";
 import { illegalArgument } from "./errors.js";
+import { compareVersions, versionOf } from "./versions.js";
 
 /** Freezes every object in a package's containment tree. Frozen objects reject changes. */
 export function freezePackage(pkg: EPackage): void {
@@ -22,6 +23,8 @@ export function freezePackage(pkg: EPackage): void {
  */
 export class PackageRegistry {
   readonly #packages = new Map<string, EPackage>();
+  /** The namespace URI of the version required, per family. */
+  readonly #required = new Map<string, string>();
   readonly #parent: PackageRegistry | null;
 
   constructor(parent: PackageRegistry | null = null) {
@@ -40,6 +43,45 @@ export class PackageRegistry {
 
   getEPackage(nsURI: string): EPackage | null {
     return this.#packages.get(nsURI) ?? this.#parent?.getEPackage(nsURI) ?? null;
+  }
+
+  /**
+   * The namespace URIs registered here or in a parent for the family of `nsURI` (the URI
+   * without its version), oldest first. Several versions of a package can be registered at
+   * once; a namespace URI without a version gives just itself, if registered.
+   */
+  versions(nsURI: string): string[] {
+    const family = versionOf(nsURI)?.family ?? null;
+    const all = new Set<string>(this.#parent?.versions(nsURI) ?? []);
+    for (const key of this.#packages.keys()) {
+      if (family === null ? key === nsURI : versionOf(key)?.family === family) {
+        all.add(key);
+      }
+    }
+    const order = (key: string) => versionOf(key)?.version ?? { major: 0, minor: 0, patch: 0 };
+    return [...all].sort((a, b) => compareVersions(order(a), order(b)));
+  }
+
+  /**
+   * Declares that documents of a package's family must be at least at the version of `nsURI`.
+   * `Resource.load` then refuses an older document with a `VersionMismatch`. A registry's own
+   * requirement wins over its parent's.
+   */
+  require(nsURI: string): void {
+    const versioned = versionOf(nsURI);
+    if (versioned === null) {
+      throw illegalArgument(`'${nsURI}' names no version`);
+    }
+    this.#required.set(versioned.family, nsURI);
+  }
+
+  /** The namespace URI of the version required for the family of `nsURI`, if any. */
+  requiredVersion(nsURI: string): string | null {
+    const family = versionOf(nsURI)?.family ?? null;
+    if (family === null) {
+      return null;
+    }
+    return this.#required.get(family) ?? this.#parent?.requiredVersion(nsURI) ?? null;
   }
 
   /**

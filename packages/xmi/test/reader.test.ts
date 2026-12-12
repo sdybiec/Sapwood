@@ -15,7 +15,7 @@ import {
   type Resource,
 } from "@sapwood/core";
 import { loadTree, type TreeNode } from "../../core/test/conformance/tree.js";
-import { createXmiFormat, ecoreFormat, loadXmi, saveXmi, xmiFormat } from "../src/index.js";
+import { createXmiFormat, ecoreFormat, loadXmi, rootNsURI, saveXmi, xmiFormat } from "../src/index.js";
 
 // What the reader makes of a document is recorded on Java EMF, in the `xmi/load-*` scenarios. These
 // tests cover what is Sapwood's own or what Java EMF does badly (docs/decisions/0016).
@@ -173,5 +173,47 @@ describe("formatSupport.insertUnchecked", () => {
     expect(notes.size).toBe(2);
     expect(() => formatSupport.insertUnchecked(notes, 0, box)).toThrow(SapwoodError);
     expect(() => formatSupport.insertUnchecked(notes, 5, note)).toThrow(SapwoodError);
+  });
+});
+
+describe("rootNsURI", () => {
+  const bytes = (text: string): Uint8Array => new TextEncoder().encode(text);
+  const V1 = "http://sapwood.example/conformance/catalog/1.0.0";
+
+  it("reads the namespace of the document element", () => {
+    expect(rootNsURI(bytes(`<?xml version="1.0"?>\n<!-- c --><catalog:Box xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:catalog="${V1}" size="3"/>`))).toBe(V1);
+    expect(rootNsURI(bytes(`<Box xmlns="${V1}"/>`))).toBe(V1);
+  });
+
+  it("reads the first root under an xmi:XMI element", () => {
+    const text = `<?xml version="1.0" encoding="ASCII"?>\n<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:catalog="${V1}">\n  <catalog:Box/>\n  <other:Thing xmlns:other="http://elsewhere/2.0.0"/>\n</xmi:XMI>`;
+    expect(rootNsURI(bytes(text))).toBe(V1);
+  });
+
+  it("gives null when it cannot tell", () => {
+    expect(rootNsURI(bytes(`<xmi:XMI xmlns:xmi="http://www.omg.org/XMI"></xmi:XMI>`))).toBeNull();
+    expect(rootNsURI(bytes(`<Box/>`))).toBeNull();
+    expect(rootNsURI(bytes(`not xml`))).toBeNull();
+    expect(rootNsURI(bytes(`<!DOCTYPE x><Box xmlns="${V1}"/>`))).toBeNull();
+  });
+
+  it("lets Resource.load refuse an older XMI document before reading it", async () => {
+    const store = new MemoryURIHandler();
+    const set = new ResourceSet();
+    set.packageRegistry.register(catalog);
+    set.packageRegistry.require("http://sapwood.example/conformance/catalog/2.0.0");
+    set.uriConverter.handlers.push(store);
+    set.resourceFormats.register("xmi", xmiFormat);
+    await store.write("mem:/old.xmi", bytes(`<?xml version="1.0" encoding="UTF-8"?>\n<catalog:Box xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:catalog="${V1}"/>`));
+    const resource = set.createResource("mem:/old.xmi");
+    const kind = await resource.load().then(
+      () => "loaded",
+      (e: unknown) => (e instanceof SapwoodError ? e.kind : String(e)),
+    );
+    expect(kind).toBe("VersionMismatch");
+    expect(resource.isLoaded).toBe(false);
+    await resource.load({ readOnlyOlderVersions: true });
+    expect(resource.isReadOnly).toBe(true);
+    expect(resource.contents.get(0).eClass()).toBe(eClass("Box"));
   });
 });

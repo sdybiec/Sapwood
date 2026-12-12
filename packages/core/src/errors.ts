@@ -2,7 +2,7 @@
  * The neutral error kinds the conformance suite compares. Each runtime maps its own errors to
  * these; Java EMF's are mapped by the conformance harness.
  */
-export type ErrorKind = "IndexOutOfBounds" | "IllegalArgument" | "WrongType" | "Unsupported" | "IllegalState";
+export type ErrorKind = "IndexOutOfBounds" | "IllegalArgument" | "WrongType" | "Unsupported" | "IllegalState" | "VersionMismatch";
 
 /** Base class of the errors the runtime throws for invalid model operations. */
 export class SapwoodError extends Error {

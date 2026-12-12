@@ -138,7 +138,37 @@ export const emfJsonFormat: ResourceFormat = {
   write(resource) {
     return new TextEncoder().encode(stringifyEmfJson(saveEmfJson(resource)));
   },
+  rootNsURI(contents) {
+    return emfJsonRootNsURI(contents);
+  },
 };
+
+/**
+ * The namespace URI of an emfjson document's first root: the package part of the first `eClass`
+ * in the text, which is the first root's. Null when there is none, as in a document written
+ * without types.
+ */
+export function emfJsonRootNsURI(contents: Uint8Array): string | null {
+  let text: string;
+  try {
+    text = new TextDecoder("utf-8", { fatal: true }).decode(contents);
+  } catch {
+    return null;
+  }
+  // An unescaped "eClass" followed by a colon is a key: inside a JSON string, quotes are escaped.
+  const match = /"eClass"\s*:\s*"((?:[^"\\]|\\.)*)"/.exec(text);
+  if (match === null) {
+    return null;
+  }
+  let uri: string;
+  try {
+    uri = JSON.parse(`"${match[1] ?? ""}"`) as string;
+  } catch {
+    return null;
+  }
+  const hash = uri.indexOf("#");
+  return hash < 0 ? null : uri.slice(0, hash);
+}
 
 defaultResourceFormats.registerContentType("application/json", emfJsonFormat);
 defaultResourceFormats.register("json", emfJsonFormat);

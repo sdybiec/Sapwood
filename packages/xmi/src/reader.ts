@@ -15,7 +15,7 @@ import {
   type EStructuralFeature,
   type Resource,
 } from "@sapwood/core";
-import { keepDocumentState, XMI_2_1_NS_URI } from "./document-state.js";
+import { keepDocumentState, XMI_2_1_NS_URI, XMI_NS_URI } from "./document-state.js";
 import { readXmlDeclaration, XmlError, xmlEvents } from "./xml.js";
 
 /**
@@ -81,6 +81,43 @@ export function loadXmi(resource: Resource, document: string | Uint8Array): void
   }
   if (reported.first !== null) {
     throw new SapwoodError("IllegalArgument", `the document was read with errors, listed in the resource's errors; the first: ${reported.first}`);
+  }
+}
+
+/**
+ * The namespace URI of a document's first root, read from as little of the document as it takes:
+ * the document element, or under an `xmi:XMI` element its first child. Null when the document
+ * cannot be read that far or the root has no namespace; a full load reports why.
+ */
+export function rootNsURI(contents: Uint8Array): string | null {
+  try {
+    const namespaces = new Map<string, string>();
+    let wrapper = false;
+    for (const event of xmlEvents(decode(contents))) {
+      if (event.kind === "end") {
+        return null;
+      }
+      if (event.kind !== "start") {
+        continue;
+      }
+      for (const [name, value] of event.attributes) {
+        if (name === "xmlns") {
+          namespaces.set("", value);
+        } else if (name.startsWith("xmlns:")) {
+          namespaces.set(name.slice(6), value);
+        }
+      }
+      const colon = event.name.indexOf(":");
+      const namespace = namespaces.get(colon < 0 ? "" : event.name.slice(0, colon)) ?? null;
+      if (!wrapper && (namespace === XMI_NS_URI || namespace === XMI_2_1_NS_URI) && event.name.slice(colon + 1) === "XMI") {
+        wrapper = true;
+        continue;
+      }
+      return namespace;
+    }
+    return null;
+  } catch {
+    return null;
   }
 }
 

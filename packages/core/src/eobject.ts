@@ -460,7 +460,7 @@ export class BasicEObject implements EObject {
 
   #checkWritable(feature: EStructuralFeature): void {
     if (this.#frozen) {
-      throw unsupported("the object belongs to a frozen package");
+      throw unsupported("the object is frozen: it belongs to a registered package or a read-only resource");
     }
     if (!feature.changeable) {
       // IllegalArgument, as recorded on Java EMF.
