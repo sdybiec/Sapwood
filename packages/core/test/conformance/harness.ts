@@ -75,15 +75,41 @@ function metamodel(path: string): EPackage {
   return pkg;
 }
 
+/** Options for {@link defineConformanceTests}. */
+export interface ConformanceOptions {
+  /**
+   * Packages to run scenarios against in place of the metamodel files they name, by path, such
+   * as `metamodels/library.ecore`. Only scenarios on one of these metamodels are defined.
+   */
+  readonly metamodels?: Readonly<Record<string, EPackage>>;
+  /** Added to every test's name, to tell runs against given packages apart. */
+  readonly label?: string;
+}
+
+/** A package given in place of a metamodel file, registered once like one read from a file. */
+function givenPackage(pkg: EPackage): EPackage {
+  if (registry.getEPackage(pkg.nsURI as string) !== pkg) {
+    registry.register(pkg);
+    for (const nested of nestedPackages(pkg)) {
+      registry.register(nested);
+    }
+  }
+  return pkg;
+}
+
 /**
  * Defines one test for every scenario that needs the given add-on package, or none for the core's
  * own. An add-on package calls this from its own tests with the steps it brings.
  */
-export function defineConformanceTests(requires: string | null = null, extensions: StepExtensions = {}): void {
+export function defineConformanceTests(requires: string | null = null, extensions: StepExtensions = {}, options: ConformanceOptions = {}): void {
+  const given = options.metamodels;
   const byFamily = new Map<string, Scenario[]>();
   for (const path of files(join(ROOT, "scenarios"))) {
     const scenario = readJson<Scenario>(path);
     if ((scenario.requires ?? null) !== requires) {
+      continue;
+    }
+    if (given !== undefined && (scenario.metamodel === undefined || given[scenario.metamodel] === undefined)) {
       continue;
     }
     const family = relative(join(ROOT, "scenarios"), path).split("/")[0] as string;
@@ -91,10 +117,10 @@ export function defineConformanceTests(requires: string | null = null, extension
   }
 
   for (const [family, scenarios] of byFamily) {
-    describe(`conformance: ${family}`, () => {
+    describe(`conformance: ${family}${options.label === undefined ? "" : ` (${options.label})`}`, () => {
       for (const scenario of scenarios) {
         it(scenario.id, async () => {
-          const pkg = scenario.metamodel !== undefined ? metamodel(scenario.metamodel) : null;
+          const pkg = scenario.metamodel === undefined ? null : given !== undefined ? givenPackage(given[scenario.metamodel] as EPackage) : metamodel(scenario.metamodel);
           const known = pkg === null ? [] : [pkg, ...(scenario.nestedPackages === false ? [] : nestedPackages(pkg))];
           const actual = await new ScenarioRunner(registry, pkg, (path) => readJson(join(ROOT, path)), extensions, known).run(scenario);
           const want = expected(scenario);

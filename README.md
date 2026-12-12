@@ -32,7 +32,7 @@ Sapwood for TypeScript is a clean-room implementation of Ecore: a small core wit
 | `@sapwood/edit` | Editing domain, commands, command stack, validation | Browser, Node.js | Planned |
 | `@sapwood/sync` | Sync client, local cache, pending queue | Browser | Planned |
 | `@sapwood/react`, `@sapwood/signals` | UI bindings | Browser | Planned |
-| `@sapwood/codegen` | Generator CLI and build plugins | Node.js | Phase 2 |
+| [`@sapwood/codegen`](packages/codegen) | Generator CLI: typed TypeScript classes from `.ecore` | Node.js | Phase 2: generator in progress |
 | `@sapwood/modelhub` | EMF.cloud Model Hub adapter | Node.js, Theia | Planned |
 
 The Java side lives in [`java/`](java): Sapwood for Java (the protocol adapter over Java EMF) and the reference server that the conformance suite runs against. It is test infrastructure for now and is not published.

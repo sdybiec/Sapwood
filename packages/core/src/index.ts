@@ -24,7 +24,7 @@ export {
   type Version,
   type VersionedNsURI,
 } from "./versions.js";
-export { create, createProxy } from "./factory.js";
+export { create, createProxy, setInstanceConstructor, type InstanceConstructor } from "./factory.js";
 export { EContentAdapter } from "./content-adapter.js";
 export {
   AdapterList,
