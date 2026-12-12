@@ -28,7 +28,7 @@ The serialized form is the document emfjson-jackson writes for a Java EMF `Chang
 ## Not recorded
 
 - A description whose references point at objects outside any resource. Java EMF writes a reference that cannot be read back.
-- Resources with IDs: references then use the ID, by the core's emfjson rules, as the specification's identity rules ask. No change scenario covers it yet.
+- Resources with IDs were not recorded here; `change/emfjson-ids` records them since (ADR 0023).
 
 ## Consequences
 
