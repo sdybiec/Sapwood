@@ -40,7 +40,7 @@ What Java EMF does was recorded first, on a new metamodel, `mixed.ecore`: `featu
   - Documents that load with default options can fail: a member with `kind="element"` given as an XML attribute is `FeatureNotFound`.
   - Only classes with feature maps are affected; the suite's other documents load and save the same with the option.
 
-  Sapwood's reader and writer have no such mode. It would be a reader and a writer dialect of its own, with scenarios for each rule above, and it is not needed for the round trip with default options.
+  Sapwood's reader and writer have no such mode. It would be a reader and a writer dialect of its own, with scenarios for each rule above, and it is not needed for the round trip with default options. **Decided (December 2026): Sapwood does not carry this dialect.** It matters only to models made from XML Schemas that use mixed content; a project that needs it can raise the question again.
 - **Wildcards**: entries of features the class does not declare (`elementWildcard` and `attributeWildcard` other than `:mixed`), and processing instructions as entries.
 - **A group map inside a mixed class**, a mixed class that inherits element features, and a subclass of a mixed class that is not mixed itself (on Java EMF its inherited element features fail).
 - **emfjson** has no form for any feature map (ADR 0018).
