@@ -21,8 +21,9 @@ For each package the generator writes:
 - a package module that builds the metamodel from embedded emfjson and registers it on import,
 - a factory, which also makes `create` and every reader build the generated classes,
 - one interface and one class per `EClass`, with typed getters and setters over `eGet` and `eSet`,
-- one frozen object of literals per `EEnum`, and an `index.ts`.
+- one frozen object of literals per `EEnum`, and an `index.ts`,
+- for a class with operations or derived features, a `<Class>.body.ts` file of stub functions for their bodies. The generator writes it once and never overwrites it: replace the stubs with your code.
 
 Generated and dynamic objects share a resource and a change stream: the generated classes subclass the reflective core and store nothing of their own. Design notes are in `docs/decisions/0025-code-generator.md`.
 
-Not yet supported: `.genmodel` files, subpackages, stubs for operations and derived features, and build-tool plugins.
+Not yet supported: `.genmodel` files, subpackages, and build-tool plugins.
