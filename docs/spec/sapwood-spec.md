@@ -325,7 +325,7 @@ The runtime detects which metamodel version a document uses and never migrates a
 
 ### Sharing metamodels
 
-- Cambium's model evolution (the versioned `.ecore` files and the `.evolution` model) is the single source of truth. A build step exports it to an npm package per model family containing:
+- Cambium's model evolution (the versioned `.ecore` files and the `.evolution` model) is the single source of truth. Cambium's build exports a plain evolution manifest (the versions in order, with each version's `.ecore`, nsURI and content hash), and the TypeScript generator reads that manifest, not the `.evolution` model, to build an npm package per model family containing:
   - every version's metamodel as emfjson, so older versions can be detected and viewed;
   - an evolution manifest listing versions in order, their nsURIs and a content hash per version;
   - generated TypeScript classes for the newest version only, matching Cambium's policy of generated code for the newest version and dynamic packages for older ones.
@@ -463,11 +463,11 @@ Durations are not yet estimated; they follow from the spike's findings.
 The first two decisions shape phase 1 and should be settled before work starts.
 
 - [x] **Clean-room rules**: which sources implementers may read (the Ecore metamodel, Java EMF Javadoc, the EMF book, test traces) and which they may not (Java EMF source, other TypeScript implementations). Settled in `docs/decisions/0001-clean-room-implementation.md`.
-- [ ] **First consuming project**: which of your projects adopts the runtime first, to test the public API before 1.0?
+- [ ] **First consuming project**: which of your projects adopts the runtime first, to test the public API before 1.0? Narrowed to Bindery or Vellum (December 2026).
 - [ ] **Protocol split**: when to move the Sapwood Protocol into its own specification, and whether its schema is versioned separately from the implementations.
 - [ ] **Next platform**: after TypeScript, is the third implementation Swift, Kotlin, or Kotlin Multiplatform covering both mobile platforms?
 - [ ] **Newer documents in older apps**: when an app built on generated classes meets a document newer than its metamodel, does it open it read-only as a dynamic model, or refuse it?
-- [ ] **Metamodel export**: does the TypeScript generator read Cambium's `.evolution` model directly, or does Cambium's Maven build emit the npm package?
+- [x] **Metamodel export**: decided (December 2026). Cambium's build exports a plain evolution manifest (versions in order, each version's `.ecore`, nsURI and hash), and the TypeScript generator reads it. Neither side depends on the other's internal format (see Sharing metamodels).
 - [ ] **Reference server scope**: a minimal standalone server (enough for testing), or also run the suite against EMF.cloud's Java Model Server as a second, real-world host?
 - [ ] **Package boundaries**: is the editing domain part of the core or a separate package, as drafted here?
 - [ ] **Bindery interface**: does the TypeScript Bindery interface live in this project or in Bindery?

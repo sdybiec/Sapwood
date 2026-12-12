@@ -36,6 +36,6 @@ Phase 1 is complete; see [phase-1.md](phase-1.md). This table tracks what phase 
 From the specification's open questions:
 
 - **Time zone of `EDate` literals**: Sapwood writes UTC; Java EMF writes the JVM's zone. This decides whether a file Java wrote outside UTC round-trips byte for byte.
-- **First consuming project**: which project adopts the runtime first.
-- **Metamodel export**: whether the generator reads Cambium's `.evolution` model or Cambium's build emits the npm package. Needed before the code generator.
+- **First consuming project**: which project adopts the runtime first; narrowed to Bindery or Vellum.
+- **Metamodel export**: decided. Cambium's build exports a plain evolution manifest (versions in order, each `.ecore`, nsURI and hash) and the generator reads it. The manifest's format is to be agreed with Cambium; the generator's manifest input comes after it.
 - **EMF baseline**: how behavior changes in later Java EMF releases are tracked.
