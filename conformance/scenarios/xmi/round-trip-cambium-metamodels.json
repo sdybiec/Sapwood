@@ -1,0 +1,307 @@
+{
+  "id": "xmi/round-trip-cambium-metamodels",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Metamodels from Cambium, the user's model evolution project, read and written again. Most were written by Java EMF on Windows, so they are saved with a CRLF line delimiter. The saved bytes equal the file's.",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r0",
+      "uri": "mem:/fixtures/xmi/cambium/Library/0.5.0/library.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r0",
+      "file": "fixtures/xmi/cambium/Library/0.5.0/library.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r0"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r0",
+      "file": "fixtures/xmi/cambium/Library/0.5.0/library.ecore",
+      "options": {
+        "LINE_DELIMITER": "\r\n"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/fixtures/xmi/cambium/Library/0.6.0/library.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r1",
+      "file": "fixtures/xmi/cambium/Library/0.6.0/library.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r1"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r1",
+      "file": "fixtures/xmi/cambium/Library/0.6.0/library.ecore",
+      "options": {
+        "LINE_DELIMITER": "\r\n"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "r2",
+      "uri": "mem:/fixtures/xmi/cambium/Library/1.0.0/library.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r2",
+      "file": "fixtures/xmi/cambium/Library/1.0.0/library.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r2"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2",
+      "file": "fixtures/xmi/cambium/Library/1.0.0/library.ecore",
+      "options": {
+        "LINE_DELIMITER": "\r\n"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "r3",
+      "uri": "mem:/fixtures/xmi/cambium/Library/1.1.0/library.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r3",
+      "file": "fixtures/xmi/cambium/Library/1.1.0/library.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r3"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r3",
+      "file": "fixtures/xmi/cambium/Library/1.1.0/library.ecore",
+      "options": {
+        "LINE_DELIMITER": "\r\n"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "r4",
+      "uri": "mem:/fixtures/xmi/cambium/Library/2.0.0/library.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r4",
+      "file": "fixtures/xmi/cambium/Library/2.0.0/library.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r4"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r4",
+      "file": "fixtures/xmi/cambium/Library/2.0.0/library.ecore",
+      "options": {
+        "LINE_DELIMITER": "\r\n"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "r5",
+      "uri": "mem:/fixtures/xmi/cambium/Library/2.1.0/library.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r5",
+      "file": "fixtures/xmi/cambium/Library/2.1.0/library.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r5"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r5",
+      "file": "fixtures/xmi/cambium/Library/2.1.0/library.ecore",
+      "options": {
+        "LINE_DELIMITER": "\r\n"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "r6",
+      "uri": "mem:/fixtures/xmi/cambium/Library/2.1.5/library.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r6",
+      "file": "fixtures/xmi/cambium/Library/2.1.5/library.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r6"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r6",
+      "file": "fixtures/xmi/cambium/Library/2.1.5/library.ecore",
+      "options": {
+        "LINE_DELIMITER": "\r\n"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "r7",
+      "uri": "mem:/fixtures/xmi/cambium/Library/2.2.0/library.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r7",
+      "file": "fixtures/xmi/cambium/Library/2.2.0/library.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r7"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r7",
+      "file": "fixtures/xmi/cambium/Library/2.2.0/library.ecore",
+      "options": {
+        "LINE_DELIMITER": "\r\n"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "r8",
+      "uri": "mem:/fixtures/xmi/cambium/Library/2.3.0/library.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r8",
+      "file": "fixtures/xmi/cambium/Library/2.3.0/library.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r8"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r8",
+      "file": "fixtures/xmi/cambium/Library/2.3.0/library.ecore",
+      "options": {
+        "LINE_DELIMITER": "\r\n"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "r9",
+      "uri": "mem:/fixtures/xmi/cambium/Library/2.4.0/library.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r9",
+      "file": "fixtures/xmi/cambium/Library/2.4.0/library.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r9"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r9",
+      "file": "fixtures/xmi/cambium/Library/2.4.0/library.ecore"
+    },
+    {
+      "op": "createResource",
+      "as": "r10",
+      "uri": "mem:/fixtures/xmi/cambium/Person/1.1.0/person.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r10",
+      "file": "fixtures/xmi/cambium/Person/1.1.0/person.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r10"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r10",
+      "file": "fixtures/xmi/cambium/Person/1.1.0/person.ecore",
+      "options": {
+        "LINE_DELIMITER": "\r\n"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "r11",
+      "uri": "mem:/fixtures/xmi/cambium/Person/1.1.1/person.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r11",
+      "file": "fixtures/xmi/cambium/Person/1.1.1/person.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r11"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r11",
+      "file": "fixtures/xmi/cambium/Person/1.1.1/person.ecore",
+      "options": {
+        "LINE_DELIMITER": "\r\n"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "r12",
+      "uri": "mem:/fixtures/xmi/cambium/emf-p2-mirror/library.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r12",
+      "file": "fixtures/xmi/cambium/emf-p2-mirror/library.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r12"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r12",
+      "file": "fixtures/xmi/cambium/emf-p2-mirror/library.ecore"
+    },
+    {
+      "op": "createResource",
+      "as": "r13",
+      "uri": "mem:/fixtures/xmi/cambium/emodel/emodel.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r13",
+      "file": "fixtures/xmi/cambium/emodel/emodel.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r13"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r13",
+      "file": "fixtures/xmi/cambium/emodel/emodel.ecore"
+    }
+  ]
+}

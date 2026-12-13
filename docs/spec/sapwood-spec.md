@@ -218,7 +218,7 @@ The runtime reads and writes XMI 2.x and emfjson so that Java EMF loads its outp
 - Reading uses a streaming SAX-style parser with DTD and external entity processing disabled. Writing produces XMI that Java EMF's `XMIResourceImpl` loads with default options.
 - Supported: `xmi:id`, `xsi:type`, `href` cross-document references, multiple roots, namespace prefixes from the package, attribute-versus-element choices for many-valued attributes, and `eAnnotations` with details maps.
 - `xmi:Extension` elements inside an object are kept for that object, per resource, and written again after its features, as Java EMF writes them (ADR 0026).
-- Save options mirror the common Java ones: `USE_ENCODED_ATTRIBUTE_STYLE`, `SCHEMA_LOCATION`, `KEEP_DEFAULT_CONTENT`, line width and encoding.
+- Save options mirror the common Java ones: `USE_ENCODED_ATTRIBUTE_STYLE`, `SCHEMA_LOCATION`, `KEEP_DEFAULT_CONTENT`, line width, line delimiter and encoding. The line delimiter defaults to `\n`; Java EMF's default is the platform's, so a file written on Windows comes back byte for byte when saved with `\r\n`.
 - Round-trip rule: load then save of a file Java EMF wrote must reproduce Java EMF's output byte-for-byte with matching options. Whitespace and attribute-order differences fail the test.
 
 ### emfjson

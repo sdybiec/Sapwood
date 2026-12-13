@@ -36,6 +36,7 @@ Four more scenarios (`xmi/save-encoding`, `save-options`, `save-options-content`
 | `KEEP_DEFAULT_CONTENT` | `keepDefaultContent` | An attribute that is not set is written when the metamodel gives it a default value literal, unsettable or not. A default the data type implies, such as 0, is not |
 | `SAVE_TYPE_INFORMATION` | `saveTypeInformation` | `xsi:type` on every contained element and every `href` element, not on roots |
 | `USE_ENCODED_ATTRIBUTE_STYLE` | `useEncodedAttributeStyle` | Every cross-reference is an attribute of URIs: `#fragment` in the same document, a document URI otherwise, preceded by the class and a space when it would otherwise be in `xsi:type` |
+| `LINE_DELIMITER` | `lineDelimiter` | Added later; see ADR 0027 |
 | `PROCESS_DANGLING_HREF` | `processDanglingHref` | `THROW` is the default. `RECORD` adds the errors and leaves the references out; `DISCARD` leaves them out silently. A reference left with no targets is not written |
 
 **Line width.** Before each attribute, if the line so far is longer than the width, the attribute starts a new line, indented four spaces past its element; otherwise it follows a space. On the document element the namespace declarations are laid out this way first. The element's own attributes are then laid out as if the declarations were not there, except that the first of them breaks when the declarations' last line is longer than the width. The rule was fitted to recordings of every width from 0 to 300 on three documents and matches all of them; the suite keeps the widths at which the output changes.

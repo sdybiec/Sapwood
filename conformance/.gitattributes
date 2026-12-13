@@ -1,0 +1,3 @@
+# Files kept byte for byte as Java EMF wrote them, CRLF line endings included (docs/decisions/0027).
+fixtures/xmi/cambium/** -text
+metamodels/cambium-library-*.ecore -text
