@@ -2,9 +2,8 @@
 
 import { type EClass, type EList, type FeatureRef } from "@sapwood/core";
 import { LibraryFeatures, LibraryPackage } from "./library-package.js";
-import { NamedImpl } from "./Named.js";
-import type { Named } from "./Named.js";
 import type { Book } from "./Book.js";
+import { NamedImpl, type Named } from "./Named.js";
 
 /** The 'Shelf' class of the 'library' package. */
 export interface Shelf extends Named {

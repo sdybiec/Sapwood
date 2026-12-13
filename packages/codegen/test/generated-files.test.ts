@@ -11,6 +11,7 @@ const at = (path: string): string => fileURLToPath(new URL(path, import.meta.url
 const FIXTURES = [
   { ecore: at("../../../conformance/metamodels/library.ecore"), out: at("./generated/library") },
   { ecore: at("../../../conformance/metamodels/shapes.ecore"), out: at("./generated/shapes") },
+  { ecore: at("../../../conformance/metamodels/nested.ecore"), out: at("./generated/nested") },
 ];
 
 describe("the checked-in generated code", () => {
@@ -20,7 +21,8 @@ describe("the checked-in generated code", () => {
         await generateFromEcore(fixture.ecore, fixture.out);
       }
       const files = generate(await readEcoreFile(fixture.ecore));
-      expect((await readdir(fixture.out)).sort()).toEqual(files.map((f) => f.path).sort());
+      const written = (await readdir(fixture.out, { recursive: true })).filter((path) => path.endsWith(".ts"));
+      expect(written.sort()).toEqual(files.map((f) => f.path).sort());
       for (const file of files) {
         // Files of hand-written bodies only have to exist: the bodies in them are not generated.
         if (file.keep !== true) {

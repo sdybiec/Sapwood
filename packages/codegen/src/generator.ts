@@ -1,3 +1,4 @@
+import { posix } from "node:path";
 import {
   BasicEObject,
   globalRegistry,
@@ -84,24 +85,86 @@ function identifier(name: string | null, what: string): string {
   return name;
 }
 
+/** A package and all the packages nested in it, depth first. */
+function packageTree(pkg: EPackage): EPackage[] {
+  return [pkg, ...[...pkg.eSubpackages].flatMap(packageTree)];
+}
+
 /**
- * Generates TypeScript for one package: a package module that builds the metamodel from embedded
- * emfjson and registers it, one interface and class per class, one module per enum, a factory
- * that makes `create` build the generated classes, and an index. The package must be in a
- * resource, and its classes may refer only to it and to Ecore.
+ * The classes one file names, each under an identifier unique in the file: a class's own name,
+ * or, when another class of that name is already named there, its package's name and its own,
+ * such as `SideBase`.
+ */
+class ClassNames {
+  readonly #ids = new Map<EClass, string>();
+  readonly #taken = new Set<string>();
+  readonly #own: EClass;
+
+  constructor(own: EClass) {
+    this.#own = own;
+    this.name(own);
+  }
+
+  name(c: EClass): string {
+    let id = this.#ids.get(c);
+    if (id === undefined) {
+      const plain = c.name as string;
+      const qualified = `${capitalized(c.ePackage?.name ?? "")}${plain}`;
+      id = this.#taken.has(plain) ? qualified : plain;
+      for (let n = 2; this.#taken.has(id); n++) {
+        id = `${qualified}${n}`;
+      }
+      this.#taken.add(id);
+      this.#ids.set(c, id);
+    }
+    return id;
+  }
+
+  /** The classes named here other than the file's own, with their identifiers, sorted by identifier. */
+  others(): [EClass, string][] {
+    return [...this.#ids].filter(([c]) => c !== this.#own).sort((a, b) => a[1].localeCompare(b[1]));
+  }
+}
+
+/** `{ Base }`, or `{ Base as SideBase }` when the identifier differs from the name. */
+function named(name: string, id: string): string {
+  return name === id ? name : `${name} as ${id}`;
+}
+
+/**
+ * Generates TypeScript for a package and the packages nested in it: per package a package module
+ * (the root one builds the whole metamodel from embedded emfjson and registers every package),
+ * one interface and class per class, one module per enum, a factory that makes `create` build the
+ * generated classes, and an index. A nested package's files go in a folder of its name, under its
+ * parent's. The package must be the one root of a resource, and its classes may refer only to
+ * the packages in it and to Ecore.
  */
 export function generate(pkg: EPackage, options: GenerateOptions = {}): GeneratedFile[] {
-  return new Generator(pkg, options.coreModule ?? "@sapwood/core").files();
+  const core = options.coreModule ?? "@sapwood/core";
+  const packages = packageTree(pkg);
+  const prefixes = new Set<string>();
+  for (const p of packages) {
+    const prefix = capitalized(identifier(p.name, "package name"));
+    if (prefixes.has(prefix)) {
+      throw new Error(`two packages are named '${p.name as string}', which the generator does not handle`);
+    }
+    prefixes.add(prefix);
+  }
+  return packages.flatMap((p) => new Generator(pkg, p, core).files());
 }
 
 class Generator {
+  readonly #root: EPackage;
   readonly #pkg: EPackage;
   readonly #core: string;
   readonly #name: string;
   readonly #prefix: string;
   readonly #reserved = reservedNames();
+  /** For the file being written: the constants it uses from other packages' modules. */
+  #imported = new Map<EPackage, Set<string>>();
 
-  constructor(pkg: EPackage, core: string) {
+  constructor(root: EPackage, pkg: EPackage, core: string) {
+    this.#root = root;
     this.#pkg = pkg;
     this.#core = core;
     this.#name = identifier(pkg.name, "package name");
@@ -109,13 +172,40 @@ class Generator {
     if (pkg.nsURI === null) {
       throw new Error(`package '${this.#name}' has no nsURI`);
     }
-    if (pkg.eSubpackages.size > 0) {
-      throw new Error(`package '${this.#name}' has subpackages, which the generator does not handle yet`);
-    }
   }
 
   get #packageModule(): string {
-    return `${this.#name}-package`;
+    return this.#packageModuleOf(this.#pkg);
+  }
+
+  #packageModuleOf(p: EPackage): string {
+    return `${p.name as string}-package`;
+  }
+
+  /** A package's folder under the root's: `""` for the root, `inner/deep` for a nested one. */
+  #dirOf(p: EPackage): string {
+    const names: string[] = [];
+    for (let at: EPackage | null = p; at !== null && at !== this.#root; at = at.eContainer() as EPackage | null) {
+      names.unshift(at.name as string);
+    }
+    return names.join("/");
+  }
+
+  /** The import path, from this package's folder, of a module in another package's folder. */
+  #path(target: EPackage, module: string): string {
+    const relative = posix.relative(this.#dirOf(this.#pkg) || ".", posix.join(this.#dirOf(target) || ".", module));
+    return `${relative.startsWith(".") ? relative : `./${relative}`}.js`;
+  }
+
+  /** A constants object of a package (`Features`, `Operations`, `Package`), imported if it is another's. */
+  #constants(p: EPackage, kind: string): string {
+    const name = `${capitalized(p.name as string)}${kind}`;
+    if (p !== this.#pkg) {
+      const names = this.#imported.get(p) ?? new Set<string>();
+      names.add(name);
+      this.#imported.set(p, names);
+    }
+    return name;
   }
 
   get #factoryModule(): string {
@@ -123,6 +213,11 @@ class Generator {
   }
 
   files(): GeneratedFile[] {
+    const dir = this.#dirOf(this.#pkg);
+    return this.#files().map((f) => (dir === "" ? f : { ...f, path: `${dir}/${f.path}` }));
+  }
+
+  #files(): GeneratedFile[] {
     const classes = this.#classes();
     const enums = [...this.#pkg.eClassifiers].filter((c): c is EEnum => c.eClass().name === "EEnum");
     return [
@@ -167,8 +262,28 @@ class Generator {
     }
   }
 
+  /** A nested package's module: its package is found in the root package, which its module loads. */
+  #nestedPackageStart(lines: string[]): void {
+    lines.push(`import type { EClass, EEnum, EOperation, EPackage, EStructuralFeature } from "${this.#core}";`);
+    lines.push(`import { ${this.#root.name as string}Package } from "${this.#path(this.#root, this.#packageModuleOf(this.#root))}";`);
+    lines.push("");
+    lines.push(`const NS_URI = ${JSON.stringify(this.#pkg.nsURI)};`);
+    lines.push("const sub = (parent: EPackage, name: string) => [...parent.eSubpackages].find((p) => p.name === name) as EPackage;");
+    lines.push("");
+    let path = `${this.#root.name as string}Package`;
+    for (const name of this.#dirOf(this.#pkg).split("/")) {
+      path = `sub(${path}, ${JSON.stringify(name)})`;
+    }
+    lines.push(`/** The '${this.#name}' package, in the '${this.#root.name as string}' package, which registers it. */`);
+    lines.push(`export const ${this.#name}Package: EPackage = ${path};`);
+  }
+
   #packageFile(classes: readonly EClass[], enums: readonly EEnum[]): string {
     const lines: string[] = [this.#header()];
+    if (this.#pkg !== this.#root) {
+      this.#nestedPackageStart(lines);
+      return this.#packageConstants(lines, classes, enums);
+    }
     lines.push(`import { ETypedElement, globalRegistry, loadEmfJson, Resource, type EClass, type EClassifier, type EEnum, type EOperation, type EPackage, type EStructuralFeature } from "${this.#core}";`);
     lines.push("");
     lines.push(`const NS_URI = ${JSON.stringify(this.#pkg.nsURI)};`);
@@ -189,12 +304,20 @@ class Generator {
     lines.push('      object.eSet("eType", type);');
     lines.push("    }");
     lines.push("  }");
-    lines.push("  globalRegistry.register(pkg);");
+    lines.push("  // The package and every package nested in it are registered under their namespace URIs.");
+    lines.push("  const all = (p: EPackage): EPackage[] => [p, ...[...p.eSubpackages].flatMap(all)];");
+    lines.push("  for (const p of all(pkg)) {");
+    lines.push("    globalRegistry.register(p);");
+    lines.push("  }");
     lines.push("  return pkg;");
     lines.push("}");
     lines.push("");
     lines.push(`/** The '${this.#name}' package, registered in the global registry under its namespace URI. */`);
     lines.push(`export const ${this.#name}Package: EPackage = load();`);
+    return this.#packageConstants(lines, classes, enums);
+  }
+
+  #packageConstants(lines: string[], classes: readonly EClass[], enums: readonly EEnum[]): string {
     lines.push("");
     lines.push(`const classifier = (name: string) => ${this.#name}Package.getEClassifier(name);`);
     lines.push(`const feature = (owner: string, name: string) => (classifier(owner) as EClass).getEStructuralFeature(name) as EStructuralFeature;`);
@@ -253,8 +376,8 @@ class Generator {
     return `${c.name as string}.body`;
   }
 
-  #bodyNamespace(c: EClass): string {
-    return `${c.name as string}Body`;
+  #bodyNamespace(c: EClass, classes: ClassNames): string {
+    return `${classes.name(c)}Body`;
   }
 
   #operationKey(c: EClass, method: string): string {
@@ -323,13 +446,13 @@ class Generator {
   }
 
   /** `(by: number)`, with the names the types need. */
-  #parameters(op: EOperation, core: Set<string>, classes: Set<string>): string {
+  #parameters(op: EOperation, core: Set<string>, classes: ClassNames): string {
     return [...op.eParameters]
       .map((p) => `${identifier(p.name, "parameter name")}: ${this.#elementType(p.eType, p.many, false, core, classes)}`)
       .join(", ");
   }
 
-  #returnType(op: EOperation, core: Set<string>, classes: Set<string>): string {
+  #returnType(op: EOperation, core: Set<string>, classes: ClassNames): string {
     return op.eType === null ? "void" : this.#elementType(op.eType, op.many, true, core, classes);
   }
 
@@ -338,15 +461,21 @@ class Generator {
   /** The class's generated base: its first supertype, when that is in this package. */
   #base(c: EClass): EClass | null {
     const first = c.eSuperTypes.size > 0 ? c.eSuperTypes.get(0) : null;
-    return first !== null && first.ePackage === this.#pkg ? first : null;
+    return first !== null && this.#local(first) ? first : null;
   }
 
+  /** Whether a classifier is generated here: in the root package or a package nested in it. */
   #local(classifier: EClassifier | null): boolean {
-    return classifier !== null && classifier.ePackage === this.#pkg;
+    for (let p = classifier?.ePackage ?? null; p !== null; p = p.eContainer() as EPackage | null) {
+      if (p === this.#root) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /** The TypeScript type of a feature's value, with the names it needs from the core and from other classes. */
-  #type(f: EStructuralFeature, core: Set<string>, classes: Set<string>): string {
+  #type(f: EStructuralFeature, core: Set<string>, classes: ClassNames): string {
     return this.#elementType(f.eType, f.many, true, core, classes);
   }
 
@@ -354,15 +483,14 @@ class Generator {
    * The TypeScript type of a typed element's value: a feature's, a parameter's or an operation's
    * result. Many values are an `EList`, or for a parameter any iterable.
    */
-  #elementType(eType: EClassifier | null, many: boolean, list: boolean, core: Set<string>, classes: Set<string>): string {
+  #elementType(eType: EClassifier | null, many: boolean, list: boolean, core: Set<string>, classes: ClassNames): string {
     let type: string;
     let nullable = true;
     const resolved = this.#resolved(eType);
     if (resolved !== null && resolved.eClass().name === "EClass") {
       const target = resolved as EClass;
-      if (target !== null && this.#local(target)) {
-        type = target.name as string;
-        classes.add(type);
+      if (this.#local(target)) {
+        type = classes.name(target);
       } else {
         type = "EObject";
         core.add("EObject");
@@ -400,15 +528,16 @@ class Generator {
   }
 
   #featureConstant(f: EStructuralFeature): string {
-    const owner = f.eContainingClass;
-    return `${this.#prefix}Features.${constantName(owner?.name as string)}__${constantName(f.name as string)}`;
+    const owner = f.eContainingClass as EClass;
+    return `${this.#constants(owner.ePackage as EPackage, "Features")}.${constantName(owner.name as string)}__${constantName(f.name as string)}`;
   }
 
   #classFile(c: EClass): string {
     const name = c.name as string;
     const base = this.#base(c);
+    this.#imported = new Map();
     const core = new Set<string>();
-    const classes = new Set<string>();
+    const classes = new ClassNames(c);
     const members: string[] = [];
     const accessors: string[] = [];
     for (const f of this.#ownFeatures(c)) {
@@ -455,11 +584,8 @@ class Generator {
     accessors.push("  override eSet(feature: FeatureRef, value: unknown): void {", "    super.eSet(feature, value);", "  }");
     const bodies = new Set<EClass>();
     this.#behavior(c, base, core, classes, members, accessors, bodies);
-    classes.delete(name);
-    const supers = [...c.eSuperTypes].filter((s) => this.#local(s)).map((s) => s.name as string);
-    for (const s of supers) {
-      classes.add(s);
-    }
+    const supers = [...c.eSuperTypes].filter((s) => this.#local(s)).map((s) => classes.name(s));
+    const baseId = base === null ? null : classes.name(base);
     const lines: string[] = [this.#header()];
     core.add("EClass");
     if (supers.length === 0) {
@@ -469,16 +595,19 @@ class Generator {
     lines.push(`import { ${coreNames.join(", ")} } from "${this.#core}";`);
     const fromPackage = [`${this.#prefix}Features`, ...(accessors.some((a) => a.includes(`${this.#prefix}Operations.`)) ? [`${this.#prefix}Operations`] : []), `${this.#prefix}Package`];
     lines.push(`import { ${fromPackage.join(", ")} } from "./${this.#packageModule}.js";`);
-    if (base !== null) {
-      lines.push(`import { ${base.name as string}Impl } from "./${base.name as string}.js";`);
-      classes.delete(base.name as string);
-      lines.push(`import type { ${base.name as string} } from "./${base.name as string}.js";`);
+    for (const [p, names] of this.#imported) {
+      lines.push(`import { ${[...names].sort().join(", ")} } from "${this.#path(p, this.#packageModuleOf(p))}";`);
     }
-    for (const other of [...classes].sort()) {
-      lines.push(`import type { ${other} } from "./${other}.js";`);
+    for (const [other, id] of classes.others()) {
+      const from = this.#path(other.ePackage as EPackage, other.name as string);
+      if (other === base) {
+        lines.push(`import { ${named(`${other.name as string}Impl`, `${id}Impl`)}, type ${named(other.name as string, id)} } from "${from}";`);
+      } else {
+        lines.push(`import type { ${named(other.name as string, id)} } from "${from}";`);
+      }
     }
-    for (const owner of [...bodies].sort((a, b) => (a.name as string).localeCompare(b.name as string))) {
-      lines.push(`import * as ${this.#bodyNamespace(owner)} from "./${this.#bodyModule(owner)}.js";`);
+    for (const owner of [...bodies].sort((a, b) => this.#bodyNamespace(a, classes).localeCompare(this.#bodyNamespace(b, classes)))) {
+      lines.push(`import * as ${this.#bodyNamespace(owner, classes)} from "${this.#path(owner.ePackage as EPackage, this.#bodyModule(owner))}";`);
     }
     lines.push("");
     const extendsList = supers.length > 0 ? supers.join(", ") : "EObject";
@@ -489,7 +618,7 @@ class Generator {
     lines.push("");
     const abstract = c.abstract || c.interface;
     lines.push(`/** The generated implementation of '${name}'.${abstract ? " Abstract in the model: `create` refuses it." : ""} */`);
-    lines.push(`export class ${name}Impl extends ${base === null ? "BasicEObject" : `${base.name as string}Impl`} implements ${name} {`);
+    lines.push(`export class ${name}Impl extends ${baseId === null ? "BasicEObject" : `${baseId}Impl`} implements ${name} {`);
     lines.push(`  constructor(eClass: EClass${abstract ? "" : ` = ${this.#prefix}Package.${constantName(name)}`}) {`);
     lines.push("    super(eClass);");
     lines.push("  }");
@@ -514,7 +643,7 @@ class Generator {
     c: EClass,
     base: EClass | null,
     core: Set<string>,
-    classes: Set<string>,
+    classes: ClassNames,
     members: string[],
     accessors: string[],
     bodies: Set<EClass>,
@@ -526,7 +655,7 @@ class Generator {
       for (const f of derived) {
         const owner = f.eContainingClass as EClass;
         bodies.add(owner);
-        accessors.push(`      case ${this.#featureConstant(f)}:`, `        return ${this.#bodyNamespace(owner)}.get${capitalized(f.name as string)}(this);`);
+        accessors.push(`      case ${this.#featureConstant(f)}:`, `        return ${this.#bodyNamespace(owner, classes)}.get${capitalized(f.name as string)}(this);`);
       }
       accessors.push("      default:", "        return super.eDerivedGet(id, feature);", "    }", "  }");
     }
@@ -552,7 +681,7 @@ class Generator {
       const params = [...op.eParameters].map((p) => p.name as string);
       const result = this.#returnType(op, core, classes);
       accessors.push("", `  ${baseMethods.has(method) ? "override " : ""}${method}(${this.#parameters(op, core, classes)}): ${result} {`);
-      accessors.push(`    ${result === "void" ? "" : "return "}${this.#bodyNamespace(owner)}.${this.#methodName(owner, op)}(${["this", ...params].join(", ")});`, "  }");
+      accessors.push(`    ${result === "void" ? "" : "return "}${this.#bodyNamespace(owner, classes)}.${this.#methodName(owner, op)}(${["this", ...params].join(", ")});`, "  }");
     }
     core.add("EOperation");
     accessors.push("", "  protected override eDerivedInvoke(id: number, operation: EOperation, args: readonly unknown[]): unknown {", "    switch (operation) {");
@@ -560,7 +689,7 @@ class Generator {
       const owner = op.eContainingClass as EClass;
       const args = [...op.eParameters].map((p, i) => `args[${i}] as ${this.#elementType(p.eType, p.many, false, core, classes)}`);
       const call = `this.${this.#methodName(c, op)}(${args.join(", ")})`;
-      accessors.push(`      case ${this.#prefix}Operations.${this.#operationKey(owner, this.#methodName(owner, op))}:`);
+      accessors.push(`      case ${this.#constants(owner.ePackage as EPackage, "Operations")}.${this.#operationKey(owner, this.#methodName(owner, op))}:`);
       if (op.eType === null) {
         accessors.push(`        ${call};`, "        return null;");
       } else {
@@ -574,7 +703,7 @@ class Generator {
   #bodyFile(c: EClass): string {
     const name = c.name as string;
     const core = new Set<string>();
-    const classes = new Set<string>([name]);
+    const classes = new ClassNames(c);
     const functions: string[] = [];
     const names = this.#methodNames(c);
     for (const f of c.eStructuralFeatures) {
@@ -605,8 +734,9 @@ class Generator {
       "",
       `import { SapwoodError${[...core].sort().map((n) => `, type ${n}`).join("")} } from "${this.#core}";`,
     ];
-    for (const other of [...classes].sort()) {
-      lines.push(`import type { ${other} } from "./${other}.js";`);
+    lines.push(`import type { ${name} } from "./${name}.js";`);
+    for (const [other, id] of classes.others()) {
+      lines.push(`import type { ${named(other.name as string, id)} } from "${this.#path(other.ePackage as EPackage, other.name as string)}";`);
     }
     lines.push(...functions, "");
     return lines.join("\n");
@@ -672,6 +802,9 @@ class Generator {
     }
     for (const e of enums) {
       lines.push(`export { ${e.name as string} } from "./${e.name as string}.js";`);
+    }
+    for (const sub of this.#pkg.eSubpackages) {
+      lines.push(`export * as ${sub.name as string} from "./${sub.name as string}/index.js";`);
     }
     lines.push("");
     return lines.join("\n");
