@@ -2,7 +2,7 @@ import type { StepExtensions } from "../../core/test/conformance/runner.js";
 import { readFileSync } from "node:fs";
 import { defaultResourceFormats } from "@sapwood/core";
 import { fileURLToPath } from "node:url";
-import { ecoreFormat, loadXmi, saveXmi, xmiFormat, type XmiSaveOptions } from "../src/index.js";
+import { createXmiFormat, ecoreFormat, loadXmi, saveXmi, xmiFormat, type XmiSaveOptions } from "../src/index.js";
 
 // The steps the scenarios marked `"requires": "xmi"` use. The XMI package runs those scenarios
 // on dynamic objects, and the code generator on generated classes.
@@ -25,6 +25,7 @@ const OPTIONS: Readonly<Record<string, keyof XmiSaveOptions>> = {
   DECLARE_XML: "declareXml",
   XML_VERSION: "xmlVersion",
   FORMATTED: "formatted",
+  LINE_DELIMITER: "lineDelimiter",
   LINE_WIDTH: "lineWidth",
   KEEP_DEFAULT_CONTENT: "keepDefaultContent",
   SAVE_TYPE_INFORMATION: "saveTypeInformation",
@@ -79,7 +80,17 @@ export const xmiSteps: StepExtensions = {
     if (step["file"] !== undefined) {
       // A whole file is compared byte for byte; `.ecore` resources save as Java EMF's do.
       const resource = context.resource(step["resource"] as string);
-      const saved = (resource.uri.fileExtension === "ecore" ? ecoreFormat : xmiFormat).write(resource);
+      const given = step["options"] as Record<string, unknown> | undefined;
+      const format = resource.uri.fileExtension === "ecore" ? ecoreFormat : xmiFormat;
+      const saved =
+        given === undefined
+          ? format.write(resource)
+          : createXmiFormat({
+              ...(resource.uri.fileExtension === "ecore"
+                ? { encoding: "UTF-8", lineWidth: 80, useEncodedAttributeStyle: true }
+                : {}),
+              ...options(given),
+            }).write(resource);
       const wanted = fixture(step["file"] as string);
       const same = saved.length === wanted.length && saved.every((byte, i) => byte === wanted[i]);
       if (!same) {

@@ -48,6 +48,13 @@ export interface XmiSaveOptions {
   /** Whether elements are indented, one to a line. Default true. */
   readonly formatted?: boolean;
   /**
+   * What ends each line: `"\n"` (the default) or, for instance, `"\r\n"`, which is what Java EMF
+   * writes on Windows, where its default is the platform's. A line break in text, an extension's
+   * included, is written as this too; one in an attribute stays a character reference
+   * (`xmi/save-line-delimiter`).
+   */
+  readonly lineDelimiter?: string;
+  /**
    * The line length past which an element's next attribute starts a new line. Default: no limit.
    * Not available with `formatted: false`.
    */
@@ -146,6 +153,7 @@ class Settings {
   readonly xmlVersion: "1.0" | "1.1";
   readonly xmiVersion: "2.0" | "2.1";
   readonly formatted: boolean;
+  readonly lineDelimiter: string;
   readonly lineWidth: number;
   readonly keepDefaultContent: boolean;
   readonly saveTypeInformation: boolean;
@@ -170,6 +178,10 @@ class Settings {
       throw new SapwoodError("IllegalArgument", `the XML version '${String(this.xmlVersion)}' is not supported`);
     }
     this.formatted = options.formatted ?? true;
+    this.lineDelimiter = options.lineDelimiter ?? "\n";
+    if (typeof this.lineDelimiter !== "string" || this.lineDelimiter === "") {
+      throw new SapwoodError("IllegalArgument", "the line delimiter has to be text");
+    }
     this.lineWidth = options.lineWidth ?? Number.POSITIVE_INFINITY;
     if (Number.isNaN(this.lineWidth) || this.lineWidth < 0) {
       throw new SapwoodError("IllegalArgument", "the line width cannot be negative");
@@ -297,8 +309,8 @@ class Writer {
         ? { name: only.name, attributes: [...header, ...only.attributes], children: only.children, headerLength: header.length }
         : { name: "xmi:XMI", attributes: header, children: elements, headerLength: header.length };
     const settings = this.#settings;
-    const declaration = settings.declareXml ? `<?xml version="${settings.xmlVersion}" encoding="${settings.encoding}"?>\n` : "";
-    return `${declaration}${render(top, "", settings)}\n`;
+    const declaration = settings.declareXml ? `<?xml version="${settings.xmlVersion}" encoding="${settings.encoding}"?>${settings.lineDelimiter}` : "";
+    return `${declaration}${render(top, "", settings)}${settings.lineDelimiter}`;
   }
 
   /**
@@ -607,6 +619,7 @@ class Writer {
    * another character.
    */
   #literal(value: string, where: string): string {
+    const end = this.#settings.lineDelimiter;
     for (const char of value) {
       const code = char.codePointAt(0) as number;
       if (isControl(code, this.#settings) || code > this.#settings.lastLiteral) {
@@ -614,7 +627,8 @@ class Writer {
         throw new SapwoodError("IllegalArgument", `the character ${name} cannot be written in ${where} in this encoding`);
       }
     }
-    return value;
+    // Its line breaks are written as the delimiter, as text's are (`xmi/save-line-delimiter-mixed`).
+    return end === "\n" ? value : value.replaceAll("\n", end);
   }
 
   #escapeAttribute(value: string): string {
@@ -683,8 +697,9 @@ function render(element: Element, indent: string, settings: Settings): string {
     return `${start}>${element.children.map((child) => render(child, "", settings)).join("")}</${element.name}>`;
   }
   // Each element ends its line; text, comments and CDATA do not.
-  const children = element.children.map((child) => render(child, indent + INDENT, settings) + (child.raw === undefined ? "\n" : ""));
-  return `${start}>\n${children.join("")}${indent}</${element.name}>`;
+  const end = settings.lineDelimiter;
+  const children = element.children.map((child) => render(child, indent + INDENT, settings) + (child.raw === undefined ? end : ""));
+  return `${start}>${end}${children.join("")}${indent}</${element.name}>`;
 }
 
 /**
@@ -709,7 +724,7 @@ function attributes(element: Element, indent: string, settings: Settings): strin
     if (!own) {
       headerLine = broken ? indent.length + ATTRIBUTE_INDENT.length + attribute.length : headerLine + 1 + attribute.length;
     }
-    out += broken ? `\n${indent}${ATTRIBUTE_INDENT}${attribute}` : ` ${attribute}`;
+    out += broken ? `${settings.lineDelimiter}${indent}${ATTRIBUTE_INDENT}${attribute}` : ` ${attribute}`;
   });
   return out;
 }
@@ -737,6 +752,8 @@ function escape(value: string, attribute: boolean, settings: Settings): string {
       out += "&quot;";
     } else if (char === "\r") {
       out += "&#xD;";
+    } else if (!attribute && char === "\n") {
+      out += settings.lineDelimiter;
     } else if (attribute && char === "\n") {
       out += "&#xA;";
     } else if (attribute && char === "\t") {

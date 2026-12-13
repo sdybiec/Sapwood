@@ -1,0 +1,354 @@
+{
+  "scenario" : "xmi/save-line-delimiter-mixed",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "one",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "p"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "Hello\nthere ",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "Hello\nthere "
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "bold",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "bold",
+            "value" : {
+              "ref" : "s1"
+            }
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "SET",
+          "feature" : "comment",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : " a\nb ",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#comment",
+            "value" : " a\nb "
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "SET",
+          "feature" : "cDATA",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "x\ny",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#cdata",
+            "value" : "x\ny"
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "SET",
+          "feature" : "text",
+          "featureID" : -1,
+          "oldValue" : null,
+          "newValue" : "\nend",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "p"
+          },
+          "eventType" : "ADD",
+          "feature" : "mixed",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "#text",
+            "value" : "\nend"
+          },
+          "position" : 4,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>\r",
+          "<mixed:Para xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">\r",
+          "Hello\r",
+          "there   <bold text=\"one\"/>\r",
+          "<!-- a\r",
+          "b --><![CDATA[x\r",
+          "y]]>\r",
+          "end</mixed:Para>\r",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>\r",
+          "<mixed:Para xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:mixed=\"http://sapwood.example/conformance/mixed/1.0.0\">Hello\r",
+          "there <bold text=\"one\"/><!-- a\r",
+          "b --><![CDATA[x\r",
+          "y]]>\r",
+          "end</mixed:Para>\r",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "p" : {
+      "eClass" : "Para",
+      "container" : null,
+      "features" : {
+        "mixed" : [
+          {
+            "entry" : "#text",
+            "value" : "Hello\nthere "
+          },
+          {
+            "entry" : "bold",
+            "value" : {
+              "ref" : "s1"
+            }
+          },
+          {
+            "entry" : "#comment",
+            "value" : " a\nb "
+          },
+          {
+            "entry" : "#cdata",
+            "value" : "x\ny"
+          },
+          {
+            "entry" : "#text",
+            "value" : "\nend"
+          }
+        ],
+        "bold" : [
+          {
+            "ref" : "s1"
+          }
+        ]
+      }
+    },
+    "s1" : {
+      "eClass" : "Span",
+      "container" : {
+        "ref" : "p",
+        "feature" : "bold"
+      },
+      "features" : {
+        "text" : "one"
+      }
+    }
+  },
+  "resources" : {
+    "r" : {
+      "uri" : "mem:/docs/p.xmi",
+      "contents" : [
+        {
+          "ref" : "p"
+        }
+      ]
+    }
+  }
+}

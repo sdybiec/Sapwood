@@ -1,0 +1,31 @@
+{
+  "id": "xmi/round-trip-gutenberg-2.1.5",
+  "level": 2,
+  "requires": "xmi",
+  "description": "A large document from Cambium: Project Gutenberg's catalog as a Library 2.1.5 model, written by Java EMF on Windows. It is read and written again with a CRLF line delimiter, and the saved bytes equal the file's.",
+  "metamodel": "metamodels/cambium-library-2.1.5.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "doc",
+      "uri": "mem:/fixtures/xmi/cambium/Library/2.1.5/gutenberg.library"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "doc",
+      "file": "fixtures/xmi/cambium/Library/2.1.5/gutenberg.library"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "doc"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "doc",
+      "file": "fixtures/xmi/cambium/Library/2.1.5/gutenberg.library",
+      "options": {
+        "LINE_DELIMITER": "\r\n"
+      }
+    }
+  ]
+}

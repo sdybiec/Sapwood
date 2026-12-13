@@ -125,4 +125,68 @@ describe("feature maps", () => {
     expect(other.contents.get(0).eIsSet("contents")).toBe(false);
     expect(saveEmfJson(other)).toEqual({ eClass: "http://sapwood.example/conformance/groups/1.0.0#//Kit", title: "t" });
   });
+
+  it("keeps each member's values in step with the map through every kind of change", () => {
+    // Each member's values are cached between changes; reading them after each change shows a
+    // cache that was not dropped or extended as it should be.
+    const { kit: k, map } = kit();
+    const parts = k.eGet("parts") as EList<EObject>;
+    const uses = k.eGet("uses") as EList<EObject>;
+    const labels = k.eGet("labels") as EList<string>;
+    const pool = Array.from({ length: 6 }, () => create(eClass("Part")));
+    let seed = 7;
+    const next = (n: number): number => {
+      seed = (seed * 1103515245 + 12345) % 2147483648;
+      return seed % n;
+    };
+    const check = (): void => {
+      const entries = map.toArray();
+      for (const [name, list] of [["parts", parts], ["uses", uses], ["labels", labels]] as const) {
+        const wanted = entries.filter((e) => e.eStructuralFeature === feature(name)).map((e) => e.value);
+        expect(list.toArray()).toEqual(wanted);
+        expect(list.size).toBe(wanted.length);
+        wanted.forEach((value, i) => {
+          expect(list.get(i)).toBe(value);
+          expect((list as EList<unknown>).indexOf(value)).toBe(wanted.indexOf(value));
+        });
+        for (const value of pool) {
+          expect((list as EList<unknown>).indexOf(value)).toBe(wanted.indexOf(value));
+        }
+      }
+    };
+    for (let step = 0; step < 300; step++) {
+      const part = pool[next(pool.length)] as EObject;
+      const label = `l${next(8)}`;
+      switch (next(9)) {
+        case 0:
+          if (!uses.contains(part)) uses.add(part);
+          break;
+        case 1:
+          if (!uses.contains(part)) uses.addAt(next(uses.size + 1), part);
+          break;
+        case 2:
+          if (!labels.contains(label)) labels.add(label);
+          break;
+        case 3:
+          if (!labels.contains(label)) labels.addAt(next(labels.size + 1), label);
+          break;
+        case 4:
+          if (map.size > 1) map.move(next(map.size), next(map.size));
+          break;
+        case 5:
+          if (map.size > 0) map.remove(map.get(next(map.size)));
+          break;
+        case 6:
+          if (uses.size > 1) uses.move(next(uses.size), next(uses.size));
+          break;
+        case 7:
+          parts.add(create(eClass("Part")));
+          break;
+        case 8:
+          if (labels.size > 0 && !labels.contains(label)) labels.set(next(labels.size), label);
+          break;
+      }
+      check();
+    }
+  });
 });

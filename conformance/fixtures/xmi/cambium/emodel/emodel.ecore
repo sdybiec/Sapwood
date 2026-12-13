@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="emodel" nsURI="http://humanfactor.com/eModel/1.0.0" nsPrefix="emodel">
+  <eClassifiers xsi:type="ecore:EClass" name="EModelEvolution">
+    <eOperations name="findEPackageDescriptor" eType="#//VersionedEPackageDescriptor"
+        eExceptions="#//VersionedEPackageException">
+      <eParameters name="packageId" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eParameters name="versionId" eType="#//VersionIdentifier"/>
+      <eParameters name="ePackageDescriptorType" eType="#//EPackageDescriptorType"/>
+    </eOperations>
+    <eOperations name="findEModel" eType="#//EModel" eExceptions="#//ModelEvolutionException">
+      <eParameters name="versionId" eType="#//VersionIdentifier"/>
+    </eOperations>
+    <eOperations name="findEModel" eType="#//EModel" eExceptions="#//ModelEvolutionException">
+      <eParameters name="contentType" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="models" lowerBound="1"
+        upperBound="-1" eType="#//EModel" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="packageEvolutions" lowerBound="1"
+        upperBound="-1" eType="#//EPackageEvolution" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="mostRecentEModelVersion"
+        eType="#//EModel" changeable="false" volatile="true" transient="true" derived="true"
+        resolveProxies="false"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="resourceDescriptors" upperBound="-1"
+        eType="#//ResourceDescriptor" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="optionKeys" upperBound="-1"
+        eType="#//OptionKey" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="contentHandlers" upperBound="-1"
+        eType="#//ContentHandlerDescriptor" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="EModel">
+    <eOperations name="getRootEPackage" eType="#//VersionedEPackageDescriptor"/>
+    <eOperations name="getLoadOptions" eType="#//Map"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="versionId" eType="#//VersionIdentifier"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="dependentEPackages" upperBound="-1"
+        eType="#//VersionedEPackageDescriptor" eOpposite="#//VersionedEPackageDescriptor/eModel"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="resourceDescriptor" eType="#//ResourceDescriptor"
+        eOpposite="#//ResourceDescriptor/eModel"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="migrator" eType="#//Migrator"
+        containment="true" eOpposite="#//Migrator/sourceEModel"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="EPackageEvolution">
+    <eOperations name="findEPackageDescriptor" eType="#//VersionedEPackageDescriptor"
+        eExceptions="#//VersionedEPackageException">
+      <eParameters name="versionId" eType="#//VersionIdentifier"/>
+      <eParameters name="ePackageDescriptorType" eType="#//EPackageDescriptorType"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="packageId" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="dynamicEPackageDescriptors"
+        upperBound="-1" eType="#//DynamicEPackageDescriptor" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="generatedEPackageDescriptors"
+        upperBound="-1" eType="#//GeneratedEPackageDescriptor" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="nsURIFormatter" eType="#//NamespaceURIFormatter"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="VersionedEPackageDescriptor" abstract="true">
+    <eOperations name="loadEPackage" eType="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EPackage"
+        eExceptions="#//VersionedEPackageException"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="versionId" eType="#//VersionIdentifier"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nsURI" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="declaredPackageExtension"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean" defaultValueLiteral="false"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="ePackage" lowerBound="1"
+        eType="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EPackage" transient="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="eModel" upperBound="-1"
+        eType="#//EModel" eOpposite="#//EModel/dependentEPackages"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="projectName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="DynamicEPackageDescriptor" eSuperTypes="#//VersionedEPackageDescriptor">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="ecoreFileURI" eType="#//URI"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="GeneratedEPackageDescriptor" eSuperTypes="#//VersionedEPackageDescriptor">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="genModelURI" eType="#//URI"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="packageImplClassName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+        derived="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="resourceFactoryImplClassName"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Migrator">
+    <eOperations name="migrate" eType="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject"
+        eExceptions="#//ModelEvolutionException">
+      <eParameters name="sourceEObject" eType="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject"/>
+      <eParameters name="monitor" eType="#//Monitor"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="nextEModel" eType="#//EModel"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="sourceEModel" eType="#//EModel"
+        eOpposite="#//EModel/migrator"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="sourceEModelPackageURI"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="targetEModelPackageURI"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="migratorClassName" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ContentHandlerDescriptor" abstract="true">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="id" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="handledFileExtensions"
+        upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="xmlResourceType" eType="#//ResourceType"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="FixedContentHandlerDescriptor" eSuperTypes="#//ContentHandlerDescriptor">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nsURI" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="PatternContentHandlerDescriptor" eSuperTypes="#//ContentHandlerDescriptor">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nsURIPattern" eType="#//Pattern"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ResourceDescriptor" abstract="true">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="contentType" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="extension" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="factoryDescriptor" eType="#//ResourceFactoryDescriptor"
+        defaultValueLiteral="" unsettable="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="eModel" eType="#//EModel"
+        eOpposite="#//EModel/resourceDescriptor"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="serializationOptions" upperBound="-1"
+        eType="#//SerializationOption" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="DynamicResourceDescriptor" eSuperTypes="#//ResourceDescriptor">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" eType="#//ResourceType"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="GeneratedResourceDescriptor" eSuperTypes="#//ResourceDescriptor">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="resourceFactoryClassName"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" changeable="false"
+        volatile="true" transient="true" derived="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="SerializationOption">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="key" eType="#//OptionKey"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="value" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="valueObject" eType="#//Object"
+        changeable="false" volatile="true" transient="true" derived="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="OptionKey">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="literal" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataType" lowerBound="1"
+        eType="#//OptionDataType"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="loadOption" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="saveOption" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="NamespaceURIFormatter">
+    <eOperations name="formatURI" eType="#//URI" eExceptions="#//VersionedEPackageException">
+      <eParameters name="schemeAndHost" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eParameters name="versionId" eType="#//VersionIdentifier"/>
+      <eParameters name="packageId" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nsURIFormat" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+        defaultValueLiteral="{0}/{1}/{2}"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="OptionDataType">
+    <eLiterals name="Boolean"/>
+    <eLiterals name="String" value="1"/>
+    <eLiterals name="Integer" value="2"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="LoadOptionKeyType">
+    <eLiterals name="OPTION_DOM_USE_NAMESPACES_IN_SCOPE" literal="DOM_USE_NAMESPACES_IN_SCOPE"/>
+    <eLiterals name="OPTION_LAX_FEATURE_PROCESSING" value="1" literal="LAX_FEATURE_PROCESSING"/>
+    <eLiterals name="OPTION_RECORD_ANY_TYPE_NAMESPACE_DECLARATIONS" value="2" literal="RECORD_ANY_TYPE_NAMESPACE_DECLARATIONS"/>
+    <eLiterals name="OPTION_RECORD_UNKNOWN_FEATURE" value="3" literal="RECORD_UNKNOWN_FEATURE"/>
+    <eLiterals name="OPTION_USE_ENCODED_ATTRIBUTE_STYLE" value="4" literal="USE_ENCODED_ATTRIBUTE_STYLE"/>
+    <eLiterals name="OPTION_USE_LEXICAL_HANDLER" value="5" literal="USE_LEXICAL_HANDLER"/>
+    <eLiterals name="OPTION_DEFER_ATTACHMENT" value="6" literal="DEFER_ATTACHMENT"/>
+    <eLiterals name="OPTION_DEFER_IDREF_RESOLUTION" value="7" literal="DEFER_IDREF_RESOLUTION"/>
+    <eLiterals name="OPTION_USE_DEPRECATED_METHODS" value="8" literal="USE_DEPRECATED_METHODS"/>
+    <eLiterals name="OPTION_DISABLE_NOTIFY" value="9" literal="DISABLE_NOTIFY"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="SaveOptionKeyType">
+    <eLiterals name="OPTION_KEEP_DEFAULT_CONTENT" value="1" literal="KEEP_DEFAULT_CONTENT"/>
+    <eLiterals name="OPTION_SAVE_TYPE_INFORMATION" value="2" literal="SAVE_TYPE_INFORMATION"/>
+    <eLiterals name="OPTION_USE_ENCODED_ATTRIBUTE_STYLE" value="3" literal="USE_ENCODED_ATTRIBUTE_STYLE"/>
+    <eLiterals name="OPTION_DECLARE_XML" value="4" literal="DECLARE_XML"/>
+    <eLiterals name="OPTION_FORMATTED" value="5" literal="FORMATTED"/>
+    <eLiterals name="OPTION_SAVE_DOCTYPE" value="6" literal="SAVE_DOCTYPE"/>
+    <eLiterals name="OPTION_SCHEMA_LOCATION" value="7" literal="SCHEMA_LOCATION"/>
+    <eLiterals name="OPTION_SCHEMA_LOCATION_IMPLEMENTATION" value="8" literal="SCHEMA_LOCATION_IMPLEMENTATION"/>
+    <eLiterals name="OPTION_SKIP_ESCAPE" value="9" literal="SKIP_ESCAPE"/>
+    <eLiterals name="OPTION_SKIP_ESCAPE_URI" value="10" literal="SKIP_ESCAPE_URI"/>
+    <eLiterals name="OPTION_CONFIGURATION_CACHE" value="11" literal="CONFIGURATION_CACHE"/>
+    <eLiterals name="OPTION_USE_FILE_BUFFER" value="12" literal="USE_FILE_BUFFER"/>
+    <eLiterals name="OPTION_LINE_WIDTH" value="13" literal="LINE_WIDTH"/>
+    <eLiterals name="OPTION_FLUSH_THRESHOLD" value="14" literal="FLUSH_THRESHOLD"/>
+    <eLiterals name="OPTION_ENCODING" value="15" literal="ENCODING"/>
+    <eLiterals name="OPTION_XML_VERSION" value="16" literal="XML_VERSION"/>
+    <eLiterals name="OPTION_PROCESS_DANGLING_HREF" value="17" literal="PROCESS_DANGLING_HREF"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="EPackageDescriptorType">
+    <eLiterals name="dynamic"/>
+    <eLiterals name="generated" value="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="ResourceType">
+    <eLiterals name="XML"/>
+    <eLiterals name="XMI" value="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EDataType" name="Object" instanceClassName="java.lang.Object"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="Pattern" instanceClassName="java.util.regex.Pattern"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="VersionIdentifier" instanceClassName="com.humanfactor.emf.upgrade.VersionIdentifier"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="URI" instanceClassName="org.eclipse.emf.common.util.URI"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="VersionedEPackageException" instanceClassName="com.humanfactor.emf.emodel.epackage.util.VersionedEPackageException"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="ModelEvolutionException" instanceClassName="com.humanfactor.emf.upgrade.ModelEvolutionException"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="ResourceFactoryDescriptor" instanceClassName="org.eclipse.emf.ecore.resource.Resource$Factory$Descriptor"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="Map" instanceTypeName="java.util.Map&lt;String, Object>"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="Monitor" instanceClassName="org.eclipse.emf.common.util.Monitor"/>
+  <eClassifiers xsi:type="ecore:EDataType" name="EPackageEvolutionFactoryException"
+      instanceClassName="com.humanfactor.emf.emodel.packageevolution.factory.EPackageEvolutionFactoryException"/>
+</ecore:EPackage>

@@ -1,0 +1,96 @@
+{
+  "id": "xmi/save-line-delimiter-mixed",
+  "level": 2,
+  "requires": "xmi",
+  "description": "The LINE_DELIMITER option and the line breaks in mixed content: in text, comments and CDATA sections.",
+  "metamodel": "metamodels/mixed.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Para",
+      "as": "p"
+    },
+    {
+      "op": "create",
+      "class": "Span",
+      "as": "s1"
+    },
+    {
+      "op": "set",
+      "target": "s1",
+      "feature": "text",
+      "value": "one"
+    },
+    {
+      "op": "createResource",
+      "as": "r",
+      "uri": "mem:/docs/p.xmi"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r",
+      "value": {
+        "ref": "p"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "Hello\nthere "
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "bold",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#comment",
+        "value": " a\nb "
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#cdata",
+        "value": "x\ny"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "\nend"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r",
+      "options": {
+        "LINE_DELIMITER": "\r\n"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r",
+      "options": {
+        "LINE_DELIMITER": "\r\n",
+        "FORMATTED": false
+      }
+    }
+  ]
+}

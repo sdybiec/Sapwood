@@ -1,0 +1,73 @@
+{
+  "id": "xmi/save-line-delimiter",
+  "level": 2,
+  "requires": "xmi",
+  "description": "The LINE_DELIMITER option: it ends every line, the XML declaration's and the last included, also in unformatted output and where the line width breaks a tag. A line break in an extension's text is written as the delimiter; one in an attribute stays a character reference.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r",
+      "uri": "mem:/docs/d.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Box xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" size=\"4\">",
+        "  <xmi:Extension extender=\"tool\">",
+        "    <a>x",
+        "y</a>",
+        "  </xmi:Extension>",
+        "  <main xsi:type=\"catalog:Note\" name=\"a&#10;b&#13;c\" text=\"t\"/>",
+        "</catalog:Box>"
+      ]
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r",
+      "options": {
+        "LINE_DELIMITER": "\r\n"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r",
+      "options": {
+        "LINE_DELIMITER": "\r\n",
+        "LINE_WIDTH": 20
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r",
+      "options": {
+        "LINE_DELIMITER": "\r\n",
+        "FORMATTED": false
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r",
+      "options": {
+        "LINE_DELIMITER": "\r\n",
+        "DECLARE_XML": false
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r",
+      "options": {
+        "LINE_DELIMITER": "\r"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r",
+      "options": {
+        "LINE_DELIMITER": "\n"
+      }
+    }
+  ]
+}
