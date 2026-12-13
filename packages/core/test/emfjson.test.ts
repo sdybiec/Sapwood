@@ -4,8 +4,10 @@ import { describe, expect, it } from "vitest";
 import {
   create,
   globalRegistry,
+  Decimal,
   loadEmfJson,
   PackageRegistry,
+  parseEmfJson,
   ResourceSet,
   saveEmfJson,
   SapwoodError,
@@ -188,5 +190,37 @@ describe("URI helpers", () => {
     expect(relativizeURI("mem:/x.json", "mem:/a.json")).toBe("x.json");
     expect(relativizeURI("other:/c.json", "mem:/a.json")).toBe("other:/c.json");
     expect(relativizeURI("http://one/a.json", "http://two/b.json")).toBe("http://one/a.json");
+  });
+});
+
+describe("exact numbers", () => {
+  // The traces hold documents as plain JSON, where a number is a double; these tests check the
+  // digits a document keeps for EBigDecimal and EFloat (emfjson/load-decimals, emfjson/save-decimals).
+  const root = (name: string): string => fileURLToPath(new URL(`../../../conformance/${name}`, import.meta.url));
+  const measures = loadTree(JSON.parse(readFileSync(root("metamodels/measures.json"), "utf8")) as TreeNode, new PackageRegistry(globalRegistry));
+
+  it("writes back every digit of a decimal it read, and a float as its shortest text", () => {
+    const set = new ResourceSet();
+    set.packageRegistry.register(measures);
+    const resource = set.createResource("mem:/m.json");
+    loadEmfJson(resource, parseEmfJson(readFileSync(root("fixtures/emfjson/measures.json"), "utf8")));
+    const measure = resource.contents.get(0) as EObject;
+    expect(measure.eGet("amount")).toEqual(Decimal.parse("1.10"));
+    const text = stringifyEmfJson(saveEmfJson(resource));
+    expect(text).toContain('"amount":1.10');
+    expect(text).toContain('"amounts":[0.1000000000000000055511151231257827021181583404541015625,12345678901234567890.123456789,1E+400,0.00,7]');
+    expect(text).toContain('"part":1.1');
+    expect(text).toContain('"parts":[0.1,16777216,"Infinity"]');
+    expect(text).toContain('"ratio":0.1');
+  });
+
+  it("reads a decimal JSON.parse already turned into a number from its shortest text", () => {
+    const set = new ResourceSet();
+    set.packageRegistry.register(measures);
+    const resource = set.createResource("mem:/n.json");
+    loadEmfJson(resource, JSON.parse('{"eClass":"http://sapwood.example/conformance/measures/1.0.0#//Measure","amount":1.10,"amounts":[1e21]}') as JsonValue);
+    const measure = resource.contents.get(0) as EObject;
+    expect(String(measure.eGet("amount"))).toBe("1.1");
+    expect((measure.eGet("amounts") as EList<Decimal>).toArray().map(String)).toEqual(["1E+21"]);
   });
 });

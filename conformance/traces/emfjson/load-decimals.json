@@ -1,0 +1,117 @@
+{
+  "scenario" : "emfjson/load-decimals",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0, emfjson-jackson 2.3.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Measure"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : "1.10",
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "0.1000000000000000055511151231257827021181583404541015625",
+        "12345678901234567890.123456789",
+        "1E+400",
+        "0.00",
+        "7"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : 1.100000023841858,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        0.10000000149011612,
+        1.6777216E7,
+        "Infinity"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : 0.1,
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "m" : {
+      "eClass" : "Measure",
+      "container" : null,
+      "features" : {
+        "amount" : "1.10",
+        "amounts" : [
+          "0.1000000000000000055511151231257827021181583404541015625",
+          "12345678901234567890.123456789",
+          "1E+400",
+          "0.00",
+          "7"
+        ],
+        "part" : 1.100000023841858,
+        "parts" : [
+          0.10000000149011612,
+          1.6777216E7,
+          "Infinity"
+        ],
+        "ratio" : 0.1
+      }
+    }
+  },
+  "resources" : {
+    "r" : {
+      "uri" : "mem:/m.json",
+      "contents" : [
+        {
+          "ref" : "m"
+        }
+      ]
+    }
+  }
+}

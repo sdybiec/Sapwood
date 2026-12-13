@@ -10,6 +10,7 @@ import {
   notify,
   sameValue,
 } from "./eobject.js";
+import { storedValue } from "./ecore/data-types.js";
 import { illegalArgument, indexOutOfBounds, unsupported, wrongType } from "./errors.js";
 import { EventType, NO_INDEX } from "./notification.js";
 
@@ -102,7 +103,8 @@ export class EListImpl<T> implements InternalList<T> {
     return true;
   }
 
-  addAt(index: number, value: T): void {
+  addAt(index: number, given: T): void {
+    const value = storedValue(this.#feature, given);
     this.#checkWritable();
     this.#checkIndex(index, this.#items.length);
     this.#checkValue(value);
@@ -116,7 +118,8 @@ export class EListImpl<T> implements InternalList<T> {
    * Inserts like {@link addAt} but without the uniqueness check, as Java EMF does while it reads
    * a document: a unique list can then hold a value twice. Internal; format readers use it.
    */
-  uncheckedAddAt(index: number, value: T): void {
+  uncheckedAddAt(index: number, given: T): void {
+    const value = storedValue(this.#feature, given);
     this.#checkWritable();
     this.#checkIndex(index, this.#items.length);
     this.#checkValue(value);
@@ -143,7 +146,8 @@ export class EListImpl<T> implements InternalList<T> {
     this.#checkWritable();
     this.#checkIndex(index, this.#items.length);
     const added: T[] = [];
-    for (const value of values) {
+    for (const given of values) {
+      const value = storedValue(this.#feature, given);
       this.#checkValue(value);
       if (this.#feature.unique && (this.contains(value) || this.#includes(added, value))) {
         continue;
@@ -175,7 +179,8 @@ export class EListImpl<T> implements InternalList<T> {
     return true;
   }
 
-  set(index: number, value: T): T {
+  set(index: number, given: T): T {
+    const value = storedValue(this.#feature, given);
     this.#checkWritable();
     this.#checkIndex(index, this.#items.length - 1);
     this.#checkValue(value);

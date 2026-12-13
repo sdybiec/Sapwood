@@ -1,6 +1,6 @@
 import { Decimal } from "../decimal.js";
 import { illegalArgument, indexOutOfBounds } from "../errors.js";
-import type { EDataType, EEnum } from "./metaobjects.js";
+import type { EAttribute, EDataType, EEnum, EStructuralFeature } from "./metaobjects.js";
 
 // Conversion between literals and values for the data types the runtime knows, checked against Java
 // EMF in the `datatypes` scenarios (ADR 0014). A data type converts by its instance class name; a few
@@ -81,6 +81,19 @@ export function valueKind(dataType: EDataType): ValueKind {
 /** True for a data type that holds single-precision numbers. */
 export function isSinglePrecision(dataType: EDataType): boolean {
   return SINGLES.has(dataType.instanceClassName ?? "");
+}
+
+/**
+ * The value an attribute holds when it is given `value`. A number given to an attribute of a
+ * single-precision type is rounded to the nearest single-precision number, an infinity when it is
+ * too large, as Java EMF holds a float (`datatypes/float-values`). Anything else is kept as given.
+ */
+export function storedValue<T>(feature: EStructuralFeature, value: T): T {
+  if (typeof value !== "number" || feature.isReference) {
+    return value;
+  }
+  const type = (feature as EAttribute).eAttributeType;
+  return type !== null && isSinglePrecision(type) ? (Math.fround(value) as T) : value;
 }
 
 /** The value an unset attribute of this type reads as: Java's default for primitives, else null. */
@@ -418,6 +431,11 @@ function parseSingle(literal: string): number {
  * Java's `Double.toString` and `Float.toString`: the shortest digits that read back as the same
  * number, at least two of them, in plain notation from 10^-3 up to 10^7 and scientific outside.
  */
+/** A finite single-precision number as Java writes a float, the shortest text that reads back as it. */
+export function singleLiteral(value: number): string {
+  return formatFloating(value, true);
+}
+
 function formatFloating(value: number, single: boolean): string {
   if (Number.isNaN(value)) {
     return "NaN";

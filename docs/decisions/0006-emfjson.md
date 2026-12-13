@@ -46,6 +46,7 @@ Recorded in `emfjson/save-values` and `emfjson/load-values`:
 | --- | --- | --- |
 | `EBoolean`, `EInt`, `EShort`, `EByte`, `EDouble`, `EFloat` and their object forms | boolean, number | JSON boolean or number; `NaN` and the infinities as the strings `"NaN"`, `"Infinity"`, `"-Infinity"` |
 | `ELong`, `EBigInteger` | bigint | JSON number of any size |
+| `EBigDecimal` | `Decimal` | JSON number with every digit, scale included (`emfjson/load-decimals`, `emfjson/save-decimals`; added 2026-12-13) |
 | `EChar` | one-character string | string |
 | `EDate` | `Date` | `"yyyy-MM-ddTHH:mm:ss"`: seconds precision, no zone |
 | `EByteArray` | `Uint8Array` | hex text in upper case |
@@ -54,6 +55,8 @@ Recorded in `emfjson/save-values` and `emfjson/load-values`:
 The reader also takes what emfjson-jackson was recorded taking: a number as text (`"12"`), an integral number for a float and the reverse (`3.0` for an `EInt`), a date as epoch milliseconds or with a fraction or a `Z` (the fraction is ignored), and an enum list as literals. An unknown enum literal, an enum's name where its literal differs, a string of two characters for an `EChar` and a date without a time are refused with `IllegalArgument`.
 
 **Big integers.** A JSON number above 2^53 does not survive `JSON.parse` or `JSON.stringify`. `saveEmfJson` therefore returns `bigint` for `ELong` and `EBigInteger`, `stringifyEmfJson` writes the document as text with them as plain numbers, and the reader takes a `bigint`, a number or digits in a string. `parseEmfJson` reads text with large integers kept exact (ADR 0007); a document read with `JSON.parse` is exact only up to 2^53. The suite's traces are plain JSON, so its scenarios stay within that range; the unit tests cover the rest.
+
+**Exact decimals and floats** (added 2026-12-13). emfjson-jackson reads an `EBigDecimal` with every digit as written, `1.10` as `1.10`, and writes it back the same way. `parseEmfJson` therefore keeps a number whose text a JavaScript number would not give back (`1.10`, `1E+400`, `1.0E10`) as a `Decimal`, the reader takes it as it is for an `EBigDecimal` and as a number for any other type, and `saveEmfJson` returns a `Decimal` for an `EBigDecimal`, which `stringifyEmfJson` writes with its digits. An `EFloat` is held at single precision and written as the shortest number that reads back as the same float, `1.1` and not `1.100000023841858`, as Java writes a float; where that text differs from the double's, the writer returns it as a `Decimal` too. As for big integers, the traces hold plain JSON, so unit tests check the digits.
 
 **Dates are UTC.** emfjson-jackson writes and reads dates in the JVM's time zone with no zone in the text, so the same document means different instants on machines in different zones. Sapwood always uses UTC, which is what emfjson-jackson does on a machine set to UTC. The recorder pins the JVM to UTC so traces do not depend on where they are recorded. Milliseconds are lost on save, as in emfjson-jackson.
 
@@ -64,7 +67,7 @@ The reader also takes what emfjson-jackson was recorded taking: a number as text
 
 ## Consequences
 
-- `EFloat` values are held as JavaScript numbers without rounding to single precision, so `1.1` reads back as `1.1` where Java EMF holds `1.100000023841858`. The scenarios use values both hold exactly; single precision belongs to the data type scenarios in phase 2. `EBigDecimal` has no in-memory type yet (specification, Data type conversion) and passes through unconverted.
+- Until 2026-12-13, `EFloat` values were held without rounding to single precision and `EBigDecimal` passed through unconverted. Both are now as Java EMF has them; see "Exact decimals and floats" above.
 - With `serializeDefaultValues`, emfjson-jackson's date format was not recorded: the harness builds a plain mapper for options, which writes dates as epoch milliseconds.
 
 - Derived and volatile features (`emfjson/derived-features`): a derived attribute is never written, also not under `serializeDefaultValues`, and is an unknown property on load. A derived reference is written and read like any other. Whether a feature is volatile plays no part. Transient features are not written.

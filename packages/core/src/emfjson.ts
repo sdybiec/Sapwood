@@ -1,5 +1,6 @@
 import { namedSegment, positionalSegment } from "./ecore/fragments.js";
-import { valueKind } from "./ecore/data-types.js";
+import { createFromString, isSinglePrecision, singleLiteral, valueKind } from "./ecore/data-types.js";
+import { Decimal } from "./decimal.js";
 import {
   EClass,
   EEnumLiteral,
@@ -25,12 +26,14 @@ import { relativizeURI, resolveURI, splitFragment, type URI } from "./uri.js";
  */
 
 /**
- * A value in an emfjson document: a JSON value as `JSON.parse` returns it, or a `bigint`.
- * emfjson writes `ELong` and `EBigInteger` values as JSON numbers of any size, which a JavaScript
- * number cannot hold, so the writer produces a `bigint` for them. `JSON.stringify` refuses
- * `bigint`; use {@link stringifyEmfJson} to write the document as text.
+ * A value in an emfjson document: a JSON value as `JSON.parse` returns it, a `bigint` or a
+ * `Decimal`. emfjson writes `ELong` and `EBigInteger` values as JSON numbers of any size, which a
+ * JavaScript number cannot hold, so the writer produces a `bigint` for them. It writes an
+ * `EBigDecimal` with every digit, and an `EFloat` as the shortest number that reads back as the
+ * same float, so the writer produces a `Decimal` for those: a JSON number with exactly its
+ * digits. `JSON.stringify` refuses both; use {@link stringifyEmfJson} to write the document as text.
  */
-export type JsonValue = null | boolean | number | bigint | string | JsonValue[] | { [key: string]: JsonValue };
+export type JsonValue = null | boolean | number | bigint | Decimal | string | JsonValue[] | { [key: string]: JsonValue };
 
 type JsonObject = { [key: string]: JsonValue };
 
@@ -93,9 +96,9 @@ export function loadEmfJson(resource: Resource, document: JsonValue, options: Em
   }
 }
 
-/** Writes a document as JSON text, with `bigint` values as plain JSON numbers. */
+/** Writes a document as JSON text, with `bigint` and `Decimal` values as plain JSON numbers. */
 export function stringifyEmfJson(document: JsonValue): string {
-  if (typeof document === "bigint") {
+  if (typeof document === "bigint" || document instanceof Decimal) {
     return document.toString();
   }
   if (Array.isArray(document)) {
@@ -110,8 +113,9 @@ export function stringifyEmfJson(document: JsonValue): string {
 
 /**
  * Reads JSON text as a document. An integer too large for a JavaScript number to hold exactly
- * becomes a `bigint`, so `ELong` and `EBigInteger` values survive; everything else is as
- * `JSON.parse` returns it. Throws `IllegalArgument` for text that is not JSON.
+ * becomes a `bigint`, so `ELong` and `EBigInteger` values survive. Any other number whose text
+ * a JavaScript number does not give back, such as `1.10`, `1E+400` or `1.0E10`, becomes a
+ * `Decimal`, so an `EBigDecimal` keeps every digit; everything else is as `JSON.parse` returns it. Throws `IllegalArgument` for text that is not JSON.
  */
 export function parseEmfJson(text: string): JsonValue {
   return new Parser(text).document();
@@ -286,7 +290,7 @@ class Parser {
     return JSON.parse(found[0]) as string;
   }
 
-  #number(): number | bigint {
+  #number(): number | bigint | Decimal {
     const match = /-?(?:0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?/y;
     match.lastIndex = this.#at;
     const found = match.exec(this.#text);
@@ -296,7 +300,10 @@ class Parser {
     this.#at = match.lastIndex;
     const value = Number(found[0]);
     const integer = found[1] === undefined && found[2] === undefined;
-    return integer && !Number.isSafeInteger(value) ? BigInt(found[0]) : value;
+    if (integer) {
+      return Number.isSafeInteger(value) ? value : BigInt(found[0]);
+    }
+    return String(value) === found[0] ? value : Decimal.parse(found[0]);
   }
 }
 
@@ -339,9 +346,12 @@ class Writer {
           throw unsupported(`emfjson cannot hold the feature map '${feature.name}'`);
         }
         const value = object.eGet(feature);
-        out[feature.name] = feature.many ? (value as EList<unknown>).toArray().map(toJson) : toJson(value);
+        const single = isSingle(feature);
+        out[feature.name] = feature.many
+          ? (value as EList<unknown>).toArray().map((each) => toJson(each, single))
+          : toJson(value, single);
       } else if (this.#defaults && !feature.many && feature.defaultValue != null) {
-        out[feature.name] = toJson(feature.defaultValue);
+        out[feature.name] = toJson(feature.defaultValue, isSingle(feature));
       }
     }
     return out;
@@ -523,7 +533,13 @@ class Reader {
       throw illegalArgument(`'${stringifyEmfJson(entry)}' is not a value for attribute '${feature.name}'`);
     };
     const numeric = (): number | bigint =>
-      typeof entry === "number" || typeof entry === "bigint" ? entry : typeof entry === "string" && entry.trim() !== "" ? Number(entry) : refuse();
+      typeof entry === "number" || typeof entry === "bigint"
+        ? entry
+        : entry instanceof Decimal
+          ? Number(entry.toString())
+          : typeof entry === "string" && entry.trim() !== ""
+            ? Number(entry)
+            : refuse();
     switch (valueKind(type)) {
       case "enum": {
         // An enum is written by its literal. emfjson-jackson writes the elements of an enum
@@ -545,6 +561,23 @@ class Reader {
       case "bigint":
         try {
           return typeof entry === "string" ? BigInt(entry) : BigInt(numeric());
+        } catch {
+          return refuse();
+        }
+      case "decimal":
+        // Every digit as written, the scale included, as Java EMF reads a BigDecimal
+        // (`emfjson/load-decimals`). A number JSON.parse gave is read from its shortest text.
+        if (entry instanceof Decimal) {
+          return entry;
+        }
+        try {
+          return typeof entry === "number" && Number.isFinite(entry)
+            ? Decimal.parse(String(entry))
+            : typeof entry === "bigint"
+              ? Decimal.parse(entry.toString())
+              : typeof entry === "string"
+                ? createFromString(type, entry)
+                : refuse();
         } catch {
           return refuse();
         }
@@ -610,8 +643,18 @@ function persisted(feature: EStructuralFeature): boolean {
   return feature.isReference ? !(feature as EReference).container : !feature.derived;
 }
 
-/** An attribute value in its JSON form, as the conformance suite records emfjson-jackson writing it. */
-function toJson(value: unknown): JsonValue {
+/** Whether a feature's values are single-precision numbers. */
+function isSingle(feature: EStructuralFeature): boolean {
+  const type = feature.isReference ? null : (feature as EAttribute).eAttributeType;
+  return type !== null && isSinglePrecision(type);
+}
+
+/**
+ * An attribute value in its JSON form, as the conformance suite records emfjson-jackson writing
+ * it. A single-precision number is written as the shortest number that reads back as the same
+ * float, as Java writes a float (`emfjson/save-decimals`).
+ */
+function toJson(value: unknown, single = false): JsonValue {
   if (value instanceof EEnumLiteral) {
     return value.literal;
   }
@@ -624,6 +667,11 @@ function toJson(value: unknown): JsonValue {
   }
   if (typeof value === "number" && !Number.isFinite(value)) {
     return String(value);
+  }
+  if (typeof value === "number" && single) {
+    const literal = singleLiteral(value);
+    // A float the double's shortest text already gives, such as 0.5, stays a plain number.
+    return Number(literal) === value ? value : Decimal.parse(literal);
   }
   return value as JsonValue;
 }
@@ -657,7 +705,7 @@ function put(object: EObject, feature: EStructuralFeature, value: unknown): void
 }
 
 function isObject(value: JsonValue | undefined): value is JsonObject {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
+  return typeof value === "object" && value !== null && !Array.isArray(value) && !(value instanceof Decimal);
 }
 
 /** A class's URI: its root package's namespace URI and its name-based path, such as `ns#//Book`. */

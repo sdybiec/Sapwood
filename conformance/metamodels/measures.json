@@ -1,0 +1,60 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "measures",
+  "nsURI" : "http://sapwood.example/conformance/measures/1.0.0",
+  "nsPrefix" : "measures",
+  "eClassifiers" : [
+    {
+      "$id" : "//Measure",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Measure",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Measure/amount",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "amount",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal"
+          }
+        },
+        {
+          "$id" : "//Measure/amounts",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "amounts",
+          "unique" : false,
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal"
+          }
+        },
+        {
+          "$id" : "//Measure/part",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "part",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EFloat"
+          }
+        },
+        {
+          "$id" : "//Measure/parts",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "parts",
+          "unique" : false,
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EFloat"
+          }
+        },
+        {
+          "$id" : "//Measure/ratio",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "ratio",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EDouble"
+          }
+        }
+      ]
+    }
+  ]
+}

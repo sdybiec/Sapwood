@@ -10,6 +10,7 @@ import {
   notify,
   sameValue,
 } from "./eobject.js";
+import { storedValue } from "./ecore/data-types.js";
 import { illegalArgument, indexOutOfBounds, unsupported, wrongType } from "./errors.js";
 import { EventType, NO_INDEX } from "./notification.js";
 
@@ -949,23 +950,23 @@ export class MemberList<T> implements InternalList<T> {
   }
 
   add(value: T): boolean {
-    return this.#map.memberAdd(this.#member, value, null);
+    return this.#map.memberAdd(this.#member, storedValue(this.#member, value), null);
   }
 
   addAt(index: number, value: T): void {
-    this.#map.memberAdd(this.#member, value, index);
+    this.#map.memberAdd(this.#member, storedValue(this.#member, value), index);
   }
 
   addAll(values: Iterable<T>): boolean {
-    return this.#map.memberAddAll(this.#member, values, null);
+    return this.#map.memberAddAll(this.#member, [...values].map((value) => storedValue(this.#member, value)), null);
   }
 
   addAllAt(index: number, values: Iterable<T>): boolean {
-    return this.#map.memberAddAll(this.#member, values, index);
+    return this.#map.memberAddAll(this.#member, [...values].map((value) => storedValue(this.#member, value)), index);
   }
 
   set(index: number, value: T): T {
-    return this.#map.memberSet(this.#member, index, value) as T;
+    return this.#map.memberSet(this.#member, index, storedValue(this.#member, value)) as T;
   }
 
   remove(value: T): boolean {
