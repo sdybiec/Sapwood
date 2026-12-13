@@ -72,6 +72,21 @@ function isMany(member: EStructuralFeature): boolean {
   return member.many && !isText(member);
 }
 
+/** A member's values in the map, where they stand in it, and for a reference, each value's first position. */
+interface MemberCache {
+  readonly values: unknown[];
+  readonly mapIndices: number[];
+  readonly positions: Map<unknown, number> | null;
+}
+
+function addToCache(cache: MemberCache, value: unknown, mapIndex: number): void {
+  if (cache.positions !== null && !cache.positions.has(value)) {
+    cache.positions.set(value, cache.values.length);
+  }
+  cache.values.push(value);
+  cache.mapIndices.push(mapIndex);
+}
+
 function same(feature: EStructuralFeature, a: unknown, b: unknown): boolean {
   return feature.isReference ? a === b : sameValue(a, b);
 }
@@ -90,6 +105,12 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
   readonly #feature: EStructuralFeature;
   #entries: FeatureMapEntry[] = [];
   readonly #views = new Map<EStructuralFeature, MemberList<unknown>>();
+  /**
+   * Each member's values, in order, built when first asked for and dropped when the entries
+   * change, except when entries are only appended: a large document's map is read by member
+   * position and searched for each reference, which scanning every entry makes quadratic.
+   */
+  #members = new Map<EStructuralFeature, MemberCache>();
 
   constructor(owner: BasicEObject, feature: EStructuralFeature) {
     this.#owner = owner;
@@ -148,24 +169,66 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
     return view;
   }
 
-  memberValues(member: EStructuralFeature): unknown[] {
-    const values: unknown[] = [];
-    for (const entry of this.#entries) {
-      if (entry.eStructuralFeature === member) {
-        values.push(entry.value);
-      }
-    }
-    return values;
+  /** A member's values in order. The array is shared: do not change it. */
+  memberValues(member: EStructuralFeature): readonly unknown[] {
+    return this.#member(member).values;
   }
 
   memberCount(member: EStructuralFeature): number {
-    let count = 0;
-    for (const entry of this.#entries) {
-      if (entry.eStructuralFeature === member) {
-        count++;
-      }
+    return this.#member(member).values.length;
+  }
+
+  /** The position among a member's values of the first that is the same as a value, or -1. */
+  memberIndexOf(member: EStructuralFeature, value: unknown): number {
+    const cache = this.#member(member);
+    if (cache.positions !== null) {
+      return cache.positions.get(value) ?? -1;
     }
-    return count;
+    return cache.values.findIndex((v) => same(member, v, value));
+  }
+
+  #member(member: EStructuralFeature): MemberCache {
+    let cache = this.#members.get(member);
+    if (cache === undefined) {
+      cache = { values: [], mapIndices: [], positions: member.isReference ? new Map() : null };
+      this.#entries.forEach((entry, index) => {
+        if (entry.eStructuralFeature === member) {
+          addToCache(cache as MemberCache, entry.value, index);
+        }
+      });
+      this.#members.set(member, cache);
+    }
+    return cache;
+  }
+
+  /** The entries changed: every member's values are worked out again when next asked for. */
+  #stale(): void {
+    if (this.#members.size > 0) {
+      this.#members = new Map();
+    }
+  }
+
+  /** Inserts entries at a position in the map, or at its end when the position is past it. */
+  #insertEntries(index: number, entries: readonly FeatureMapEntry[]): void {
+    if (index >= this.#entries.length) {
+      this.#entries.push(...entries);
+      this.#appended(entries);
+    } else {
+      this.#entries.splice(index, 0, ...entries);
+      this.#stale();
+    }
+  }
+
+  /** Entries were appended at the end of the map, and nothing else changed. */
+  #appended(entries: readonly FeatureMapEntry[]): void {
+    let index = this.#entries.length - entries.length;
+    for (const entry of entries) {
+      const cache = this.#members.get(entry.eStructuralFeature);
+      if (cache !== undefined) {
+        addToCache(cache, entry.value, index);
+      }
+      index++;
+    }
   }
 
   /** The value of a single-valued member: its entry's value, or the feature's default. */
@@ -207,7 +270,7 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
       }
       this.#prepare(member, value);
       const wasSet = this.#entries.length > 0;
-      this.#entries.splice(Math.min(index, this.#entries.length), 0, new Entry(member, value));
+      this.#insertEntries(index, [new Entry(member, value)]);
       notify(this.#owner, EventType.SET, member, this.#defaultOf(member), value, NO_INDEX, false);
       notify(this.#owner, EventType.ADD, this.#feature, null, new Entry(member, value), index, wasSet);
       return;
@@ -259,6 +322,7 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
       this.#prepare(entry.eStructuralFeature, entry.value);
     }
     this.#entries.push(...added);
+    this.#appended(added);
     for (const group of groups) {
       const values = group.entries.map((e) => e.value);
       if (isText(group.member)) {
@@ -338,6 +402,7 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
     const oldMemberIndex = before(oldPosition);
     this.#entries.splice(oldPosition, 1);
     this.#entries.splice(newPosition, 0, entry);
+    this.#stale();
     const newMemberIndex = before(newPosition);
     notify(this.#owner, EventType.MOVE, this.#feature, oldPosition, entry, newPosition, true, oldPosition === newPosition);
     // As recorded, text reports a move as a many-valued feature does.
@@ -461,6 +526,7 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
     const to = indices[newPosition] as number;
     const [entry] = this.#entries.splice(from, 1) as [FeatureMapEntry];
     this.#entries.splice(to, 0, entry);
+    this.#stale();
     notify(this.#owner, EventType.MOVE, this.#feature, from, entry, to, true, from === to);
     notify(this.#owner, EventType.MOVE, member, oldPosition, entry.value, newPosition, true, oldPosition === newPosition);
     return entry.value;
@@ -502,6 +568,7 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
   basicResolve(index: number, target: FeatureMapEntry): void {
     const old = this.#entries[index] as FeatureMapEntry;
     this.#entries[index] = new Entry(target.eStructuralFeature, target.value);
+    this.#stale();
     notify(this.#owner, EventType.RESOLVE, this.#feature, old, this.#entries[index], index, false, true);
   }
 
@@ -512,6 +579,7 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
         const old = this.#entries[index] as FeatureMapEntry;
         const entry = new Entry(member, value);
         this.#entries[index] = entry;
+        this.#stale();
         notify(this.#owner, EventType.SET, member, old.value, value, NO_INDEX, true);
         notify(this.#owner, EventType.SET, this.#feature, old, entry, index, true);
         return;
@@ -523,6 +591,7 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
     const size = this.#entries.length;
     const count = this.memberCount(member);
     this.#entries.push(entry);
+    this.#appended([entry]);
     if (member.many) {
       notify(this.#owner, EventType.ADD, member, null, value, count, true);
     } else {
@@ -548,6 +617,7 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
     const old = this.#entries[index] as FeatureMapEntry;
     const entry = new Entry(member, target);
     this.#entries[index] = entry;
+    this.#stale();
     const position = member.many ? memberIndex : index;
     notify(this.#owner, EventType.RESOLVE, member, old.value, target, position, false, true);
     notify(this.#owner, EventType.RESOLVE, this.#feature, old, entry, position, false, true);
@@ -581,7 +651,8 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
   }
 
   #find(member: EStructuralFeature, value: unknown): number {
-    return this.#entries.findIndex((entry) => entry.eStructuralFeature === member && same(member, entry.value, value));
+    const position = this.memberIndexOf(member, value);
+    return position < 0 ? -1 : (this.#member(member).mapIndices[position] as number);
   }
 
   #defaultOf(member: EStructuralFeature): unknown {
@@ -631,7 +702,7 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
       }
     }
     const entries = values.map((value) => new Entry(member, value));
-    this.#entries.splice(Math.min(mapIndex, this.#entries.length), 0, ...entries);
+    this.#insertEntries(mapIndex, entries);
     if (values.length === 1) {
       notify(this.#owner, EventType.ADD, member, null, values[0], memberIndex, true);
       notify(this.#owner, EventType.ADD, this.#feature, null, entries[0], mapIndex, wasSet);
@@ -645,7 +716,7 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
   #textInsert(member: EStructuralFeature, value: unknown, index: number): void {
     const wasSet = this.#entries.length > 0;
     const entry = new Entry(member, value);
-    this.#entries.splice(index, 0, entry);
+    this.#insertEntries(index, [entry]);
     notify(this.#owner, EventType.SET, member, null, value, NO_INDEX, false);
     notify(this.#owner, EventType.ADD, this.#feature, null, entry, index, wasSet);
   }
@@ -666,6 +737,7 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
     // The new value may have left this map on the way, which moves the old entry.
     const at = this.#entries.indexOf(old);
     this.#entries[at] = entry;
+    this.#stale();
     notify(this.#owner, EventType.SET, member, old.value, value, memberIndex, true, touch);
     notify(this.#owner, EventType.SET, this.#feature, old, entry, index, true, touch);
   }
@@ -685,6 +757,7 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
       this.#prepare(member, value);
       const entry = new Entry(member, value);
       this.#entries.push(entry);
+      this.#appended([entry]);
       notify(this.#owner, EventType.SET, member, this.#defaultOf(member), value, NO_INDEX, false);
       notify(this.#owner, EventType.ADD, this.#feature, null, entry, size, size > 0);
       return true;
@@ -705,6 +778,7 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
       inverseRemove(this.#owner, member as EReference, entry.value as BasicEObject);
     }
     this.#entries.splice(index, 1);
+    this.#stale();
     if (isMany(member)) {
       notify(this.#owner, EventType.REMOVE, member, entry.value, null, memberIndex, true);
     } else {
@@ -756,6 +830,7 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
     }
     for (let k = indices.length - 1; k >= 0; k--) {
       this.#entries.splice(indices[k] as number, 1);
+      this.#stale();
     }
     for (const group of groups) {
       const values = group.entries.map((e) => e.value);
@@ -862,11 +937,11 @@ export class MemberList<T> implements InternalList<T> {
   }
 
   indexOf(value: T): number {
-    return this.#map.memberValues(this.#member).findIndex((v) => same(this.#member, v, value));
+    return this.#map.memberIndexOf(this.#member, value);
   }
 
   toArray(): T[] {
-    return this.#map.memberValues(this.#member) as T[];
+    return [...this.#map.memberValues(this.#member)] as T[];
   }
 
   [Symbol.iterator](): Iterator<T> {
