@@ -179,6 +179,25 @@
       "op": "saveXmi",
       "resource": "mixed",
       "file": "fixtures/xmi/mixed.ecore"
+    },
+    {
+      "op": "createResource",
+      "as": "wildcards",
+      "uri": "mem:/fixtures/xmi/wildcards.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "wildcards",
+      "file": "fixtures/xmi/wildcards.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "wildcards"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "wildcards",
+      "file": "fixtures/xmi/wildcards.ecore"
     }
   ]
 }

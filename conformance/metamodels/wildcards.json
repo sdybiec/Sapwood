@@ -1,0 +1,129 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "wildcards",
+  "nsURI" : "http://sapwood.example/conformance/wildcards/1.0.0",
+  "nsPrefix" : "wildcards",
+  "eClassifiers" : [
+    {
+      "$id" : "//Holder",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "eAnnotations" : [
+        {
+          "$id" : "//Holder/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+          "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+          "details" : [
+            {
+              "$id" : "//Holder/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+              "key" : "name",
+              "value" : "Holder"
+            },
+            {
+              "$id" : "//Holder/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+              "key" : "kind",
+              "value" : "elementOnly"
+            }
+          ]
+        }
+      ],
+      "name" : "Holder",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Holder/name",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "name",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Holder/any",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//Holder/any/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Holder/any/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "kind",
+                  "value" : "elementWildcard"
+                },
+                {
+                  "$id" : "//Holder/any/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "wildcards",
+                  "value" : "##any"
+                },
+                {
+                  "$id" : "//Holder/any/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "name",
+                  "value" : ":1"
+                },
+                {
+                  "$id" : "//Holder/any/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.3",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "processing",
+                  "value" : "lax"
+                }
+              ]
+            }
+          ],
+          "name" : "any",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EFeatureMapEntry"
+          }
+        },
+        {
+          "$id" : "//Holder/anyAttribute",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//Holder/anyAttribute/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Holder/anyAttribute/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "kind",
+                  "value" : "attributeWildcard"
+                },
+                {
+                  "$id" : "//Holder/anyAttribute/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "wildcards",
+                  "value" : "##any"
+                },
+                {
+                  "$id" : "//Holder/anyAttribute/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "name",
+                  "value" : ":2"
+                },
+                {
+                  "$id" : "//Holder/anyAttribute/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.3",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "processing",
+                  "value" : "lax"
+                }
+              ]
+            }
+          ],
+          "name" : "anyAttribute",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EFeatureMapEntry"
+          }
+        }
+      ]
+    }
+  ]
+}
