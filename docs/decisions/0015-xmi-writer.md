@@ -71,6 +71,7 @@ A side finding: clearing a resource's errors reports `wasSet` true when there we
 - The writer never resolves proxies; a proxy is written by its URI.
 - Reading is not implemented: `xmiFormat.read` throws `Unsupported` until the reader lands.
 - Nested packages need nothing special (`xmi/save-nested`, `load-nested`, `load-nested-unregistered`): each is known by its own namespace and prefix, and one that is not in the registry is a package that is not found, whatever its outer package. Java EMF registers one package at a time, and so does `PackageRegistry.register`.
-- Not recorded yet: a package without a prefix, null entries in a many-valued attribute, derived features, mixed content and wildcards (group feature maps are in ADR 0018), and `.ecore`-style references to data types in other documents.
+- Derived and volatile features (added 2026-12-13, `xmi/derived-features`): unlike emfjson, XMI writes a derived attribute like any other. Whether a feature is derived or volatile plays no part; transient features are not written. Reading sets transient features too, and a feature that cannot be changed is an error (`IllegalValue`). Sapwood already behaved so; the scenario records it.
+- Not recorded yet: a package without a prefix, null entries in a many-valued attribute, mixed content and wildcards (group feature maps are in ADR 0018), and `.ecore`-style references to data types in other documents.
 - In element text only `]]>` is recorded with `>` escaped; the writer escapes `>` there after `]]` and nowhere else.
 - `EDate` values are written in UTC (ADR 0014); a file Java EMF wrote in another time zone will not come back byte for byte until that is decided.
