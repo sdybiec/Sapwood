@@ -463,7 +463,7 @@ Durations are not yet estimated; they follow from the spike's findings.
 The first two decisions shape phase 1 and should be settled before work starts.
 
 - [x] **Clean-room rules**: which sources implementers may read (the Ecore metamodel, Java EMF Javadoc, the EMF book, test traces) and which they may not (Java EMF source, other TypeScript implementations). Settled in `docs/decisions/0001-clean-room-implementation.md`.
-- [ ] **First consuming project**: which of your projects adopts the runtime first, to test the public API before 1.0? Narrowed to Bindery or Vellum (December 2026).
+- [x] **First consuming project**: decided (December 2026). Bindery adopts the runtime first, on the core, XMI, emfjson and generated classes; Vellum follows as the first adopter of the sync add-on in phase 3.
 - [ ] **Protocol split**: when to move the Sapwood Protocol into its own specification, and whether its schema is versioned separately from the implementations.
 - [ ] **Next platform**: after TypeScript, is the third implementation Swift, Kotlin, or Kotlin Multiplatform covering both mobile platforms?
 - [ ] **Newer documents in older apps**: when an app built on generated classes meets a document newer than its metamodel, does it open it read-only as a dynamic model, or refuse it?
