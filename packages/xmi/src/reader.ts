@@ -16,6 +16,7 @@ import {
   type Resource,
 } from "@sapwood/core";
 import { keepDocumentState, XMI_2_1_NS_URI, XMI_NS_URI } from "./document-state.js";
+import { type ExtensionAttribute, type ExtensionElement, forgetExtensions, xmiExtensions } from "./extensions.js";
 import { readXmlDeclaration, XmlError, xmlEvents } from "./xml.js";
 
 /**
@@ -42,6 +43,7 @@ export function loadXmi(resource: Resource, document: string | Uint8Array): void
     formatSupport.reportError(resource, { kind, message });
   };
   formatSupport.beginLoad(resource);
+  forgetExtensions(resource);
   try {
     try {
       const text = typeof document === "string" ? document : decode(document);
@@ -191,6 +193,8 @@ type Frame =
   | { readonly kind: "document" }
   | { readonly kind: "object"; readonly object: EObject; attach(): void }
   | { readonly kind: "value"; readonly owner: EObject; readonly feature: EAttribute; readonly nil: boolean; text: string }
+  /** An `xmi:Extension` element or an element inside one, kept as it was read. */
+  | { readonly kind: "extension"; readonly element: ExtensionElement }
   | { readonly kind: "skip" };
 
 /** A reference whose target was not there yet when it was read; settled at the end. */
@@ -225,15 +229,25 @@ class Reader {
   read(text: string): void {
     try {
       for (const event of xmlEvents(text)) {
+        const top = this.#stack[this.#stack.length - 1];
         if (event.kind === "start") {
           this.#start(event.name, event.attributes);
         } else if (event.kind === "end") {
           this.#end();
-        } else {
-          const top = this.#stack[this.#stack.length - 1];
+        } else if (event.kind === "text") {
           if (top?.kind === "value") {
             top.text += event.text;
+          } else if (top?.kind === "extension") {
+            const children = top.element.children;
+            const last = children[children.length - 1];
+            if (last?.kind === "text") {
+              last.text += event.text;
+            } else {
+              children.push({ kind: "text", text: event.text });
+            }
           }
+        } else if (top?.kind === "extension") {
+          top.element.children.push({ kind: "instruction", target: event.target, data: event.data });
         }
       }
     } finally {
@@ -265,8 +279,17 @@ class Reader {
       this.#stack.push(name === "xmi:XMI" ? { kind: "document" } : this.#root(name, attributes));
     } else if (parent.kind === "document") {
       this.#stack.push(this.#root(name, attributes));
+    } else if (parent.kind === "object" && name === "xmi:Extension") {
+      const element = this.#extensionElement(name, attributes);
+      const map = xmiExtensions(this.#resource);
+      map.set(parent.object, [...(map.get(parent.object) ?? []), element]);
+      this.#stack.push({ kind: "extension", element });
     } else if (parent.kind === "object") {
       this.#stack.push(this.#child(parent.object, name, attributes));
+    } else if (parent.kind === "extension") {
+      const element = this.#extensionElement(name, attributes);
+      parent.element.children.push(element);
+      this.#stack.push({ kind: "extension", element });
     } else {
       // Inside an attribute's value or something that was not understood.
       this.#stack.push({ kind: "skip" });
@@ -330,6 +353,41 @@ class Reader {
       this.#report("IllegalValue", `'${name}' cannot hold a '${eClass.name ?? ""}': ${messageOf(e)}`);
     }
     return { kind: "object", object, attach() {} };
+  }
+
+  /**
+   * An element of an extension, with its names resolved to namespace URIs. Java EMF keeps none of
+   * the prefixes, and writes `xmi:id` before the other attributes.
+   */
+  #extensionElement(name: string, attributes: ReadonlyArray<readonly [string, string]>): ExtensionElement {
+    const [namespace, local] = this.#expanded(name, true);
+    const kept: ExtensionAttribute[] = [];
+    for (const [attribute, value] of attributes) {
+      if (attribute === "xmlns" || attribute.startsWith("xmlns:")) {
+        continue;
+      }
+      const [attributeNamespace, attributeName] = this.#expanded(attribute, false);
+      const entry = { namespace: attributeNamespace, name: attributeName, value };
+      if (attribute === "xmi:id") {
+        kept.unshift(entry);
+      } else {
+        kept.push(entry);
+      }
+    }
+    return { kind: "element", namespace, name: local, attributes: kept, children: [] };
+  }
+
+  /**
+   * A name's namespace URI and local name. An element without a prefix is in the default namespace;
+   * an attribute without one is in none. A prefix that is not declared leaves the name in none.
+   */
+  #expanded(name: string, element: boolean): [string | null, string] {
+    const colon = name.indexOf(":");
+    if (colon < 0) {
+      const namespace = element ? this.#namespace("") : null;
+      return [namespace === "" ? null : namespace, name];
+    }
+    return [this.#namespace(name.slice(0, colon)), name.slice(colon + 1)];
   }
 
   /** The end of an element that holds an attribute's value as text. */
