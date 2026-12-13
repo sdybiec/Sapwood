@@ -1,0 +1,123 @@
+{
+  "id": "datatypes/float-values",
+  "level": 1,
+  "description": "A number set on an EFloat attribute is held at single precision, as Java EMF holds a float: it is rounded to the nearest float, and one too large for a float is an infinity. An EDouble attribute keeps the number as it is.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Sample",
+      "as": "s"
+    },
+    {
+      "op": "set",
+      "target": "s",
+      "feature": "part",
+      "value": 0.1
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "part"
+    },
+    {
+      "op": "set",
+      "target": "s",
+      "feature": "part",
+      "value": 16777217
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "part"
+    },
+    {
+      "op": "set",
+      "target": "s",
+      "feature": "part",
+      "value": 3.4028235e+38
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "part"
+    },
+    {
+      "op": "set",
+      "target": "s",
+      "feature": "part",
+      "value": 3.4028236e+38
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "part"
+    },
+    {
+      "op": "set",
+      "target": "s",
+      "feature": "part",
+      "value": 1e+40
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "part"
+    },
+    {
+      "op": "set",
+      "target": "s",
+      "feature": "part",
+      "value": -1e+40
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "part"
+    },
+    {
+      "op": "set",
+      "target": "s",
+      "feature": "part",
+      "value": 1e-46
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "part"
+    },
+    {
+      "op": "set",
+      "target": "s",
+      "feature": "part",
+      "value": 1.4e-45
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "part"
+    },
+    {
+      "op": "set",
+      "target": "s",
+      "feature": "part",
+      "value": 0.25
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "part"
+    },
+    {
+      "op": "set",
+      "target": "s",
+      "feature": "ratio",
+      "value": 0.1
+    },
+    {
+      "op": "get",
+      "target": "s",
+      "feature": "ratio"
+    }
+  ]
+}

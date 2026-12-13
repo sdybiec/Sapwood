@@ -1,0 +1,229 @@
+{
+  "scenario" : "datatypes/float-values",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "part",
+          "featureID" : 6,
+          "oldValue" : 0.0,
+          "newValue" : 0.10000000149011612,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : 0.10000000149011612,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "part",
+          "featureID" : 6,
+          "oldValue" : 0.10000000149011612,
+          "newValue" : 1.6777216E7,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : 1.6777216E7,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "part",
+          "featureID" : 6,
+          "oldValue" : 1.6777216E7,
+          "newValue" : 3.4028234663852886E38,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : 3.4028234663852886E38,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "part",
+          "featureID" : 6,
+          "oldValue" : 3.4028234663852886E38,
+          "newValue" : "Infinity",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "Infinity",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "part",
+          "featureID" : 6,
+          "oldValue" : "Infinity",
+          "newValue" : "Infinity",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : "Infinity",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "part",
+          "featureID" : 6,
+          "oldValue" : "Infinity",
+          "newValue" : "-Infinity",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "-Infinity",
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "part",
+          "featureID" : 6,
+          "oldValue" : "-Infinity",
+          "newValue" : 0.0,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : 0.0,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "part",
+          "featureID" : 6,
+          "oldValue" : 0.0,
+          "newValue" : 1.401298464324817E-45,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : 1.401298464324817E-45,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "part",
+          "featureID" : 6,
+          "oldValue" : 1.401298464324817E-45,
+          "newValue" : 0.25,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : 0.25,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "SET",
+          "feature" : "ratio",
+          "featureID" : 5,
+          "oldValue" : 0.0,
+          "newValue" : 0.1,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : 0.1,
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "s" : {
+      "eClass" : "Sample",
+      "container" : null,
+      "features" : {
+        "ratio" : 0.1,
+        "part" : 0.25
+      }
+    }
+  }
+}

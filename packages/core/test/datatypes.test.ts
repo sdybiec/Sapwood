@@ -2,13 +2,17 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
+  create,
   Decimal,
   EcorePackage,
   globalRegistry,
   PackageRegistry,
   SapwoodError,
+  type EClass,
   type EDataType,
   type EFactory,
+  type EList,
+  type EObject,
 } from "../src/index.js";
 import { loadTree, type TreeNode } from "./conformance/tree.js";
 
@@ -111,5 +115,46 @@ describe("data type conversion", () => {
 
     factory.setConversion(point, null);
     expect(() => factory.createFromString(point, "1,2")).toThrow(SapwoodError);
+  });
+});
+
+describe("single-precision values", () => {
+  // datatypes/float-values records a single-valued EFloat attribute; lists hold their values the same way.
+  const metaClass = (name: string): EClass => ecore.getEClassifier(name) as EClass;
+  const eClass = create(metaClass("EClass"));
+  eClass.eSet("name", "Measures");
+  const attribute = (name: string, typeName: string, many: boolean): void => {
+    const feature = create(metaClass("EAttribute"));
+    feature.eSet("name", name);
+    feature.eSet("eType", type(typeName));
+    feature.eSet("upperBound", many ? -1 : 1);
+    (eClass.eGet("eStructuralFeatures") as EList<EObject>).add(feature);
+  };
+  attribute("floats", "EFloat", true);
+  attribute("boxed", "EFloatObject", false);
+  attribute("doubles", "EDouble", true);
+  const measures = (): EObject => create(eClass as unknown as EClass);
+
+  it("rounds numbers added to or set in a list of floats", () => {
+    const m = measures();
+    const floats = m.eGet("floats") as EList<number>;
+    floats.add(0.1);
+    floats.addAt(0, 16777217);
+    floats.addAll([1e40, 0.5]);
+    expect(floats.toArray()).toEqual([16777216, Math.fround(0.1), Infinity, 0.5]);
+    floats.set(3, 0.2);
+    expect(floats.get(3)).toBe(Math.fround(0.2));
+    m.eSet("floats", [0.3]);
+    expect(floats.toArray()).toEqual([Math.fround(0.3)]);
+  });
+
+  it("rounds numbers set on an EFloatObject attribute, and leaves null and doubles alone", () => {
+    const m = measures();
+    m.eSet("boxed", 0.1);
+    expect(m.eGet("boxed")).toBe(Math.fround(0.1));
+    m.eSet("boxed", null);
+    expect(m.eGet("boxed")).toBeNull();
+    (m.eGet("doubles") as EList<number>).add(0.1);
+    expect((m.eGet("doubles") as EList<number>).get(0)).toBe(0.1);
   });
 });

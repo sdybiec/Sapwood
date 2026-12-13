@@ -1,4 +1,5 @@
 import type { EClass, EOperation, EReference, EStructuralFeature } from "./ecore/metaobjects.js";
+import { storedValue } from "./ecore/data-types.js";
 import { EListImpl, type EList, type InternalList } from "./elist.js";
 import { FeatureMapImpl } from "./feature-map.js";
 import { illegalArgument, unsupported, wrongType } from "./errors.js";
@@ -747,7 +748,8 @@ export function deliver(adapters: readonly Adapter[], notification: Notification
 // -----------------------------------------------------------------------------------------------
 // Single-valued features
 
-export function setSingle(object: BasicEObject, id: number, feature: EStructuralFeature, value: unknown): void {
+export function setSingle(object: BasicEObject, id: number, feature: EStructuralFeature, given: unknown): void {
+  const value = storedValue(feature, given);
   const map = groupOf(object, feature);
   if (map !== null) {
     map.singleSet(feature, value);
