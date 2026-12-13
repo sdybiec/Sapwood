@@ -61,10 +61,51 @@ export function nestedPackages(pkg: EPackage): EPackage[] {
 const metamodels = new Map<string, EPackage>();
 const registry = new PackageRegistry(globalRegistry);
 
+/** The metamodel files, by the namespace URI of their package. */
+let metamodelFiles: Map<string, string> | null = null;
+
+function metamodelFile(nsURI: string): string | undefined {
+  if (metamodelFiles === null) {
+    metamodelFiles = new Map();
+    for (const file of files(join(ROOT, "metamodels"))) {
+      const nsURIOf = readJson<{ nsURI?: string }>(file).nsURI;
+      if (nsURIOf !== undefined) {
+        metamodelFiles.set(nsURIOf, relative(ROOT, file).replace(/\.json$/, ".ecore"));
+      }
+    }
+  }
+  return metamodelFiles.get(nsURI);
+}
+
+/** The namespace URIs a metamodel's dump refers to, in other files. */
+function referencedNamespaces(node: unknown, into = new Set<string>()): Set<string> {
+  if (Array.isArray(node)) {
+    node.forEach((each) => referencedNamespaces(each, into));
+  } else if (typeof node === "object" && node !== null) {
+    for (const [key, value] of Object.entries(node)) {
+      if (key === "$ref" && typeof value === "string" && value.includes("#")) {
+        into.add(value.slice(0, value.indexOf("#")));
+      } else {
+        referencedNamespaces(value, into);
+      }
+    }
+  }
+  return into;
+}
+
 function metamodel(path: string): EPackage {
   let pkg = metamodels.get(path);
   if (pkg === undefined) {
-    pkg = loadTree(readJson<TreeNode>(join(ROOT, path.replace(/\.ecore$/, ".json"))), registry);
+    const tree = readJson<TreeNode>(join(ROOT, path.replace(/\.ecore$/, ".json")));
+    // A metamodel that refers to another metamodel's file, as Cambium's Library refers to its
+    // Person, has that one loaded and registered first, as the recorder does.
+    for (const nsURI of referencedNamespaces(tree)) {
+      const other = metamodelFile(nsURI);
+      if (registry.getEPackage(nsURI) === null && other !== undefined && other !== path) {
+        metamodel(other);
+      }
+    }
+    pkg = loadTree(tree, registry);
     registry.register(pkg);
     // A registry holds one package for each namespace; nested ones are registered like any other.
     for (const nested of nestedPackages(pkg)) {

@@ -5,7 +5,7 @@ These files come from Cambium, the model evolution project (github.com/sdybiec/E
 | Here | In Cambium |
 | --- | --- |
 | `Library/<version>/library.ecore`, `Person/<version>/person.ecore` | `examples/library-dynamic-example/src/main/resources/model/www.humanfactor.com/` |
-| `Library/0.5.0/gutenberg.library`, `Library/2.1.5/gutenberg.library` | `test.model/src/main/resources/model/www.humanfactor.com/Library/<version>/` |
+| `Library/0.5.0/gutenberg.library`, `Library/2.1.5/gutenberg.library`, `Library/2.4.0/gutenberg.library` | `test.model/src/main/resources/model/www.humanfactor.com/Library/<version>/` |
 | `emodel/emodel.ecore` | `emodel/model/emodel.ecore` |
 | `emf-p2-mirror/library.ecore` | `emf-p2-mirror/library.ecore` |
 

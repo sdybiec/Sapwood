@@ -29,7 +29,7 @@ mvn -q install
 mvn -q -pl sapwood-conformance-harness exec:java
 ```
 
-This rewrites `traces/**` from `scenarios/**` and writes each `metamodels/*.ecore` as canonical JSON (`metamodels/*.json`) for the TypeScript harness, which has no XMI reader yet. The oracle release is pinned in `java/pom.xml`.
+This rewrites `traces/**` from `scenarios/**` and writes each `metamodels/**.ecore` as canonical JSON (`.json` beside it) for the TypeScript harness, which has no XMI reader yet. A metamodel that refers to another file, such as `metamodels/cambium/Library/2.4.0/library.ecore` to Cambium's Person, loads that file too, and both harnesses register it as a metamodel of its own. The oracle release is pinned in `java/pom.xml`.
 
 ## Scenario format (phase 0)
 

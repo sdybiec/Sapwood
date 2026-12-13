@@ -42,7 +42,11 @@ final class XmiFixtures {
     XmiFixtures fixtures = new XmiFixtures(metamodels);
     fixtures.ecore();
     for (Path ecore : ecoreFiles) {
-      fixtures.metamodel(ecore);
+      // Fixtures are named after the file; metamodels in folders, such as Cambium's, are kept
+      // as they are in fixtures/xmi/cambium instead.
+      if (ecore.getParent().equals(metamodels.root().resolve("metamodels"))) {
+        fixtures.metamodel(ecore);
+      }
     }
     fixtures.catalog();
     fixtures.samples();
