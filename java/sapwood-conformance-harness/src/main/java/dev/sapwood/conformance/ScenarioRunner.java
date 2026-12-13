@@ -734,7 +734,11 @@ final class ScenarioRunner {
         // A name used before attaches that same adapter again.
         Adapter adapter = adapters.get(name);
         if (adapter == null) {
-          adapter = op.equals("addAdapter") ? new Recorder(name) : new ContentRecorder(name);
+          List<String> observe = new ArrayList<>();
+          if (step.has("observe")) {
+            step.get("observe").forEach(o -> observe.add(o.asText()));
+          }
+          adapter = op.equals("addAdapter") ? new Recorder(name, observe) : new ContentRecorder(name, observe);
           adapters.put(name, adapter);
           adapterNames.put(adapter, name);
         }
@@ -760,16 +764,7 @@ final class ScenarioRunner {
         return mapper.getNodeFactory().booleanNode(notifier(step).eDeliver());
       }
       case "container" -> {
-        EObject target = target(step);
-        ObjectNode result = mapper.createObjectNode();
-        result.set("container", encode(target.eContainer()));
-        EStructuralFeature containing = target.eContainingFeature();
-        result.set(
-            "feature",
-            containing == null
-                ? mapper.nullNode()
-                : mapper.getNodeFactory().textNode(containing.getName()));
-        return result;
+        return containerOf(target(step));
       }
       case "operations" -> {
         // Everything Ecore's API says about a class's operations and their IDs.
@@ -1461,8 +1456,8 @@ final class ScenarioRunner {
   private final class ContentRecorder extends EContentAdapter {
     private final Recorder recorder;
 
-    ContentRecorder(String name) {
-      recorder = new Recorder(name);
+    ContentRecorder(String name, List<String> observe) {
+      recorder = new Recorder(name, observe);
     }
 
     @Override
@@ -1570,12 +1565,16 @@ final class ScenarioRunner {
     /** Null for the recorder every named object gets; otherwise the adapter's name in the scenario. */
     private final String name;
 
+    /** Named objects whose container this adapter reads while each notification is delivered. */
+    private final List<String> observe;
+
     Recorder() {
-      this(null);
+      this(null, List.of());
     }
 
-    Recorder(String name) {
+    Recorder(String name, List<String> observe) {
       this.name = name;
+      this.observe = observe;
     }
 
     @Override
@@ -1601,8 +1600,28 @@ final class ScenarioRunner {
       node.put("position", n.getPosition());
       node.put("wasSet", n.wasSet());
       node.put("touch", n.isTouch());
+      if (!observe.isEmpty()) {
+        // What a listener sees during delivery: each observed object's container, as the container step reports it.
+        ObjectNode observed = node.putObject("observed");
+        for (String o : observe) {
+          observed.set(o, containerOf(object(o)));
+        }
+      }
       notifications.add(node);
     }
+  }
+
+  /** An object's container and containing feature, as {@code { "container", "feature" }}. */
+  private ObjectNode containerOf(EObject target) {
+    ObjectNode result = mapper.createObjectNode();
+    result.set("container", encode(target.eContainer()));
+    EStructuralFeature containing = target.eContainingFeature();
+    result.set(
+        "feature",
+        containing == null
+            ? mapper.nullNode()
+            : mapper.getNodeFactory().textNode(containing.getName()));
+    return result;
   }
 
   private static String eventType(int type) {

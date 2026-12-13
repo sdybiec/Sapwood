@@ -211,8 +211,14 @@ export class ScenarioRunner {
         const name = step["as"] as string;
         let adapter = this.#adapters.get(name);
         if (adapter === undefined) {
+          // Objects whose container this adapter reads while each notification is delivered.
+          const observe = (step["observe"] as string[] | undefined) ?? [];
           const record = (n: Notification): void => {
-            this.#notifications.push({ adapter: name, ...(this.#notification(n) as object) });
+            const observed =
+              observe.length === 0
+                ? {}
+                : { observed: Object.fromEntries(observe.map((o) => [o, this.#containerOf(this.#object(o))])) };
+            this.#notifications.push({ adapter: name, ...(this.#notification(n) as object), ...observed });
           };
           adapter =
             step.op === "addAdapter"
@@ -488,10 +494,8 @@ export class ScenarioRunner {
       case "clear":
         this.#list(step).clear();
         return undefined;
-      case "container": {
-        const target = this.#target(step);
-        return { container: this.#encode(target.eContainer()), feature: target.eContainingFeature()?.name ?? null };
-      }
+      case "container":
+        return this.#containerOf(this.#target(step));
       case "operations": {
         const eClass = this.#eClass(step);
         const all = eClass.eAllOperations;
@@ -590,6 +594,11 @@ export class ScenarioRunner {
 
   #target(step: Step): EObject {
     return this.#object(step["target"] as string);
+  }
+
+  /** An object's container and containing feature, as `{ container, feature }`. */
+  #containerOf(target: EObject): unknown {
+    return { container: this.#encode(target.eContainer()), feature: target.eContainingFeature()?.name ?? null };
   }
 
   #object(name: string): EObject {
