@@ -8,6 +8,17 @@ Status: phase 2, in progress.
 npx sapwood-codegen model/library.ecore src/generated
 ```
 
+Or in a Vite or Rollup build, which generates the code when the build starts and again when the `.ecore` file changes:
+
+```ts
+// vite.config.ts
+import { sapwoodCodegen } from "@sapwood/codegen";
+
+export default {
+  plugins: [sapwoodCodegen({ models: [{ ecore: "model/library.ecore", out: "src/generated" }] })],
+};
+```
+
 ```ts
 import { LibraryFactory, LibraryPackage } from "./generated/index.js";
 
@@ -28,4 +39,4 @@ Generated and dynamic objects share a resource and a change stream: the generate
 
 A nested package's files go in a folder of its name, and the root's index exports it as a namespace, such as `inner.deep`.
 
-Not yet supported: `.genmodel` files, Cambium's evolution manifest, and build-tool plugins.
+Not yet supported: `.genmodel` files and Cambium's evolution manifest.
