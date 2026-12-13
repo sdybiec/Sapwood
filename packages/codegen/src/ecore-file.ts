@@ -23,13 +23,14 @@ export async function generateFromEcore(ecorePath: string, outDir: string, optio
   const files = generate(await readEcoreFile(ecorePath), options);
   await mkdir(outDir, { recursive: true });
   for (const file of files) {
-    await mkdir(dirname(join(outDir, file.path)), { recursive: true });
-    // A file of hand-written bodies is written only when it does not exist yet.
-    await writeFile(join(outDir, file.path), file.contents, file.keep === true ? { flag: "wx" } : {}).catch((e: unknown) => {
-      if (!(file.keep === true && (e as { code?: string }).code === "EEXIST")) {
-        throw e;
-      }
-    });
+    const path = join(outDir, file.path);
+    await mkdir(dirname(path), { recursive: true });
+    // A file of hand-written bodies is written only when it does not exist yet, and any other
+    // file only when its contents change, so that watchers see no change where there is none.
+    const existing = await readFile(path, "utf8").catch(() => null);
+    if (existing === null || (file.keep !== true && existing !== file.contents)) {
+      await writeFile(path, file.contents);
+    }
   }
   return files;
 }
