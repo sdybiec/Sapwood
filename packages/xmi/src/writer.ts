@@ -1,5 +1,6 @@
 import {
   formatSupport,
+  globalRegistry,
   MixedContent,
   SapwoodError,
   type EAttribute,
@@ -7,6 +8,7 @@ import {
   type EDataType,
   type EFactory,
   type FeatureMapEntry,
+  type PackageRegistry,
   type EList,
   type EObject,
   type EPackage,
@@ -18,6 +20,7 @@ import {
 } from "@sapwood/core";
 
 import { documentStateOf, XMI_2_1_NS_URI, XMI_NS_URI, XSI_NS_URI } from "./document-state.js";
+import { derivedPrefix, type ExtensionElement, type ExtensionNode, extensionsOf } from "./extensions.js";
 import { loadXmi, rootNsURI } from "./reader.js";
 
 export { XMI_NS_URI, XSI_NS_URI };
@@ -211,6 +214,11 @@ interface Element {
    * run and the element's own attributes as another, as Java EMF does.
    */
   readonly headerLength?: number;
+  /**
+   * An `xmi:Extension` element, written on one line from where it starts. It is rendered once the
+   * whole document has been seen, when the prefixes of its namespaces are known.
+   */
+  readonly extension?: () => string;
 }
 
 class Writer {
@@ -221,6 +229,9 @@ class Writer {
   readonly #prefixes = new Map<EPackage, string>();
   #usesXsi = false;
   #dangling = 0;
+  /** Namespaces that extensions use, other than XMI's, in the order they are first used. */
+  readonly #extensionNamespaces: string[] = [];
+  readonly #extensionPrefixes = new Map<string, string>();
 
   constructor(resource: Resource, settings: Settings) {
     this.#resource = resource;
@@ -246,11 +257,36 @@ class Writer {
     }
     const xmi = this.#settings.xmiVersion;
     const header = [`xmi:version="${xmi}"`, `xmlns:xmi="${xmi === "2.1" ? XMI_2_1_NS_URI : XMI_NS_URI}"`];
-    if (this.#usesXsi || locations.length > 0) {
+    const usesXsi = this.#usesXsi || locations.length > 0;
+    if (usesXsi) {
       header.push(`xmlns:xsi="${XSI_NS_URI}"`);
     }
-    for (const [pkg, prefix] of packages) {
-      header.push(`xmlns:${prefix}="${this.#escapeAttribute(pkg.nsURI ?? "")}"`);
+    // An extension's namespace that the objects' packages do not declare gets a prefix no other
+    // declaration has, in the order the namespaces are first used: a registered package's prefix,
+    // or one made from the URI, numbered when it would clash (`xmi/load-extensions`).
+    const declared = new Map(packages.map(([pkg, prefix]) => [pkg.nsURI ?? "", prefix]));
+    const taken = new Set(["xmi", ...(usesXsi ? ["xsi"] : []), ...declared.values()]);
+    const added: Array<[string, string]> = [];
+    for (const namespace of this.#extensionNamespaces) {
+      let prefix = declared.get(namespace);
+      if (prefix === undefined) {
+        const pkg = namespace === XSI_NS_URI ? null : this.#registry.getEPackage(namespace);
+        const base = pkg !== null ? (pkg.nsPrefix ?? pkg.name ?? "") : derivedPrefix(namespace);
+        prefix = base;
+        for (let n = 1; taken.has(prefix); n++) {
+          prefix = `${base}_${n}`;
+        }
+        taken.add(prefix);
+        added.push([prefix, namespace]);
+      }
+      this.#extensionPrefixes.set(namespace, prefix);
+    }
+    const declarations: Array<[string, string]> = [
+      ...packages.map(([pkg, prefix]): [string, string] => [prefix, pkg.nsURI ?? ""]),
+      ...added,
+    ].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    for (const [prefix, namespace] of declarations) {
+      header.push(`xmlns:${prefix}="${this.#escapeAttribute(namespace)}"`);
     }
     if (locations.length > 0) {
       header.push(`xsi:schemaLocation="${this.#escapeAttribute(locations.join(" "))}"`);
@@ -336,7 +372,79 @@ class Writer {
         this.#referenced(object, feature as EReference, attributes, children);
       }
     }
+    this.#extensions(object, children);
     return { name, attributes, children };
+  }
+
+  /** The `xmi:Extension` elements the resource keeps for an object, after its features. */
+  #extensions(object: EObject, children: Element[]): void {
+    for (const extension of extensionsOf(this.#resource, object)) {
+      this.#useNamespaces(extension);
+      children.push({ name: "xmi:Extension", attributes: [], children: [], extension: () => this.#extensionText(extension) });
+    }
+  }
+
+  /**
+   * Notes the namespaces an extension uses. XMI's is `xmi`, and an attribute in the schema instance
+   * namespace is `xsi`. The others get their prefixes when the whole document has been seen.
+   */
+  #useNamespaces(element: ExtensionElement): void {
+    const use = (namespace: string | null, attribute: boolean): void => {
+      if (namespace === null || namespace === XMI_NS_URI) {
+        return;
+      }
+      if (attribute && namespace === XSI_NS_URI) {
+        this.#usesXsi = true;
+        return;
+      }
+      if (!this.#extensionNamespaces.includes(namespace)) {
+        this.#extensionNamespaces.push(namespace);
+      }
+    };
+    use(element.namespace, false);
+    for (const attribute of element.attributes) {
+      use(attribute.namespace, true);
+    }
+    for (const child of element.children) {
+      if (child.kind === "element") {
+        this.#useNamespaces(child);
+      }
+    }
+  }
+
+  get #registry(): PackageRegistry {
+    return this.#resource.resourceSet?.packageRegistry ?? globalRegistry;
+  }
+
+  #extensionName(namespace: string | null, name: string, attribute: boolean): string {
+    if (namespace === null) {
+      return name;
+    }
+    if (namespace === XMI_NS_URI) {
+      return `xmi:${name}`;
+    }
+    if (attribute && namespace === XSI_NS_URI) {
+      return `xsi:${name}`;
+    }
+    return `${this.#extensionPrefixes.get(namespace) ?? ""}:${name}`;
+  }
+
+  /** An extension's element as Java EMF writes it: all on one line, its text as it was read. */
+  #extensionText(node: ExtensionNode): string {
+    if (node.kind === "text") {
+      return this.#escapeText(node.text);
+    }
+    if (node.kind === "instruction") {
+      return `<?${node.target}${node.data === "" ? "" : ` ${node.data}`}?>`;
+    }
+    const name = this.#extensionName(node.namespace, node.name, false);
+    const attributes = node.attributes.map(
+      (attribute) => ` ${this.#extensionName(attribute.namespace, attribute.name, true)}="${this.#escapeAttribute(attribute.value)}"`,
+    );
+    if (node.children.length === 0) {
+      return `<${name}${attributes.join("")}/>`;
+    }
+    return `<${name}${attributes.join("")}>${node.children.map((child) => this.#extensionText(child)).join("")}</${name}>`;
   }
 
   #type(qualifiedName: string): string {
@@ -431,7 +539,10 @@ class Writer {
       const type = this.#typeOf(child, reference);
       if (child.eIsProxy() || formatSupport.directResourceOf(child) !== null) {
         // A child that is a proxy or a root of a resource of its own is referred to, not written.
-        children.push(this.#href(name, child, type));
+        // Its extensions are written with the reference all the same (`xmi/extensions-follow-objects`).
+        const element = this.#href(name, child, type);
+        this.#extensions(child, element.children);
+        children.push(element);
       } else {
         children.push(this.#object(child, name, type));
       }
@@ -557,6 +668,9 @@ function persisted(feature: EStructuralFeature): boolean {
 function render(element: Element, indent: string, settings: Settings): string {
   if (element.raw !== undefined) {
     return element.raw;
+  }
+  if (element.extension !== undefined) {
+    return `${indent}${element.extension()}`;
   }
   const start = `${indent}<${element.name}${attributes(element, indent, settings)}`;
   if (element.text !== undefined) {

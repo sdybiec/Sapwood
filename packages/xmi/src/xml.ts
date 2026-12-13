@@ -15,7 +15,9 @@ export class XmlError extends Error {
 export type XmlEvent =
   | { readonly kind: "start"; readonly name: string; readonly attributes: ReadonlyArray<readonly [string, string]> }
   | { readonly kind: "end"; readonly name: string }
-  | { readonly kind: "text"; readonly text: string };
+  | { readonly kind: "text"; readonly text: string }
+  /** A processing instruction inside the document element; those outside it are skipped. */
+  | { readonly kind: "instruction"; readonly target: string; readonly data: string };
 
 /** What the XML declaration says; the values are null when it does not say or is absent. */
 export interface XmlDeclaration {
@@ -144,8 +146,11 @@ export function* xmlEvents(document: string): Generator<XmlEvent, void, undefine
     const value = ENTITIES[body];
     return value ?? fail(`the entity '&${body};' is not declared`);
   };
-  /** Skips a comment or a processing instruction at `pos`, if there is one. */
-  const skipMisc = (): boolean => {
+  /**
+   * Skips a comment or a processing instruction at `pos`, if there is one, and says which it was.
+   * `instruction` receives the instruction's target and data.
+   */
+  const skipMisc = (instruction?: (target: string, data: string) => void): boolean => {
     if (text.startsWith("<!--", pos)) {
       const close = text.indexOf("--", pos + 4);
       if (close < 0) {
@@ -170,6 +175,7 @@ export function* xmlEvents(document: string): Generator<XmlEvent, void, undefine
       if (close > pos && !/[ \t\n]/.test(text[pos] as string)) {
         return fail("a processing instruction's target is not followed by a space");
       }
+      instruction?.(target, text.slice(pos, close).replace(/^[ \t\n]+/, ""));
       pos = close + 2;
       return true;
     }
@@ -230,7 +236,11 @@ export function* xmlEvents(document: string): Generator<XmlEvent, void, undefine
       yield { kind: "text", text: chunk };
       continue;
     }
-    if (skipMisc()) {
+    let instruction: XmlEvent | null = null;
+    if (skipMisc((target, data) => (instruction = { kind: "instruction", target, data }))) {
+      if (instruction !== null) {
+        yield instruction;
+      }
       continue;
     }
     if (text.startsWith("</", pos)) {

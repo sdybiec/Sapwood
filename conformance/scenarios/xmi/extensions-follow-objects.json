@@ -1,0 +1,143 @@
+{
+  "id": "xmi/extensions-follow-objects",
+  "level": 2,
+  "requires": "xmi",
+  "description": "A resource keeps an object's extensions while the object is in another resource, and writes them with the href that refers to it; that resource does not write them. An unload forgets them and a load reads them again. xmi:Extension directly under xmi:XMI, and other XMI elements inside an object, are not understood.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/docs/d1.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r1",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Box xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+        "  <items xsi:type=\"catalog:Note\" name=\"n\"><xmi:Extension extender=\"i\"><k/></xmi:Extension></items>",
+        "</catalog:Box>"
+      ],
+      "names": {
+        "box": "/",
+        "note": "//@items.0"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r1"
+    },
+    {
+      "op": "createResource",
+      "as": "r2",
+      "uri": "mem:/docs/d2.xmi"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r2",
+      "value": {
+        "ref": "note"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r1"
+    },
+    {
+      "op": "resourceRemove",
+      "resource": "r2",
+      "value": {
+        "ref": "note"
+      }
+    },
+    {
+      "op": "add",
+      "target": "box",
+      "feature": "items",
+      "value": {
+        "ref": "note"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r1"
+    },
+    {
+      "op": "unload",
+      "resource": "r1"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r1",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Box xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+        "  <items xsi:type=\"catalog:Note\" name=\"n\"><xmi:Extension extender=\"i\"><k/></xmi:Extension></items>",
+        "</catalog:Box>"
+      ]
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r1"
+    },
+    {
+      "op": "createResource",
+      "as": "r3",
+      "uri": "mem:/docs/d3.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r3",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<xmi:XMI xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+        "  <xmi:Extension extender=\"tool\"><catalog:Box size=\"9\"/></xmi:Extension>",
+        "  <catalog:Box size=\"4\"/>",
+        "  <xmi:Extension/>",
+        "  <catalog:Note name=\"n\"/>",
+        "</xmi:XMI>"
+      ]
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r3"
+    },
+    {
+      "op": "resourceContents",
+      "resource": "r3"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r3"
+    },
+    {
+      "op": "createResource",
+      "as": "r4",
+      "uri": "mem:/docs/d4.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r4",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Box xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\">",
+        "  <xmi:Documentation contact=\"me\"/>",
+        "  <other:thing xmlns:other=\"urn:other\"/>",
+        "</catalog:Box>"
+      ]
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r4"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r4"
+    }
+  ]
+}
