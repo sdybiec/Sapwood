@@ -431,6 +431,11 @@ function parseSingle(literal: string): number {
  * Java's `Double.toString` and `Float.toString`: the shortest digits that read back as the same
  * number, at least two of them, in plain notation from 10^-3 up to 10^7 and scientific outside.
  */
+/** A finite single-precision number as Java writes a float, the shortest text that reads back as it. */
+export function singleLiteral(value: number): string {
+  return formatFloating(value, true);
+}
+
 function formatFloating(value: number, single: boolean): string {
   if (Number.isNaN(value)) {
     return "NaN";

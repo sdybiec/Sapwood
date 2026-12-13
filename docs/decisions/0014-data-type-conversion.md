@@ -32,5 +32,5 @@ Phase 2 starts with `EFactory.createFromString` and `convertToString`, because t
 - `EDataType.isInstance` for `EBigDecimal` now wants a `Decimal`.
 - Reading an enum's default value literal by its name no longer works; Java EMF does not accept it either.
 - A number given to an attribute of a single-precision type, through `eSet`, a list or a feature map member, is rounded to the nearest single-precision number, as Java EMF holds a float (`datatypes/float-values`, added 2026-12-13). Lists of floats, which no metamodel in the suite has, are covered by unit tests.
-- Not done: emfjson does not use `Decimal` yet.
+- emfjson reads and writes `Decimal` with every digit (ADR 0006, added 2026-12-13).
 - Not recorded: time zone names in date literals (`PST`, `GMT+02:00`). On Java EMF, reading one changes the time zone of everything written afterwards, so they are left out of the scenarios; Sapwood ignores them like any other unread text. Also not recorded: digits of other scripts beyond the Arabic-Indic three, and `convertToString` for values no literal produces.

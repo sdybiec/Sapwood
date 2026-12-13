@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { globalRegistry, PackageRegistry, type EPackage } from "../../src/index.js";
+import { globalRegistry, PackageRegistry, parseEmfJson, type EPackage, type JsonValue } from "../../src/index.js";
 import {
   ScenarioRunner,
   sortedNotifications,
@@ -57,6 +57,12 @@ function expected(scenario: Scenario): Trace {
 export function nestedPackages(pkg: EPackage): EPackage[] {
   return [...pkg.eSubpackages].flatMap((each) => [...(each.nsURI !== null ? [each] : []), ...nestedPackages(each)]);
 }
+
+/**
+ * A fixture read as emfjson text, not with JSON.parse: a number keeps every digit, so an
+ * EBigDecimal in a fixture is read as emfjson-jackson reads it.
+ */
+const readFixture = (path: string): JsonValue => parseEmfJson(readFileSync(join(ROOT, path), "utf8"));
 
 const metamodels = new Map<string, EPackage>();
 const registry = new PackageRegistry(globalRegistry);
@@ -168,7 +174,7 @@ export function defineConformanceTests(requires: string | null = null, extension
         it(scenario.id, async () => {
           const pkg = scenario.metamodel === undefined ? null : given !== undefined ? givenPackage(given[scenario.metamodel] as EPackage) : metamodel(scenario.metamodel);
           const known = pkg === null ? [] : [pkg, ...(scenario.nestedPackages === false ? [] : nestedPackages(pkg))];
-          const actual = await new ScenarioRunner(registry, pkg, (path) => readJson(join(ROOT, path)), extensions, known).run(scenario);
+          const actual = await new ScenarioRunner(registry, pkg, readFixture, extensions, known).run(scenario);
           const want = expected(scenario);
           scenario.steps.forEach((step, i) => {
             const wanted = want.steps[i] as StepTrace;

@@ -1,0 +1,46 @@
+{
+  "id": "emfjson/load-decimals",
+  "level": 1,
+  "description": "Reading EBigDecimal and EFloat values from emfjson. An EBigDecimal keeps every digit of the number as written, its scale included; an EFloat is held at single precision; an EDouble at double precision.",
+  "metamodel": "metamodels/measures.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r",
+      "uri": "mem:/m.json"
+    },
+    {
+      "op": "load",
+      "resource": "r",
+      "file": "fixtures/emfjson/measures.json",
+      "names": {
+        "m": "/"
+      }
+    },
+    {
+      "op": "get",
+      "target": "m",
+      "feature": "amount"
+    },
+    {
+      "op": "get",
+      "target": "m",
+      "feature": "amounts"
+    },
+    {
+      "op": "get",
+      "target": "m",
+      "feature": "part"
+    },
+    {
+      "op": "get",
+      "target": "m",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "m",
+      "feature": "ratio"
+    }
+  ]
+}

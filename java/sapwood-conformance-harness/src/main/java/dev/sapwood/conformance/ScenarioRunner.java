@@ -417,8 +417,13 @@ final class ScenarioRunner {
         JsonResource resource = jsonResource(step);
         try {
           configure(resource, step.get("options"));
-          JsonNode document = step.hasNonNull("file") ? fixture(step) : step.get("json");
-          resource.load(new java.io.ByteArrayInputStream(mapper.writeValueAsBytes(document)), null);
+          // A file is handed over as it is: read through the mapper, a number would become a
+          // double and lose the digits an EBigDecimal keeps.
+          byte[] bytes =
+              step.hasNonNull("file")
+                  ? java.nio.file.Files.readAllBytes(metamodels.root().resolve(step.get("file").asText()))
+                  : mapper.writeValueAsBytes(step.get("json"));
+          resource.load(new java.io.ByteArrayInputStream(bytes), null);
         } catch (java.io.IOException e) {
           // A document the reader cannot take, such as a value of the wrong form.
           throw new IllegalArgumentException(e);

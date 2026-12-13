@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
+  Decimal,
   create,
   EventType,
   generateUUID,
@@ -260,13 +261,13 @@ describe("resolution through URI handlers", () => {
 
 describe("parseEmfJson", () => {
   it("reads what JSON.parse reads", () => {
-    const source = ` {"a":[1,-2.5,1e3,true,false,null,"x\\n\\u00e9\\"",{}],"b":{"c":[]},"__proto__":1} `;
+    const source = ` {"a":[1,-2.5,1000,true,false,null,"x\\n\\u00e9\\"",{}],"b":{"c":[]},"__proto__":1} `;
     expect(parseEmfJson(source)).toEqual(JSON.parse(source));
     expect(Object.keys(parseEmfJson(source) as object)).toEqual(["a", "b", "__proto__"]);
   });
 
   it("keeps integers beyond the safe range exact and leaves the rest as numbers", () => {
-    expect(parseEmfJson("[9007199254740991,9007199254740993,-9223372036854775808,1e30,0.1]")).toEqual([
+    expect(parseEmfJson("[9007199254740991,9007199254740993,-9223372036854775808,1e+30,0.1]")).toEqual([
       9007199254740991,
       9007199254740993n,
       -9223372036854775808n,
@@ -274,6 +275,13 @@ describe("parseEmfJson", () => {
       0.1,
     ]);
     expect(stringifyEmfJson(parseEmfJson("[9007199254740993]"))).toBe("[9007199254740993]");
+  });
+
+  it("keeps a number a JavaScript number would change as a Decimal with its digits", () => {
+    const read = parseEmfJson("[1.10,1e3,1E+400,0.1000000000000000055511151231257827,1.0E10,-0.0]") as Decimal[];
+    expect(read.every((each) => each instanceof Decimal)).toBe(true);
+    expect(read.map(String)).toEqual(["1.10", "1E+3", "1E+400", "0.1000000000000000055511151231257827", "1.0E+10", "0.0"]);
+    expect(stringifyEmfJson(read)).toBe("[1.10,1E+3,1E+400,0.1000000000000000055511151231257827,1.0E+10,0.0]");
   });
 
   for (const bad of ["", "{", "[1,]", "{'a':1}", "01", "1 2", '"a\nb"', "nul", '{"a" 1}', "NaN"]) {
