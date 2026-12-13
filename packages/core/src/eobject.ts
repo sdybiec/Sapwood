@@ -1066,11 +1066,8 @@ function basicAddToFeature(container: BasicEObject, feature: EReference, child: 
   }
   const map = groupOf(container, feature);
   if (map !== null) {
-    const old = map.singleGet(feature) as BasicEObject | null;
-    if (old !== null) {
-      setContainer(old, null, null);
-      notifyContainerReferenceCleared(old, feature, container);
-    }
+    // As recorded (`featuremaps/group-opposites`): a single-valued member that already holds an
+    // object keeps it, still contained, and gains a second entry.
     map.memberBasicAdd(feature, child);
     return;
   }

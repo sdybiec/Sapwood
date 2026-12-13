@@ -1,0 +1,311 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "linked",
+  "nsURI" : "http://sapwood.example/conformance/linked/1.0.0",
+  "nsPrefix" : "linked",
+  "eClassifiers" : [
+    {
+      "$id" : "//Hub",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Hub",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Hub/name",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "name",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Hub/links",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//Hub/links/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Hub/links/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "kind",
+                  "value" : "group"
+                },
+                {
+                  "$id" : "//Hub/links/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "name",
+                  "value" : "links:1"
+                }
+              ]
+            }
+          ],
+          "name" : "links",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EFeatureMapEntry"
+          }
+        },
+        {
+          "$id" : "//Hub/slots",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "eAnnotations" : [
+            {
+              "$id" : "//Hub/slots/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Hub/slots/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "kind",
+                  "value" : "element"
+                },
+                {
+                  "$id" : "//Hub/slots/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "name",
+                  "value" : "slots"
+                },
+                {
+                  "$id" : "//Hub/slots/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "group",
+                  "value" : "#links:1"
+                }
+              ]
+            }
+          ],
+          "name" : "slots",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Slot"
+          },
+          "volatile" : true,
+          "transient" : true,
+          "derived" : true,
+          "containment" : true,
+          "eOpposite" : {
+            "$ref" : "//Slot/hub"
+          }
+        },
+        {
+          "$id" : "//Hub/seat",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "eAnnotations" : [
+            {
+              "$id" : "//Hub/seat/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Hub/seat/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "kind",
+                  "value" : "element"
+                },
+                {
+                  "$id" : "//Hub/seat/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "name",
+                  "value" : "seat"
+                },
+                {
+                  "$id" : "//Hub/seat/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "group",
+                  "value" : "#links:1"
+                }
+              ]
+            }
+          ],
+          "name" : "seat",
+          "eType" : {
+            "$ref" : "//Slot"
+          },
+          "volatile" : true,
+          "transient" : true,
+          "derived" : true,
+          "containment" : true,
+          "eOpposite" : {
+            "$ref" : "//Slot/seatOf"
+          }
+        },
+        {
+          "$id" : "//Hub/wires",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "eAnnotations" : [
+            {
+              "$id" : "//Hub/wires/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Hub/wires/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "kind",
+                  "value" : "element"
+                },
+                {
+                  "$id" : "//Hub/wires/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "name",
+                  "value" : "wires"
+                },
+                {
+                  "$id" : "//Hub/wires/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "group",
+                  "value" : "#links:1"
+                }
+              ]
+            }
+          ],
+          "name" : "wires",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Wire"
+          },
+          "volatile" : true,
+          "transient" : true,
+          "derived" : true,
+          "eOpposite" : {
+            "$ref" : "//Wire/hubs"
+          }
+        },
+        {
+          "$id" : "//Hub/main",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "eAnnotations" : [
+            {
+              "$id" : "//Hub/main/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Hub/main/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "kind",
+                  "value" : "element"
+                },
+                {
+                  "$id" : "//Hub/main/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "name",
+                  "value" : "main"
+                },
+                {
+                  "$id" : "//Hub/main/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "group",
+                  "value" : "#links:1"
+                }
+              ]
+            }
+          ],
+          "name" : "main",
+          "eType" : {
+            "$ref" : "//Wire"
+          },
+          "volatile" : true,
+          "transient" : true,
+          "derived" : true,
+          "eOpposite" : {
+            "$ref" : "//Wire/mainOf"
+          }
+        },
+        {
+          "$id" : "//Hub/wiring",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "wiring",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Wire"
+          },
+          "containment" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//Slot",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Slot",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Slot/name",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "name",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Slot/hub",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "hub",
+          "eType" : {
+            "$ref" : "//Hub"
+          },
+          "transient" : true,
+          "eOpposite" : {
+            "$ref" : "//Hub/slots"
+          }
+        },
+        {
+          "$id" : "//Slot/seatOf",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "seatOf",
+          "eType" : {
+            "$ref" : "//Hub"
+          },
+          "transient" : true,
+          "eOpposite" : {
+            "$ref" : "//Hub/seat"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Wire",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Wire",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Wire/name",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "name",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Wire/hubs",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "hubs",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Hub"
+          },
+          "transient" : true,
+          "eOpposite" : {
+            "$ref" : "//Hub/wires"
+          }
+        },
+        {
+          "$id" : "//Wire/mainOf",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "mainOf",
+          "eType" : {
+            "$ref" : "//Hub"
+          },
+          "transient" : true,
+          "eOpposite" : {
+            "$ref" : "//Hub/main"
+          }
+        }
+      ]
+    }
+  ]
+}

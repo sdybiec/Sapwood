@@ -1,0 +1,291 @@
+{
+  "id": "xmi/linked-groups",
+  "level": 2,
+  "requires": "xmi",
+  "description": "A group feature map whose members have opposites, written to XMI and read back: contained members regain their container, references stay proxies until resolved, and the document saves the same.",
+  "metamodel": "metamodels/linked.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r",
+      "uri": "mem:/docs/hub.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Hub",
+      "as": "h"
+    },
+    {
+      "op": "create",
+      "class": "Slot",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Slot",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Wire",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Wire",
+      "as": "w2"
+    },
+    {
+      "op": "create",
+      "class": "Wire",
+      "as": "w3"
+    },
+    {
+      "op": "set",
+      "target": "h",
+      "feature": "name",
+      "value": "h"
+    },
+    {
+      "op": "set",
+      "target": "s1",
+      "feature": "name",
+      "value": "a"
+    },
+    {
+      "op": "set",
+      "target": "s2",
+      "feature": "name",
+      "value": "b"
+    },
+    {
+      "op": "set",
+      "target": "w1",
+      "feature": "name",
+      "value": "x"
+    },
+    {
+      "op": "set",
+      "target": "w2",
+      "feature": "name",
+      "value": "y"
+    },
+    {
+      "op": "set",
+      "target": "w3",
+      "feature": "name",
+      "value": "z"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r",
+      "value": {
+        "ref": "h"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "wiring",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "wiring",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "wiring",
+      "value": {
+        "ref": "w3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "slots",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "wires",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "h",
+      "feature": "main",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "h",
+      "feature": "seat",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "w3",
+      "feature": "hubs",
+      "value": {
+        "ref": "h"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r"
+    },
+    {
+      "op": "createResource",
+      "as": "d",
+      "uri": "mem:/docs/copy.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "d",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+        "<linked:Hub xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:linked=\"http://sapwood.example/conformance/linked/1.0.0\" name=\"h\">",
+        "  <slots name=\"a\"/>",
+        "  <wires href=\"#//@wiring.0\"/>",
+        "  <main href=\"#//@wiring.1\"/>",
+        "  <seat name=\"b\"/>",
+        "  <wires href=\"#//@wiring.2\"/>",
+        "  <wiring name=\"x\"/>",
+        "  <wiring name=\"y\"/>",
+        "  <wiring name=\"z\"/>",
+        "</linked:Hub>"
+      ],
+      "names": {
+        "dh": "/",
+        "ds1": "//@slots.0",
+        "ds2": "//@seat",
+        "dw1": "//@wiring.0",
+        "dw2": "//@wiring.1",
+        "dw3": "//@wiring.2"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "d"
+    },
+    {
+      "op": "get",
+      "target": "dh",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "dh",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "dh",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "dh",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "dh",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "ds1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "ds2",
+      "feature": "seatOf"
+    },
+    {
+      "op": "container",
+      "target": "ds1"
+    },
+    {
+      "op": "container",
+      "target": "ds2"
+    },
+    {
+      "op": "get",
+      "target": "dw1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "dw2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "get",
+      "target": "dw3",
+      "feature": "hubs"
+    },
+    {
+      "op": "resolve",
+      "target": "dh",
+      "feature": "wires"
+    },
+    {
+      "op": "resolve",
+      "target": "dh",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "dh",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "dh",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "dh",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "dw1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "dw2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "get",
+      "target": "dw3",
+      "feature": "hubs"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "d"
+    }
+  ]
+}
