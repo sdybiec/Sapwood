@@ -1,0 +1,66 @@
+{
+  "id": "xmi/load-wildcards",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Wildcard feature maps with default options: elements and attributes the class does not declare are features that are not found, as for any class, and the element and attribute wildcard maps stay empty. Java EMF fills wildcards only in its extended metadata mode, which Sapwood leaves out.",
+  "metamodel": "metamodels/wildcards.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/docs/d1.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r1",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<wildcards:Holder xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:wildcards=\"http://sapwood.example/conformance/wildcards/1.0.0\" name=\"h\" extra=\"e\" x:y=\"1\" xmlns:x=\"urn:x\">",
+        "  <thing a=\"1\"/>",
+        "  <x:other>t</x:other>",
+        "</wildcards:Holder>"
+      ],
+      "names": {
+        "h": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r1"
+    },
+    {
+      "op": "get",
+      "target": "h",
+      "feature": "name"
+    },
+    {
+      "op": "get",
+      "target": "h",
+      "feature": "any"
+    },
+    {
+      "op": "get",
+      "target": "h",
+      "feature": "anyAttribute"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r1"
+    },
+    {
+      "op": "create",
+      "class": "Holder",
+      "as": "h2"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "any"
+    },
+    {
+      "op": "isSet",
+      "target": "h2",
+      "feature": "any"
+    }
+  ]
+}

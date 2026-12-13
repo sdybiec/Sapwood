@@ -36,8 +36,8 @@ When this was decided the specification did not mention feature maps; it has a s
 
 ## Not done
 
-- **Wildcards** (`elementWildcard`, `attributeWildcard`): entries of features the class does not declare. Mixed content (text, comments and CDATA between elements) is in ADR 0019.
-- **A map that belongs to another map**, and `xmi:Extension`.
+- **Wildcards** (`elementWildcard`, `attributeWildcard`): entries of features the class does not declare. With default options Java EMF never fills a wildcard map: elements and attributes the class does not declare are features that are not found, as for any class (`xmi/load-wildcards`). It fills wildcards only in its extended metadata mode, which is left out (ADR 0019). Sapwood keeps such maps empty in the same way; nothing makes the undeclared features that would go in them. Mixed content (text, comments and CDATA between elements) is in ADR 0019.
+- **A map that belongs to another map**. `xmi:Extension` is in ADR 0026.
 - **Members with an opposite**: the code keeps the other end in step, but no scenario records it.
 - **`removeAll` through the map with an entry the map does not have**: Java EMF then reports one index too many (`[2, 5, 0]`); the scenario avoids it and Sapwood reports the indices removed.
 

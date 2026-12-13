@@ -1,0 +1,249 @@
+{
+  "id": "xmi/derived-features",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Derived and volatile features in XMI. Unlike emfjson, a derived attribute is written like any other: whether a feature is derived or volatile plays no part, and transient features are not written. Reading sets transient features too, and a feature that cannot be changed is an error.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Calc",
+      "as": "c"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n1"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n2"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n3"
+    },
+    {
+      "op": "create",
+      "class": "Note",
+      "as": "n4"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "name",
+      "value": "nm"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "total",
+      "value": 3
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "memo",
+      "value": "m"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "sizes",
+      "value": 1
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "hint",
+      "value": "h"
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "label",
+      "value": "l"
+    },
+    {
+      "op": "set",
+      "target": "n1",
+      "feature": "text",
+      "value": "one"
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "plain",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "link",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "picks",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "found",
+      "value": {
+        "ref": "n1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "c",
+      "feature": "part",
+      "value": {
+        "ref": "n2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "c",
+      "feature": "parts",
+      "value": {
+        "ref": "n3"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/docs/a.xmi"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "c"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "KEEP_DEFAULT_CONTENT": true
+      }
+    },
+    {
+      "op": "unset",
+      "target": "c",
+      "feature": "total"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA",
+      "options": {
+        "KEEP_DEFAULT_CONTENT": true
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/docs/b.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "rB",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<catalog:Calc xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" name=\"n\" total=\"5\" fixed=\"f\" memo=\"m\" hint=\"h\" label=\"l\" link=\"//@plain.0\" picks=\"//@plain.0\" found=\"//@plain.0\">",
+        "  <sizes>1</sizes>",
+        "  <sizes>2</sizes>",
+        "  <part text=\"p\"/>",
+        "  <parts text=\"q\"/>",
+        "  <plain text=\"one\"/>",
+        "</catalog:Calc>"
+      ],
+      "names": {
+        "d": "/",
+        "q": "//@parts.0"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "rB"
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "total"
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "fixed"
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "memo"
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "hint"
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "label"
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "sizes"
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "link"
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "picks"
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "found"
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "part"
+    },
+    {
+      "op": "get",
+      "target": "d",
+      "feature": "parts"
+    },
+    {
+      "op": "container",
+      "target": "q"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rB"
+    }
+  ]
+}
