@@ -1,0 +1,28 @@
+{
+  "id": "xmi/round-trip-gutenberg-2.4.0",
+  "level": 2,
+  "requires": "xmi",
+  "description": "A large document from Cambium: Project Gutenberg's catalog as a Library 2.4.0 model, whose metamodel refers to a Person metamodel in another file. It is read and written again, and the saved bytes equal the file's.",
+  "metamodel": "metamodels/cambium/Library/2.4.0/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "doc",
+      "uri": "mem:/fixtures/xmi/cambium/Library/2.4.0/gutenberg.library"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "doc",
+      "file": "fixtures/xmi/cambium/Library/2.4.0/gutenberg.library"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "doc"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "doc",
+      "file": "fixtures/xmi/cambium/Library/2.4.0/gutenberg.library"
+    }
+  ]
+}
