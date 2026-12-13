@@ -1,0 +1,173 @@
+{
+  "id": "notifications/observed-container",
+  "level": 1,
+  "description": "What a listener reads while a containment change is delivered: during each notification of a move, the moved object's container and containing feature, for a move between two containers' lists, a move to another feature of another container, a move through the container reference, a plain removal, clearing the container reference, and leaving a containment with resolveProxies=false for a resource's contents.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s3"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "archive",
+      "value": {
+        "ref": "s3"
+      }
+    },
+    {
+      "op": "createResource",
+      "as": "r",
+      "uri": "mem:/r.xmi"
+    },
+    {
+      "op": "addAdapter",
+      "target": "lib",
+      "as": "watch",
+      "observe": [
+        "b1",
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "op": "addAdapter",
+      "target": "s1",
+      "as": "watch",
+      "observe": [
+        "b1",
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "op": "addAdapter",
+      "target": "s2",
+      "as": "watch",
+      "observe": [
+        "b1",
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "op": "addAdapter",
+      "target": "b1",
+      "as": "watch",
+      "observe": [
+        "b1",
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "op": "addAdapter",
+      "target": "s3",
+      "as": "watch"
+    },
+    {
+      "op": "addAdapter",
+      "resource": "r",
+      "as": "watch"
+    },
+    {
+      "op": "add",
+      "target": "s2",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s2",
+      "feature": "subShelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "shelf",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "remove",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "shelf",
+      "value": null
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r",
+      "value": {
+        "ref": "s3"
+      }
+    }
+  ]
+}

@@ -832,16 +832,17 @@ function setContainerReference(child: BasicEObject, reference: EReference, conta
   if (container !== null) {
     checkNoCycle(container, child);
   }
+  // As recorded on Java EMF (`notifications/observed-container`): the child has its new
+  // container, or none, before the old container reports the removal.
+  setContainer(child, container, container === null ? null : containment);
   if (currentContainer !== null && currentFeature !== null) {
     basicRemoveFromContainer(child, currentContainer, currentFeature);
-    setContainer(child, null, null);
     if (currentFeature !== containment) {
       notifyContainerReferenceCleared(child, currentFeature, currentContainer);
     }
   }
   if (container !== null) {
     leaveResource(child, containment);
-    setContainer(child, container, containment);
     basicAddToFeature(container, containment, child);
   }
   notify(child, EventType.SET, reference, old, container, NO_INDEX, wasSet);
@@ -932,11 +933,13 @@ function removeFromOpposite(value: BasicEObject, feature: EReference, owner: Bas
 function attach(child: BasicEObject, container: BasicEObject, containment: EReference): void {
   const oldContainer = containerOf(child);
   const oldFeature = containingFeatureOf(child);
+  // As recorded on Java EMF (`notifications/observed-container`): the child has its new container
+  // before the old container reports the removal.
+  setContainer(child, container, containment);
   if (oldContainer !== null && oldFeature !== null) {
     basicRemoveFromContainer(child, oldContainer, oldFeature);
   }
   leaveResource(child, containment);
-  setContainer(child, container, containment);
   if (oldContainer !== null && oldFeature !== null && oldFeature !== containment) {
     notifyContainerReferenceCleared(child, oldFeature, oldContainer);
   }
@@ -1015,8 +1018,10 @@ export function detachFromContainer(child: BasicEObject): void {
   if (container === null || feature === null) {
     return;
   }
-  basicRemoveFromContainer(child, container, feature);
+  // As recorded on Java EMF (`notifications/observed-container`): the child has no container
+  // before the old container reports the removal.
   setContainer(child, null, null);
+  basicRemoveFromContainer(child, container, feature);
   notifyContainerReferenceCleared(child, feature, container);
 }
 
