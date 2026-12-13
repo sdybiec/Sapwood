@@ -1,0 +1,91 @@
+{
+  "id": "proxies/registered-package",
+  "level": 2,
+  "requires": "xmi",
+  "description": "A metamodel read from an .ecore file refers to Ecore's own classifiers by namespace URI. Reading leaves each such reference a proxy; resolving finds the registered Ecore package, which is no resource in the set, and replaces the proxy with its classifier.",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r",
+      "uri": "mem:/p.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<ecore:EPackage xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:ecore=\"http://www.eclipse.org/emf/2002/Ecore\" name=\"p\" nsURI=\"http://sapwood.example/conformance/registered-package\" nsPrefix=\"p\">",
+        "  <eClassifiers xsi:type=\"ecore:EClass\" name=\"Item\">",
+        "    <eStructuralFeatures xsi:type=\"ecore:EAttribute\" name=\"title\" eType=\"ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString\"/>",
+        "    <eStructuralFeatures xsi:type=\"ecore:EAttribute\" name=\"count\" eType=\"ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt\"/>",
+        "    <eStructuralFeatures xsi:type=\"ecore:EAttribute\" name=\"mixed\" upperBound=\"-1\" eType=\"ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EFeatureMapEntry\"/>",
+        "    <eStructuralFeatures xsi:type=\"ecore:EReference\" name=\"anything\" eType=\"ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject\"/>",
+        "    <eStructuralFeatures xsi:type=\"ecore:EReference\" name=\"missing\" eType=\"ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//NoSuchClass\"/>",
+        "  </eClassifiers>",
+        "</ecore:EPackage>"
+      ],
+      "names": {
+        "title": "//Item/title",
+        "count": "//Item/count",
+        "mixed": "//Item/mixed",
+        "anything": "//Item/anything",
+        "missing": "//Item/missing"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r"
+    },
+    {
+      "op": "get",
+      "target": "title",
+      "feature": "eType",
+      "as": "tTitle"
+    },
+    {
+      "op": "isProxy",
+      "target": "tTitle"
+    },
+    {
+      "op": "proxyUri",
+      "target": "tTitle"
+    },
+    {
+      "op": "resolveAll"
+    },
+    {
+      "op": "get",
+      "target": "title",
+      "feature": "eType"
+    },
+    {
+      "op": "get",
+      "target": "count",
+      "feature": "eType"
+    },
+    {
+      "op": "get",
+      "target": "mixed",
+      "feature": "eType"
+    },
+    {
+      "op": "get",
+      "target": "anything",
+      "feature": "eType"
+    },
+    {
+      "op": "get",
+      "target": "missing",
+      "feature": "eType",
+      "as": "tMissing"
+    },
+    {
+      "op": "isProxy",
+      "target": "tMissing"
+    },
+    {
+      "op": "proxyUri",
+      "target": "tMissing"
+    }
+  ]
+}

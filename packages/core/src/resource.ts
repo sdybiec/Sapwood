@@ -1047,11 +1047,20 @@ export class ResourceSet {
     return this.#resources.find((r) => r.uri.toString() === text) ?? null;
   }
 
-  /** The object a URI (`resource#fragment`) points to, if its resource is loaded. Never loads. */
+  /**
+   * The object a URI (`resource#fragment`) points to, if its resource is loaded. Never loads. When
+   * the set has no resource with that URI but its package registry has a package with that
+   * namespace URI, the fragment is found in the package, as recorded on Java EMF
+   * (`proxies/registered-package`): a metamodel read from a file refers to Ecore's own classifiers
+   * this way.
+   */
   getEObject(uri: URI | string): EObject | null {
     const [resourceURI, fragment] = splitURI(uri.toString());
     const resource = this.getResource(resourceURI);
-    if (resource === null || !resource.isLoaded) {
+    if (resource === null) {
+      return this.packageRegistry.getEPackage(resourceURI) === null ? null : this.packageRegistry.getEObject(uri.toString());
+    }
+    if (!resource.isLoaded) {
       return null;
     }
     try {
@@ -1222,6 +1231,10 @@ export class ResourceSet {
 
   async #ensureLoaded(uri: string): Promise<void> {
     const existing = this.getResource(uri);
+    if (existing === null && this.packageRegistry.getEPackage(uri) !== null) {
+      // A registered package is found, never loaded: no resource is created for it.
+      return;
+    }
     const load =
       this.loader ?? (this.uriConverter.getURIHandler(uri) !== null ? (r: Resource): Promise<void> => r.load() : null);
     if (existing?.isLoaded === true || load === null) {
