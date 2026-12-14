@@ -1,0 +1,57 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "shelf",
+  "nsURI" : "http://sapwood.dev/Shelf/1.1.0",
+  "nsPrefix" : "shelf",
+  "eClassifiers" : [
+    {
+      "$id" : "//Shelf",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Shelf",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Shelf/name",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "name",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Shelf/items",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "items",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Item"
+          },
+          "containment" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//Item",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Item",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Item/title",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "title",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Item/pages",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "pages",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          }
+        }
+      ]
+    }
+  ]
+}

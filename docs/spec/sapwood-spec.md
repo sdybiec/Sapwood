@@ -277,15 +277,15 @@ Transport is a WebSocket carrying JSON messages, with an HTTP fallback for load 
 | `open` | client → server | resource URI, last known version (or none), metamodel nsURI and hash |
 | `snapshot` | server → client | resource in emfjson, current version |
 | `delta` | server → client | changes since the client's version, when the server still has them |
-| `upgrade-required` | server → client | the document's newer metamodel nsURI |
-| `upgrade` | client → server | document or its URI, target metamodel version |
-| `upgraded` | server → client | upgraded document, Cambium migration report |
+| `upgrade-required` | server → client | resource URI, the document's newer metamodel nsURI |
+| `upgrade` | client → server | resource URI, the document (or none, for the one the server holds), target nsURI (default: newest) |
+| `upgraded` | server → client | upgraded document and its nsURI, new version if the server holds it, Cambium migration report (steps and problems) |
 | `change` | client → server | client transaction ID, base version, change description in emfjson |
 | `ack` | server → client | transaction ID, new version |
 | `reject` | server → client | transaction ID, reason (conflict, validation, permission), diagnostics |
 | `remote` | server → client | version, change description, author |
 | `close` | either | resource URI |
-| `error` | server → client | why a message could not be handled |
+| `error` | server → client | why a message could not be handled, and the resource URI when it is about one |
 
 Documents and change descriptions in these messages write dates in UTC, whatever zone either side runs in (ADR 0034).
 
@@ -341,7 +341,8 @@ The runtime detects which metamodel version a document uses and never migrates a
 
 ### Version handshake when syncing
 
-- `open` carries the client's nsURI and metamodel hash. If the server's document is newer, it replies `upgrade-required` with the target version; the client fetches that metamodel and the upgraded snapshot.
+- `open` carries the client's nsURI and metamodel hash. If the server's document is newer, it replies `upgrade-required` with the target version; the client fetches that metamodel and the upgraded snapshot. If the client's is newer, the server answers with an error: a client upgrades the server's document with `upgrade`, never as a side effect of `open`.
+- When the server upgrades a document it holds, every other client with it open gets `upgrade-required` and has to open it again (ADR 0036).
 - A different hash for the same nsURI is an error: one side holds an unpublished or altered metamodel.
 - Pending offline changes recorded against the old version are not migrated. After the upgrade, the client re-executes its pending commands against the new version by feature name, and reports those that no longer apply, as in a rebase.
 

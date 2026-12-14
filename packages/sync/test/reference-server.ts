@@ -9,7 +9,10 @@ import { LIBRARY_ECORE } from "./support.js";
  * SAPWOOD_REQUIRE_SERVER is set, as CI sets it, and then they fail.
  */
 const SERVER = fileURLToPath(new URL("../../../java/sapwood-reference-server/target/", import.meta.url));
-const classpath = existsSync(`${SERVER}classpath.txt`) ? `${SERVER}classes:${readFileSync(`${SERVER}classpath.txt`, "utf8").trim()}` : null;
+// The server's test classes hold the Shelf lineage that upgrade tests load with --evolution.
+const classpath = existsSync(`${SERVER}classpath.txt`)
+  ? `${SERVER}classes:${SERVER}test-classes:${readFileSync(`${SERVER}classpath.txt`, "utf8").trim()}`
+  : null;
 const java = spawnSync("java", ["-version"]).status === 0;
 
 /** Whether the reference server can be started here. */
@@ -23,12 +26,14 @@ if (!serverAvailable && process.env.SAPWOOD_REQUIRE_SERVER !== undefined) {
 /** A running reference server. */
 export interface RunningServer {
   readonly port: number;
+  /** What the server has written to its output and error streams so far, for failure messages. */
+  output(): string;
   stop(): void;
 }
 
-/** Starts a reference server that knows the given metamodels, on a free port. */
-export async function startServer(metamodels: readonly string[] = [LIBRARY_ECORE]): Promise<RunningServer> {
-  const child: ChildProcess = spawn("java", ["-cp", classpath as string, "dev.sapwood.server.ReferenceServer", "--port", "0", ...metamodels], {
+/** Starts a reference server that knows the given metamodels, on a free port, with any further arguments. */
+export async function startServer(metamodels: readonly string[] = [LIBRARY_ECORE], args: readonly string[] = []): Promise<RunningServer> {
+  const child: ChildProcess = spawn("java", ["-cp", classpath as string, "dev.sapwood.server.ReferenceServer", "--port", "0", ...args, ...metamodels], {
     stdio: ["ignore", "pipe", "pipe"],
   });
   const port = await new Promise<number>((resolve, reject) => {
@@ -45,7 +50,14 @@ export async function startServer(metamodels: readonly string[] = [LIBRARY_ECORE
     });
     child.on("exit", (code) => reject(new Error(`the server stopped (${String(code)}): ${output}`)));
   });
-  return { port, stop: () => child.kill() };
+  let log = "";
+  child.stdout?.on("data", (chunk: Buffer) => {
+    log += chunk.toString();
+  });
+  child.stderr?.on("data", (chunk: Buffer) => {
+    log += chunk.toString();
+  });
+  return { port, output: () => log, stop: () => child.kill() };
 }
 
 /** Opens a WebSocket to the server. */

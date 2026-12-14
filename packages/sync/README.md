@@ -2,7 +2,7 @@
 
 The sync client for **Sapwood for TypeScript**: keeps resources in step with a server that speaks the Sapwood Protocol, such as the Java reference server. One model. Every platform.
 
-Status: phase 3. The client opens resources, sends local commands, applies other clients' changes and rebases, and is run end to end against the Java reference server. A local cache and upgrades through Cambium come later.
+Status: phase 3. The client opens resources, sends local commands, applies other clients' changes and rebases, follows upgrades through Cambium, and is run end to end against the Java reference server. A local cache comes later.
 
 ```ts
 import { SyncClient, webSocketTransport } from "@sapwood/sync";
@@ -25,6 +25,7 @@ await synced.whenSynced();
 - **One change at a time.** Pending commands wait in a queue; the first is sent as a change description from the server's version, the next once the server answers.
 - **Rebase.** A change from another client undoes the pending commands, applies the change and re-executes them. A command the server rejects as a conflict is re-executed and sent again, up to `maxRetries` (3); one that no longer passes `canExecute`, or that the server rejects for another reason, is dropped and reported to `onDropped`.
 - **IDs.** Objects in a synchronized resource get generated IDs, and changes name them by resource URI and ID, so a new object has the same ID on every client and on the server.
+- **Upgrades** (ADR 0036). `open` with an older version than the server's document rejects with `UpgradeRequired`, naming the newer nsURI: open it again with that one. When another client upgrades an open resource, the client hears it through `onUpgradeRequired`; if the resource set has the new version's package, it opens the resource again at that version and re-executes the pending commands on it, dropping those that no longer can. `client.upgrade(uri)` upgrades the server's document and follows it; `client.upgradeDocument(document)` upgrades a document without the server keeping it. Both give Cambium's report.
 
 The design is in `docs/decisions/0031-sync-client.md`; the messages are in ADR 0030.
 

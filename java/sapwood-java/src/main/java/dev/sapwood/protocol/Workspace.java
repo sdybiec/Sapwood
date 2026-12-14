@@ -65,6 +65,11 @@ public final class Workspace {
   private final ObjectMapper mapper = new ObjectMapper();
   private final ResourceSet resourceSet = new ResourceSetImpl();
   private final Map<String, Document> documents = new HashMap<>();
+  private final List<Evolution> evolutions = new ArrayList<>();
+  private int upgrades;
+
+  /** What an upgrade gave: the document at {@code nsURI}, its version if the workspace holds it (else -1), and Cambium's report. */
+  public record Upgrade(String nsURI, int version, JsonNode document, Evolution.Report report) {}
 
   /**
    * A workspace that knows the given metamodels. emfjson names classes by URI, so a package that
@@ -72,6 +77,26 @@ public final class Workspace {
    * in none is put in such a resource.
    */
   public Workspace(Collection<EPackage> packages) {
+    this(packages, List.of());
+  }
+
+  /**
+   * A workspace that knows the given metamodels and every version of the given lineages, and
+   * upgrades documents along those lineages with Cambium.
+   */
+  public Workspace(Collection<EPackage> packages, Collection<Evolution> evolutions) {
+    this.evolutions.addAll(evolutions);
+    List<EPackage> all = new ArrayList<>(packages);
+    for (Evolution evolution : evolutions) {
+      for (EPackage pkg : evolution.packages()) {
+        // Cambium loaded each version from its file; emfjson names classes by the resource's URI.
+        if (pkg.eResource() != null && !pkg.eResource().getURI().toString().equals(pkg.getNsURI())) {
+          pkg.eResource().getContents().remove(pkg);
+        }
+        all.add(pkg);
+      }
+    }
+    packages = all;
     // Change documents name the change metamodel's classes; a server process may not have touched it yet.
     resourceSet.getPackageRegistry().put(ChangePackage.eNS_URI, ChangePackage.eINSTANCE);
     for (EPackage pkg : packages) {
@@ -237,6 +262,98 @@ public final class Workspace {
           resourceSet.getResources().add(resource);
           return new Document(resource);
         });
+  }
+
+  /** The lineage that {@code nsURI} is a version of, if the workspace has one. */
+  public Optional<Evolution> evolution(String nsURI) {
+    return evolutions.stream().filter(evolution -> evolution.contains(nsURI)).findFirst();
+  }
+
+  /** The nsURI of the package of the first root of the resource at {@code uri}, if it has a root. */
+  public synchronized Optional<String> nsURI(String uri) {
+    List<EObject> roots = document(uri).resource.getContents();
+    return roots.isEmpty() ? Optional.empty() : Optional.of(roots.get(0).eClass().getEPackage().getNsURI());
+  }
+
+  /**
+   * Upgrades the resource at {@code uri} to the version {@code targetNsURI} of its lineage, or the
+   * newest if it is null. Objects keep their IDs. The resource gets a new version, and the changes
+   * made before it are no longer kept: a client at an older version gets a snapshot.
+   */
+  public synchronized Upgrade upgrade(String uri, String targetNsURI) throws com.humanfactor.emf.upgrade.ModelEvolutionException {
+    Document document = document(uri);
+    List<EObject> upgraded = new ArrayList<>();
+    Map<EObject, String> ids = new HashMap<>();
+    UpgradeOf result = upgrade(document.resource, targetNsURI, upgraded, ids);
+    document.resource.getContents().clear();
+    document.resource.getContents().addAll(upgraded);
+    ids.forEach(document.resource::setID);
+    document.version++;
+    document.history.clear();
+    document.touched.clear();
+    return new Upgrade(result.target, document.version, snapshot(uri), result.report);
+  }
+
+  /** Upgrades an emfjson document with IDs, as {@link #upgrade(String, String)} does, without keeping it. */
+  public synchronized Upgrade upgrade(JsonNode json, String targetNsURI) throws IOException, com.humanfactor.emf.upgrade.ModelEvolutionException {
+    JsonUuidResource resource = new JsonUuidResource(URI.createURI("upgrade:/" + ++upgrades + ".json"), ChangeFormat.idMapper());
+    resourceSet.getResources().add(resource);
+    try {
+      resource.load(new ByteArrayInputStream(mapper.writeValueAsBytes(json)), null);
+      List<EObject> upgraded = new ArrayList<>();
+      Map<EObject, String> ids = new HashMap<>();
+      UpgradeOf result = upgrade(resource, targetNsURI, upgraded, ids);
+      resource.getContents().clear();
+      resource.getContents().addAll(upgraded);
+      ids.forEach(resource::setID);
+      ByteArrayOutputStream out = new ByteArrayOutputStream();
+      resource.save(out, null);
+      return new Upgrade(result.target, -1, mapper.readTree(out.toByteArray()), result.report);
+    } finally {
+      resource.unload();
+      resourceSet.getResources().remove(resource);
+    }
+  }
+
+  private record UpgradeOf(String target, Evolution.Report report) {}
+
+  private UpgradeOf upgrade(JsonUuidResource resource, String targetNsURI, List<EObject> upgraded, Map<EObject, String> ids)
+      throws com.humanfactor.emf.upgrade.ModelEvolutionException {
+    if (resource.getContents().isEmpty()) {
+      throw new IllegalArgumentException("the document is empty");
+    }
+    String source = resource.getContents().get(0).eClass().getEPackage().getNsURI();
+    Evolution evolution = evolution(source).orElseThrow(() -> new IllegalArgumentException("no lineage has the version " + source));
+    String target = targetNsURI == null ? evolution.latest() : targetNsURI;
+    if (!evolution.contains(target)) {
+      throw new IllegalArgumentException("not a version of the lineage of " + source + ": " + target);
+    }
+    if (evolution.compare(source, target) >= 0) {
+      throw new IllegalArgumentException("the document is at " + source + ", not older than " + target);
+    }
+    Map<EObject, String> sourceIds = new HashMap<>();
+    for (Iterator<EObject> it = resource.getAllContents(); it.hasNext(); ) {
+      EObject object = it.next();
+      String id = resource.getID(object);
+      if (id != null) {
+        sourceIds.put(object, id);
+      }
+    }
+    List<Evolution.Step> steps = new ArrayList<>();
+    List<Evolution.Problem> problems = new ArrayList<>();
+    for (EObject root : resource.getContents()) {
+      if (!source.equals(root.eClass().getEPackage().getNsURI())) {
+        throw new IllegalArgumentException("the document's roots use different versions");
+      }
+      Evolution.Upgraded result = evolution.upgrade(root, sourceIds, target);
+      upgraded.add(result.root());
+      ids.putAll(result.ids());
+      if (steps.isEmpty()) {
+        steps.addAll(result.report().steps());
+      }
+      problems.addAll(result.report().problems());
+    }
+    return new UpgradeOf(target, new Evolution.Report(steps, problems));
   }
 
   /** Every object of the resource at {@code uri}, for tests and diagnostics. */

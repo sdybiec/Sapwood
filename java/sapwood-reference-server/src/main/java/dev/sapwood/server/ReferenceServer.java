@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import dev.sapwood.protocol.Evolution;
 import dev.sapwood.protocol.Workspace;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -102,6 +103,10 @@ public final class ReferenceServer extends WebSocketServer {
     if (connection == null) {
       failure = error;
       started.countDown();
+    } else {
+      // An exception in a handler leaves the client without an answer: say so where it can be seen.
+      System.err.println("error on " + clients.get(connection) + ": " + error);
+      error.printStackTrace(System.err);
     }
   }
 
@@ -123,6 +128,7 @@ public final class ReferenceServer extends WebSocketServer {
     switch (type) {
       case "open" -> open(connection, uri, message);
       case "change" -> change(connection, uri, message);
+      case "upgrade" -> upgrade(connection, uri, message);
       case "close" -> subscriptions.getOrDefault(connection, Set.of()).remove(uri);
       default -> send(connection, error("unknown message type: " + (type.isEmpty() ? "none" : type)));
     }
@@ -130,7 +136,7 @@ public final class ReferenceServer extends WebSocketServer {
 
   private void open(WebSocket connection, String uri, JsonNode message) {
     ObjectNode reply = load(uri, message);
-    if (!reply.path("type").asText().equals("error")) {
+    if (reply.path("type").asText().equals("snapshot") || reply.path("type").asText().equals("delta")) {
       subscriptions.get(connection).add(uri);
     }
     send(connection, reply);
@@ -138,9 +144,31 @@ public final class ReferenceServer extends WebSocketServer {
 
   /** The answer to an {@code open}: a snapshot, the changes since the known version, or an error. */
   private ObjectNode load(String uri, JsonNode message) {
+    ObjectNode reply = loadReply(uri, message);
+    if (reply.path("type").asText().equals("error")) {
+      // The client can tell which open the error answers.
+      reply.put("uri", uri);
+    }
+    return reply;
+  }
+
+  private ObjectNode loadReply(String uri, JsonNode message) {
     String nsURI = message.path("nsURI").asText(null);
     if (nsURI != null && workspace.resourceSet().getPackageRegistry().getEPackage(nsURI) == null) {
       return error("unknown metamodel: " + nsURI);
+    }
+    // The version handshake: a client with an older version of the document's metamodel is told to upgrade.
+    Optional<String> held = workspace.nsURI(uri);
+    if (nsURI != null && held.isPresent() && !held.get().equals(nsURI)) {
+      Optional<Evolution> evolution = workspace.evolution(nsURI);
+      if (evolution.isPresent() && evolution.get().contains(held.get())) {
+        if (evolution.get().compare(nsURI, held.get()) < 0) {
+          ObjectNode required = mapper.createObjectNode();
+          required.put("type", "upgrade-required").put("uri", uri).put("nsURI", held.get());
+          return required;
+        }
+        return error("the document at " + uri + " uses " + held.get() + ", older than " + nsURI + ": send upgrade first");
+      }
     }
     JsonNode known = message.get("version");
     Optional<List<Workspace.Entry>> changes =
@@ -166,6 +194,67 @@ public final class ReferenceServer extends WebSocketServer {
       return;
     }
     send(connection, submit(connection, clients.get(connection), uri, message));
+  }
+
+  /**
+   * Answers an {@code upgrade} message with {@code upgraded} or {@code error}. With a
+   * {@code document}, the server upgrades that and keeps nothing. Without, it upgrades the resource
+   * it holds at {@code uri}: every other client with it open is sent {@code upgrade-required} and has
+   * to open it again.
+   */
+  private void upgrade(WebSocket connection, String uri, JsonNode message) {
+    ObjectNode reply = upgrade(uri, message);
+    if (reply.path("type").asText().equals("upgraded") && !message.has("document")) {
+      ObjectNode required = mapper.createObjectNode();
+      required.put("type", "upgrade-required").put("uri", uri).put("nsURI", reply.get("nsURI").asText());
+      for (Map.Entry<WebSocket, Set<String>> subscription : subscriptions.entrySet()) {
+        if (subscription.getKey() != connection && subscription.getValue().remove(uri)) {
+          send(subscription.getKey(), required);
+        }
+      }
+      if (connection != null) {
+        subscriptions.get(connection).add(uri);
+      }
+    }
+    if (connection != null) {
+      send(connection, reply);
+    }
+  }
+
+  private ObjectNode upgrade(String uri, JsonNode message) {
+    ObjectNode reply = upgradeReply(uri, message);
+    if (reply.path("type").asText().equals("error")) {
+      reply.put("uri", uri);
+    }
+    return reply;
+  }
+
+  private ObjectNode upgradeReply(String uri, JsonNode message) {
+    String target = message.path("target").asText(null);
+    JsonNode document = message.get("document");
+    if (document != null && !document.isObject() && !document.isArray()) {
+      return error("an upgrade's document is emfjson");
+    }
+    Workspace.Upgrade upgrade;
+    try {
+      upgrade = document == null ? workspace.upgrade(uri, target) : workspace.upgrade(document, target);
+    } catch (IllegalArgumentException e) {
+      return error(e.getMessage());
+    } catch (Exception e) {
+      return error("the upgrade failed: " + e.getMessage());
+    }
+    ObjectNode reply = mapper.createObjectNode();
+    reply.put("type", "upgraded").put("uri", uri).put("nsURI", upgrade.nsURI());
+    if (upgrade.version() >= 0) {
+      reply.put("version", upgrade.version());
+    }
+    reply.set("document", upgrade.document());
+    ObjectNode report = reply.putObject("report");
+    ArrayNode steps = report.putArray("steps");
+    upgrade.report().steps().forEach(step -> steps.addObject().put("from", step.from()).put("to", step.to()));
+    ArrayNode problems = report.putArray("problems");
+    upgrade.report().problems().forEach(problem -> problems.addObject().put("severity", problem.severity()).put("message", problem.message()));
+    return reply;
   }
 
   private static boolean malformed(JsonNode change) {
@@ -258,6 +347,32 @@ public final class ReferenceServer extends WebSocketServer {
               ? error("not a JSON message")
               : uri == null ? error("a change message needs a uri") : submit(null, "http", uri, message);
         }
+      } else if (path.equals("/upgrade") && method.equals("POST")) {
+        JsonNode message;
+        try {
+          message = mapper.readTree(exchange.getRequestBody());
+        } catch (IOException e) {
+          message = null;
+        }
+        String uri = message == null ? null : message.path("uri").asText(null);
+        if (message == null || !message.isObject()) {
+          reply = error("not a JSON message");
+        } else if (uri == null) {
+          reply = error("an upgrade message needs a uri");
+        } else {
+          synchronized (this) {
+            reply = upgrade(uri, message);
+            if (reply.path("type").asText().equals("upgraded") && !message.has("document")) {
+              ObjectNode required = mapper.createObjectNode();
+              required.put("type", "upgrade-required").put("uri", uri).put("nsURI", reply.get("nsURI").asText());
+              for (Map.Entry<WebSocket, Set<String>> subscription : subscriptions.entrySet()) {
+                if (subscription.getValue().remove(uri)) {
+                  send(subscription.getKey(), required);
+                }
+              }
+            }
+          }
+        }
       } else {
         reply = error("no such resource: " + method + " " + path);
         status = 404;
@@ -349,6 +464,7 @@ public final class ReferenceServer extends WebSocketServer {
     int port = 8080;
     Integer httpPort = null;
     List<Path> metamodels = new ArrayList<>();
+    List<Evolution> evolutions = new ArrayList<>();
     Map<String, Path> documents = new HashMap<>();
     for (int i = 0; i < args.length; i++) {
       switch (args[i]) {
@@ -358,10 +474,17 @@ public final class ReferenceServer extends WebSocketServer {
           String uri = args[++i];
           documents.put(uri, Path.of(args[++i]));
         }
+        case "--evolution" -> {
+          // A class with a public no-argument constructor that builds a lineage from a model directory.
+          @SuppressWarnings("unchecked")
+          java.util.function.Function<Path, Evolution> lineage =
+              (java.util.function.Function<Path, Evolution>) Class.forName(args[++i]).getConstructor().newInstance();
+          evolutions.add(lineage.apply(Path.of(args[++i])));
+        }
         default -> metamodels.add(Path.of(args[i]));
       }
     }
-    Workspace workspace = new Workspace(metamodels(metamodels));
+    Workspace workspace = new Workspace(metamodels(metamodels), evolutions);
     for (Map.Entry<String, Path> document : documents.entrySet()) {
       workspace.load(document.getKey(), Files.readAllBytes(document.getValue()));
     }

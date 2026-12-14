@@ -8,10 +8,13 @@ export {
   changeURI,
   SyncClient,
   SyncedResource,
+  UpgradeRequired,
   type DropReason,
   type DroppedCommand,
   type OpenOptions,
   type SyncClientOptions,
+  type UpgradedDocument,
+  type UpgradeOptions,
 } from "./client.js";
 export {
   webSocketTransport,
@@ -19,5 +22,6 @@ export {
   type RejectReason,
   type ServerMessage,
   type Transport,
+  type UpgradeReport,
   type WebSocketLike,
 } from "./protocol.js";
