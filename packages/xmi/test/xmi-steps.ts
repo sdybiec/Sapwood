@@ -102,7 +102,13 @@ export const xmiSteps: StepExtensions = {
       }
       return { sameAsFile: same };
     }
-    const text = saveXmi(context.resource(step["resource"] as string), options(step["options"] as Record<string, unknown> | undefined));
+    // `.ecore` resources save with Java EMF's Ecore defaults, as Java EMF picks them by extension.
+    const resource = context.resource(step["resource"] as string);
+    const given = options(step["options"] as Record<string, unknown> | undefined);
+    const text = saveXmi(
+      resource,
+      resource.uri.fileExtension === "ecore" ? { encoding: "UTF-8", lineWidth: 80, useEncodedAttributeStyle: true, ...given } : given,
+    );
     return { xml: context.standInAll(text).split("\n") };
   },
 };

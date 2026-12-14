@@ -14,7 +14,7 @@ Phase 2 needs an XMI writer whose output equals Java EMF's byte for byte. The sp
   - `xmlns:xsi` is declared only when `xsi:type` or `xsi:nil` appears. Package namespaces follow, in the order of their prefixes.
   - An object's features are written in feature order when set and not transient: single-valued attributes as XML attributes; many-valued attributes as one element each; an unsettable attribute set to null as `xsi:nil="true"`.
   - A cross-reference is one XML attribute of fragments when every target is an object of the same resource. Otherwise every target is an element with an `href`, relative to the resource where possible. A contained proxy, or a contained object that is a root of its own resource, is an `href` element too.
-  - `xsi:type` is written when an object's class differs from the reference's type. `xmi:id` is written for an object the resource holds an ID for.
+  - `xsi:type` is written when a contained object's class differs from the reference's type. For a reference into another document, the target's class is stated only when the reference's type is abstract (`xmi/save-reference-types`, `xmi/annotations`): a reference to `EObject`, or to a concrete class holding a subclass, states nothing and reads back as a proxy of the reference's type. `xmi:id` is written for an object the resource holds an ID for.
   - Characters outside ASCII are character references in lowercase hexadecimal. Attribute values and element text escape different sets of characters.
   - A reference to an object in no resource adds a `DanglingHREF` diagnostic to the resource's errors for each such reference, and the save fails.
 - **Error kinds.** Java EMF fails a save with an unnamed `RuntimeException` for a character XML cannot hold; the harness records it as `IllegalArgument`, and Sapwood throws that. A dangling reference is `IllegalState`.
@@ -35,7 +35,7 @@ Four more scenarios (`xmi/save-encoding`, `save-options`, `save-options-content`
 | `LINE_WIDTH` | `lineWidth` | See below |
 | `KEEP_DEFAULT_CONTENT` | `keepDefaultContent` | An attribute that is not set is written when the metamodel gives it a default value literal, unsettable or not. A default the data type implies, such as 0, is not |
 | `SAVE_TYPE_INFORMATION` | `saveTypeInformation` | `xsi:type` on every contained element and every `href` element, not on roots |
-| `USE_ENCODED_ATTRIBUTE_STYLE` | `useEncodedAttributeStyle` | Every cross-reference is an attribute of URIs: `#fragment` in the same document, a document URI otherwise, preceded by the class and a space when it would otherwise be in `xsi:type` |
+| `USE_ENCODED_ATTRIBUTE_STYLE` | `useEncodedAttributeStyle` | Every cross-reference is an attribute of URIs: `#fragment` in the same document, a document URI otherwise, preceded by the class and a space when it would otherwise be in `xsi:type` (that is, when the reference's type is abstract) |
 | `LINE_DELIMITER` | `lineDelimiter` | Added later; see ADR 0027 |
 | `PROCESS_DANGLING_HREF` | `processDanglingHref` | `THROW` is the default. `RECORD` adds the errors and leaves the references out; `DISCARD` leaves them out silently. A reference left with no targets is not written |
 

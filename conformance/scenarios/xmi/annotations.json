@@ -1,0 +1,479 @@
+{
+  "id": "xmi/annotations",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Annotations in XMI: details with line breaks, characters to escape, an empty value, no key, no value and a repeated key; references in the document, to the package and into another document; contents; an annotation on an annotation; one with no source. Written, read back and written again.",
+  "metamodel": "metamodels/catalog.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r",
+      "uri": "mem:/m/annotated.ecore"
+    },
+    {
+      "op": "createResource",
+      "as": "o",
+      "uri": "mem:/m/other.ecore"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EPackage",
+      "as": "p"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "cc"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "dd"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "inner"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "a1"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "a2"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EAnnotation",
+      "as": "a3"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EPackage",
+      "as": "q"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "ext"
+    },
+    {
+      "op": "set",
+      "target": "p",
+      "feature": "name",
+      "value": "p"
+    },
+    {
+      "op": "set",
+      "target": "p",
+      "feature": "nsURI",
+      "value": "urn:p"
+    },
+    {
+      "op": "set",
+      "target": "p",
+      "feature": "nsPrefix",
+      "value": "p"
+    },
+    {
+      "op": "set",
+      "target": "q",
+      "feature": "name",
+      "value": "q"
+    },
+    {
+      "op": "set",
+      "target": "q",
+      "feature": "nsURI",
+      "value": "urn:q"
+    },
+    {
+      "op": "set",
+      "target": "q",
+      "feature": "nsPrefix",
+      "value": "q"
+    },
+    {
+      "op": "set",
+      "target": "cc",
+      "feature": "name",
+      "value": "C"
+    },
+    {
+      "op": "set",
+      "target": "dd",
+      "feature": "name",
+      "value": "D"
+    },
+    {
+      "op": "set",
+      "target": "inner",
+      "feature": "name",
+      "value": "Inner"
+    },
+    {
+      "op": "set",
+      "target": "ext",
+      "feature": "name",
+      "value": "Ext"
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "eClassifiers",
+      "value": {
+        "ref": "cc"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "eClassifiers",
+      "value": {
+        "ref": "dd"
+      }
+    },
+    {
+      "op": "add",
+      "target": "q",
+      "feature": "eClassifiers",
+      "value": {
+        "ref": "ext"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r",
+      "value": {
+        "ref": "p"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "o",
+      "value": {
+        "ref": "q"
+      }
+    },
+    {
+      "op": "set",
+      "target": "a1",
+      "feature": "source",
+      "value": "http://example.org/doc"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EStringToStringMapEntry",
+      "as": "e1"
+    },
+    {
+      "op": "set",
+      "target": "e1",
+      "feature": "key",
+      "value": "documentation"
+    },
+    {
+      "op": "set",
+      "target": "e1",
+      "feature": "value",
+      "value": "Line one\nLine \"two\" <&> 'three'\ttab"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EStringToStringMapEntry",
+      "as": "e2"
+    },
+    {
+      "op": "set",
+      "target": "e2",
+      "feature": "key",
+      "value": "empty"
+    },
+    {
+      "op": "set",
+      "target": "e2",
+      "feature": "value",
+      "value": ""
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EStringToStringMapEntry",
+      "as": "e3"
+    },
+    {
+      "op": "set",
+      "target": "e3",
+      "feature": "key",
+      "value": null
+    },
+    {
+      "op": "set",
+      "target": "e3",
+      "feature": "value",
+      "value": "no key"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EStringToStringMapEntry",
+      "as": "e4"
+    },
+    {
+      "op": "set",
+      "target": "e4",
+      "feature": "key",
+      "value": "noValue"
+    },
+    {
+      "op": "set",
+      "target": "e4",
+      "feature": "value",
+      "value": null
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EStringToStringMapEntry",
+      "as": "e5"
+    },
+    {
+      "op": "set",
+      "target": "e5",
+      "feature": "key",
+      "value": "documentation"
+    },
+    {
+      "op": "set",
+      "target": "e5",
+      "feature": "value",
+      "value": "again"
+    },
+    {
+      "op": "add",
+      "target": "a1",
+      "feature": "details",
+      "value": {
+        "ref": "e1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "a1",
+      "feature": "details",
+      "value": {
+        "ref": "e2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "a1",
+      "feature": "details",
+      "value": {
+        "ref": "e3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "a1",
+      "feature": "details",
+      "value": {
+        "ref": "e4"
+      }
+    },
+    {
+      "op": "add",
+      "target": "a1",
+      "feature": "details",
+      "value": {
+        "ref": "e5"
+      }
+    },
+    {
+      "op": "add",
+      "target": "a1",
+      "feature": "references",
+      "value": {
+        "ref": "dd"
+      }
+    },
+    {
+      "op": "add",
+      "target": "a1",
+      "feature": "references",
+      "value": {
+        "ref": "p"
+      }
+    },
+    {
+      "op": "add",
+      "target": "a1",
+      "feature": "references",
+      "value": {
+        "ref": "ext"
+      }
+    },
+    {
+      "op": "add",
+      "target": "a1",
+      "feature": "contents",
+      "value": {
+        "ref": "inner"
+      }
+    },
+    {
+      "op": "add",
+      "target": "cc",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "a1"
+      }
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EStringToStringMapEntry",
+      "as": "e6"
+    },
+    {
+      "op": "set",
+      "target": "e6",
+      "feature": "key",
+      "value": "k"
+    },
+    {
+      "op": "set",
+      "target": "e6",
+      "feature": "value",
+      "value": "v"
+    },
+    {
+      "op": "add",
+      "target": "a2",
+      "feature": "details",
+      "value": {
+        "ref": "e6"
+      }
+    },
+    {
+      "op": "add",
+      "target": "a1",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "a2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "eAnnotations",
+      "value": {
+        "ref": "a3"
+      }
+    },
+    {
+      "op": "get",
+      "target": "a1",
+      "feature": "details"
+    },
+    {
+      "op": "get",
+      "target": "a1",
+      "feature": "eModelElement"
+    },
+    {
+      "op": "container",
+      "target": "inner"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r"
+    },
+    {
+      "op": "createResource",
+      "as": "d",
+      "uri": "mem:/m/copy.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "d",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<ecore:EPackage xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"",
+        "    xmlns:ecore=\"http://www.eclipse.org/emf/2002/Ecore\" name=\"p\" nsURI=\"urn:p\" nsPrefix=\"p\">",
+        "  <eAnnotations/>",
+        "  <eClassifiers xsi:type=\"ecore:EClass\" name=\"C\">",
+        "    <eAnnotations source=\"http://example.org/doc\" references=\"#//D #/ other.ecore#//Ext\">",
+        "      <eAnnotations>",
+        "        <details key=\"k\" value=\"v\"/>",
+        "      </eAnnotations>",
+        "      <details key=\"documentation\" value=\"Line one&#xA;Line &quot;two&quot; &lt;&amp;> 'three'&#x9;tab\"/>",
+        "      <details key=\"empty\" value=\"\"/>",
+        "      <details value=\"no key\"/>",
+        "      <details key=\"noValue\"/>",
+        "      <details key=\"documentation\" value=\"again\"/>",
+        "      <contents xsi:type=\"ecore:EClass\" name=\"Inner\"/>",
+        "    </eAnnotations>",
+        "  </eClassifiers>",
+        "  <eClassifiers xsi:type=\"ecore:EClass\" name=\"D\"/>",
+        "</ecore:EPackage>"
+      ],
+      "names": {
+        "dp": "/",
+        "da1": "//@eClassifiers.0/@eAnnotations.0",
+        "dinner": "//@eClassifiers.0/@eAnnotations.0/@contents.0"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "d"
+    },
+    {
+      "op": "get",
+      "target": "da1",
+      "feature": "source"
+    },
+    {
+      "op": "get",
+      "target": "da1",
+      "feature": "details"
+    },
+    {
+      "op": "get",
+      "target": "da1",
+      "feature": "references"
+    },
+    {
+      "op": "get",
+      "target": "da1",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "da1",
+      "feature": "eAnnotations"
+    },
+    {
+      "op": "container",
+      "target": "dinner"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "d"
+    }
+  ]
+}
