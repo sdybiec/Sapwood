@@ -19,6 +19,6 @@ received.apply();
 
 `ChangeFormat.read` resolves the description's references against the resource set, so applying it puts the model's own objects in place, not proxies. The conformance harness records the `change/emfjson*` scenarios through this class, so what it writes is what Sapwood for TypeScript is checked against. Its own tests run with `mvn -pl sapwood-java test` in `java/`.
 
-Run the reference server with `mvn -pl sapwood-reference-server exec:java -Dexec.args="--port 8080 ../conformance/metamodels/library.ecore"` in `java/` (after `mvn install -DskipTests`); `--document <uri> <file.json>` loads an emfjson document at start, and port 0 picks a free port. Its end-to-end tests run with `mvn -pl sapwood-reference-server test`.
+Run the reference server with `mvn -pl sapwood-reference-server exec:java -Dexec.args="--port 8080 ../conformance/metamodels/library.ecore"` in `java/` (after `mvn install -DskipTests`); `--document <uri> <file.json>` loads an emfjson document at start, and port 0 picks a free port. `--http-port n` also opens the HTTP fallback (ADR 0035): `GET /resource?uri=…[&version=n]` loads, `POST /change` saves. Its end-to-end tests run with `mvn -pl sapwood-reference-server test`.
 
 The reference server is test infrastructure: it is started by the test runner, keeps models in memory or plain XMI files, and is not hardened for production.

@@ -270,7 +270,7 @@ The reference server is a minimal Java EMF process built on Sapwood for Java, th
 
 ### Protocol
 
-Transport is a WebSocket carrying JSON messages, with an HTTP fallback for load and save. Messages:
+Transport is a WebSocket carrying JSON messages, with an HTTP fallback for load and save (`GET /resource`, `POST /change`; ADR 0035). Messages:
 
 | Message | Direction | Content |
 | --- | --- | --- |

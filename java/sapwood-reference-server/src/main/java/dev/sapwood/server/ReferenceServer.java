@@ -41,6 +41,12 @@ import org.java_websocket.server.WebSocketServer;
  * <p>Messages handled: {@code open}, {@code change} and {@code close}. Messages sent: {@code
  * snapshot}, {@code delta}, {@code ack}, {@code reject}, {@code remote}, and {@code error} for a
  * message the server cannot handle.
+ *
+ * <p>The HTTP fallback, for load and save where a WebSocket cannot be used, serves the same
+ * messages on its own port ({@link #startHttp}): {@code GET /resource?uri=…[&version=n][&nsURI=…]}
+ * answers as {@code open} does, without subscribing, and {@code POST /change} takes a {@code change}
+ * message and answers with its {@code ack} or {@code reject}. A change made over HTTP is sent to
+ * the WebSocket clients that have the resource open, as a {@code remote} by {@code http}.
  */
 public final class ReferenceServer extends WebSocketServer {
   private final ObjectMapper mapper = new ObjectMapper();
@@ -50,6 +56,7 @@ public final class ReferenceServer extends WebSocketServer {
   private final AtomicInteger nextClient = new AtomicInteger(1);
   private final CountDownLatch started = new CountDownLatch(1);
   private volatile Exception failure;
+  private com.sun.net.httpserver.HttpServer http;
 
   public ReferenceServer(InetSocketAddress address, Workspace workspace) {
     super(address);
@@ -122,12 +129,19 @@ public final class ReferenceServer extends WebSocketServer {
   }
 
   private void open(WebSocket connection, String uri, JsonNode message) {
+    ObjectNode reply = load(uri, message);
+    if (!reply.path("type").asText().equals("error")) {
+      subscriptions.get(connection).add(uri);
+    }
+    send(connection, reply);
+  }
+
+  /** The answer to an {@code open}: a snapshot, the changes since the known version, or an error. */
+  private ObjectNode load(String uri, JsonNode message) {
     String nsURI = message.path("nsURI").asText(null);
     if (nsURI != null && workspace.resourceSet().getPackageRegistry().getEPackage(nsURI) == null) {
-      send(connection, error("unknown metamodel: " + nsURI));
-      return;
+      return error("unknown metamodel: " + nsURI);
     }
-    subscriptions.get(connection).add(uri);
     JsonNode known = message.get("version");
     Optional<List<Workspace.Entry>> changes =
         known != null && known.canConvertToInt() ? workspace.changesSince(uri, known.asInt()) : Optional.empty();
@@ -142,40 +156,134 @@ public final class ReferenceServer extends WebSocketServer {
       reply.put("type", "snapshot").put("uri", uri).put("version", workspace.version(uri));
       reply.set("document", workspace.snapshot(uri));
     }
-    send(connection, reply);
+    return reply;
   }
 
   private void change(WebSocket connection, String uri, JsonNode message) {
     String transaction = message.path("transaction").asText(null);
-    JsonNode base = message.get("base");
-    JsonNode change = message.get("change");
-    if (transaction == null || base == null || !base.canConvertToInt() || change == null || !change.isObject()) {
-      send(connection, error("a change message needs a transaction, a base version and a change"));
-      return;
-    }
-    if (!subscriptions.get(connection).contains(uri)) {
+    if (!malformed(message) && !subscriptions.get(connection).contains(uri)) {
       send(connection, reject(uri, transaction, "permission", List.of("the resource is not open: " + uri)));
       return;
     }
-    Workspace.Outcome outcome = workspace.change(uri, base.asInt(), change);
+    send(connection, submit(connection, clients.get(connection), uri, message));
+  }
+
+  private static boolean malformed(JsonNode change) {
+    JsonNode base = change.get("base");
+    return change.path("transaction").asText(null) == null || base == null || !base.canConvertToInt()
+        || change.get("change") == null || !change.get("change").isObject();
+  }
+
+  /**
+   * Applies a {@code change} message and answers it: {@code ack}, {@code reject} or {@code error}.
+   * An applied change goes to every other WebSocket client that has the resource open.
+   */
+  private ObjectNode submit(WebSocket origin, String author, String uri, JsonNode message) {
+    if (malformed(message)) {
+      return error("a change message needs a transaction, a base version and a change");
+    }
+    String transaction = message.get("transaction").asText();
+    Workspace.Outcome outcome = workspace.change(uri, message.get("base").asInt(), message.get("change"));
     if (outcome instanceof Workspace.Rejected rejected) {
-      send(connection, reject(uri, transaction, rejected.reason(), rejected.diagnostics()));
-      return;
+      return reject(uri, transaction, rejected.reason(), rejected.diagnostics());
     }
     Workspace.Applied applied = (Workspace.Applied) outcome;
     ObjectNode ack = mapper.createObjectNode();
     ack.put("type", "ack").put("uri", uri).put("transaction", transaction).put("version", applied.version());
-    send(connection, ack);
     ObjectNode remote = mapper.createObjectNode();
     remote.put("type", "remote").put("uri", uri).put("version", applied.version());
     remote.set("change", applied.change());
-    remote.put("author", clients.get(connection));
+    remote.put("author", author);
     subscriptions.forEach(
         (other, uris) -> {
-          if (other != connection && uris.contains(uri)) {
+          if (other != origin && uris.contains(uri)) {
             send(other, remote);
           }
         });
+    return ack;
+  }
+
+  /** Starts the HTTP fallback and returns the port it listens on; port 0 picks a free one. */
+  public synchronized int startHttp(InetSocketAddress address) throws IOException {
+    http = com.sun.net.httpserver.HttpServer.create(address, 0);
+    http.createContext("/", this::handleHttp);
+    http.start();
+    return http.getAddress().getPort();
+  }
+
+  @Override
+  public void stop(int timeout) throws InterruptedException {
+    synchronized (this) {
+      if (http != null) {
+        http.stop(0);
+        http = null;
+      }
+    }
+    super.stop(timeout);
+  }
+
+  private void handleHttp(com.sun.net.httpserver.HttpExchange exchange) throws IOException {
+    ObjectNode reply;
+    int status = 200;
+    try (exchange) {
+      String path = exchange.getRequestURI().getPath();
+      String method = exchange.getRequestMethod();
+      if (path.equals("/resource") && method.equals("GET")) {
+        Map<String, String> query = query(exchange.getRequestURI().getRawQuery());
+        String uri = query.get("uri");
+        ObjectNode message = mapper.createObjectNode();
+        if (query.containsKey("nsURI")) {
+          message.put("nsURI", query.get("nsURI"));
+        }
+        if (query.containsKey("version")) {
+          try {
+            message.put("version", Integer.parseInt(query.get("version")));
+          } catch (NumberFormatException e) {
+            message.put("version", -1);
+          }
+        }
+        synchronized (this) {
+          reply = uri == null ? error("a resource request needs a uri") : load(uri, message);
+        }
+      } else if (path.equals("/change") && method.equals("POST")) {
+        JsonNode message;
+        try {
+          message = mapper.readTree(exchange.getRequestBody());
+        } catch (IOException e) {
+          message = null;
+        }
+        String uri = message == null ? null : message.path("uri").asText(null);
+        synchronized (this) {
+          reply = message == null || !message.isObject()
+              ? error("not a JSON message")
+              : uri == null ? error("a change message needs a uri") : submit(null, "http", uri, message);
+        }
+      } else {
+        reply = error("no such resource: " + method + " " + path);
+        status = 404;
+      }
+      if (status == 200 && reply.path("type").asText().equals("error")) {
+        status = 400;
+      }
+      byte[] body = mapper.writeValueAsBytes(reply);
+      exchange.getResponseHeaders().set("Content-Type", "application/json");
+      exchange.sendResponseHeaders(status, body.length);
+      exchange.getResponseBody().write(body);
+    }
+  }
+
+  private static Map<String, String> query(String raw) {
+    Map<String, String> query = new HashMap<>();
+    if (raw != null) {
+      for (String pair : raw.split("&")) {
+        int equals = pair.indexOf('=');
+        String key = equals < 0 ? pair : pair.substring(0, equals);
+        String value = equals < 0 ? "" : pair.substring(equals + 1);
+        query.put(java.net.URLDecoder.decode(key, java.nio.charset.StandardCharsets.UTF_8),
+            java.net.URLDecoder.decode(value, java.nio.charset.StandardCharsets.UTF_8));
+      }
+    }
+    return query;
   }
 
   private ObjectNode reject(String uri, String transaction, String reason, List<String> diagnostics) {
@@ -233,16 +341,19 @@ public final class ReferenceServer extends WebSocketServer {
   }
 
   /**
-   * Runs a server: {@code [--port n] [--document uri file.json] metamodel.ecore...}. The default
-   * port is 8080; port 0 picks a free one, which is printed.
+   * Runs a server: {@code [--port n] [--http-port n] [--document uri file.json] metamodel.ecore...}.
+   * The default port is 8080; port 0 picks a free one, which is printed. The HTTP fallback runs
+   * only with {@code --http-port}.
    */
   public static void main(String[] args) throws Exception {
     int port = 8080;
+    Integer httpPort = null;
     List<Path> metamodels = new ArrayList<>();
     Map<String, Path> documents = new HashMap<>();
     for (int i = 0; i < args.length; i++) {
       switch (args[i]) {
         case "--port" -> port = Integer.parseInt(args[++i]);
+        case "--http-port" -> httpPort = Integer.parseInt(args[++i]);
         case "--document" -> {
           String uri = args[++i];
           documents.put(uri, Path.of(args[++i]));
@@ -256,5 +367,8 @@ public final class ReferenceServer extends WebSocketServer {
     }
     ReferenceServer server = new ReferenceServer(new InetSocketAddress("localhost", port), workspace);
     System.out.println("Sapwood reference server listening on port " + server.startAndWait());
+    if (httpPort != null) {
+      System.out.println("HTTP fallback listening on port " + server.startHttp(new InetSocketAddress("localhost", httpPort)));
+    }
   }
 }
