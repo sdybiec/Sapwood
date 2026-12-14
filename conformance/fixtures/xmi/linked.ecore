@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="linked" nsURI="http://sapwood.example/conformance/linked/1.0.0"
+    nsPrefix="linked">
+  <eClassifiers xsi:type="ecore:EClass" name="Hub">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="links" upperBound="-1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EFeatureMapEntry">
+      <eAnnotations source="http:///org/eclipse/emf/ecore/util/ExtendedMetaData">
+        <details key="kind" value="group"/>
+        <details key="name" value="links:1"/>
+      </eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="slots" upperBound="-1"
+        eType="#//Slot" volatile="true" transient="true" derived="true" containment="true"
+        eOpposite="#//Slot/hub">
+      <eAnnotations source="http:///org/eclipse/emf/ecore/util/ExtendedMetaData">
+        <details key="kind" value="element"/>
+        <details key="name" value="slots"/>
+        <details key="group" value="#links:1"/>
+      </eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="seat" eType="#//Slot" volatile="true"
+        transient="true" derived="true" containment="true" eOpposite="#//Slot/seatOf">
+      <eAnnotations source="http:///org/eclipse/emf/ecore/util/ExtendedMetaData">
+        <details key="kind" value="element"/>
+        <details key="name" value="seat"/>
+        <details key="group" value="#links:1"/>
+      </eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="wires" upperBound="-1"
+        eType="#//Wire" volatile="true" transient="true" derived="true" eOpposite="#//Wire/hubs">
+      <eAnnotations source="http:///org/eclipse/emf/ecore/util/ExtendedMetaData">
+        <details key="kind" value="element"/>
+        <details key="name" value="wires"/>
+        <details key="group" value="#links:1"/>
+      </eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="main" eType="#//Wire" volatile="true"
+        transient="true" derived="true" eOpposite="#//Wire/mainOf">
+      <eAnnotations source="http:///org/eclipse/emf/ecore/util/ExtendedMetaData">
+        <details key="kind" value="element"/>
+        <details key="name" value="main"/>
+        <details key="group" value="#links:1"/>
+      </eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="wiring" upperBound="-1"
+        eType="#//Wire" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Slot">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="hub" eType="#//Hub" transient="true"
+        eOpposite="#//Hub/slots"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="seatOf" eType="#//Hub"
+        transient="true" eOpposite="#//Hub/seat"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Wire">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="hubs" upperBound="-1" eType="#//Hub"
+        transient="true" eOpposite="#//Hub/wires"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="mainOf" eType="#//Hub"
+        transient="true" eOpposite="#//Hub/main"/>
+  </eClassifiers>
+</ecore:EPackage>

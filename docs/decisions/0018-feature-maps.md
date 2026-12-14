@@ -32,13 +32,17 @@ When this was decided the specification did not mention feature maps; it has a s
   - an entry of a feature that does not belong to the map: `IllegalArgument`, where Java EMF throws a `RuntimeException`;
   - replacing an entry through the map by an entry of another feature: `Unsupported`. Java EMF reports a change of the old feature to a value it cannot hold;
   - a batch through the map at a position other than the end, and a batch that would replace a single-valued member's value: `Unsupported`, not recorded.
+- **Members with an opposite** (`featuremaps/group-opposites`, `xmi/linked-groups`, metamodel `linked.ecore`): containment members with a container reference, and cross-reference members, single- and many-valued.
+  - A change through a member or the map updates the other end before the member and the map report, as for any reference. Removing is the other way round: the member reports, then the other end is updated, then the map reports; for several entries at once, all the members report first.
+  - A change from the other end reaches the map as an append: the map reports before the member, and a member's `wasSet` says whether it had values.
+  - Such an append to a single-valued member that already has a value adds a second entry instead of replacing the first. The member still reads the first, which keeps its container or opposite, and its notification reports the default as the old value. Sapwood reproduces this, as it does any recorded Java EMF behavior that is not a deviation.
+  - Not recorded: a document that saves both ends of such a reference. In the metamodel the scenarios use, the other end is transient, so only the map holds the reference.
 - **emfjson has no form for a feature map.** emfjson-jackson fails to save one and reads the map and its members as unknown properties. Sapwood refuses to save a map that has entries (`Unsupported`) and reads the same properties as unknown.
 
 ## Not done
 
 - **Wildcards** (`elementWildcard`, `attributeWildcard`): entries of features the class does not declare. With default options Java EMF never fills a wildcard map: elements and attributes the class does not declare are features that are not found, as for any class (`xmi/load-wildcards`). It fills wildcards only in its extended metadata mode, which is left out (ADR 0019). Sapwood keeps such maps empty in the same way; nothing makes the undeclared features that would go in them. Mixed content (text, comments and CDATA between elements) is in ADR 0019.
 - **A map that belongs to another map**. `xmi:Extension` is in ADR 0026.
-- **Members with an opposite**: the code keeps the other end in step, but no scenario records it.
 - **`removeAll` through the map with an entry the map does not have**: Java EMF then reports one index too many (`[2, 5, 0]`); the scenario avoids it and Sapwood reports the indices removed.
 
 ## Consequences

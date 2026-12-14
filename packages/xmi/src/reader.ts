@@ -214,6 +214,8 @@ class Reader {
   readonly #namespaces: Array<Map<string, string>> = [];
   readonly #stack: Frame[] = [];
   readonly #forward: Forward[] = [];
+  /** Proxies for objects of this document, held by references with an opposite. */
+  readonly #sameDocument: { owner: EObject; feature: EReference; proxy: EObject; fragment: string }[] = [];
   /** Objects by `xmi:id`, the last one for an ID read twice. */
   readonly #byXmiId = new Map<string, EObject>();
   /** Objects by the value of their ID attribute, the first one for a value read twice. */
@@ -253,6 +255,7 @@ class Reader {
     } finally {
       // What was read before a mistake in the XML still gets its references.
       this.#settle();
+      this.#settleSameDocument();
     }
   }
 
@@ -342,6 +345,12 @@ class Reader {
     }
     const href = given.get("href");
     const object = href === undefined ? create(eClass) : createProxy(eClass, this.#resolve(href));
+    if (href !== undefined && reference.eOpposite !== null && !reference.containment) {
+      const uri = this.#resolve(href);
+      if (uri.fragment !== null && uri.trimFragment().toString() === this.#base.toString()) {
+        this.#sameDocument.push({ owner, feature: reference, proxy: object, fragment: uri.fragment });
+      }
+    }
     this.#attributes(object, attributes);
     try {
       if (reference.many) {
@@ -576,6 +585,34 @@ class Reader {
       }
     }
     this.#forward.length = 0;
+  }
+
+  /**
+   * Replaces the proxies that references with an opposite hold for objects of this document. As
+   * recorded (`xmi/linked-groups`), Java EMF resolves those at the end of the document, both ends
+   * included; a reference without an opposite keeps its proxy (`xmi/load-groups`).
+   */
+  #settleSameDocument(): void {
+    for (const { owner, feature, proxy, fragment } of this.#sameDocument) {
+      const target = this.#find(fragment);
+      if (target === null || !this.#fits(feature, target, fragment)) {
+        continue;
+      }
+      try {
+        if (feature.many) {
+          const list = owner.eGet(feature) as EList<EObject>;
+          const index = list.indexOf(proxy);
+          if (index >= 0 && !list.contains(target)) {
+            list.set(index, target);
+          }
+        } else if (owner.eGet(feature) === proxy) {
+          owner.eSet(feature, target);
+        }
+      } catch (e) {
+        this.#report("IllegalValue", `'${feature.name ?? ""}' cannot refer to '${fragment}': ${messageOf(e)}`);
+      }
+    }
+    this.#sameDocument.length = 0;
   }
 
   #fits(feature: EReference, target: EObject, token: string): boolean {

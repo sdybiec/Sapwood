@@ -320,12 +320,21 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
     const sizeBefore = this.#entries.length;
     const counts = new Map(groups.map((group) => [group.member, this.memberCount(group.member)]));
     for (const entry of added) {
-      this.#prepare(entry.eStructuralFeature, entry.value);
+      if (isContainment(entry.eStructuralFeature)) {
+        checkNoCycle(this.#owner, entry.value as BasicEObject);
+      }
     }
     this.#entries.push(...added);
     this.#appended(added);
+    // As recorded (`featuremaps/group-opposites`): each member updates the other ends of its
+    // values, then reports; the map reports last.
     for (const group of groups) {
       const values = group.entries.map((e) => e.value);
+      if (hasInverse(group.member)) {
+        for (const value of values) {
+          inverseAdd(this.#owner, group.member as EReference, value as BasicEObject);
+        }
+      }
       if (isText(group.member)) {
         // As recorded: one notification for all the text, with the last value.
         notify(this.#owner, EventType.SET, group.member, null, values[values.length - 1], NO_INDEX, false);
@@ -573,19 +582,14 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
     notify(this.#owner, EventType.RESOLVE, this.#feature, old, this.#entries[index], index, false, true);
   }
 
+  /**
+   * Appends `value` when the other end of a reference gained this object. As recorded
+   * (`featuremaps/group-opposites`), the map notifies before the member, and a single-valued member
+   * that already has a value gets a second entry rather than a replacement: the member still reads
+   * the first, and its notification reports the default as the old value.
+   */
   memberBasicAdd(member: EStructuralFeature, value: unknown): void {
-    if (!member.many) {
-      const index = this.#indices(member)[0];
-      if (index !== undefined) {
-        const old = this.#entries[index] as FeatureMapEntry;
-        const entry = new Entry(member, value);
-        this.#entries[index] = entry;
-        this.#stale();
-        notify(this.#owner, EventType.SET, member, old.value, value, NO_INDEX, true);
-        notify(this.#owner, EventType.SET, this.#feature, old, entry, index, true);
-        return;
-      }
-    } else if (member.unique && this.#find(member, value) >= 0) {
+    if (member.many && member.unique && this.#find(member, value) >= 0) {
       return;
     }
     const entry = new Entry(member, value);
@@ -593,12 +597,12 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
     const count = this.memberCount(member);
     this.#entries.push(entry);
     this.#appended([entry]);
+    notify(this.#owner, EventType.ADD, this.#feature, null, entry, size, size > 0);
     if (member.many) {
-      notify(this.#owner, EventType.ADD, member, null, value, count, true);
+      notify(this.#owner, EventType.ADD, member, null, value, count, count > 0);
     } else {
       notify(this.#owner, EventType.SET, member, this.#defaultOf(member), value, NO_INDEX, false);
     }
-    notify(this.#owner, EventType.ADD, this.#feature, null, entry, size, size > 0);
   }
 
   memberBasicRemove(member: EStructuralFeature, value: unknown): void {
@@ -775,15 +779,16 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
     const entry = this.#entries[index] as FeatureMapEntry;
     const member = entry.eStructuralFeature;
     const memberIndex = this.#indices(member).indexOf(index);
-    if (inverse && hasInverse(member)) {
-      inverseRemove(this.#owner, member as EReference, entry.value as BasicEObject);
-    }
     this.#entries.splice(index, 1);
     this.#stale();
+    // As recorded (`featuremaps/group-opposites`): the member, then the other end, then the map.
     if (isMany(member)) {
       notify(this.#owner, EventType.REMOVE, member, entry.value, null, memberIndex, true);
     } else {
       notify(this.#owner, EventType.SET, member, entry.value, this.#defaultOf(member), NO_INDEX, true);
+    }
+    if (inverse && hasInverse(member)) {
+      inverseRemove(this.#owner, member as EReference, entry.value as BasicEObject);
     }
     notify(this.#owner, EventType.REMOVE, this.#feature, entry, null, index, true);
   }
@@ -808,7 +813,8 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
 
   /**
    * Removes the entries at the given ascending indices. Each member reports its own values, in
-   * the order the members first appear; then the map reports once, with the indices unless it
+   * the order the members first appear; then the other ends of references are updated; then the
+   * map reports once, with the indices unless it
    * was cleared.
    */
   #removeIndices(indices: number[], reportIndices: boolean): boolean {
@@ -824,11 +830,6 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
       const all = this.#indices(group.member);
       return { ...group, memberIndices: group.mapIndices.map((index) => all.indexOf(index)) };
     });
-    for (const { entry } of removed) {
-      if (hasInverse(entry.eStructuralFeature)) {
-        inverseRemove(this.#owner, entry.eStructuralFeature as EReference, entry.value as BasicEObject);
-      }
-    }
     for (let k = indices.length - 1; k >= 0; k--) {
       this.#entries.splice(indices[k] as number, 1);
       this.#stale();
@@ -842,6 +843,12 @@ export class FeatureMapImpl implements FeatureMap, InternalList<FeatureMapEntry>
         notify(this.#owner, EventType.REMOVE, group.member, values[0], null, first, true);
       } else {
         notify(this.#owner, EventType.REMOVE_MANY, group.member, values, group.memberIndices, first, true);
+      }
+    }
+    // As recorded (`featuremaps/group-opposites`): the members, then the other ends, then the map.
+    for (const { entry } of removed) {
+      if (hasInverse(entry.eStructuralFeature)) {
+        inverseRemove(this.#owner, entry.eStructuralFeature as EReference, entry.value as BasicEObject);
       }
     }
     notify(
@@ -1011,3 +1018,4 @@ export class MemberList<T> implements InternalList<T> {
     this.#map.loadAppend(this.#member, value);
   }
 }
+
