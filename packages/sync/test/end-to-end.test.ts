@@ -64,6 +64,9 @@ const scenarios: Scenario[] = readdirSync(DIR)
   .sort()
   .map((name) => JSON.parse(readFileSync(join(DIR, name), "utf8")) as Scenario);
 
+/** The reference server's output so far, quoted when a wait times out. */
+let serverOutput = (): string => "";
+
 /** A transport that holds messages both ways until the script lets them through. */
 class HeldTransport implements Transport {
   readonly outbox: string[] = [];
@@ -107,7 +110,7 @@ class HeldTransport implements Transport {
       }
       await new Promise((resolve) => setTimeout(resolve, 10));
     }
-    throw new Error(`timed out waiting for ${what}; held: ${JSON.stringify(this.inbox.map((m) => m.type))}`);
+    throw new Error(`timed out waiting for ${what}; held: ${JSON.stringify(this.inbox.map((m) => m.type))}; server output:\n${serverOutput()}`);
   }
 }
 
@@ -224,6 +227,7 @@ describe.skipIf(!serverAvailable)("conformance: end-to-end against the Java refe
   let server: RunningServer | null = null;
   beforeAll(async () => {
     server = await startServer();
+    serverOutput = (server as RunningServer).output;
   });
   afterAll(() => {
     server?.stop();

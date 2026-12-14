@@ -26,6 +26,8 @@ if (!serverAvailable && process.env.SAPWOOD_REQUIRE_SERVER !== undefined) {
 /** A running reference server. */
 export interface RunningServer {
   readonly port: number;
+  /** What the server has written to its output and error streams so far, for failure messages. */
+  output(): string;
   stop(): void;
 }
 
@@ -48,7 +50,14 @@ export async function startServer(metamodels: readonly string[] = [LIBRARY_ECORE
     });
     child.on("exit", (code) => reject(new Error(`the server stopped (${String(code)}): ${output}`)));
   });
-  return { port, stop: () => child.kill() };
+  let log = "";
+  child.stdout?.on("data", (chunk: Buffer) => {
+    log += chunk.toString();
+  });
+  child.stderr?.on("data", (chunk: Buffer) => {
+    log += chunk.toString();
+  });
+  return { port, output: () => log, stop: () => child.kill() };
 }
 
 /** Opens a WebSocket to the server. */

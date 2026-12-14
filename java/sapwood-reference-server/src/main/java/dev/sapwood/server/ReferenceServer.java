@@ -103,6 +103,10 @@ public final class ReferenceServer extends WebSocketServer {
     if (connection == null) {
       failure = error;
       started.countDown();
+    } else {
+      // An exception in a handler leaves the client without an answer: say so where it can be seen.
+      System.err.println("error on " + clients.get(connection) + ": " + error);
+      error.printStackTrace(System.err);
     }
   }
 
