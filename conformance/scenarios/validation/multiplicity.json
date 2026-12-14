@@ -1,0 +1,221 @@
+{
+  "id": "validation/multiplicity",
+  "level": 3,
+  "requires": "edit",
+  "description": "The multiplicity check: a required single-valued feature must be set, and a many-valued one must hold between its lower and upper bound of values. An empty string counts as set. Each failing feature is one child of the diagnosis, in feature order.",
+  "metamodel": "metamodels/validation.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r",
+      "uri": "mem:/v.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Registry",
+      "as": "g"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p1"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p2"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p3"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p4"
+    },
+    {
+      "op": "validate",
+      "target": "g"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r",
+      "value": {
+        "ref": "g"
+      }
+    },
+    {
+      "op": "validate",
+      "target": "g"
+    },
+    {
+      "op": "set",
+      "target": "g",
+      "feature": "name",
+      "value": "City"
+    },
+    {
+      "op": "validate",
+      "target": "g"
+    },
+    {
+      "op": "set",
+      "target": "g",
+      "feature": "name",
+      "value": ""
+    },
+    {
+      "op": "validate",
+      "target": "g"
+    },
+    {
+      "op": "unset",
+      "target": "g",
+      "feature": "name"
+    },
+    {
+      "op": "set",
+      "target": "g",
+      "feature": "name",
+      "value": "City"
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "parts",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "parts",
+      "value": {
+        "ref": "p2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "parts",
+      "value": {
+        "ref": "p3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "parts",
+      "value": {
+        "ref": "p4"
+      }
+    },
+    {
+      "op": "set",
+      "target": "p1",
+      "feature": "code",
+      "value": "C0"
+    },
+    {
+      "op": "set",
+      "target": "p2",
+      "feature": "code",
+      "value": "C1"
+    },
+    {
+      "op": "set",
+      "target": "p3",
+      "feature": "code",
+      "value": "C2"
+    },
+    {
+      "op": "set",
+      "target": "p4",
+      "feature": "code",
+      "value": "C3"
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "featured",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "validate",
+      "target": "g"
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "featured",
+      "value": {
+        "ref": "p2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "g",
+      "feature": "primary",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "tags",
+      "value": "a"
+    },
+    {
+      "op": "validate",
+      "target": "g"
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "featured",
+      "value": {
+        "ref": "p3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "featured",
+      "value": {
+        "ref": "p4"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "tags",
+      "value": "b"
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "tags",
+      "value": "c"
+    },
+    {
+      "op": "validate",
+      "target": "g"
+    },
+    {
+      "op": "set",
+      "target": "g",
+      "feature": "level",
+      "value": "HIGH"
+    },
+    {
+      "op": "validate",
+      "target": "p1"
+    }
+  ]
+}

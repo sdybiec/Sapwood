@@ -8,6 +8,7 @@ Java EMF is the oracle. Each scenario is written once in a neutral JSON format, 
 scenarios/<family>/<name>.json   scenario scripts
 traces/<family>/<name>.json      traces recorded on Java EMF (committed; CI re-records them on Java 21 and fails if any changes)
 metamodels/                      .ecore files the scenarios use
+end-to-end/<name>.json           scripted sync clients run against the Java reference server (see end-to-end/README.md)
 deviations.md                    accepted differences, each with its reason
 ```
 
@@ -112,13 +113,14 @@ A scenario is recorded in UTC unless it names a Java time zone ID in `"timeZone"
 | `applyChange`, `applyAndReverse` | `change` | the change description after applying it: empty, or reversed |
 | `saveChange` | `change`, `uri` | the change description as emfjson, written from a resource at `uri` by Sapwood for Java's `ChangeFormat` |
 | `loadChange` | `from`, `uri`, `as` | none. Writes the description `from` as emfjson at `uri` and reads it back as a new one, named `as`, with its references resolved |
-| `command` | `kind` (`set`, `add`, `remove`, `move`, `replace`, `delete` or `compound`), `as`, and as the kind needs: `target`, `feature`, `value` or `values`, `index`, `unset: true` (for `set`), `commands` (names, for `compound`) | `{ canExecute }`. Makes a command, named `as`; Java EMF makes it with EMF.Edit's constructor for its kind and runs it inside EMF.Edit's `ChangeCommand`, so that it is undone by recording, as Sapwood undoes it. `set` takes `values` for every value of a many-valued feature, `value` otherwise. Needs `"requires": "edit"`, as do the next eight. The scenario has one editing domain, made on first use |
+| `command` | `kind` (`set`, `add`, `remove`, `move`, `replace`, `delete` or `compound`), `as`, and as the kind needs: `target`, `feature`, `value` or `values`, `index`, `unset: true` (for `set`), `commands` (names, for `compound`) | `{ canExecute }`. Makes a command, named `as`; Java EMF makes it with EMF.Edit's constructor for its kind and runs it inside EMF.Edit's `ChangeCommand`, so that it is undone by recording, as Sapwood undoes it. `set` takes `values` for every value of a many-valued feature, `value` otherwise. Needs `"requires": "edit"`, as do the next nine. The scenario has one editing domain, made on first use |
 | `commandState` | `command` | `{ canExecute, canUndo, result, affectedObjects }` |
 | `stackExecute` | `command` | none. Runs the command on the command stack; one that cannot execute leaves the stack as it is |
 | `stackUndo`, `stackRedo` | none | none |
 | `saveIsDone`, `flush` | none | none |
 | `stackState` | none | `{ canUndo, canRedo, isSaveNeeded, undoCommand, redoCommand, mostRecentCommand, changes }`: commands by name, and how often the stack told its listeners it changed since the last `stackState` |
 | `setReadOnly` | `resource`, `readOnly` | none. Marks the resource read-only, or not, for the domain's commands |
+| `validate` | `target` | the diagnosis of the object and its contents: `{ severity, source, code, data, children }`, without messages, which name objects by their Java identities |
 | `findResource` | `uri` | `{ "resource": name }` for the resource the set has under that URI, or null. Never loads or creates |
 | `comparePackage` | `resource`, `nsURI`, optional `ignoreAnnotations` (sources), `classifiersByName`, `detailsByKey` | `{ "equal": boolean, "differences": [...] }`: whether the package the resource holds has the same canonical tree as the registered one, with at most ten differences as text |
 | `isLoaded` | `resource` | boolean |

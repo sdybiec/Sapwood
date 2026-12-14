@@ -198,6 +198,25 @@
       "op": "saveXmi",
       "resource": "wildcards",
       "file": "fixtures/xmi/wildcards.ecore"
+    },
+    {
+      "op": "createResource",
+      "as": "validation",
+      "uri": "mem:/fixtures/xmi/validation.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "validation",
+      "file": "fixtures/xmi/validation.ecore"
+    },
+    {
+      "op": "diagnostics",
+      "resource": "validation"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "validation",
+      "file": "fixtures/xmi/validation.ecore"
     }
   ]
 }

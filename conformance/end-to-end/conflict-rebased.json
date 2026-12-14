@@ -1,0 +1,125 @@
+{
+  "id": "end-to-end/conflict-rebased",
+  "description": "Two clients rename the library at once. The server applies the first and rejects the second as a conflict; that client applies the first change, executes its rename again on top and sends it again, and its rename wins.",
+  "metamodel": "metamodels/library.ecore",
+  "initial": [
+    {
+      "new": "Library",
+      "values": {
+        "name": "City",
+        "shelves": [
+          {
+            "new": "Shelf",
+            "values": {
+              "label": "Fiction",
+              "books": [
+                {
+                  "new": "Book",
+                  "values": {
+                    "title": "Dune"
+                  }
+                },
+                {
+                  "new": "Book",
+                  "values": {
+                    "title": "Emma"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "clients": [
+    "a",
+    "b"
+  ],
+  "steps": [
+    {
+      "client": "a",
+      "execute": {
+        "kind": "set",
+        "target": "/",
+        "feature": "name",
+        "value": "Town"
+      }
+    },
+    {
+      "client": "b",
+      "execute": {
+        "kind": "set",
+        "target": "/",
+        "feature": "name",
+        "value": "Village"
+      }
+    },
+    {
+      "client": "a",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "b",
+      "send": true,
+      "replies": [
+        "reject"
+      ]
+    },
+    {
+      "client": "b",
+      "receive": [
+        "remote",
+        "reject"
+      ]
+    },
+    {
+      "client": "b",
+      "pending": 1
+    },
+    {
+      "client": "b",
+      "expect": [
+        {
+          "object": "/",
+          "feature": "name",
+          "value": "Village"
+        }
+      ]
+    },
+    {
+      "client": "b",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "a",
+      "receive": [
+        "ack",
+        "remote"
+      ]
+    },
+    {
+      "client": "b",
+      "receive": [
+        "ack"
+      ]
+    },
+    {
+      "client": "b",
+      "dropped": []
+    }
+  ],
+  "final": [
+    {
+      "object": "/",
+      "feature": "name",
+      "value": "Village"
+    }
+  ]
+}

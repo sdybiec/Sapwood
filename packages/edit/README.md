@@ -2,7 +2,7 @@
 
 The editing domain for **Sapwood for TypeScript**: commands, a command stack and read-only resources, shaped like Java EMF.Edit. One model. Every platform.
 
-Status: phase 3. Commands and the command stack are here and checked against traces recorded on Java EMF (`conformance/scenarios/edit`). Validation comes later.
+Status: phase 3. Commands, the command stack and validation are here and checked against traces recorded on Java EMF (`conformance/scenarios/edit` and `conformance/scenarios/validation`).
 
 ```ts
 import { AddCommand, EditingDomain, SetCommand } from "@sapwood/edit";
@@ -35,4 +35,22 @@ class RenameAll extends RecordingCommand {
 - `CommandStack`: linear undo and redo, a save point, listeners.
 - `EditingDomain`: a resource set and its command stack; `setReadOnly(resource, flag)`, and resources loaded read-only are read-only.
 
-See [ADR 0029](../../docs/decisions/0029-commands-and-undo-by-recording.md).
+## Validation
+
+```ts
+import { globalValidators, validate } from "@sapwood/edit";
+
+globalValidators.addConstraint(bookClass, (book, context) => {
+  if (book.eGet("pages") === 0) {
+    context.warning("A book should have pages");
+  }
+});
+
+const diagnosis = await validate(library); // the library and everything it contains
+diagnosis.severity; // "ok", "info", "warning", "error" or "cancel"
+diagnosis.children; // one per problem: { severity, source, code, message, data }
+```
+
+The built-in checks are Java EMF's, with its codes (`EObjectDiagnosticCode`): multiplicity, proxies that cannot be resolved, references to objects in no resource, IDs and keys. Validation resolves the proxies the objects hold, so it is asynchronous.
+
+See [ADR 0029](../../docs/decisions/0029-commands-and-undo-by-recording.md) and [ADR 0033](../../docs/decisions/0033-validation.md).

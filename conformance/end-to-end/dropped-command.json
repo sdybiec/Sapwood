@@ -1,0 +1,126 @@
+{
+  "id": "end-to-end/dropped-command",
+  "description": "A client renames the library and queues the removal of a book that another client removes first. After the other change, the queued removal can no longer execute: it is dropped and reported, and the rename is kept.",
+  "metamodel": "metamodels/library.ecore",
+  "initial": [
+    {
+      "new": "Library",
+      "values": {
+        "name": "City",
+        "shelves": [
+          {
+            "new": "Shelf",
+            "values": {
+              "label": "Fiction",
+              "books": [
+                {
+                  "new": "Book",
+                  "values": {
+                    "title": "Dune"
+                  }
+                },
+                {
+                  "new": "Book",
+                  "values": {
+                    "title": "Emma"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "clients": [
+    "a",
+    "b"
+  ],
+  "steps": [
+    {
+      "client": "b",
+      "execute": {
+        "kind": "set",
+        "target": "/",
+        "feature": "name",
+        "value": "Town"
+      }
+    },
+    {
+      "client": "b",
+      "execute": {
+        "kind": "remove",
+        "target": "//@shelves.0",
+        "feature": "books",
+        "values": [
+          {
+            "ref": "//@shelves.0/@books.0"
+          }
+        ]
+      }
+    },
+    {
+      "client": "a",
+      "execute": {
+        "kind": "remove",
+        "target": "//@shelves.0",
+        "feature": "books",
+        "values": [
+          {
+            "ref": "//@shelves.0/@books.0"
+          }
+        ]
+      }
+    },
+    {
+      "client": "a",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "b",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "b",
+      "receive": [
+        "remote",
+        "ack"
+      ]
+    },
+    {
+      "client": "b",
+      "dropped": [
+        "cannot-execute"
+      ]
+    },
+    {
+      "client": "b",
+      "pending": 0
+    },
+    {
+      "client": "a",
+      "receive": [
+        "ack",
+        "remote"
+      ]
+    }
+  ],
+  "final": [
+    {
+      "object": "/",
+      "feature": "name",
+      "value": "Town"
+    },
+    {
+      "object": "//@shelves.0/@books.0",
+      "feature": "title",
+      "value": "Emma"
+    }
+  ]
+}

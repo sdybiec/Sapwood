@@ -10,14 +10,14 @@ Phase 2 is complete; see [phase-2.md](phase-2.md). This table tracks what phase 
 | --- | --- | --- | --- |
 | Commands: `SetCommand`, `AddCommand`, `RemoveCommand`, `MoveCommand`, `ReplaceCommand`, `DeleteCommand`, `CompoundCommand`, with undo by recording | `edit` | Done | `edit/set-command`, `edit/list-commands`, `edit/can-execute`, `edit/delete-command`; execute recorded on EMF.Edit 2.25.0, undo and redo on Java EMF's change model (ADR 0029) |
 | Command stack: linear undo and redo, save point for `isModified`, listeners; read-only resources | `edit` | Done | `edit/command-stack`, `edit/can-execute`; resources loaded read-only are read-only to the domain (unit tests) |
-| Validation: `EValidator` registry, built-in multiplicity, type, containment and unique-ID checks, `Diagnostic` trees | `edit` | Open | |
+| Validation: `EValidator` registry, built-in multiplicity, type, containment and unique-ID checks, `Diagnostic` trees | `edit` | Partly | `validation/multiplicity`, `validation/references`, `validation/ids-and-keys`, `validation/order` recorded on Java EMF; constraints in TypeScript per class (unit tests; ADR 0033). Checks Java EMF's API cannot easily break, such as type, are not recorded; the server does not validate changes yet |
 | Reference server: a `ResourceSet` per workspace, resource versions, WebSocket transport with HTTP fallback | Java | Partly | `Workspace` and `ReferenceServer` with eight end-to-end tests over a real WebSocket (ADR 0030); no HTTP fallback, storage in memory only |
 | Protocol messages: `open`, `snapshot`, `delta`, `change`, `ack`, `reject`, `remote`, `close` | Java, `sync` | Done | Server side with an `error` message (ADR 0030); TypeScript side in `@sapwood/sync` (ADR 0031) |
 | Identity: UUIDs on creation in synchronized resources; changes refer to objects by resource URI and ID | `sync` | Done | New objects keep their IDs on every client and the server (`packages/sync/test/server.test.ts`, ADR 0031) |
 | Sync client: pending queue, resend, rebase by re-executing commands | `sync` | Done | `SyncClient` with unit tests and four end-to-end tests against the Java server (ADR 0031) |
 | Upgrades through Cambium: `upgrade-required`, `upgrade`, `upgraded`; the version handshake on `open` | Java, `sync` | Open | |
 | Live oracle: any scenario run against Java EMF through the server on demand | Java | Open | |
-| End-to-end runs: interchange and change descriptions across the wire, concurrent scripted clients | conformance | Partly | The gate. Two TypeScript clients against the Java server, concurrent changes and a rebased conflict (ADR 0031); run in CI (`end-to-end` job); not yet as conformance scenarios |
+| End-to-end runs: interchange and change descriptions across the wire, concurrent scripted clients | conformance | Partly | The gate. Six scenarios in `conformance/end-to-end` (concurrent features, conflict and rebase, adds to one list, a command queued behind a remote change, a dropped command, new objects with IDs) run two clients against the Java server in CI (ADR 0032); upgrades not yet |
 
 Carried over from phase 2:
 

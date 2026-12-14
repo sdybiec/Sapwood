@@ -1,0 +1,113 @@
+{
+  "id": "end-to-end/different-features",
+  "description": "Two clients change different features at once. The second change reaches the server against an older version, touches nothing changed since, and is applied; each client then hears the other's change.",
+  "metamodel": "metamodels/library.ecore",
+  "initial": [
+    {
+      "new": "Library",
+      "values": {
+        "name": "City",
+        "shelves": [
+          {
+            "new": "Shelf",
+            "values": {
+              "label": "Fiction",
+              "books": [
+                {
+                  "new": "Book",
+                  "values": {
+                    "title": "Dune"
+                  }
+                },
+                {
+                  "new": "Book",
+                  "values": {
+                    "title": "Emma"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "clients": [
+    "a",
+    "b"
+  ],
+  "steps": [
+    {
+      "client": "a",
+      "execute": {
+        "kind": "set",
+        "target": "/",
+        "feature": "name",
+        "value": "Town"
+      }
+    },
+    {
+      "client": "b",
+      "execute": {
+        "kind": "set",
+        "target": "//@shelves.0",
+        "feature": "label",
+        "value": "Novels"
+      }
+    },
+    {
+      "client": "a",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "b",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "a",
+      "receive": [
+        "ack",
+        "remote"
+      ]
+    },
+    {
+      "client": "b",
+      "receive": [
+        "remote",
+        "ack"
+      ]
+    },
+    {
+      "expect": [
+        {
+          "object": "/",
+          "feature": "name",
+          "value": "Town"
+        },
+        {
+          "object": "//@shelves.0",
+          "feature": "label",
+          "value": "Novels"
+        }
+      ]
+    }
+  ],
+  "final": [
+    {
+      "object": "/",
+      "feature": "name",
+      "value": "Town"
+    },
+    {
+      "object": "//@shelves.0",
+      "feature": "label",
+      "value": "Novels"
+    }
+  ]
+}

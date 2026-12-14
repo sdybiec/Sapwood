@@ -1,0 +1,208 @@
+{
+  "id": "validation/ids-and-keys",
+  "level": 3,
+  "requires": "edit",
+  "description": "IDs and keys: an object whose ID an earlier object of its resource also has is reported with that object (code 12); a value of a reference with keys whose key an earlier value also has is reported against the last such value (code 13). A missing key is a key like any other.",
+  "metamodel": "metamodels/validation.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r",
+      "uri": "mem:/v.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Registry",
+      "as": "g"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p1"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p2"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p3"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p5"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p6"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p7"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r",
+      "value": {
+        "ref": "g"
+      }
+    },
+    {
+      "op": "set",
+      "target": "g",
+      "feature": "name",
+      "value": "N"
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "tags",
+      "value": "t"
+    },
+    {
+      "op": "set",
+      "target": "g",
+      "feature": "primary",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "featured",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "featured",
+      "value": {
+        "ref": "p2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "parts",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "parts",
+      "value": {
+        "ref": "p2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "p1",
+      "feature": "code",
+      "value": "A"
+    },
+    {
+      "op": "set",
+      "target": "p2",
+      "feature": "code",
+      "value": "B"
+    },
+    {
+      "op": "set",
+      "target": "p1",
+      "feature": "id",
+      "value": "x1"
+    },
+    {
+      "op": "set",
+      "target": "p2",
+      "feature": "id",
+      "value": "x1"
+    },
+    {
+      "op": "validate",
+      "target": "g"
+    },
+    {
+      "op": "validate",
+      "target": "p1"
+    },
+    {
+      "op": "validate",
+      "target": "p2"
+    },
+    {
+      "op": "set",
+      "target": "p2",
+      "feature": "id",
+      "value": "x2"
+    },
+    {
+      "op": "set",
+      "target": "p2",
+      "feature": "code",
+      "value": "A"
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "parts",
+      "value": {
+        "ref": "p5"
+      }
+    },
+    {
+      "op": "set",
+      "target": "p5",
+      "feature": "code",
+      "value": "A"
+    },
+    {
+      "op": "validate",
+      "target": "g"
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "parts",
+      "value": {
+        "ref": "p6"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "parts",
+      "value": {
+        "ref": "p7"
+      }
+    },
+    {
+      "op": "validate",
+      "target": "g"
+    },
+    {
+      "op": "validate",
+      "target": "p2"
+    },
+    {
+      "op": "set",
+      "target": "p3",
+      "feature": "id",
+      "value": "x1"
+    },
+    {
+      "op": "validate",
+      "target": "p3"
+    }
+  ]
+}

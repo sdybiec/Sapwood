@@ -1,57 +1,16 @@
-import { spawn, spawnSync, type ChildProcess } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { EList, EObject, EStructuralFeature } from "@sapwood/core";
 import { AddCommand, RecordingCommand, SetCommand, type Command } from "@sapwood/edit";
 import { SyncClient, webSocketTransport, type DroppedCommand, type SyncedResource } from "../src/index.js";
-import { LIBRARY_ECORE, librarySet, make } from "./support.js";
+import { openSocket, serverAvailable, startServer, type RunningServer } from "./reference-server.js";
+import { librarySet, make } from "./support.js";
 
-/*
- * End-to-end runs against the Java reference server, which these tests start. They need Java and
- * a build of the server (`mvn install -DskipTests` in java/); without them they are skipped.
- */
-const SERVER = fileURLToPath(new URL("../../../java/sapwood-reference-server/target/", import.meta.url));
-const classpath = existsSync(`${SERVER}classpath.txt`) ? `${SERVER}classes:${readFileSync(`${SERVER}classpath.txt`, "utf8").trim()}` : null;
-const java = spawnSync("java", ["-version"]).status === 0;
-const available = classpath !== null && java;
-if (!available && process.env.SAPWOOD_REQUIRE_SERVER !== undefined) {
-  // CI sets this, so the end-to-end tests cannot be skipped there without anyone noticing.
-  throw new Error("SAPWOOD_REQUIRE_SERVER is set, but the reference server is not built or java is not on the path");
-}
-
-let server: ChildProcess | null = null;
+let server: RunningServer | null = null;
 let port = 0;
 let resources = 0;
 
-async function startServer(): Promise<void> {
-  const child = spawn("java", ["-cp", classpath as string, "dev.sapwood.server.ReferenceServer", "--port", "0", LIBRARY_ECORE], {
-    stdio: ["ignore", "pipe", "pipe"],
-  });
-  server = child;
-  port = await new Promise<number>((resolve, reject) => {
-    let output = "";
-    child.stdout?.on("data", (chunk: Buffer) => {
-      output += chunk.toString();
-      const found = /listening on port (\d+)/.exec(output);
-      if (found !== null) {
-        resolve(Number(found[1]));
-      }
-    });
-    child.stderr?.on("data", (chunk: Buffer) => {
-      output += chunk.toString();
-    });
-    child.on("exit", (code) => reject(new Error(`the server stopped (${String(code)}): ${output}`)));
-  });
-}
-
 async function connect(): Promise<SyncClient> {
-  const socket = new WebSocket(`ws://localhost:${port}/`);
-  await new Promise<void>((resolve, reject) => {
-    socket.addEventListener("open", () => resolve());
-    socket.addEventListener("error", () => reject(new Error("cannot connect to the server")));
-  });
-  return new SyncClient(webSocketTransport(socket), librarySet());
+  return new SyncClient(webSocketTransport(await openSocket(port)), librarySet());
 }
 
 /** A command that adds a root object to a resource. */
@@ -112,10 +71,13 @@ async function twoClients(): Promise<[SyncedResource, SyncedResource]> {
   return [a, b];
 }
 
-describe.skipIf(!available)("Sync clients against the Java reference server", () => {
-  beforeAll(startServer);
+describe.skipIf(!serverAvailable)("Sync clients against the Java reference server", () => {
+  beforeAll(async () => {
+    server = await startServer();
+    port = server.port;
+  });
   afterAll(() => {
-    server?.kill();
+    server?.stop();
   });
 
   it("opens what another client made, with the same IDs", async () => {

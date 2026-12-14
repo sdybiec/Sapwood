@@ -1,0 +1,213 @@
+{
+  "id": "validation/references",
+  "level": 3,
+  "requires": "edit",
+  "description": "References: validation resolves the proxies an object holds and reports, value by value, each one that cannot be resolved (code 4) and, for an object in a resource, each object it refers to that is in no resource (code 3). An object in another resource is fine, and an object in no resource may refer to anything.",
+  "metamodel": "metamodels/validation.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r",
+      "uri": "mem:/v.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "r2",
+      "uri": "mem:/w.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Registry",
+      "as": "g"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p1"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p3"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "q1"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "q2"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "w"
+    },
+    {
+      "op": "createProxy",
+      "class": "Part",
+      "as": "px",
+      "uri": "mem:/missing.xmi#x"
+    },
+    {
+      "op": "createProxy",
+      "class": "Part",
+      "as": "py",
+      "uri": "mem:/v.xmi#x1"
+    },
+    {
+      "op": "add",
+      "target": "q1",
+      "feature": "related",
+      "value": {
+        "ref": "q2"
+      }
+    },
+    {
+      "op": "validate",
+      "target": "q1"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r",
+      "value": {
+        "ref": "g"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r2",
+      "value": {
+        "ref": "w"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "parts",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "p1",
+      "feature": "id",
+      "value": "x1"
+    },
+    {
+      "op": "set",
+      "target": "p1",
+      "feature": "code",
+      "value": "A"
+    },
+    {
+      "op": "set",
+      "target": "g",
+      "feature": "name",
+      "value": "N"
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "tags",
+      "value": "t"
+    },
+    {
+      "op": "set",
+      "target": "g",
+      "feature": "primary",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "featured",
+      "value": {
+        "ref": "w"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "featured",
+      "value": {
+        "ref": "py"
+      }
+    },
+    {
+      "op": "add",
+      "target": "q2",
+      "feature": "related",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "validate",
+      "target": "q2"
+    },
+    {
+      "op": "validate",
+      "target": "g"
+    },
+    {
+      "op": "isProxy",
+      "target": "py"
+    },
+    {
+      "op": "get",
+      "target": "g",
+      "feature": "featured"
+    },
+    {
+      "op": "add",
+      "target": "p1",
+      "feature": "related",
+      "value": {
+        "ref": "p3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p1",
+      "feature": "related",
+      "value": {
+        "ref": "px"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p1",
+      "feature": "related",
+      "value": {
+        "ref": "q2"
+      }
+    },
+    {
+      "op": "validate",
+      "target": "p1"
+    },
+    {
+      "op": "set",
+      "target": "g",
+      "feature": "primary",
+      "value": {
+        "ref": "px"
+      }
+    },
+    {
+      "op": "validate",
+      "target": "g"
+    },
+    {
+      "op": "get",
+      "target": "g",
+      "feature": "primary"
+    }
+  ]
+}

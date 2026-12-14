@@ -46,7 +46,7 @@ jobs:
         run: mvn -B -q install -DskipTests
       - name: Re-record the conformance traces on Java EMF
         working-directory: java
-        run: mvn -B -q -pl sapwood-conformance-harness exec:java
+        run: mvn -B -q -pl sapwood-conformance-harness org.codehaus.mojo:exec-maven-plugin:java
       - name: Check that no recorded trace or fixture changed
         run: |
           git status --porcelain conformance

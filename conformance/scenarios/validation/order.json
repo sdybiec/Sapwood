@@ -1,0 +1,115 @@
+{
+  "id": "validation/order",
+  "level": 3,
+  "requires": "edit",
+  "description": "The order of a diagnosis: objects in content order, each one's multiplicity, proxy, reference, ID and key checks in that order.",
+  "metamodel": "metamodels/validation.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r",
+      "uri": "mem:/v.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Registry",
+      "as": "g"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p1"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p2"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p3"
+    },
+    {
+      "op": "createProxy",
+      "class": "Part",
+      "as": "px",
+      "uri": "mem:/missing.xmi#x"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r",
+      "value": {
+        "ref": "g"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "parts",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "parts",
+      "value": {
+        "ref": "p2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "featured",
+      "value": {
+        "ref": "p3"
+      }
+    },
+    {
+      "op": "set",
+      "target": "g",
+      "feature": "primary",
+      "value": {
+        "ref": "px"
+      }
+    },
+    {
+      "op": "set",
+      "target": "p1",
+      "feature": "id",
+      "value": "d"
+    },
+    {
+      "op": "set",
+      "target": "p2",
+      "feature": "id",
+      "value": "d"
+    },
+    {
+      "op": "add",
+      "target": "p2",
+      "feature": "related",
+      "value": {
+        "ref": "p3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p2",
+      "feature": "related",
+      "value": {
+        "ref": "px"
+      }
+    },
+    {
+      "op": "validate",
+      "target": "g"
+    },
+    {
+      "op": "validate",
+      "target": "p2"
+    }
+  ]
+}

@@ -898,6 +898,10 @@ final class ScenarioRunner {
         result.set("affectedObjects", encode(new ArrayList<>(command.getAffectedObjects())));
         return result;
       }
+      case "validate" -> {
+        // Java EMF's Diagnostician on one object and its contents, as a tree.
+        return encodeDiagnostic(org.eclipse.emf.ecore.util.Diagnostician.INSTANCE.validate(target(step)));
+      }
       case "stackExecute" -> {
         domain().getCommandStack().execute(namedCommand(step.get("command").asText()));
         return null;
@@ -1570,6 +1574,32 @@ final class ScenarioRunner {
         .map(java.util.Map.Entry::getKey)
         .findFirst()
         .orElse(feature.getName());
+  }
+
+  /**
+   * A validation result: severity, source, code, the data it is about, and its children. Its
+   * message is left out: Java EMF's messages name objects by their Java identities.
+   */
+  private JsonNode encodeDiagnostic(org.eclipse.emf.common.util.Diagnostic diagnostic) {
+    ObjectNode node = mapper.createObjectNode();
+    node.put("severity", switch (diagnostic.getSeverity()) {
+      case org.eclipse.emf.common.util.Diagnostic.OK -> "ok";
+      case org.eclipse.emf.common.util.Diagnostic.INFO -> "info";
+      case org.eclipse.emf.common.util.Diagnostic.WARNING -> "warning";
+      case org.eclipse.emf.common.util.Diagnostic.ERROR -> "error";
+      default -> "cancel";
+    });
+    node.put("source", diagnostic.getSource());
+    node.put("code", diagnostic.getCode());
+    ArrayNode data = node.putArray("data");
+    for (Object datum : diagnostic.getData()) {
+      data.add(datum instanceof org.eclipse.emf.common.util.Diagnostic
+          ? mapper.createObjectNode().put("diagnostic", "nested")
+          : encode(datum));
+    }
+    ArrayNode children = node.putArray("children");
+    diagnostic.getChildren().forEach(child -> children.add(encodeDiagnostic(child)));
+    return node;
   }
 
   private JsonNode encode(Object value) {
