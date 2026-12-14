@@ -52,6 +52,19 @@ jobs:
           git status --porcelain conformance
           git diff --stat --exit-code conformance
           test -z "$(git status --porcelain conformance)"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Run the TypeScript conformance tests against the live oracle
+        # Every trace comes from Java EMF through the reference server as each test runs (ADR 0039).
+        run: |
+          T=java/sapwood-reference-server/target
+          java -cp "$T/classes:$(cat $T/classpath.txt)" dev.sapwood.server.ReferenceServer \
+            --port 0 --http-port 8081 --conformance conformance > "$RUNNER_TEMP/oracle.log" 2>&1 &
+          for i in $(seq 1 60); do grep -q "HTTP fallback listening" "$RUNNER_TEMP/oracle.log" && break; sleep 1; done
+          grep -q "HTTP fallback listening" "$RUNNER_TEMP/oracle.log" || { cat "$RUNNER_TEMP/oracle.log"; exit 1; }
+          SAPWOOD_ORACLE=http://localhost:8081 npm test
 
   end-to-end:
     runs-on: ubuntu-latest

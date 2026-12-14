@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -36,9 +36,41 @@ function files(dir: string): string[] {
 
 const deviations = readJson<Deviation[]>(join(ROOT, "deviations.json"));
 
+/**
+ * The live oracle's address, such as `http://localhost:8081`: a reference server's HTTP port,
+ * started with `--conformance`. When it is set, every trace comes from Java EMF as its test runs,
+ * instead of from the recorded file, so a new scenario runs without a recording step.
+ */
+const ORACLE = process.env.SAPWOOD_ORACLE ?? "";
+/** How long a test may take with the live oracle, which loads large documents on Java EMF as it runs. */
+const ORACLE_TIMEOUT = 60_000;
+
+/** Java EMF's trace of a scenario: from the live oracle when one is set, otherwise as recorded. */
+async function javaTrace(scenario: Scenario): Promise<Trace> {
+  if (ORACLE !== "") {
+    const response = await fetch(new URL("oracle", ORACLE.endsWith("/") ? ORACLE : `${ORACLE}/`), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(scenario),
+    });
+    const reply = (await response.json()) as { type: string; trace?: Trace; message?: string };
+    if (reply.type !== "trace" || reply.trace === undefined) {
+      throw new Error(`the live oracle could not run ${scenario.id}: ${reply.message ?? response.statusText}`);
+    }
+    return reply.trace;
+  }
+  const path = join(ROOT, "traces", `${scenario.id}.json`);
+  if (!existsSync(path)) {
+    throw new Error(
+      `${scenario.id} has no recorded trace: record it on Java EMF, or set SAPWOOD_ORACLE to a reference server started with --conformance`,
+    );
+  }
+  return readJson<Trace>(path);
+}
+
 /** The expected trace: Java EMF's, with accepted deviations applied. */
-function expected(scenario: Scenario): Trace {
-  const trace = readJson<Trace & { oracle: string }>(join(ROOT, "traces", `${scenario.id}.json`));
+async function expected(scenario: Scenario): Promise<Trace> {
+  const trace = await javaTrace(scenario);
   for (const deviation of deviations.filter((d) => d.scenario === scenario.id)) {
     for (const [index, step] of Object.entries(deviation.steps ?? {})) {
       trace.steps[Number(index)] = step;
@@ -175,7 +207,7 @@ export function defineConformanceTests(requires: string | null = null, extension
           const pkg = scenario.metamodel === undefined ? null : given !== undefined ? givenPackage(given[scenario.metamodel] as EPackage) : metamodel(scenario.metamodel);
           const known = pkg === null ? [] : [pkg, ...(scenario.nestedPackages === false ? [] : nestedPackages(pkg))];
           const actual = await new ScenarioRunner(registry, pkg, readFixture, extensions, known).run(scenario);
-          const want = expected(scenario);
+          const want = await expected(scenario);
           scenario.steps.forEach((step, i) => {
             const wanted = want.steps[i] as StepTrace;
             const sorted = step.unordered === true ? { ...wanted, notifications: sortedNotifications(wanted.notifications) } : wanted;
@@ -183,7 +215,7 @@ export function defineConformanceTests(requires: string | null = null, extension
           });
           expect(actual.final, "final state").toEqual(want.final);
           expect(actual.resources, "resources").toEqual(want.resources);
-        });
+        }, ORACLE === "" ? undefined : ORACLE_TIMEOUT);
       }
     });
   }

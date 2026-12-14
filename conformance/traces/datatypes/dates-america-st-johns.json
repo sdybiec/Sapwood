@@ -1,6 +1,6 @@
 {
   "scenario" : "datatypes/dates-america-st-johns",
-  "oracle" : "Java EMF unknown",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
   "steps" : [
     {
       "result" : {

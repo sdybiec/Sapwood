@@ -1,6 +1,6 @@
 {
   "scenario" : "emfjson/dates-time-zones",
-  "oracle" : "Java EMF unknown, emfjson-jackson unknown",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0, emfjson-jackson 2.3.0",
   "steps" : [
     {
       "notifications" : [ ]

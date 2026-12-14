@@ -21,6 +21,12 @@
       <version>${project.version}</version>
     </dependency>
     <dependency>
+      <!-- The live oracle runs scenarios through the conformance harness. -->
+      <groupId>dev.sapwood</groupId>
+      <artifactId>sapwood-conformance-harness</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
       <groupId>org.eclipse.emf</groupId>
       <artifactId>org.eclipse.emf.ecore.xmi</artifactId>
       <version>${emf.xmi.version}</version>
@@ -49,6 +55,10 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <version>3.5.2</version>
+        <configuration>
+          <!-- As the recorder runs: Java EMF's own asserts are off, so the live oracle runs in this JVM. -->
+          <enableAssertions>false</enableAssertions>
+        </configuration>
       </plugin>
       <plugin>
         <!-- Writes the server's classpath, so test runners in other languages can start it with java. -->

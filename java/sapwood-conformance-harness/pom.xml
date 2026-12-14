@@ -54,6 +54,13 @@
   </dependencies>
 
   <build>
+    <resources>
+      <resource>
+        <!-- versions.properties names the Java EMF and emfjson-jackson versions in every trace. -->
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
@@ -64,16 +71,6 @@
           <arguments>
             <argument>${project.basedir}/../../conformance</argument>
           </arguments>
-          <systemProperties>
-            <systemProperty>
-              <key>sapwood.emf.version</key>
-              <value>ecore ${emf.ecore.version}, xmi ${emf.xmi.version}</value>
-            </systemProperty>
-            <systemProperty>
-              <key>sapwood.emfjson.version</key>
-              <value>${emfjson.version}</value>
-            </systemProperty>
-          </systemProperties>
         </configuration>
       </plugin>
     </plugins>
