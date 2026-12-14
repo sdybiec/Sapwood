@@ -983,7 +983,34 @@ export class EGenericType extends BasicEObject {
 // -----------------------------------------------------------------------------------------------
 // Typed elements
 
+/**
+ * Resolves a typed element's `eType` in place when its target can be found without loading: in a
+ * resource the element's resource set holds, or in a registered package. Set by the resource set
+ * module, which owns resolution. Internal.
+ */
+let typeResolver: ((element: ETypedElement) => void) | null = null;
+
+/** Installs the resolver {@link ETypedElement.eResolvedType} uses. Internal. */
+export function internalSetTypeResolver(resolver: (element: ETypedElement) => void): void {
+  typeResolver = resolver;
+}
+
 export class ETypedElement extends ENamedElement {
+  /**
+   * The type, resolved in place first when it is a proxy that can be found without loading, as Java
+   * EMF resolves a type wherever it needs one: for a default value, an unset value, a set or a save
+   * (`proxies/registered-package-types`). A proxy that cannot be found is returned as it is.
+   * Internal: `eType` and `eGet` never resolve.
+   */
+  eResolvedType(): EClassifier | null {
+    const type = this.eType;
+    if (type === null || !type.eIsProxy()) {
+      return type;
+    }
+    typeResolver?.(this);
+    return this.eType;
+  }
+
   get ordered(): boolean {
     return (this.eSlot(F.ETYPED_ELEMENT__ORDERED) ?? true) as boolean;
   }
@@ -1213,8 +1240,13 @@ export class EAttribute extends EStructuralFeature {
     return (this.eSlot(F.EATTRIBUTE__ID) ?? false) as boolean;
   }
 
+  /**
+   * The type as a data type, resolved in place first when it is a proxy that can be found without
+   * loading (see {@link ETypedElement.eResolvedType}). Reading the derived feature with `eGet` does
+   * not resolve, as recorded on Java EMF (`proxies/registered-package-types`).
+   */
   get eAttributeType(): EDataType | null {
-    const type = this.eType;
+    const type = this.eResolvedType();
     return type instanceof EDataType ? type : null;
   }
 
@@ -1236,7 +1268,8 @@ export class EAttribute extends EStructuralFeature {
 
   protected override eDerivedGet(id: number, feature: EStructuralFeature): unknown {
     if (id === F.EATTRIBUTE__EATTRIBUTE_TYPE) {
-      return this.eAttributeType;
+      const type = this.eType;
+      return type instanceof EDataType ? type : null;
     }
     return super.eDerivedGet(id, feature);
   }
@@ -1264,8 +1297,9 @@ export class EReference extends EStructuralFeature {
     return (this.eSlot(F.EREFERENCE__EOPPOSITE) ?? null) as EReference | null;
   }
 
+  /** The type as a class, resolved in place first as {@link EAttribute.eAttributeType} is. */
   get eReferenceType(): EClass | null {
-    const type = this.eType;
+    const type = this.eResolvedType();
     return type instanceof EClass ? type : null;
   }
 
@@ -1277,8 +1311,10 @@ export class EReference extends EStructuralFeature {
     switch (id) {
       case F.EREFERENCE__CONTAINER:
         return this.container;
-      case F.EREFERENCE__EREFERENCE_TYPE:
-        return this.eReferenceType;
+      case F.EREFERENCE__EREFERENCE_TYPE: {
+        const type = this.eType;
+        return type instanceof EClass ? type : null;
+      }
       default:
         return super.eDerivedGet(id, feature);
     }

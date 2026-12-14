@@ -1,0 +1,559 @@
+{
+  "scenario" : "proxies/registered-package-types",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "uri" : "http://sapwood.example/conformance/registered-package-types#/"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "ref" : "tCount"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "tAnything"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [ ]
+    },
+    {
+      "result" : false,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "flag"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : {
+            "unnamed" : "EDataType",
+            "proxy" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : 7,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "size"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : {
+            "unnamed" : "EDataType",
+            "proxy" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : 0.0,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "ratio"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : {
+            "unnamed" : "EDataType",
+            "proxy" : "http://www.eclipse.org/emf/2002/Ecore#//EDouble"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EDouble"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EDouble"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : 0,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "count"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : {
+            "ref" : "tCount"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "title"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : {
+            "unnamed" : "EDataType",
+            "proxy" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        },
+        {
+          "notifier" : {
+            "ref" : "i"
+          },
+          "eventType" : "SET",
+          "feature" : "title",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "Hello",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "d"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "i"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<p:Item xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:p=\"http://sapwood.example/conformance/registered-package-types\" title=\"Hello\"/>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "anything"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "eType",
+          "featureID" : 8,
+          "oldValue" : {
+            "ref" : "tAnything"
+          },
+          "newValue" : {
+            "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        },
+        {
+          "notifier" : {
+            "resource" : "d"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "title" : {
+      "eClass" : "EAttribute",
+      "container" : {
+        "ref" : "Item",
+        "feature" : "eStructuralFeatures"
+      },
+      "features" : {
+        "name" : "title",
+        "eType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+        },
+        "eContainingClass" : {
+          "ref" : "Item"
+        },
+        "eAttributeType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+        }
+      }
+    },
+    "count" : {
+      "eClass" : "EAttribute",
+      "container" : {
+        "ref" : "Item",
+        "feature" : "eStructuralFeatures"
+      },
+      "features" : {
+        "name" : "count",
+        "eType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+        },
+        "defaultValue" : 0,
+        "eContainingClass" : {
+          "ref" : "Item"
+        },
+        "eAttributeType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+        }
+      }
+    },
+    "flag" : {
+      "eClass" : "EAttribute",
+      "container" : {
+        "ref" : "Item",
+        "feature" : "eStructuralFeatures"
+      },
+      "features" : {
+        "name" : "flag",
+        "eType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+        },
+        "defaultValue" : false,
+        "eContainingClass" : {
+          "ref" : "Item"
+        },
+        "eAttributeType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+        }
+      }
+    },
+    "size" : {
+      "eClass" : "EAttribute",
+      "container" : {
+        "ref" : "Item",
+        "feature" : "eStructuralFeatures"
+      },
+      "features" : {
+        "name" : "size",
+        "eType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+        },
+        "defaultValueLiteral" : "7",
+        "defaultValue" : 7,
+        "eContainingClass" : {
+          "ref" : "Item"
+        },
+        "eAttributeType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+        }
+      }
+    },
+    "ratio" : {
+      "eClass" : "EAttribute",
+      "container" : {
+        "ref" : "Item",
+        "feature" : "eStructuralFeatures"
+      },
+      "features" : {
+        "name" : "ratio",
+        "eType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EDouble"
+        },
+        "defaultValue" : 0.0,
+        "eContainingClass" : {
+          "ref" : "Item"
+        },
+        "eAttributeType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EDouble"
+        }
+      }
+    },
+    "anything" : {
+      "eClass" : "EReference",
+      "container" : {
+        "ref" : "Item",
+        "feature" : "eStructuralFeatures"
+      },
+      "features" : {
+        "name" : "anything",
+        "eType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+        },
+        "eContainingClass" : {
+          "ref" : "Item"
+        },
+        "eReferenceType" : {
+          "uri" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+        }
+      }
+    },
+    "Item" : {
+      "eClass" : "EClass",
+      "container" : {
+        "ref" : null,
+        "feature" : "eClassifiers"
+      },
+      "features" : {
+        "name" : "Item",
+        "ePackage" : {
+          "uri" : "http://sapwood.example/conformance/registered-package-types#/"
+        },
+        "eAllAttributes" : [
+          {
+            "ref" : "title"
+          },
+          {
+            "ref" : "count"
+          },
+          {
+            "ref" : "flag"
+          },
+          {
+            "ref" : "size"
+          },
+          {
+            "ref" : "ratio"
+          }
+        ],
+        "eAllReferences" : [
+          {
+            "ref" : "anything"
+          }
+        ],
+        "eReferences" : [
+          {
+            "ref" : "anything"
+          }
+        ],
+        "eAttributes" : [
+          {
+            "ref" : "title"
+          },
+          {
+            "ref" : "count"
+          },
+          {
+            "ref" : "flag"
+          },
+          {
+            "ref" : "size"
+          },
+          {
+            "ref" : "ratio"
+          }
+        ],
+        "eAllStructuralFeatures" : [
+          {
+            "ref" : "title"
+          },
+          {
+            "ref" : "count"
+          },
+          {
+            "ref" : "flag"
+          },
+          {
+            "ref" : "size"
+          },
+          {
+            "ref" : "ratio"
+          },
+          {
+            "ref" : "anything"
+          }
+        ],
+        "eStructuralFeatures" : [
+          {
+            "ref" : "title"
+          },
+          {
+            "ref" : "count"
+          },
+          {
+            "ref" : "flag"
+          },
+          {
+            "ref" : "size"
+          },
+          {
+            "ref" : "ratio"
+          },
+          {
+            "ref" : "anything"
+          }
+        ]
+      }
+    },
+    "tCount" : {
+      "eClass" : "EDataType",
+      "container" : null,
+      "proxy" : "http://www.eclipse.org/emf/2002/Ecore#//EInt",
+      "features" : { }
+    },
+    "tAnything" : {
+      "eClass" : "EClass",
+      "container" : null,
+      "proxy" : "http://www.eclipse.org/emf/2002/Ecore#//EObject",
+      "features" : { }
+    },
+    "i" : {
+      "eClass" : "Item",
+      "container" : null,
+      "features" : {
+        "title" : "Hello"
+      }
+    }
+  },
+  "resources" : {
+    "r" : {
+      "uri" : "mem:/p.ecore",
+      "contents" : [
+        {
+          "uri" : "http://sapwood.example/conformance/registered-package-types#/"
+        }
+      ]
+    },
+    "d" : {
+      "uri" : "mem:/d.xmi",
+      "contents" : [
+        {
+          "ref" : "i"
+        }
+      ]
+    }
+  }
+}

@@ -1,6 +1,8 @@
 import {
   Resource,
+  SapwoodError,
   type EAttribute,
+  type EDataType,
   type EFactory,
   type EList,
   type EObject,
@@ -140,9 +142,8 @@ export class FeatureChange {
     if (this.feature.isReference || this.feature.many || this.value == null) {
       return null;
     }
-    const type = (this.feature as EAttribute).eAttributeType;
-    const factory = type?.ePackage?.eGet("eFactoryInstance") as EFactory | null | undefined;
-    return type == null || factory == null ? null : factory.convertToString(type, this.value);
+    const [type, factory] = conversion(this.feature);
+    return factory.convertToString(type, this.value);
   }
 
   /** The value of a single-valued reference; null for anything else. */
@@ -286,4 +287,24 @@ export class ChangeDescription {
       change.apply();
     }
   }
+}
+
+/**
+ * An attribute's data type and the factory that converts its values. A type that is still a proxy
+ * after looking for it without loading cannot convert anything: rather than write or read the
+ * value as missing, this fails. Internal.
+ */
+export function conversion(feature: EStructuralFeature): [EDataType, EFactory] {
+  const type = (feature as EAttribute).eAttributeType;
+  const factory = type?.ePackage?.eGet("eFactoryInstance") as EFactory | null | undefined;
+  if (type == null || factory == null) {
+    const proxy = feature.eType?.eProxyURI() ?? null;
+    throw new SapwoodError(
+      "IllegalState",
+      proxy === null
+        ? `the type of '${feature.name ?? ""}' has no factory`
+        : `the type of '${feature.name ?? ""}' is an unresolved proxy (${proxy.toString()}): resolve the metamodel first`,
+    );
+  }
+  return [type, factory];
 }

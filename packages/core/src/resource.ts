@@ -1,4 +1,4 @@
-import type { EReference, EStructuralFeature } from "./ecore/metaobjects.js";
+import { internalSetTypeResolver, type EReference, type EStructuralFeature } from "./ecore/metaobjects.js";
 import type { EList } from "./elist.js";
 import {
   BasicEObject,
@@ -1105,6 +1105,14 @@ export class ResourceSet {
   }
 
   /**
+   * Replaces the proxies one reference of one object holds with targets found without loading.
+   * Internal: Java EMF resolves a feature's type wherever it needs one (`eResolvedType`).
+   */
+  internalResolveLoaded(object: BasicEObject, feature: EStructuralFeature): void {
+    this.#replace(object, feature);
+  }
+
+  /**
    * Resolves every proxy held by the objects in scope: a resource, an object and its contents, or
    * by default the whole set, including resources loaded along the way. Proxies are replaced in
    * content order, then feature order. References with `resolveProxies=false` are left alone.
@@ -1301,3 +1309,13 @@ function heldValues(object: BasicEObject, feature: EStructuralFeature): BasicEOb
 function toURI(uri: URI | string): URI {
   return typeof uri === "string" ? URI.createURI(uri) : uri;
 }
+
+// A typed element's proxy type is resolved, without loading, in the resource set that holds the
+// element: there, a registered package is found by its namespace URI as resolution finds it.
+internalSetTypeResolver((element) => {
+  const set = element.eResource()?.resourceSet ?? null;
+  const feature = element.eClass().getEStructuralFeature("eType");
+  if (set !== null && feature !== null) {
+    set.internalResolveLoaded(element, feature);
+  }
+});

@@ -1,0 +1,126 @@
+{
+  "id": "proxies/registered-package-types",
+  "level": 2,
+  "requires": "xmi",
+  "description": "A metamodel read from an .ecore file, never resolved, is used as it is. Reading a feature's type leaves the proxy. Reading a default value, reading an unset value, setting a value and saving each resolve the type they need in place, to the registered Ecore package's classifier, with a RESOLVE notification.",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r",
+      "uri": "mem:/p.ecore"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r",
+      "names": {
+        "title": "//Item/title",
+        "count": "//Item/count",
+        "flag": "//Item/flag",
+        "size": "//Item/size",
+        "ratio": "//Item/ratio",
+        "anything": "//Item/anything",
+        "Item": "//Item"
+      },
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<ecore:EPackage xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:ecore=\"http://www.eclipse.org/emf/2002/Ecore\" name=\"p\" nsURI=\"http://sapwood.example/conformance/registered-package-types\" nsPrefix=\"p\">",
+        "  <eClassifiers xsi:type=\"ecore:EClass\" name=\"Item\">",
+        "    <eStructuralFeatures xsi:type=\"ecore:EAttribute\" name=\"title\" eType=\"ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString\"/>",
+        "    <eStructuralFeatures xsi:type=\"ecore:EAttribute\" name=\"count\" eType=\"ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt\"/>",
+        "    <eStructuralFeatures xsi:type=\"ecore:EAttribute\" name=\"flag\" eType=\"ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean\"/>",
+        "    <eStructuralFeatures xsi:type=\"ecore:EAttribute\" name=\"size\" eType=\"ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt\" defaultValueLiteral=\"7\"/>",
+        "    <eStructuralFeatures xsi:type=\"ecore:EAttribute\" name=\"ratio\" eType=\"ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble\"/>",
+        "    <eStructuralFeatures xsi:type=\"ecore:EReference\" name=\"anything\" eType=\"ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject\"/>",
+        "  </eClassifiers>",
+        "</ecore:EPackage>"
+      ]
+    },
+    {
+      "op": "get",
+      "target": "count",
+      "feature": "eType",
+      "as": "tCount"
+    },
+    {
+      "op": "isProxy",
+      "target": "tCount"
+    },
+    {
+      "op": "get",
+      "target": "anything",
+      "feature": "eType",
+      "as": "tAnything"
+    },
+    {
+      "op": "isProxy",
+      "target": "tAnything"
+    },
+    {
+      "op": "get",
+      "target": "flag",
+      "feature": "defaultValue"
+    },
+    {
+      "op": "get",
+      "target": "size",
+      "feature": "defaultValue"
+    },
+    {
+      "op": "get",
+      "target": "flag",
+      "feature": "eType"
+    },
+    {
+      "op": "create",
+      "classObject": "Item",
+      "as": "i"
+    },
+    {
+      "op": "get",
+      "target": "i",
+      "feature": "ratio"
+    },
+    {
+      "op": "get",
+      "target": "ratio",
+      "feature": "eType"
+    },
+    {
+      "op": "get",
+      "target": "i",
+      "feature": "count"
+    },
+    {
+      "op": "set",
+      "target": "i",
+      "feature": "title",
+      "value": "Hello"
+    },
+    {
+      "op": "get",
+      "target": "title",
+      "feature": "eType"
+    },
+    {
+      "op": "createResource",
+      "as": "d",
+      "uri": "mem:/d.xmi"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "d",
+      "value": {
+        "ref": "i"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "d"
+    },
+    {
+      "op": "get",
+      "target": "anything",
+      "feature": "eType"
+    }
+  ]
+}

@@ -592,6 +592,10 @@ export class ScenarioRunner {
   }
 
   #eClass(step: Step): EClass {
+    if (step["classObject"] !== undefined) {
+      // A class read with a step, such as loadXmi, named like any other object.
+      return this.#object(step["classObject"] as string) as EClass;
+    }
     const pkg = step["package"] !== undefined ? this.#registry.getEPackage(step["package"] as string) : this.#metamodel;
     const eClass = pkg?.getEClassifier(step["class"] as string) ?? null;
     if (eClass === null) {

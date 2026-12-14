@@ -56,7 +56,7 @@ A scenario is recorded in UTC unless it names a Java time zone ID in `"timeZone"
 
 | Op | Fields | Result |
 | --- | --- | --- |
-| `create` | `class`, `as`, optional `package` (nsURI) | none |
+| `create` | `class`, `as`, optional `package` (nsURI); or `classObject` (the name of a class read by an earlier step, such as `loadXmi`) and `as` | none |
 | `set`, `unset` | `target`, `feature`, `value` (for `set`) | none |
 | `get`, `isSet` | `target`, `feature`; `get` takes an optional `index` (one element of a list) and `as` | the value; a boolean. `as` names the object read, if it has no name yet, so later steps can use it and its notifications are recorded |
 | `add` | `target`, `feature`, `value`, optional `index` | boolean (only without `index`) |

@@ -17,7 +17,7 @@ import {
   type ResourceSet,
   type URI,
 } from "@sapwood/core";
-import { ChangeDescription, FeatureChange, ListChange, played, ResourceChange, type ChangeKind } from "./model.js";
+import { ChangeDescription, conversion, FeatureChange, ListChange, played, ResourceChange, type ChangeKind } from "./model.js";
 
 /** The namespace of Java EMF's change model, which the serialized form follows. */
 export const CHANGE_NS_URI = "http://www.eclipse.org/emf/2003/Change";
@@ -110,16 +110,15 @@ function make(name: string, values: Record<string, unknown> = {}): EObject {
 }
 
 function literal(feature: EStructuralFeature, value: unknown): string | null {
-  const type = (feature as EAttribute).eAttributeType;
-  const factory = type?.ePackage?.eGet("eFactoryInstance") as EFactory | null | undefined;
-  return type == null || factory == null ? null : factory.convertToString(type, value);
+  const [type, factory] = conversion(feature);
+  return factory.convertToString(type, value);
 }
 
 function parsed(feature: EStructuralFeature, text: string | null): unknown {
-  const type = (feature as EAttribute).eAttributeType;
-  const factory = type?.ePackage?.eGet("eFactoryInstance") as EFactory | null | undefined;
-  return type == null || factory == null ? null : factory.createFromString(type, text);
+  const [type, factory] = conversion(feature);
+  return factory.createFromString(type, text);
 }
+
 
 function listChanges(changes: readonly ListChange[], feature: EStructuralFeature | null): EObject[] {
   const kinds = changePackage().getEClassifier("ChangeKind") as EEnum;
