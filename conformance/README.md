@@ -112,6 +112,13 @@ A scenario is recorded in UTC unless it names a Java time zone ID in `"timeZone"
 | `applyChange`, `applyAndReverse` | `change` | the change description after applying it: empty, or reversed |
 | `saveChange` | `change`, `uri` | the change description as emfjson, written from a resource at `uri` by Sapwood for Java's `ChangeFormat` |
 | `loadChange` | `from`, `uri`, `as` | none. Writes the description `from` as emfjson at `uri` and reads it back as a new one, named `as`, with its references resolved |
+| `command` | `kind` (`set`, `add`, `remove`, `move`, `replace`, `delete` or `compound`), `as`, and as the kind needs: `target`, `feature`, `value` or `values`, `index`, `unset: true` (for `set`), `commands` (names, for `compound`) | `{ canExecute }`. Makes a command, named `as`; Java EMF makes it with EMF.Edit's constructor for its kind and runs it inside EMF.Edit's `ChangeCommand`, so that it is undone by recording, as Sapwood undoes it. `set` takes `values` for every value of a many-valued feature, `value` otherwise. Needs `"requires": "edit"`, as do the next eight. The scenario has one editing domain, made on first use |
+| `commandState` | `command` | `{ canExecute, canUndo, result, affectedObjects }` |
+| `stackExecute` | `command` | none. Runs the command on the command stack; one that cannot execute leaves the stack as it is |
+| `stackUndo`, `stackRedo` | none | none |
+| `saveIsDone`, `flush` | none | none |
+| `stackState` | none | `{ canUndo, canRedo, isSaveNeeded, undoCommand, redoCommand, mostRecentCommand, changes }`: commands by name, and how often the stack told its listeners it changed since the last `stackState` |
+| `setReadOnly` | `resource`, `readOnly` | none. Marks the resource read-only, or not, for the domain's commands |
 | `findResource` | `uri` | `{ "resource": name }` for the resource the set has under that URI, or null. Never loads or creates |
 | `comparePackage` | `resource`, `nsURI`, optional `ignoreAnnotations` (sources), `classifiersByName`, `detailsByKey` | `{ "equal": boolean, "differences": [...] }`: whether the package the resource holds has the same canonical tree as the registered one, with at most ten differences as text |
 | `isLoaded` | `resource` | boolean |
@@ -162,6 +169,8 @@ Bootstrap, Containment, Opposites, Lists, Feature maps, Unsettable and defaults,
 
 ## Scenarios for add-on packages
 
-A scenario with `"requires": "<name>"` in its header uses steps the core does not have. Java EMF records it like any other. On the TypeScript side the core's conformance test skips it, and the add-on's test runs it on the core's runner with its own steps: `@sapwood/xmi` runs those that require `xmi`.
+A scenario with `"requires": "<name>"` in its header uses steps the core does not have. Java EMF records it like any other. On the TypeScript side the core's conformance test skips it, and the add-on's test runs it on the core's runner with its own steps: `@sapwood/xmi` runs those that require `xmi`, `@sapwood/change` those that require `change`, and `@sapwood/edit` those that require `edit`.
+
+An object that an editing command took out of the model is held by that command's change description, which Java EMF's change model contains and Sapwood's only refers to (ADR 0021). Java's final state counts such an object as having no container.
 
 A resource diagnostic in a notification is recorded as `{ "diagnostic": kind }`, for example `DanglingHREF`: the kind is Java EMF's class name without `Exception`, and message texts are not compared.

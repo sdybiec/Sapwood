@@ -1,0 +1,746 @@
+{
+  "id": "edit/set-command",
+  "level": 2,
+  "requires": "edit",
+  "description": "SetCommand on single and many-valued features, at an index, with UNSET_VALUE, on a container and on a reference with an opposite: what each changes, its result, and the notifications of execute, undo and redo.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "res",
+      "uri": "mem:/models/lib.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b3"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w2"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "writers",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "writers",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "title",
+      "value": "One"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "tags",
+      "value": "a"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "tags",
+      "value": "b"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c1",
+      "target": "b1",
+      "feature": "title",
+      "value": "Uno"
+    },
+    {
+      "op": "commandState",
+      "command": "c1"
+    },
+    {
+      "op": "stackExecute",
+      "command": "c1"
+    },
+    {
+      "op": "commandState",
+      "command": "c1"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "title"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "title"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "title"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c2",
+      "target": "b1",
+      "feature": "title",
+      "value": "Uno"
+    },
+    {
+      "op": "stackExecute",
+      "command": "c2"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c3",
+      "target": "b1",
+      "feature": "isbn",
+      "value": "X"
+    },
+    {
+      "op": "stackExecute",
+      "command": "c3"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c4",
+      "target": "b1",
+      "feature": "isbn",
+      "unset": true
+    },
+    {
+      "op": "stackExecute",
+      "command": "c4"
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "isbn"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "isbn"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "isbn"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "isSet",
+      "target": "b1",
+      "feature": "isbn"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c5",
+      "target": "b1",
+      "feature": "tags",
+      "values": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "op": "stackExecute",
+      "command": "c5"
+    },
+    {
+      "op": "commandState",
+      "command": "c5"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "tags"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "tags"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "tags"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c6",
+      "target": "b1",
+      "feature": "tags",
+      "index": 1,
+      "value": "Y"
+    },
+    {
+      "op": "stackExecute",
+      "command": "c6"
+    },
+    {
+      "op": "commandState",
+      "command": "c6"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "tags"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "tags"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c7",
+      "target": "b2",
+      "feature": "shelf",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "stackExecute",
+      "command": "c7"
+    },
+    {
+      "op": "commandState",
+      "command": "c7"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "books"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "shelf"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "books"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c8",
+      "target": "b1",
+      "feature": "author",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "stackExecute",
+      "command": "c8"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c9",
+      "target": "b1",
+      "feature": "author",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "stackExecute",
+      "command": "c9"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c10",
+      "target": "lib",
+      "feature": "featured",
+      "value": {
+        "ref": "b3"
+      }
+    },
+    {
+      "op": "stackExecute",
+      "command": "c10"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "featured"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "featured"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "translation",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c11",
+      "target": "b1",
+      "feature": "translation",
+      "value": {
+        "ref": "b3"
+      }
+    },
+    {
+      "op": "stackExecute",
+      "command": "c11"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "translationOf"
+    },
+    {
+      "op": "get",
+      "target": "b3",
+      "feature": "translationOf"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "translationOf"
+    },
+    {
+      "op": "get",
+      "target": "b3",
+      "feature": "translationOf"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c12",
+      "target": "b2",
+      "feature": "translationOf",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "stackExecute",
+      "command": "c12"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "translation"
+    },
+    {
+      "op": "get",
+      "target": "b3",
+      "feature": "translationOf"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c13",
+      "target": "b1",
+      "feature": "translation",
+      "value": null
+    },
+    {
+      "op": "stackExecute",
+      "command": "c13"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "translationOf"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c14",
+      "target": "b1",
+      "feature": "author",
+      "value": null
+    },
+    {
+      "op": "stackExecute",
+      "command": "c14"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c15",
+      "target": "b2",
+      "feature": "shelf",
+      "value": null
+    },
+    {
+      "op": "stackExecute",
+      "command": "c15"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "books"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c16",
+      "target": "w2",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b2"
+        },
+        {
+          "ref": "b1"
+        }
+      ]
+    },
+    {
+      "op": "stackExecute",
+      "command": "c16"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "author"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c17",
+      "target": "w1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b3"
+        },
+        {
+          "ref": "b1"
+        }
+      ]
+    },
+    {
+      "op": "stackExecute",
+      "command": "c17"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "author"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "add",
+      "target": "w1",
+      "feature": "coauthored",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "w2",
+      "feature": "coauthored",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c18",
+      "target": "w1",
+      "feature": "coauthored",
+      "values": [
+        {
+          "ref": "b2"
+        },
+        {
+          "ref": "b1"
+        }
+      ]
+    },
+    {
+      "op": "stackExecute",
+      "command": "c18"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "coauthors"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "coauthors"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "stackRedo"
+    }
+  ]
+}

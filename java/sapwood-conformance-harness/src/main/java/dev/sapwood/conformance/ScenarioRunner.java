@@ -63,6 +63,16 @@ final class ScenarioRunner {
   /** The names "store" steps gave to resources that demand loading creates, by URI. */
   private final Map<String, String> demandNames = new LinkedHashMap<>();
   private EPackage metamodel;
+  /** Commands a "command" step built, by name. */
+  private final Map<String, org.eclipse.emf.common.command.Command> commands = new LinkedHashMap<>();
+  private final Map<org.eclipse.emf.common.command.Command, String> commandNames = new IdentityHashMap<>();
+  /** The EMF.Edit command inside each recording command, for what the command says of itself. */
+  private final Map<org.eclipse.emf.common.command.Command, org.eclipse.emf.common.command.Command> inner =
+      new IdentityHashMap<>();
+  /** The editing domain and its command stack; null until the first step that needs them. */
+  private org.eclipse.emf.edit.domain.AdapterFactoryEditingDomain domain;
+  /** How often the command stack told its listener it changed since the last "stackState". */
+  private int stackChanges;
 
   ScenarioRunner(ObjectMapper mapper, Metamodels metamodels) {
     this.mapper = mapper;
@@ -862,6 +872,70 @@ final class ScenarioRunner {
         }
         return new PackageDumper(mapper).dump(metamodels.byNsURI(step.get("nsURI").asText()), exclude);
       }
+      case "command" -> {
+        // A command built with EMF.Edit's constructor for its kind, named for later steps.
+        // Sapwood undoes by recording, as the specification asks; so the EMF.Edit command runs inside
+        // EMF.Edit's own ChangeCommand, which records it with Java EMF's change model and undoes
+        // and redoes by applying what it recorded. A compound holds such commands.
+        org.eclipse.emf.common.command.Command edit = command(step);
+        org.eclipse.emf.common.command.Command command =
+            step.get("kind").asText().equals("compound") ? edit : recording(edit, recordingRoots(step));
+        String name = step.get("as").asText();
+        commands.put(name, command);
+        commandNames.put(command, name);
+        inner.put(command, edit);
+        ObjectNode result = mapper.createObjectNode();
+        result.put("canExecute", edit.canExecute());
+        return result;
+      }
+      case "commandState" -> {
+        org.eclipse.emf.common.command.Command recorded = namedCommand(step.get("command").asText());
+        org.eclipse.emf.common.command.Command command = inner.get(recorded);
+        ObjectNode result = mapper.createObjectNode();
+        result.put("canExecute", command.canExecute());
+        result.put("canUndo", recorded.canUndo());
+        result.set("result", encode(new ArrayList<>(command.getResult())));
+        result.set("affectedObjects", encode(new ArrayList<>(command.getAffectedObjects())));
+        return result;
+      }
+      case "stackExecute" -> {
+        domain().getCommandStack().execute(namedCommand(step.get("command").asText()));
+        return null;
+      }
+      case "stackUndo" -> {
+        domain().getCommandStack().undo();
+        return null;
+      }
+      case "stackRedo" -> {
+        domain().getCommandStack().redo();
+        return null;
+      }
+      case "saveIsDone" -> {
+        ((org.eclipse.emf.common.command.BasicCommandStack) domain().getCommandStack()).saveIsDone();
+        return null;
+      }
+      case "flush" -> {
+        domain().getCommandStack().flush();
+        return null;
+      }
+      case "stackState" -> {
+        org.eclipse.emf.common.command.BasicCommandStack stack =
+            (org.eclipse.emf.common.command.BasicCommandStack) domain().getCommandStack();
+        ObjectNode result = mapper.createObjectNode();
+        result.put("canUndo", stack.canUndo());
+        result.put("canRedo", stack.canRedo());
+        result.put("isSaveNeeded", stack.isSaveNeeded());
+        result.put("undoCommand", commandName(stack.getUndoCommand()));
+        result.put("redoCommand", commandName(stack.getRedoCommand()));
+        result.put("mostRecentCommand", commandName(stack.getMostRecentCommand()));
+        result.put("changes", stackChanges);
+        stackChanges = 0;
+        return result;
+      }
+      case "setReadOnly" -> {
+        domain().getResourceToReadOnlyMap().put(resource(step), step.get("readOnly").asBoolean());
+        return null;
+      }
       default -> throw new HarnessError("unknown op " + op);
     }
   }
@@ -1282,6 +1356,139 @@ final class ScenarioRunner {
       all.add(child);
       collectContents(child, all);
     }
+  }
+
+  private org.eclipse.emf.edit.domain.AdapterFactoryEditingDomain domain() {
+    if (domain == null) {
+      org.eclipse.emf.common.command.BasicCommandStack stack = new org.eclipse.emf.common.command.BasicCommandStack();
+      stack.addCommandStackListener(event -> stackChanges++);
+      domain =
+          new org.eclipse.emf.edit.domain.AdapterFactoryEditingDomain(
+              new org.eclipse.emf.edit.provider.ComposedAdapterFactory(
+                  new org.eclipse.emf.edit.provider.ReflectiveItemProviderAdapterFactory()), stack, resourceSet);
+      domain.setResourceToReadOnlyMap(new java.util.HashMap<>());
+    }
+    return domain;
+  }
+
+  /** An EMF.Edit command run inside a ChangeCommand that records on the given notifiers. */
+  private static org.eclipse.emf.common.command.Command recording(
+      org.eclipse.emf.common.command.Command edit, Collection<Notifier> roots) {
+    return new org.eclipse.emf.edit.command.ChangeCommand(roots) {
+      @Override
+      protected boolean prepare() {
+        return edit.canExecute();
+      }
+
+      @Override
+      protected void doExecute() {
+        edit.execute();
+      }
+
+      @Override
+      public Collection<?> getResult() {
+        return edit.getResult();
+      }
+
+      @Override
+      public Collection<?> getAffectedObjects() {
+        return edit.getAffectedObjects();
+      }
+    };
+  }
+
+  /**
+   * What a command's changes are recorded on, as Sapwood records them: the resource set, and the
+   * root (or its resource) of any object the command changes or moves that is outside it.
+   */
+  private Collection<Notifier> recordingRoots(JsonNode step) {
+    List<Notifier> roots = new ArrayList<>();
+    roots.add(resourceSet);
+    List<Object> involved = new ArrayList<>();
+    if (step.has("target")) {
+      involved.add(target(step));
+    }
+    for (String key : List.of("value", "values")) {
+      JsonNode node = step.get(key);
+      if (node == null) {
+        continue;
+      }
+      for (JsonNode each : node.isArray() ? node : List.of(node)) {
+        if (each.has("ref")) {
+          involved.add(object(each.get("ref").asText()));
+        }
+      }
+    }
+    for (Object each : involved) {
+      EObject root = org.eclipse.emf.ecore.util.EcoreUtil.getRootContainer((EObject) each);
+      Resource resource = root.eResource();
+      if (resource != null && resource.getResourceSet() == resourceSet) {
+        continue;
+      }
+      Notifier notifier = resource != null ? resource : root;
+      if (!roots.contains(notifier)) {
+        roots.add(notifier);
+      }
+    }
+    return roots;
+  }
+
+  private org.eclipse.emf.common.command.Command namedCommand(String name) {
+    org.eclipse.emf.common.command.Command command = commands.get(name);
+    if (command == null) {
+      throw new HarnessError("unknown command " + name);
+    }
+    return command;
+  }
+
+  private String commandName(org.eclipse.emf.common.command.Command command) {
+    return command == null ? null : commandNames.getOrDefault(command, "?");
+  }
+
+  /** A command of EMF.Edit, built with the constructor its kind names. */
+  private org.eclipse.emf.common.command.Command command(JsonNode step) {
+    String kind = step.get("kind").asText();
+    if (kind.equals("compound")) {
+      org.eclipse.emf.common.command.CompoundCommand compound = new org.eclipse.emf.common.command.CompoundCommand();
+      for (JsonNode name : step.get("commands")) {
+        compound.append(namedCommand(name.asText()));
+      }
+      return compound;
+    }
+    if (kind.equals("delete")) {
+      List<Object> deleted = new ArrayList<>();
+      for (JsonNode name : step.get("values")) {
+        deleted.add(object(name.get("ref").asText()));
+      }
+      return new org.eclipse.emf.edit.command.DeleteCommand(domain(), deleted);
+    }
+    org.eclipse.emf.edit.domain.EditingDomain domain = domain();
+    EObject target = target(step);
+    EStructuralFeature feature = feature(target, step);
+    boolean indexed = step.has("index");
+    int index = indexed ? step.get("index").asInt() : org.eclipse.emf.edit.command.CommandParameter.NO_INDEX;
+    return switch (kind) {
+      case "set" -> indexed
+          ? new org.eclipse.emf.edit.command.SetCommand(domain, target, feature, decodeValue(step, feature), index)
+          : new org.eclipse.emf.edit.command.SetCommand(domain, target, feature, decodeValue(step, feature));
+      case "add" -> new org.eclipse.emf.edit.command.AddCommand(domain, target, feature, decodeAll(step.get("values"), feature), index);
+      case "remove" -> new org.eclipse.emf.edit.command.RemoveCommand(domain, target, feature, decodeAll(step.get("values"), feature));
+      case "move" -> new org.eclipse.emf.edit.command.MoveCommand(domain, target, feature, decode(step.get("value"), feature), index);
+      case "replace" -> new org.eclipse.emf.edit.command.ReplaceCommand(
+          domain, target, feature, decode(step.get("value"), feature), decodeAll(step.get("values"), feature));
+      default -> throw new HarnessError("unknown command kind " + kind);
+    };
+  }
+
+  /** A set command's value: a list for a many-valued feature, "unset" for SetCommand.UNSET_VALUE. */
+  private Object decodeValue(JsonNode step, EStructuralFeature feature) {
+    if (step.has("unset") && step.get("unset").asBoolean()) {
+      return org.eclipse.emf.edit.command.SetCommand.UNSET_VALUE;
+    }
+    if (feature.isMany() && !step.has("index")) {
+      return decodeAll(step.get("values"), feature);
+    }
+    return decode(step.get("value"), feature);
   }
 
   private EObject target(JsonNode step) {
@@ -1728,7 +1935,13 @@ final class ScenarioRunner {
         (name, object) -> {
           ObjectNode node = result.putObject(name);
           node.put("eClass", object.eClass().getName());
-          if (object.eContainer() == null) {
+          // An object that a command took out of the model is held by the change description that
+          // command recorded, which can put it back: Java EMF's description contains it, Sapwood's
+          // only refers to it (ADR 0021). Held by nothing else, it counts as having no container.
+          boolean heldByCommand =
+              object.eContainer() instanceof org.eclipse.emf.ecore.change.ChangeDescription description
+                  && !changes.containsValue(description);
+          if (object.eContainer() == null || heldByCommand) {
             node.putNull("container");
           } else {
             ObjectNode container = node.putObject("container");

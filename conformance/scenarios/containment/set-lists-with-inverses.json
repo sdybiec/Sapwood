@@ -1,0 +1,264 @@
+{
+  "id": "containment/set-lists-with-inverses",
+  "level": 1,
+  "description": "eSet on lists with inverses (containment, one-to-many and many-to-many) replaces their contents, notifying the other ends first; setting a list to empty, unsetting an empty one, and setting a container or a reference that is already null, which is a touch.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "res",
+      "uri": "mem:/models/lib.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b3"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w2"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "writers",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "writers",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "title",
+      "value": "One"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "tags",
+      "value": "a"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "tags",
+      "value": "b"
+    },
+    {
+      "op": "add",
+      "target": "w1",
+      "feature": "coauthored",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "w1",
+      "feature": "coauthored",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "author",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "author",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "w1",
+      "feature": "coauthored",
+      "value": [
+        {
+          "ref": "b2"
+        },
+        {
+          "ref": "b3"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "target": "w1",
+      "feature": "coauthored",
+      "value": []
+    },
+    {
+      "op": "set",
+      "target": "w2",
+      "feature": "books",
+      "value": [
+        {
+          "ref": "b3"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "target": "w2",
+      "feature": "books",
+      "value": []
+    },
+    {
+      "op": "set",
+      "target": "s1",
+      "feature": "books",
+      "value": [
+        {
+          "ref": "b2"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "target": "s1",
+      "feature": "books",
+      "value": []
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "tags",
+      "value": []
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "tags",
+      "value": []
+    },
+    {
+      "op": "unset",
+      "target": "s2",
+      "feature": "books"
+    },
+    {
+      "op": "set",
+      "target": "b3",
+      "feature": "shelf",
+      "value": null
+    },
+    {
+      "op": "set",
+      "target": "b3",
+      "feature": "shelf",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b3",
+      "feature": "shelf",
+      "value": null
+    },
+    {
+      "op": "set",
+      "target": "b3",
+      "feature": "shelf",
+      "value": null
+    },
+    {
+      "op": "set",
+      "target": "b3",
+      "feature": "author",
+      "value": null
+    },
+    {
+      "op": "set",
+      "target": "b3",
+      "feature": "author",
+      "value": null
+    }
+  ]
+}

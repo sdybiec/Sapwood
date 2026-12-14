@@ -1,0 +1,388 @@
+{
+  "id": "edit/delete-command",
+  "level": 2,
+  "requires": "edit",
+  "description": "DeleteCommand removes an object from its container and clears every reference to it in the resource set, with opposites, single and many-valued; undo puts it all back. A reference held by an object outside the resource set is left.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "res",
+      "uri": "mem:/models/lib.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b3"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w2"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "writers",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "writers",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "title",
+      "value": "One"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "tags",
+      "value": "a"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "tags",
+      "value": "b"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "free"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "coauthors",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "author",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "b2",
+      "feature": "related",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "set",
+      "target": "lib",
+      "feature": "featured",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "free",
+      "feature": "related",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "command",
+      "kind": "delete",
+      "as": "d1",
+      "values": [
+        {
+          "ref": "b1"
+        }
+      ]
+    },
+    {
+      "op": "stackExecute",
+      "command": "d1"
+    },
+    {
+      "op": "commandState",
+      "command": "d1"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "related"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "featured"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "coauthored"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "free",
+      "feature": "related"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "coauthors"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "author"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "related"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "featured"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "coauthored"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "related"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "add",
+      "target": "s2",
+      "feature": "books",
+      "value": {
+        "ref": "b3"
+      }
+    },
+    {
+      "op": "set",
+      "target": "lib",
+      "feature": "featured",
+      "value": {
+        "ref": "b3"
+      }
+    },
+    {
+      "op": "add",
+      "target": "b2",
+      "feature": "related",
+      "value": {
+        "ref": "b3"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b3",
+      "feature": "author",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "command",
+      "kind": "delete",
+      "as": "d2",
+      "values": [
+        {
+          "ref": "s2"
+        },
+        {
+          "ref": "w2"
+        }
+      ]
+    },
+    {
+      "op": "stackExecute",
+      "command": "d2"
+    },
+    {
+      "op": "commandState",
+      "command": "d2"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "shelves"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "writers"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "featured"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "related"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "author"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "shelves"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "writers"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "featured"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "related"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "author"
+    },
+    {
+      "op": "stackRedo"
+    }
+  ]
+}

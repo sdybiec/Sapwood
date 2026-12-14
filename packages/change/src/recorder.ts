@@ -182,7 +182,12 @@ export class ChangeRecorder {
 
   #record(notification: Notification): void {
     const { notifier, feature, eventType } = notification;
-    if (!this.#recording || notification.isTouch || eventType === EventType.REMOVING_ADAPTER) {
+    if (!this.#recording || eventType === EventType.REMOVING_ADAPTER || eventType === EventType.RESOLVE) {
+      return;
+    }
+    // A touch changes nothing, but as in Java EMF it still counts for the order in which the
+    // changed objects are kept, and so applied (`edit/set-command`).
+    if (notification.isTouch && (notifier instanceof Resource || feature === null)) {
       return;
     }
     if (notifier instanceof Resource) {
@@ -195,7 +200,7 @@ export class ChangeRecorder {
       this.#moved(notification);
       return;
     }
-    if (feature === null || eventType === EventType.RESOLVE) {
+    if (feature === null) {
       return;
     }
     const befores = this.#before.get(notifier) ?? [];
@@ -209,7 +214,7 @@ export class ChangeRecorder {
         befores.push({ feature, set: feature.unsettable ? notification.wasSet : old !== feature.defaultValue, value: old });
       }
     }
-    if (feature.isReference && (feature as EReference).containment) {
+    if (feature.isReference && (feature as EReference).containment && !notification.isTouch) {
       this.#moved(notification);
     }
   }

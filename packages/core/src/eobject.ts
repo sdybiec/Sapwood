@@ -827,7 +827,9 @@ function setContainerReference(child: BasicEObject, reference: EReference, conta
   const currentFeature = containingFeatureOf(child);
   const old = currentFeature === containment ? currentContainer : null;
   const wasSet = old !== null;
-  if (old === container && container !== null) {
+  // The same container again is a touch; so is null for an object that has no container at all
+  // (`containment/set-lists-with-inverses`).
+  if (old === container && (container !== null || currentContainer === null)) {
     notify(child, EventType.SET, reference, old, container, NO_INDEX, wasSet, true);
     return;
   }
