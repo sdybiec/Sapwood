@@ -100,7 +100,13 @@ public final class ChangeFormat {
   public static ObjectMapper idMapper() {
     EMFModule module = new EMFModule();
     module.configure(EMFModule.Feature.OPTION_USE_ID, true);
+    // As emfjson-jackson's default mapper writes dates, but always in UTC (ADR 0034): a date is
+    // a point in time, and the Sapwood Protocol writes it the same whatever zone the JVM runs in.
+    ObjectMapper defaults = EMFModule.setupDefaultMapper();
     ObjectMapper mapper = new ObjectMapper();
+    mapper.configure(com.fasterxml.jackson.databind.SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false);
+    mapper.setDateFormat(defaults.getDateFormat());
+    mapper.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
     mapper.registerModule(module);
     return mapper;
   }
