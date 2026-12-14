@@ -29,7 +29,7 @@ Sapwood for TypeScript is a clean-room implementation of Ecore: a small core wit
 | [`@sapwood/xmi`](packages/xmi) | XMI reader and writer | Browser, Node.js | Phase 2 complete |
 | [`@sapwood/change`](packages/change) | Change recorder, undo and redo, Sapwood Protocol change format, transactions | Browser, Node.js | Phase 2 complete |
 | `@sapwood/edit` | Editing domain, commands, command stack, validation | Browser, Node.js | Phase 3 |
-| `@sapwood/sync` | Sync client, local cache, pending queue | Browser | Phase 3 |
+| `@sapwood/sync` | Sync client, local cache, pending queue | Browser, Node.js | Phase 3 |
 | `@sapwood/react`, `@sapwood/signals` | UI bindings | Browser | Planned |
 | [`@sapwood/codegen`](packages/codegen) | Generator CLI: typed TypeScript classes from `.ecore` | Node.js | Phase 2 complete |
 | `@sapwood/modelhub` | EMF.cloud Model Hub adapter | Node.js, Theia | Planned |

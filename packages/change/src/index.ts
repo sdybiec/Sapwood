@@ -6,4 +6,11 @@
 export { ChangeRecorder } from "./recorder.js";
 export { ChangeDescription, FeatureChange, ListChange, ResourceChange, type ChangeKind } from "./model.js";
 export { Transactions } from "./transactions.js";
-export { CHANGE_NS_URI, changePackage, loadChangeDescription, saveChangeDescription } from "./emfjson.js";
+export {
+  CHANGE_NS_URI,
+  changePackage,
+  loadChangeDescription,
+  loadChangeDescriptionWithIds,
+  saveChangeDescription,
+  type ChangeSaveOptions,
+} from "./emfjson.js";

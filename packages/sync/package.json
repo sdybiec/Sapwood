@@ -1,0 +1,40 @@
+{
+  "name": "@sapwood/sync",
+  "version": "0.0.0",
+  "description": "Sapwood for TypeScript: the sync client for the Sapwood Protocol, with a pending queue and rebase by re-executing commands. One model. Every platform.",
+  "license": "EPL-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "emf",
+    "ecore",
+    "sync",
+    "collaboration",
+    "modeling",
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sdybiec/Sapwood.git",
+    "directory": "packages/sync"
+  },
+  "dependencies": {
+    "@sapwood/core": "0.0.0",
+    "@sapwood/change": "0.0.0",
+    "@sapwood/edit": "0.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run"
+  }
+}
