@@ -500,9 +500,9 @@ public final class ReferenceServer extends WebSocketServer {
 
   /**
    * Runs a server: {@code [--port n] [--http-port n] [--document uri file.json] [--evolution class
-   * dir] [--conformance dir] metamodel.ecore...}. The default port is 8080; port 0 picks a free one,
+   * dir] [--conformance dir] [--validate] metamodel.ecore...}. The default port is 8080; port 0 picks a free one,
    * which is printed. The HTTP fallback runs only with {@code --http-port}, and the live oracle only
-   * with it and {@code --conformance}.
+   * with it and {@code --conformance}. {@code --validate} rejects changes that add validation errors.
    */
   public static void main(String[] args) throws Exception {
     int port = 8080;
@@ -511,11 +511,13 @@ public final class ReferenceServer extends WebSocketServer {
     List<Evolution> evolutions = new ArrayList<>();
     Map<String, Path> documents = new HashMap<>();
     Path conformance = null;
+    boolean validate = false;
     for (int i = 0; i < args.length; i++) {
       switch (args[i]) {
         case "--port" -> port = Integer.parseInt(args[++i]);
         case "--http-port" -> httpPort = Integer.parseInt(args[++i]);
         case "--conformance" -> conformance = Path.of(args[++i]);
+        case "--validate" -> validate = true;
         case "--document" -> {
           String uri = args[++i];
           documents.put(uri, Path.of(args[++i]));
@@ -531,6 +533,7 @@ public final class ReferenceServer extends WebSocketServer {
       }
     }
     Workspace workspace = new Workspace(metamodels(metamodels), evolutions);
+    workspace.setValidating(validate);
     for (Map.Entry<String, Path> document : documents.entrySet()) {
       workspace.load(document.getKey(), Files.readAllBytes(document.getValue()));
     }

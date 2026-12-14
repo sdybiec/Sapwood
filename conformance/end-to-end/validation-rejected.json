@@ -1,0 +1,27 @@
+{
+  "id": "end-to-end/validation-rejected",
+  "description": "The server validates changes. A client adds a part whose ID another part already has: Java EMF's validation finds a duplicate ID the document did not have, so the server rejects the change as validation. The client drops the command and reports it, its document goes back to the server's, and its next change, which adds no error, is accepted.",
+  "metamodel": "metamodels/validation.ecore",
+  "initial": [
+    { "new": "Part", "values": { "id": "p1", "code": "a" } }
+  ],
+  "clients": ["a", "b"],
+  "steps": [
+    { "client": "a", "execute": { "kind": "addRoots", "values": [{ "new": "Part", "values": { "id": "p2", "code": "b" } }] } },
+    { "client": "a", "send": true, "replies": ["ack"] },
+    { "settle": true },
+    { "client": "b", "execute": { "kind": "addRoots", "values": [{ "new": "Part", "values": { "id": "p2", "code": "c" } }] } },
+    { "client": "b", "expect": [{ "object": "/2", "feature": "code", "value": "c" }] },
+    { "client": "b", "send": true, "replies": ["reject"] },
+    { "client": "b", "receive": ["reject"] },
+    { "client": "b", "dropped": ["validation"] },
+    { "client": "b", "pending": 0 },
+    { "client": "b", "execute": { "kind": "set", "target": "/", "feature": "code", "value": "z" } },
+    { "client": "b", "send": true, "replies": ["ack"] }
+  ],
+  "final": [
+    { "object": "/", "feature": "code", "value": "z" },
+    { "object": "/1", "feature": "id", "value": "p2" },
+    { "object": "/1", "feature": "code", "value": "b" }
+  ]
+}

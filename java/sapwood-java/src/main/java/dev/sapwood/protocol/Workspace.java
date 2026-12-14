@@ -39,6 +39,9 @@ import org.eclipse.emfcloud.jackson.resource.JsonUuidResource;
  * touches no object and feature changed since; otherwise it is rejected as a conflict.
  */
 public final class Workspace {
+
+  private boolean validating;
+
   /** What happened to a change. */
   public sealed interface Outcome permits Applied, Rejected {}
 
@@ -212,7 +215,9 @@ public final class Workspace {
         return new Rejected("conflict", overlaps.stream().map(each -> "changed since version " + base + ": " + each).toList());
       }
     }
-    description.apply();
+    Map<String, Integer> errorsBefore = validating ? errors(document.resource).counts() : null;
+    // Applied and turned into its own reverse, so a change that fails validation can be undone.
+    description.applyAndReverse();
     // Objects the change brought in keep the IDs the client gave them.
     read.ids().forEach(
         (object, id) -> {
@@ -220,10 +225,85 @@ public final class Workspace {
             document.resource.setID(object, id);
           }
         });
+    if (validating) {
+      List<String> introduced = errors(document.resource).introducedSince(errorsBefore);
+      if (!introduced.isEmpty()) {
+        description.apply();
+        return new Rejected("validation", introduced);
+      }
+    }
     document.version++;
     document.history.add(new Entry(document.version, change));
     document.touched.add(touched);
     return new Applied(document.version, change);
+  }
+
+  /**
+   * Whether changes are validated: a change is then rejected, with reason {@code validation}, when
+   * the document has an error after it that it did not have before. Errors are Java EMF's {@link
+   * org.eclipse.emf.ecore.util.Diagnostician}'s, with severity {@code ERROR}; an error is the same
+   * one before and after when it has the same source, code and objects. Off by default.
+   */
+  public synchronized void setValidating(boolean validating) {
+    this.validating = validating;
+  }
+
+  /** The errors Java EMF's validation finds in a resource, counted by what identifies each. */
+  private record Errors(Map<String, Integer> counts, Map<String, String> messages) {
+    /** The messages of the errors that are new since {@code before}, once for each new one. */
+    List<String> introducedSince(Map<String, Integer> before) {
+      List<String> introduced = new ArrayList<>();
+      counts.forEach(
+          (key, count) -> {
+            for (int i = before.getOrDefault(key, 0); i < count; i++) {
+              introduced.add(messages.get(key));
+            }
+          });
+      return introduced;
+    }
+  }
+
+  private Errors errors(JsonUuidResource resource) {
+    // Objects are named in messages by their class and ID, not by Java's object identity.
+    org.eclipse.emf.ecore.util.Diagnostician diagnostician =
+        new org.eclipse.emf.ecore.util.Diagnostician() {
+          @Override
+          public String getObjectLabel(EObject object) {
+            return label(resource, object);
+          }
+        };
+    Map<String, Integer> counts = new java.util.TreeMap<>();
+    Map<String, String> messages = new HashMap<>();
+    for (EObject root : resource.getContents()) {
+      collectErrors(diagnostician.validate(root), resource, counts, messages);
+    }
+    return new Errors(counts, messages);
+  }
+
+  private static void collectErrors(
+      org.eclipse.emf.common.util.Diagnostic diagnostic, JsonUuidResource resource, Map<String, Integer> counts, Map<String, String> messages) {
+    if (diagnostic.getChildren().isEmpty()) {
+      if (diagnostic.getSeverity() >= org.eclipse.emf.common.util.Diagnostic.ERROR) {
+        StringBuilder key = new StringBuilder(diagnostic.getSource()).append('#').append(diagnostic.getCode());
+        for (Object datum : diagnostic.getData()) {
+          key.append('|').append(
+              datum instanceof EStructuralFeature feature ? feature.getName()
+                  : datum instanceof EObject object ? label(resource, object)
+                  : String.valueOf(datum));
+        }
+        counts.merge(key.toString(), 1, Integer::sum);
+        messages.putIfAbsent(key.toString(), diagnostic.getMessage());
+      }
+      return;
+    }
+    for (org.eclipse.emf.common.util.Diagnostic child : diagnostic.getChildren()) {
+      collectErrors(child, resource, counts, messages);
+    }
+  }
+
+  private static String label(JsonUuidResource resource, EObject object) {
+    String id = object.eResource() == resource ? resource.getID(object) : null;
+    return object.eClass().getName() + " " + (id == null ? "(not in the document)" : id);
   }
 
   /**
