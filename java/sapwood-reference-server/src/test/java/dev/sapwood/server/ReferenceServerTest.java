@@ -365,4 +365,97 @@ class ReferenceServerTest {
     a.send(MAPPER.createObjectNode().put("type", "open").put("uri", URI_).put("nsURI", "urn:unknown"));
     assertEquals("error", a.next().get("type").asText());
   }
+
+  // The HTTP fallback.
+
+  private JsonNode http(String method, String path, JsonNode body, int status) throws Exception {
+    int httpPort = httpPort();
+    java.net.http.HttpRequest.Builder request =
+        java.net.http.HttpRequest.newBuilder(java.net.URI.create("http://localhost:" + httpPort + path));
+    request = body == null
+        ? request.method(method, java.net.http.HttpRequest.BodyPublishers.noBody())
+        : request.method(method, java.net.http.HttpRequest.BodyPublishers.ofString(MAPPER.writeValueAsString(body)));
+    java.net.http.HttpResponse<String> response =
+        HttpClient.newHttpClient().send(request.build(), java.net.http.HttpResponse.BodyHandlers.ofString());
+    assertEquals(status, response.statusCode(), response.body());
+    assertEquals("application/json", response.headers().firstValue("Content-Type").orElse(null));
+    return MAPPER.readTree(response.body());
+  }
+
+  private Integer httpPort;
+
+  private int httpPort() throws Exception {
+    if (httpPort == null) {
+      httpPort = server.startHttp(new InetSocketAddress("localhost", 0));
+    }
+    return httpPort;
+  }
+
+  @Test
+  void httpLoadsAndSavesAndWebSocketClientsHearOfIt() throws Exception {
+    Client a = new Client();
+    a.open(null);
+    createLibrary(a);
+
+    JsonNode snapshot = http("GET", "/resource?uri=" + URI_, null, 200);
+    assertEquals("snapshot", snapshot.get("type").asText());
+    assertEquals(1, snapshot.get("version").asInt());
+    assertEquals(server.workspace().snapshot(URI_), snapshot.get("document"));
+
+    // A change saved over HTTP: made by a second Java EMF client that loaded the snapshot.
+    Client b = new Client();
+    b.open(null);
+    JsonNode rename = b.edit(contents -> b.set(b.library0(), "name", "Town"));
+    ObjectNode change = MAPPER.createObjectNode().put("type", "change").put("uri", URI_)
+        .put("transaction", "h1").put("base", 1);
+    change.set("change", rename);
+    JsonNode ack = http("POST", "/change", change, 200);
+    assertEquals("ack", ack.get("type").asText(), ack.toString());
+    assertEquals("h1", ack.get("transaction").asText());
+    assertEquals(2, ack.get("version").asInt());
+
+    for (Client client : List.of(a, b)) {
+      JsonNode remote = client.next();
+      assertEquals("remote", remote.get("type").asText());
+      assertEquals("http", remote.get("author").asText());
+      client.apply(remote.get("change"));
+      assertEquals(server.workspace().snapshot(URI_), client.document());
+    }
+
+    JsonNode delta = http("GET", "/resource?uri=" + URI_ + "&version=1", null, 200);
+    assertEquals("delta", delta.get("type").asText());
+    assertEquals(1, delta.get("changes").size());
+    assertEquals(2, delta.get("changes").get(0).get("version").asInt());
+  }
+
+  @Test
+  void httpStaleChangeIsRejected() throws Exception {
+    Client a = new Client();
+    a.open(null);
+    createLibrary(a);
+    String id = a.resource.getID(a.library0());
+    JsonNode first = a.edit(contents -> a.set(a.library0(), "name", "Town"));
+    assertEquals("ack", a.change("t2", 1, first).get("type").asText());
+
+    Client c = new Client();
+    c.open(null);
+    // c is at version 2; a change made against version 1 to the same feature conflicts.
+    JsonNode second = c.edit(contents -> c.set(c.resource.getEObject(id), "name", "Village"));
+    ObjectNode change = MAPPER.createObjectNode().put("type", "change").put("uri", URI_)
+        .put("transaction", "h2").put("base", 1);
+    change.set("change", second);
+    JsonNode reject = http("POST", "/change", change, 200);
+    assertEquals("reject", reject.get("type").asText(), reject.toString());
+    assertEquals("conflict", reject.get("reason").asText());
+    assertEquals("h2", reject.get("transaction").asText());
+  }
+
+  @Test
+  void httpErrors() throws Exception {
+    assertEquals("error", http("GET", "/resource", null, 400).get("type").asText());
+    assertEquals("error", http("GET", "/resource?uri=x&nsURI=http://nowhere", null, 400).get("type").asText());
+    assertEquals("error", http("POST", "/change", MAPPER.createObjectNode().put("uri", URI_), 400).get("type").asText());
+    assertEquals("error", http("DELETE", "/resource?uri=x", null, 404).get("type").asText());
+    assertEquals("error", http("GET", "/elsewhere", null, 404).get("type").asText());
+  }
 }
