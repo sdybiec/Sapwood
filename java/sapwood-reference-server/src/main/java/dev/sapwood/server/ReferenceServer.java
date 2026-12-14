@@ -157,6 +157,17 @@ public final class ReferenceServer extends WebSocketServer {
     if (nsURI != null && workspace.resourceSet().getPackageRegistry().getEPackage(nsURI) == null) {
       return error("unknown metamodel: " + nsURI);
     }
+    // A different hash for the same nsURI: one side holds an unpublished or altered metamodel (ADR 0038).
+    String hash = message.path("hash").asText(null);
+    if (hash != null) {
+      if (nsURI == null) {
+        return error("a metamodel hash needs its nsURI");
+      }
+      String ours = workspace.hash(nsURI).orElseThrow();
+      if (!ours.equals(hash)) {
+        return error("metamodel hash mismatch for " + nsURI + ": the server has " + ours);
+      }
+    }
     // The version handshake: a client with an older version of the document's metamodel is told to upgrade.
     Optional<String> held = workspace.nsURI(uri);
     if (nsURI != null && held.isPresent() && !held.get().equals(nsURI)) {
@@ -323,6 +334,9 @@ public final class ReferenceServer extends WebSocketServer {
         ObjectNode message = mapper.createObjectNode();
         if (query.containsKey("nsURI")) {
           message.put("nsURI", query.get("nsURI"));
+        }
+        if (query.containsKey("hash")) {
+          message.put("hash", query.get("hash"));
         }
         if (query.containsKey("version")) {
           try {

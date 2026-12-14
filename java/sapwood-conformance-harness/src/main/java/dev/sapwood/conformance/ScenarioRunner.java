@@ -865,6 +865,11 @@ final class ScenarioRunner {
         }
         return result;
       }
+      case "metamodelHash" -> {
+        // Sapwood for Java's hash of a registered package (ADR 0038).
+        return mapper.getNodeFactory()
+            .textNode(dev.sapwood.protocol.MetamodelHash.of(metamodels.byNsURI(step.get("nsURI").asText())));
+      }
       case "dumpPackage" -> {
         List<String> exclude = new ArrayList<>();
         if (step.has("exclude")) {

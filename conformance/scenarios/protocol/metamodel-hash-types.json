@@ -1,0 +1,12 @@
+{
+  "id": "protocol/metamodel-hash-types",
+  "level": 2,
+  "metamodel": "metamodels/catalog.ecore",
+  "description": "The content hash of a package with enums, data types and default values.",
+  "steps": [
+    {
+      "op": "metamodelHash",
+      "nsURI": "http://sapwood.example/conformance/catalog/1.0.0"
+    }
+  ]
+}

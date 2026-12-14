@@ -1,0 +1,23 @@
+{
+  "scenario" : "protocol/metamodel-hash-nested",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "result" : "sha256:108b64169eb0ac4edcc28ffb31e25b0360353adae63f5277e273571b3d97af43",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "sha256:e89ca448263bd8a09bdcf30c7787e54ab4931ce122fe59f8325c59c0ba649b99",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "sha256:60979752b26055b0c7eadd20d32a45ecafa332c103901ce446e8f34111fc6c37",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "sha256:8c28da2c93afd74c9a78c0db7037e42a363060132315102f4a84d9fa39454f94",
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

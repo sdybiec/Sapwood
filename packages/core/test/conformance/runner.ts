@@ -2,6 +2,7 @@
 // Java harness records (conformance/README.md).
 
 import {
+  metamodelHash,
   BasicEObject,
   create,
   EContentAdapter,
@@ -542,6 +543,14 @@ export class ScenarioRunner {
       }
       case "featureIds":
         return this.#eClass(step).eAllStructuralFeatures.map((f) => f.name);
+      case "metamodelHash": {
+        // Sapwood for TypeScript's hash of a registered package (ADR 0038).
+        const hashed = this.#registry.getEPackage(step["nsURI"] as string);
+        if (hashed === null) {
+          throw new Error(`unknown package ${String(step["nsURI"])}`);
+        }
+        return metamodelHash(hashed);
+      }
       case "dumpPackage": {
         const pkg = this.#registry.getEPackage(step["nsURI"] as string);
         if (pkg === null) {

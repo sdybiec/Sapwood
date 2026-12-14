@@ -1,0 +1,12 @@
+{
+  "id": "protocol/metamodel-hash-annotations",
+  "level": 2,
+  "metamodel": "metamodels/groups.ecore",
+  "description": "The content hash of a package with annotations and feature maps.",
+  "steps": [
+    {
+      "op": "metamodelHash",
+      "nsURI": "http://sapwood.example/conformance/groups/1.0.0"
+    }
+  ]
+}

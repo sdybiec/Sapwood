@@ -6,7 +6,7 @@ import type { JsonValue } from "@sapwood/core";
  * its `uri`.
  */
 export type ClientMessage =
-  | { type: "open"; uri: string; version?: number; nsURI?: string }
+  | { type: "open"; uri: string; version?: number; nsURI?: string; hash?: string }
   | { type: "change"; uri: string; transaction: string; base: number; change: JsonValue }
   | { type: "close"; uri: string }
   | { type: "upgrade"; uri: string; target?: string; document?: JsonValue };

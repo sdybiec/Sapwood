@@ -1,0 +1,11 @@
+{
+  "scenario" : "protocol/metamodel-hash-types",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "result" : "sha256:2b6b7b40f2e77bc598d6b7928997bec23d95a9b657417c0506bb0c4115050b45",
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

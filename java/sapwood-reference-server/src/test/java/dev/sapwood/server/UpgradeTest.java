@@ -37,11 +37,12 @@ class UpgradeTest {
           + "\"items\":[{\"@id\":\"i1\",\"title\":\"Emma\"},{\"@id\":\"i2\",\"title\":\"Persuasion\"}]}";
 
   ReferenceServer server;
+  Workspace workspace;
   int port;
 
   @BeforeEach
   void start() throws Exception {
-    Workspace workspace = new Workspace(List.of(), List.of(new ShelfEvolution().apply(MODELS)));
+    workspace = new Workspace(List.of(), List.of(new ShelfEvolution().apply(MODELS)));
     workspace.load(URI_, OLD_DOCUMENT.getBytes(StandardCharsets.UTF_8));
     server = new ReferenceServer(new InetSocketAddress("localhost", 0), workspace);
     port = server.startAndWait();
@@ -106,6 +107,24 @@ class UpgradeTest {
   void openWithTheDocumentsVersionGivesASnapshot() throws Exception {
     JsonNode reply = new Client().ask(open(V1));
     assertEquals("snapshot", reply.get("type").asText(), reply.toString());
+  }
+
+  @Test
+  void openChecksTheMetamodelHash() throws Exception {
+    String hash = dev.sapwood.protocol.MetamodelHash.of(workspace.resourceSet().getPackageRegistry().getEPackage(V1));
+    assertEquals(hash, workspace.hash(V1).orElseThrow());
+    Client client = new Client();
+    JsonNode right = client.ask(open(V1).put("hash", hash));
+    assertEquals("snapshot", right.get("type").asText(), right.toString());
+
+    Client other = new Client();
+    JsonNode wrong = other.ask(open(V1).put("hash", "sha256:00"));
+    assertEquals("error", wrong.get("type").asText(), wrong.toString());
+    assertTrue(wrong.get("message").asText().contains("metamodel hash mismatch"), wrong.toString());
+    assertEquals(URI_, wrong.get("uri").asText());
+
+    JsonNode bare = other.ask(MAPPER.createObjectNode().put("type", "open").put("uri", URI_).put("hash", hash));
+    assertTrue(bare.get("message").asText().contains("needs its nsURI"), bare.toString());
   }
 
   @Test
