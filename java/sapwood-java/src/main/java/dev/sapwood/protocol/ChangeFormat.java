@@ -1,16 +1,23 @@
 package dev.sapwood.protocol;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.function.Function;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.change.ChangeDescription;
 import org.eclipse.emf.ecore.change.FeatureChange;
 import org.eclipse.emf.ecore.change.ListChange;
+import org.eclipse.emf.ecore.change.ResourceChange;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.util.EcoreUtil;
+import org.eclipse.emfcloud.jackson.module.EMFModule;
 import org.eclipse.emfcloud.jackson.resource.JsonResource;
 import org.eclipse.emfcloud.jackson.resource.JsonResourceFactory;
 
@@ -30,10 +37,34 @@ public final class ChangeFormat {
    * @param resourceSet the resource set of the model the description is about
    */
   public static byte[] write(ChangeDescription change, URI uri, ResourceSet resourceSet) {
-    JsonResource resource = (JsonResource) new JsonResourceFactory().createResource(uri);
+    return write(change, uri, resourceSet, null);
+  }
+
+  /**
+   * Writes a change description as emfjson, with an {@code _id} on each object it brings into
+   * the model, so that the object keeps its identity on the other side.
+   *
+   * @param ids the ID of each object the description holds, or null for none; it is asked for the
+   *     objects to attach and everything they contain
+   */
+  public static byte[] write(
+      ChangeDescription change, URI uri, ResourceSet resourceSet, Function<EObject, String> ids) {
+    JsonResource resource =
+        ids == null
+            ? (JsonResource) new JsonResourceFactory().createResource(uri)
+            : new JsonResource(uri, idMapper());
     // In the resource set only for the save, so that it never shows up as a model resource.
     resourceSet.getResources().add(resource);
     resource.getContents().add(change);
+    if (ids != null) {
+      for (Iterator<EObject> all = change.eAllContents(); all.hasNext(); ) {
+        EObject object = all.next();
+        String id = ids.apply(object);
+        if (id != null) {
+          resource.setID(object, id);
+        }
+      }
+    }
     try {
       ByteArrayOutputStream out = new ByteArrayOutputStream();
       resource.save(out, null);
@@ -58,7 +89,30 @@ public final class ChangeFormat {
    * @param resourceSet the resource set of the model the description is about
    */
   public static ChangeDescription read(byte[] document, URI uri, ResourceSet resourceSet) {
-    JsonResource resource = (JsonResource) new JsonResourceFactory().createResource(uri);
+    return readWithIds(document, uri, resourceSet).change();
+  }
+
+  /** A change description read back, and the IDs its document gave the objects it holds. */
+  /**
+   * The emfjson mapper for documents whose objects carry their ID as {@code "@id"}: the
+   * Sapwood Protocol's resources and change descriptions.
+   */
+  public static ObjectMapper idMapper() {
+    EMFModule module = new EMFModule();
+    module.configure(EMFModule.Feature.OPTION_USE_ID, true);
+    ObjectMapper mapper = new ObjectMapper();
+    mapper.registerModule(module);
+    return mapper;
+  }
+
+  public record Read(ChangeDescription change, Map<EObject, String> ids) {}
+
+  /**
+   * Reads a change description from emfjson as {@link #read} does, and the {@code _id} of each
+   * object it holds, for the resource those objects join to take over.
+   */
+  public static Read readWithIds(byte[] document, URI uri, ResourceSet resourceSet) {
+    JsonResource resource = new JsonResource(uri, idMapper());
     resourceSet.getResources().add(resource);
     try {
       resource.load(new ByteArrayInputStream(document), null);
@@ -81,8 +135,22 @@ public final class ChangeFormat {
                   }
                 }
               });
+      // A change to a resource's contents names the resource by URI: find it in the resource set.
+      for (ResourceChange resourceChange : change.getResourceChanges()) {
+        if (resourceChange.getResource() == null && resourceChange.getResourceURI() != null) {
+          resourceChange.setResource(resourceSet.getResource(URI.createURI(resourceChange.getResourceURI()), false));
+        }
+      }
+      Map<EObject, String> ids = new IdentityHashMap<>();
+      for (Iterator<EObject> all = change.eAllContents(); all.hasNext(); ) {
+        EObject object = all.next();
+        String id = resource.getEObjectToIDMap().get(object);
+        if (id != null) {
+          ids.put(object, id);
+        }
+      }
       resource.getContents().clear();
-      return change;
+      return new Read(change, ids);
     } catch (IOException e) {
       throw new UncheckedIOException(e);
     } finally {

@@ -4,9 +4,9 @@ The Java side of Sapwood. It uses Java EMF as a library rather than replacing it
 
 | Module | Role | Status |
 | --- | --- | --- |
-| `sapwood-java` | Protocol adapter over Java EMF: maps EMF change descriptions to and from the Sapwood Protocol | `ChangeFormat` reads and writes the change format; session messages come with the reference server (phase 3) |
+| `sapwood-java` | Protocol adapter over Java EMF: maps EMF change descriptions to and from the Sapwood Protocol | `ChangeFormat` reads and writes the change format; `Workspace` applies clients' changes with versions and conflict checks (ADR 0030) |
 | `sapwood-conformance-harness` | Runs conformance scenarios on Java EMF, on emfjson-jackson for the emfjson format and on EMF.Edit for commands, and records traces | Records scenario traces (see `conformance/README.md`) |
-| `sapwood-reference-server` | Minimal sync server for end-to-end tests; runs Cambium to upgrade older documents | Planned (phase 3) |
+| `sapwood-reference-server` | Minimal sync server for end-to-end tests; runs Cambium to upgrade older documents | Serves `open`, `change` and `close` over WebSocket (ADR 0030); upgrades not yet |
 
 Requirements: Java 17 and Maven 3.9.
 
@@ -18,5 +18,7 @@ received.apply();
 ```
 
 `ChangeFormat.read` resolves the description's references against the resource set, so applying it puts the model's own objects in place, not proxies. The conformance harness records the `change/emfjson*` scenarios through this class, so what it writes is what Sapwood for TypeScript is checked against. Its own tests run with `mvn -pl sapwood-java test` in `java/`.
+
+Run the reference server with `mvn -pl sapwood-reference-server exec:java -Dexec.args="--port 8080 ../conformance/metamodels/library.ecore"` in `java/` (after `mvn install -DskipTests`); `--document <uri> <file.json>` loads an emfjson document at start, and port 0 picks a free port. Its end-to-end tests run with `mvn -pl sapwood-reference-server test`.
 
 The reference server is test infrastructure: it is started by the test runner, keeps models in memory or plain XMI files, and is not hardened for production.

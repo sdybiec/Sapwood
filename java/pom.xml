@@ -13,6 +13,7 @@
   <modules>
     <module>sapwood-java</module>
     <module>sapwood-conformance-harness</module>
+    <module>sapwood-reference-server</module>
   </modules>
 
   <properties>
@@ -26,5 +27,7 @@
     <jackson.version>2.18.2</jackson.version>
     <emfjson.version>2.3.0</emfjson.version>
     <junit.version>5.11.4</junit.version>
+    <java-websocket.version>1.6.0</java-websocket.version>
+    <slf4j.version>2.0.13</slf4j.version>
   </properties>
 </project>
