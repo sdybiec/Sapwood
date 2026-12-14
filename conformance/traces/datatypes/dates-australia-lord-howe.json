@@ -1,0 +1,61 @@
+{
+  "scenario" : "datatypes/dates-australia-lord-howe",
+  "oracle" : "Java EMF unknown",
+  "steps" : [
+    {
+      "result" : {
+        "value" : {
+          "date" : 1775315700000
+        },
+        "literal" : "2026-04-05T01:45:00.000+1030"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1791042300000
+        },
+        "literal" : "2026-10-04T02:45:00.000+1100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1768471200000
+        },
+        "literal" : "2026-01-15T21:00:00.000+1100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1784109600000
+        },
+        "literal" : "2026-07-15T20:30:00.000+1030"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -3786782400000
+        },
+        "literal" : "1850-01-01T22:30:00.000+1030"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -3771144000000
+        },
+        "literal" : "1850-07-01T22:30:00.000+1030"
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

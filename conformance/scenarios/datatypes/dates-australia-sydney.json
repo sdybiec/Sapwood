@@ -1,0 +1,44 @@
+{
+  "id": "datatypes/dates-australia-sydney",
+  "level": 1,
+  "description": "EDate literals in Australia/Sydney, where daylight saving is in January: the overlap in April and the gap in October.",
+  "metamodel": "metamodels/catalog.ecore",
+  "timeZone": "Australia/Sydney",
+  "steps": [
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-01-15T10:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-07-15T10:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-04-05T02:30:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-04-05T01:59:59.999"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-10-04T02:30:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-10-04T01:59:59.999"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1850-01-15T10:00:00.000+0000"
+    }
+  ]
+}

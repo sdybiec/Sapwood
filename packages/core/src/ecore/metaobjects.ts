@@ -17,6 +17,7 @@ import {
 import { illegalArgument, indexOutOfBounds, unsupported, wrongType } from "../errors.js";
 import { EventType, NO_INDEX } from "../notification.js";
 import { Decimal } from "../decimal.js";
+import type { ConversionOptions } from "../time-zone.js";
 import {
   convertToString,
   createFromString,
@@ -597,16 +598,22 @@ export class EFactory extends EModelElement {
     return factoryHooks.create(eClass);
   }
 
-  /** Reads a value of a data type of this factory's package from its text. */
-  createFromString(dataType: EDataType, literal: string | null): unknown {
+  /**
+   * Reads a value of a data type of this factory's package from its text. `options.timeZone` is
+   * the zone a date literal without an offset is read in; UTC by default.
+   */
+  createFromString(dataType: EDataType, literal: string | null, options: ConversionOptions = {}): unknown {
     this.#check(dataType);
-    return createFromString(dataType, literal);
+    return createFromString(dataType, literal, options);
   }
 
-  /** Writes a value of a data type of this factory's package as text. */
-  convertToString(dataType: EDataType, value: unknown): string | null {
+  /**
+   * Writes a value of a data type of this factory's package as text. `options.timeZone` is the
+   * zone a date is written in; UTC by default.
+   */
+  convertToString(dataType: EDataType, value: unknown, options: ConversionOptions = {}): string | null {
     this.#check(dataType);
-    return convertToString(dataType, value);
+    return convertToString(dataType, value, options);
   }
 
   /**

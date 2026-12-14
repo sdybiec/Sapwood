@@ -1,0 +1,70 @@
+{
+  "scenario" : "datatypes/dates-australia-sydney",
+  "oracle" : "Java EMF unknown",
+  "steps" : [
+    {
+      "result" : {
+        "value" : {
+          "date" : 1768431600000
+        },
+        "literal" : "2026-01-15T10:00:00.000+1100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1784073600000
+        },
+        "literal" : "2026-07-15T10:00:00.000+1000"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1775320200000
+        },
+        "literal" : "2026-04-05T02:30:00.000+1000"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1775314799999
+        },
+        "literal" : "2026-04-05T01:59:59.999+1100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1791045000000
+        },
+        "literal" : "2026-10-04T03:30:00.000+1100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1791043199999
+        },
+        "literal" : "2026-10-04T01:59:59.999+1000"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -3785580000000
+        },
+        "literal" : "1850-01-15T20:00:00.000+1000"
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "datatypes/dates-africa-casablanca",
+  "level": 1,
+  "description": "EDate literals in Africa/Casablanca, an hour ahead except during Ramadan, and at its standard offset before 1900.",
+  "metamodel": "metamodels/catalog.ecore",
+  "timeZone": "Africa/Casablanca",
+  "steps": [
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-01-15T10:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-03-01T10:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-07-15T10:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-07-15T10:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1850-07-01T12:00:00.000+0000"
+    }
+  ]
+}

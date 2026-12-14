@@ -1,0 +1,97 @@
+{
+  "id": "emfjson/dates-time-zones",
+  "level": 1,
+  "description": "emfjson written and read in America/St_Johns: dates are local times without an offset, from the whole offset including the seconds of local mean time; reading puts them back in the zone.",
+  "metamodel": "metamodels/catalog.ecore",
+  "timeZone": "America/St_Johns",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.json"
+    },
+    {
+      "op": "create",
+      "class": "Sample",
+      "as": "s"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "s"
+      }
+    },
+    {
+      "op": "set",
+      "target": "s",
+      "feature": "when",
+      "value": {
+        "date": 1784109600123
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "s",
+      "feature": "whens",
+      "values": [
+        {
+          "date": 1768471200000
+        },
+        {
+          "date": -1564747200000
+        },
+        {
+          "date": -2208988800000
+        },
+        {
+          "date": -3773736000000
+        },
+        {
+          "date": 1793509200000
+        }
+      ]
+    },
+    {
+      "op": "save",
+      "resource": "rA"
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/b.json"
+    },
+    {
+      "op": "load",
+      "resource": "rB",
+      "json": {
+        "eClass": "http://sapwood.example/conformance/catalog/1.0.0#//Sample",
+        "when": "2026-07-15T07:30:00",
+        "whens": [
+          "1920-06-01T09:29:08",
+          "1900-01-01T00:00:00",
+          "2026-03-08T02:30:00",
+          "2026-11-01T01:30:00",
+          "2026-01-15T10:00:00.5"
+        ]
+      },
+      "names": {
+        "t": "/"
+      }
+    },
+    {
+      "op": "get",
+      "target": "t",
+      "feature": "when"
+    },
+    {
+      "op": "get",
+      "target": "t",
+      "feature": "whens"
+    },
+    {
+      "op": "save",
+      "resource": "rB"
+    }
+  ]
+}

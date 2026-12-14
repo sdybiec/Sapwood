@@ -51,6 +51,8 @@ Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.m
 
 A scenario's metamodel is registered in its resource set with the packages nested in it, each under its own namespace; `"nestedPackages": false` registers the outer package only.
 
+A scenario is recorded in UTC unless it names a Java time zone ID in `"timeZone"`, such as `"Europe/Berlin"` or `"GMT+05:30"`. The recorder runs such scenarios in a JVM of its own started in that zone, since Java EMF and emfjson-jackson write and read dates in the JVM's default zone; the TypeScript runner passes the zone to Sapwood as the `timeZone` option (ADR 0028).
+
 | Op | Fields | Result |
 | --- | --- | --- |
 | `create` | `class`, `as`, optional `package` (nsURI) | none |

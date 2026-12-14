@@ -41,6 +41,6 @@ From the specification's open questions and carried over from phase 2:
 - **Package boundaries**: whether the editing domain is part of the core or the separate `@sapwood/edit` package drafted in the specification.
 - **Reference server scope**: a minimal standalone server, or also run the suite against EMF.cloud's Java Model Server.
 - **Bindery interface**: whether the TypeScript Bindery interface lives here or in Bindery.
-- **Time zone of `EDate` literals**: Sapwood writes UTC; Java EMF writes the JVM's zone.
+- **Time zone of `EDate` literals**: decided (December 2026). UTC by default, and a `timeZone` option for files written by Java EMF in another zone (ADR 0028).
 - **Metamodel export format**: the evolution manifest's exact format, to be agreed with Cambium.
 - **EMF baseline**: how behavior changes in later Java EMF releases are tracked.

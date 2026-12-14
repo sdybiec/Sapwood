@@ -1,0 +1,52 @@
+{
+  "scenario" : "datatypes/dates-america-caracas",
+  "oracle" : "Java EMF unknown",
+  "steps" : [
+    {
+      "result" : {
+        "value" : {
+          "date" : 1197180900000
+        },
+        "literal" : "2007-12-09T02:15:00.000-0400"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1197184500000
+        },
+        "literal" : "2007-12-09T02:45:00.000-0430"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1462086900000
+        },
+        "literal" : "2016-05-01T03:15:00.000-0400"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1262347200000
+        },
+        "literal" : "2010-01-01T07:30:00.000-0430"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -3771144000000
+        },
+        "literal" : "1850-07-01T08:00:00.000-0400"
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

@@ -1,6 +1,7 @@
 import { namedSegment, positionalSegment } from "./ecore/fragments.js";
 import { createFromString, isSinglePrecision, singleLiteral, valueKind } from "./ecore/data-types.js";
 import { Decimal } from "./decimal.js";
+import { type Zone, zoneOf } from "./time-zone.js";
 import {
   EClass,
   EEnumLiteral,
@@ -50,12 +51,20 @@ export interface EmfJsonSaveOptions {
    * References use IDs as fragments either way.
    */
   useIds?: boolean;
+  /**
+   * The time zone dates are written in, as local times without an offset: `UTC` (the default), an
+   * offset such as `+01:00`, or an IANA name such as `Europe/Berlin`. emfjson-jackson writes the
+   * Java machine's zone (ADR 0028).
+   */
+  timeZone?: string;
 }
 
 /** Options for {@link loadEmfJson}, named after emfjson-jackson's. */
 export interface EmfJsonLoadOptions {
   /** Read `@id` as the object's ID in the resource. Default false: `@id` is an unknown property. */
   useIds?: boolean;
+  /** The time zone dates are read in; UTC by default. See {@link EmfJsonSaveOptions.timeZone}. */
+  timeZone?: string;
 }
 
 const CLASS_KEY = "eClass";
@@ -121,31 +130,47 @@ export function parseEmfJson(text: string): JsonValue {
   return new Parser(text).document();
 }
 
+/** Options for {@link createEmfJsonFormat}: those of saving and loading that make sense for both. */
+export interface EmfJsonFormatOptions {
+  /** The time zone dates are written and read in; UTC by default. */
+  timeZone?: string;
+}
+
 /**
- * emfjson as a resource format: UTF-8 JSON text. Registered for the `application/json` content
- * type and the `json` extension.
+ * emfjson as a resource format with options, for example
+ * `createEmfJsonFormat({ timeZone: "Europe/Berlin" })`.
  */
-export const emfJsonFormat: ResourceFormat = {
-  contentType: "application/json",
-  read(resource, contents) {
-    let document: JsonValue;
-    try {
-      document = parseEmfJson(new TextDecoder("utf-8", { fatal: true }).decode(contents));
-    } catch (e) {
-      // Text that cannot be read is a failed load like any other: the resource counts as loaded.
-      internalBeginLoad(resource);
-      internalEndLoad(resource);
-      throw e instanceof TypeError ? illegalArgument("the document is not UTF-8 text") : e;
-    }
-    loadEmfJson(resource, document);
-  },
-  write(resource) {
-    return new TextEncoder().encode(stringifyEmfJson(saveEmfJson(resource)));
-  },
-  rootNsURI(contents) {
-    return emfJsonRootNsURI(contents);
-  },
-};
+export function createEmfJsonFormat(options: EmfJsonFormatOptions = {}): ResourceFormat {
+  zoneOf(options.timeZone);
+  const zone = options.timeZone === undefined ? {} : { timeZone: options.timeZone };
+  return {
+    contentType: "application/json",
+    read(resource, contents) {
+      let document: JsonValue;
+      try {
+        document = parseEmfJson(new TextDecoder("utf-8", { fatal: true }).decode(contents));
+      } catch (e) {
+        // Text that cannot be read is a failed load like any other: the resource counts as loaded.
+        internalBeginLoad(resource);
+        internalEndLoad(resource);
+        throw e instanceof TypeError ? illegalArgument("the document is not UTF-8 text") : e;
+      }
+      loadEmfJson(resource, document, zone);
+    },
+    write(resource) {
+      return new TextEncoder().encode(stringifyEmfJson(saveEmfJson(resource, zone)));
+    },
+    rootNsURI(contents) {
+      return emfJsonRootNsURI(contents);
+    },
+  };
+}
+
+/**
+ * emfjson as a resource format: UTF-8 JSON text, dates in UTC. Registered for the
+ * `application/json` content type and the `json` extension.
+ */
+export const emfJsonFormat: ResourceFormat = createEmfJsonFormat();
 
 /**
  * The namespace URI of an emfjson document's first root: the package part of the first `eClass`
@@ -312,9 +337,11 @@ class Writer {
   readonly #types: boolean;
   readonly #defaults: boolean;
   readonly #ids: boolean;
+  readonly #zone: Zone;
 
   constructor(resource: Resource, options: EmfJsonSaveOptions) {
     this.#resource = resource;
+    this.#zone = zoneOf(options.timeZone);
     this.#ids = options.useIds ?? false;
     this.#types = options.serializeTypes ?? true;
     this.#defaults = options.serializeDefaultValues ?? false;
@@ -348,10 +375,10 @@ class Writer {
         const value = object.eGet(feature);
         const single = isSingle(feature);
         out[feature.name] = feature.many
-          ? (value as EList<unknown>).toArray().map((each) => toJson(each, single))
-          : toJson(value, single);
+          ? (value as EList<unknown>).toArray().map((each) => toJson(each, single, this.#zone))
+          : toJson(value, single, this.#zone);
       } else if (this.#defaults && !feature.many && feature.defaultValue != null) {
-        out[feature.name] = toJson(feature.defaultValue, isSingle(feature));
+        out[feature.name] = toJson(feature.defaultValue, isSingle(feature), this.#zone);
       }
     }
     return out;
@@ -370,7 +397,7 @@ class Writer {
   #map(object: EObject, reference: EReference, map: MapFeatures): JsonObject {
     const out: JsonObject = {};
     for (const entry of object.eGet(reference) as EList<EObject>) {
-      out[String(toJson(entry.eGet(map.key)))] = toJson(entry.eGet(map.value));
+      out[String(toJson(entry.eGet(map.key), false, this.#zone))] = toJson(entry.eGet(map.value), false, this.#zone);
     }
     return out;
   }
@@ -404,9 +431,11 @@ class Reader {
   readonly #pending: { holder: EObject; reference: EReference; entries: JsonValue[] }[] = [];
 
   readonly #ids: boolean;
+  readonly #zone: Zone;
 
   constructor(resource: Resource, options: EmfJsonLoadOptions) {
     this.#resource = resource;
+    this.#zone = zoneOf(options.timeZone);
     this.#ids = options.useIds ?? false;
     this.#registry = resource.resourceSet?.packageRegistry ?? globalRegistry;
   }
@@ -586,7 +615,7 @@ class Reader {
       case "char":
         return typeof entry === "string" && [...entry].length === 1 ? entry : refuse();
       case "date":
-        return dateFrom(entry) ?? refuse();
+        return dateFrom(entry, this.#zone) ?? refuse();
       case "bytes":
         return bytesFrom(entry) ?? refuse();
       default:
@@ -654,13 +683,13 @@ function isSingle(feature: EStructuralFeature): boolean {
  * it. A single-precision number is written as the shortest number that reads back as the same
  * float, as Java writes a float (`emfjson/save-decimals`).
  */
-function toJson(value: unknown, single = false): JsonValue {
+function toJson(value: unknown, single: boolean, zone: Zone): JsonValue {
   if (value instanceof EEnumLiteral) {
     return value.literal;
   }
   if (value instanceof Date) {
-    // Seconds precision with no zone; always UTC here. See docs/decisions/0006.
-    return value.toISOString().slice(0, 19);
+    // Seconds precision with no offset, in the zone of the save (docs/decisions/0006 and 0028).
+    return new Date(value.getTime() + zone.offsetAt(value.getTime())).toISOString().slice(0, 19);
   }
   if (value instanceof Uint8Array) {
     return [...value].map((byte) => byte.toString(16).padStart(2, "0").toUpperCase()).join("");
@@ -676,8 +705,8 @@ function toJson(value: unknown, single = false): JsonValue {
   return value as JsonValue;
 }
 
-/** A date from epoch milliseconds or `yyyy-MM-ddTHH:mm:ss`, read as UTC; a fraction is ignored. */
-function dateFrom(entry: JsonValue): Date | null {
+/** A date from epoch milliseconds or `yyyy-MM-ddTHH:mm:ss`, read in a zone; a fraction is ignored. */
+function dateFrom(entry: JsonValue, zone: Zone): Date | null {
   if (typeof entry === "number") {
     return new Date(entry);
   }
@@ -686,7 +715,7 @@ function dateFrom(entry: JsonValue): Date | null {
     return null;
   }
   const [, year, month, day, hour, minute, second] = match.map(Number) as number[];
-  return new Date(Date.UTC(year as number, (month as number) - 1, day, hour, minute, second));
+  return new Date(zone.instantOf(Date.UTC(year as number, (month as number) - 1, day, hour, minute, second)));
 }
 
 function bytesFrom(entry: JsonValue): Uint8Array | null {

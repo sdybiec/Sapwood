@@ -71,11 +71,13 @@ export {
   ETypeParameter,
 } from "./ecore/metaobjects.js";
 export {
+  createEmfJsonFormat,
   emfJsonFormat,
   loadEmfJson,
   parseEmfJson,
   saveEmfJson,
   stringifyEmfJson,
+  type EmfJsonFormatOptions,
   type EmfJsonLoadOptions,
   type EmfJsonSaveOptions,
   type JsonValue,
@@ -93,3 +95,4 @@ export { URI } from "./uri.js";
 export { Decimal } from "./decimal.js";
 export { formatSupport } from "./format-support.js";
 export type { DataTypeConversion } from "./ecore/data-types.js";
+export type { ConversionOptions } from "./time-zone.js";

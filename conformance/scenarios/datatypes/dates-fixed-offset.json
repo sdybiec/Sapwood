@@ -1,0 +1,29 @@
+{
+  "id": "datatypes/dates-fixed-offset",
+  "level": 1,
+  "description": "EDate literals in a zone with a fixed offset, GMT+05:30.",
+  "metamodel": "metamodels/catalog.ecore",
+  "timeZone": "GMT+05:30",
+  "steps": [
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-07-15T10:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-07-15T10:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1850-07-01T12:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1500-07-01T12:00:00.000+0000"
+    }
+  ]
+}

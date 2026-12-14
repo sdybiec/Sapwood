@@ -1,0 +1,61 @@
+{
+  "scenario" : "datatypes/dates-pacific-apia",
+  "oracle" : "Java EMF unknown",
+  "steps" : [
+    {
+      "result" : {
+        "value" : {
+          "date" : 1325239199000
+        },
+        "literal" : "2011-12-29T23:59:59.000-1000"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1325282400000
+        },
+        "literal" : "2011-12-31T12:00:00.000+1400"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1325239200000
+        },
+        "literal" : "2011-12-31T00:00:00.000+1400"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1325160000000
+        },
+        "literal" : "2011-12-29T02:00:00.000-1000"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1325246400000
+        },
+        "literal" : "2011-12-31T02:00:00.000+1400"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -3786782400000
+        },
+        "literal" : "1850-01-02T01:00:00.000+1300"
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}
