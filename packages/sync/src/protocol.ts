@@ -8,7 +8,8 @@ import type { JsonValue } from "@sapwood/core";
 export type ClientMessage =
   | { type: "open"; uri: string; version?: number; nsURI?: string }
   | { type: "change"; uri: string; transaction: string; base: number; change: JsonValue }
-  | { type: "close"; uri: string };
+  | { type: "close"; uri: string }
+  | { type: "upgrade"; uri: string; target?: string; document?: JsonValue };
 
 export type ServerMessage =
   | { type: "snapshot"; uri: string; version: number; document: JsonValue }
@@ -16,9 +17,17 @@ export type ServerMessage =
   | { type: "ack"; uri: string; transaction: string; version: number }
   | { type: "reject"; uri: string; transaction: string; reason: RejectReason; diagnostics: string[] }
   | { type: "remote"; uri: string; version: number; change: JsonValue; author: string }
-  | { type: "error"; message: string };
+  | { type: "upgrade-required"; uri: string; nsURI: string }
+  | { type: "upgraded"; uri: string; nsURI: string; version?: number; document: JsonValue; report: UpgradeReport }
+  | { type: "error"; message: string; uri?: string };
 
 export type RejectReason = "conflict" | "validation" | "permission";
+
+/** What Cambium did in an upgrade (ADR 0036): the steps it ran, and the problems its migrators recorded. */
+export interface UpgradeReport {
+  readonly steps: readonly { readonly from: string; readonly to: string }[];
+  readonly problems: readonly { readonly severity: "error" | "warning"; readonly message: string }[];
+}
 
 /**
  * What the sync client needs of a connection: sending text and hearing text. A standard

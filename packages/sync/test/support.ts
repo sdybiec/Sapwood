@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { create, globalRegistry, PackageRegistry, ResourceSet, type EClass, type EObject, type EPackage, type JsonValue } from "@sapwood/core";
 import { loadTree, type TreeNode } from "../../core/test/conformance/tree.js";
+import { loadXmi } from "../../xmi/src/index.js";
 import type { ServerMessage, Transport } from "../src/index.js";
 
 const LIBRARY_JSON = fileURLToPath(new URL("../../../conformance/metamodels/library.json", import.meta.url));
@@ -55,4 +56,40 @@ export class ScriptedTransport implements Transport {
     }
     return last;
   }
+}
+
+/** The Shelf lineage the upgrade tests use (conformance/metamodels/evolution, ADR 0036). */
+export const SHELF_MODELS = fileURLToPath(new URL("../../../conformance/metamodels/evolution", import.meta.url));
+export const SHELF_V1 = "http://sapwood.dev/Shelf/1.0.0";
+export const SHELF_V1_1 = "http://sapwood.dev/Shelf/1.1.0";
+export const SHELF_V2 = "http://sapwood.dev/Shelf/2.0.0";
+
+/** Each Shelf version's package, read from its .ecore file with its proxies (Ecore's data types) resolved. */
+const shelfPackages = new Map<string, EPackage>();
+for (const version of ["1.0.0", "1.1.0", "2.0.0"]) {
+  const file = `${SHELF_MODELS}/model/sapwood.dev/Shelf/${version}/shelf.ecore`;
+  const resourceSet = new ResourceSet();
+  const resource = resourceSet.createResource(`file://${file}`);
+  loadXmi(resource, new Uint8Array(readFileSync(file)));
+  await resourceSet.resolveAll(resource);
+  const pkg = resource.contents.get(0) as EPackage;
+  shelfPackages.set(pkg.nsURI as string, pkg);
+}
+
+/** The package of one Shelf version, by its nsURI. */
+export function shelfVersion(nsURI: string): EPackage {
+  const pkg = shelfPackages.get(nsURI);
+  if (pkg === undefined) {
+    throw new Error(`not a Shelf version: ${nsURI}`);
+  }
+  return pkg;
+}
+
+/** A resource set that knows the given Shelf versions, by nsURI. */
+export function shelfSet(...versions: string[]): ResourceSet {
+  const resourceSet = new ResourceSet();
+  for (const version of versions) {
+    resourceSet.packageRegistry.register(shelfVersion(version));
+  }
+  return resourceSet;
 }

@@ -20,7 +20,11 @@ The specification has the server upgrade documents made with an older metamodel 
 
 ## Consequences
 
-- The TypeScript side isn't done: `@sapwood/sync` doesn't send `upgrade` or handle `upgrade-required` yet, and pending commands aren't replayed after an upgrade. Upgrade scenarios in `conformance/end-to-end` wait for that.
+- **The sync client** (`@sapwood/sync`):
+  - `open` rejects with `UpgradeRequired` (kind `VersionMismatch`, with the newer nsURI) when the server answers `upgrade-required`, and with the server's message when it answers an `error`. Error replies to `open` and `upgrade` carry the resource's `uri` for this.
+  - When another client upgrades an open resource, `onUpgradeRequired` hears it. A change on its way is lost with the subscription and stays first in the queue. If the resource set has the new version's package, the client opens the resource again at it and re-executes the pending commands on the new model, as in a rebase; otherwise it stops following the resource.
+  - `upgrade(uri)` upgrades the server's document and follows it; `upgradeDocument(document)` gives an upgraded copy. Both give the report.
+- Upgrades aren't conformance scenarios in `conformance/end-to-end` yet; they're tested in the server's JUnit tests and the sync package's end-to-end tests.
 - The metamodel hash on `open` isn't checked yet.
 - Cross-document references and Tessera partitions aren't exercised: the Shelf lineage has neither.
 - One lineage per root package; a document whose roots use different versions is refused.

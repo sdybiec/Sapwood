@@ -140,6 +140,15 @@ public final class ReferenceServer extends WebSocketServer {
 
   /** The answer to an {@code open}: a snapshot, the changes since the known version, or an error. */
   private ObjectNode load(String uri, JsonNode message) {
+    ObjectNode reply = loadReply(uri, message);
+    if (reply.path("type").asText().equals("error")) {
+      // The client can tell which open the error answers.
+      reply.put("uri", uri);
+    }
+    return reply;
+  }
+
+  private ObjectNode loadReply(String uri, JsonNode message) {
     String nsURI = message.path("nsURI").asText(null);
     if (nsURI != null && workspace.resourceSet().getPackageRegistry().getEPackage(nsURI) == null) {
       return error("unknown metamodel: " + nsURI);
@@ -209,6 +218,14 @@ public final class ReferenceServer extends WebSocketServer {
   }
 
   private ObjectNode upgrade(String uri, JsonNode message) {
+    ObjectNode reply = upgradeReply(uri, message);
+    if (reply.path("type").asText().equals("error")) {
+      reply.put("uri", uri);
+    }
+    return reply;
+  }
+
+  private ObjectNode upgradeReply(String uri, JsonNode message) {
     String target = message.path("target").asText(null);
     JsonNode document = message.get("document");
     if (document != null && !document.isObject() && !document.isArray()) {

@@ -14,7 +14,7 @@ import {
   type Resource,
   type ResourceSet,
 } from "@sapwood/core";
-import type { ClientMessage, RejectReason, ServerMessage, Transport } from "./protocol.js";
+import type { ClientMessage, RejectReason, ServerMessage, Transport, UpgradeReport } from "./protocol.js";
 
 /** Why a command left the pending queue without reaching the server. */
 export type DropReason = "cannot-execute" | RejectReason | "retries";
@@ -40,6 +40,35 @@ export interface OpenOptions {
   nsURI?: string;
 }
 
+/** Options for {@link SyncClient.upgrade} and {@link SyncClient.upgradeDocument}. */
+export interface UpgradeOptions {
+  /** The namespace URI of the version to upgrade to. Default: the newest the server knows. */
+  target?: string;
+}
+
+/** A document the server upgraded without keeping it. */
+export interface UpgradedDocument {
+  readonly nsURI: string;
+  readonly document: JsonValue;
+  readonly report: UpgradeReport;
+}
+
+/**
+ * The server holds the resource at a newer version of its metamodel than the client asked for
+ * (ADR 0036). Open it again with `nsURI`, once the application has that version's package.
+ */
+export class UpgradeRequired extends SapwoodError {
+  readonly uri: string;
+  /** The namespace URI of the version the server's document uses. */
+  readonly nsURI: string;
+
+  constructor(uri: string, nsURI: string) {
+    super("VersionMismatch", `the server's document at '${uri}' uses the newer '${nsURI}'`);
+    this.uri = uri;
+    this.nsURI = nsURI;
+  }
+}
+
 /** The URI a change about the resource at `uri` is read and written at, as on the server. */
 export function changeURI(uri: string): string {
   return `${uri}.change`;
@@ -56,7 +85,9 @@ export class SyncClient {
   readonly #resourceSet: ResourceSet;
   readonly #options: SyncClientOptions;
   readonly #resources = new Map<string, SyncedResource>();
+  readonly #documentUpgrades = new Map<string, { resolve: (upgraded: UpgradedDocument) => void; reject: (error: Error) => void }>();
   #transactions = 0;
+  #documents = 0;
 
   constructor(transport: Transport, resourceSet: ResourceSet, options: SyncClientOptions = {}) {
     this.#transport = transport;
@@ -77,11 +108,42 @@ export class SyncClient {
     if (this.#resources.has(uri)) {
       throw new SapwoodError("IllegalState", `the resource is already open: ${uri}`);
     }
-    const synced = new SyncedResource(this, uri, this.#resourceSet.createResource(uri, { useUUIDs: true }));
-    this.#resources.set(uri, synced);
+    const synced = this.#follow(uri);
     const opened = synced.internalWhenOpen();
     this.internalSend({ type: "open", uri, ...(options.nsURI === undefined ? {} : { nsURI: options.nsURI }) });
     return opened;
+  }
+
+  /**
+   * Asks the server to upgrade the document it holds at `uri` through Cambium, and follows the
+   * upgraded resource. Every other client with it open is told to open it again. The resource
+   * must not be open here, or must have no pending commands.
+   */
+  upgrade(uri: string, options: UpgradeOptions = {}): Promise<{ resource: SyncedResource; report: UpgradeReport }> {
+    const open = this.#resources.get(uri);
+    if (open !== undefined && open.pendingCount > 0) {
+      throw new SapwoodError("IllegalState", `cannot upgrade a resource with pending commands: ${uri}`);
+    }
+    const synced = open ?? this.#follow(uri);
+    const upgraded = synced.internalWhenUpgraded();
+    this.internalSend({ type: "upgrade", uri, ...(options.target === undefined ? {} : { target: options.target }) });
+    return upgraded;
+  }
+
+  /** Asks the server to upgrade an emfjson document with IDs, which it gives back without keeping. */
+  upgradeDocument(document: JsonValue, options: UpgradeOptions = {}): Promise<UpgradedDocument> {
+    this.#documents += 1;
+    const uri = `upgrade:/document-${this.#documents}`;
+    const upgraded = new Promise<UpgradedDocument>((resolve, reject) => this.#documentUpgrades.set(uri, { resolve, reject }));
+    this.internalSend({ type: "upgrade", uri, document, ...(options.target === undefined ? {} : { target: options.target }) });
+    return upgraded;
+  }
+
+  #follow(uri: string): SyncedResource {
+    const resource = this.#resourceSet.getResource(uri) ?? this.#resourceSet.createResource(uri, { useUUIDs: true });
+    const synced = new SyncedResource(this, uri, resource);
+    this.#resources.set(uri, synced);
+    return synced;
   }
 
   /** Stops following every resource and closes the transport. */
@@ -121,8 +183,21 @@ export class SyncClient {
       this.#options.onError?.(`not a JSON message: ${text}`);
       return;
     }
+    const document = message.uri === undefined ? undefined : this.#documentUpgrades.get(message.uri);
+    if (document !== undefined && message.uri !== undefined) {
+      this.#documentUpgrades.delete(message.uri);
+      if (message.type === "upgraded") {
+        document.resolve({ nsURI: message.nsURI, document: message.document, report: message.report });
+      } else {
+        document.reject(new SapwoodError("IllegalState", message.type === "error" ? message.message : `unexpected ${message.type} for an upgrade`));
+      }
+      return;
+    }
     if (message.type === "error") {
-      this.#options.onError?.(message.message);
+      const failed = message.uri === undefined ? undefined : this.#resources.get(message.uri);
+      if (failed === undefined || !failed.internalFail(new SapwoodError("IllegalState", message.message))) {
+        this.#options.onError?.(message.message);
+      }
       return;
     }
     const synced = this.#resources.get(message.uri);
@@ -162,7 +237,11 @@ export class SyncedResource {
   readonly #dropped: ((dropped: DroppedCommand) => void)[] = [];
   readonly #remote: ((author: string, version: number) => void)[] = [];
   #synced: (() => void)[] = [];
-  #opened: ((synced: SyncedResource) => void) | null = null;
+  #opened: { resolve: (synced: SyncedResource) => void; reject: (error: Error) => void } | null = null;
+  #upgraded: { resolve: (upgraded: { resource: SyncedResource; report: UpgradeReport }) => void; reject: (error: Error) => void } | null = null;
+  /** The version the server upgraded the resource to, while it is being opened again. */
+  #reopening: string | null = null;
+  readonly #upgradeRequired: ((nsURI: string) => void)[] = [];
 
   /** @internal */
   constructor(client: SyncClient, uri: string, resource: Resource) {
@@ -216,6 +295,16 @@ export class SyncedResource {
     this.#remote.push(listener);
   }
 
+  /**
+   * Hears that the server upgraded the resource to the version `nsURI`. If the resource set (or
+   * the global registry) has that version's package, the client opens the resource again at it and
+   * re-executes the pending commands, dropping those that no longer can; otherwise it stops
+   * following the resource, and the application decides.
+   */
+  onUpgradeRequired(listener: (nsURI: string) => void): void {
+    this.#upgradeRequired.push(listener);
+  }
+
   /** Stops following the resource. Pending commands stay applied locally and are not sent. */
   close(): void {
     const client = this.#client;
@@ -229,9 +318,32 @@ export class SyncedResource {
 
   /** @internal */
   internalWhenOpen(): Promise<SyncedResource> {
-    return new Promise((resolve) => {
-      this.#opened = resolve;
+    return new Promise((resolve, reject) => {
+      this.#opened = { resolve, reject };
     });
+  }
+
+  /** @internal */
+  internalWhenUpgraded(): Promise<{ resource: SyncedResource; report: UpgradeReport }> {
+    return new Promise((resolve, reject) => {
+      this.#upgraded = { resolve, reject };
+    });
+  }
+
+  /** @internal Settles an open or upgrade this resource waits on with `error`; false if none waits. */
+  internalFail(error: Error): boolean {
+    const waiting = this.#upgraded ?? this.#opened;
+    if (waiting === null) {
+      return false;
+    }
+    this.#upgraded = null;
+    this.#opened = null;
+    if (this.#version < 0) {
+      this.#client?.internalForget(this.uri);
+      this.#client = null;
+    }
+    waiting.reject(error);
+    return true;
   }
 
   /** @internal */
@@ -260,12 +372,55 @@ export class SyncedResource {
       case "reject":
         this.#rejected(message.transaction, message.reason, message.diagnostics);
         break;
+      case "upgrade-required":
+        this.#upgradeRequiredBy(message.nsURI);
+        return;
+      case "upgraded": {
+        this.#snapshot(message.document, message.version ?? 0);
+        this.#replay([]);
+        this.#sendNext();
+        const upgraded = this.#upgraded;
+        this.#upgraded = null;
+        upgraded?.resolve({ resource: this, report: message.report });
+        return;
+      }
+    }
+    if (message.type === "snapshot" && this.#reopening !== null) {
+      // Opened again at the upgraded version: the pending commands are re-executed on it.
+      this.#reopening = null;
+      this.#replay([]);
+      this.#sendNext();
     }
     if (message.type === "snapshot" || message.type === "delta") {
       const opened = this.#opened;
       this.#opened = null;
-      opened?.(this);
+      opened?.resolve(this);
     }
+  }
+
+  #upgradeRequiredBy(nsURI: string): void {
+    const client = this.#client;
+    if (this.#version < 0 && this.#opened !== null) {
+      // The answer to our open: the server's document is newer than the version we asked for.
+      this.internalFail(new UpgradeRequired(this.uri, nsURI));
+      return;
+    }
+    this.#upgradeRequired.forEach((listener) => listener(nsURI));
+    if (client === null) {
+      return;
+    }
+    // A change on its way is lost with the subscription: it stays at the head of the queue.
+    this.#inFlight = null;
+    this.#arrived.splice(0);
+    const registry = client.resourceSet.packageRegistry;
+    if (registry.getEPackage(nsURI) === null) {
+      client.internalForget(this.uri);
+      this.#client = null;
+      this.#settle();
+      return;
+    }
+    this.#reopening = nsURI;
+    client.internalSend({ type: "open", uri: this.uri, nsURI });
   }
 
   #snapshot(document: JsonValue, version: number): void {
@@ -401,7 +556,7 @@ export class SyncedResource {
   #sendNext(): void {
     const client = this.#client;
     const next = this.#pending[0];
-    if (client === null || this.#inFlight !== null || next === undefined) {
+    if (client === null || this.#inFlight !== null || this.#reopening !== null || next === undefined) {
       this.#settle();
       return;
     }
