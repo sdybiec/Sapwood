@@ -38,9 +38,11 @@ Carried over from phase 2:
 
 From the specification's open questions and carried over from phase 2:
 
-- **Package boundaries**: `@sapwood/edit` is a separate package, as the specification drafts it (ADR 0029); say if it should move into the core.
-- **Reference server scope**: a minimal server of our own is built (ADR 0030); whether to also run the suite against EMF.cloud's Java Model Server is still open.
-- **Bindery interface**: whether the TypeScript Bindery interface lives here or in Bindery.
+- **Package boundaries**: decided (December 2026). `@sapwood/edit` stays a separate package (ADR 0029, ADR 0034).
+- **Validation's package**: whether validation stays in `@sapwood/edit` or moves to the core or a package of its own.
+- **Reference server scope**: decided (December 2026). The minimal server of ADR 0030; EMF.cloud belongs to the later Model Hub adapter (ADR 0034).
+- **Bindery interface**: decided (December 2026). It lives in Bindery; Sapwood ships the storage handlers (ADR 0034).
+- **UTC on the wire**: decided (December 2026). Protocol messages write dates in UTC; the server's emfjson mapper is fixed to UTC (ADR 0034).
 - **Time zone of `EDate` literals**: decided (December 2026). UTC by default, and a `timeZone` option for files written by Java EMF in another zone (ADR 0028).
 - **Metamodel export format**: the evolution manifest's exact format, to be agreed with Cambium.
 - **EMF baseline**: how behavior changes in later Java EMF releases are tracked.

@@ -287,6 +287,8 @@ Transport is a WebSocket carrying JSON messages, with an HTTP fallback for load 
 | `close` | either | resource URI |
 | `error` | server → client | why a message could not be handled |
 
+Documents and change descriptions in these messages write dates in UTC, whatever zone either side runs in (ADR 0034).
+
 ### Editing sequence
 
 1. The client runs a command locally; the UI updates at once, and the change description joins a pending queue.
@@ -472,9 +474,10 @@ The first two decisions shape phase 1 and should be settled before work starts.
 - [ ] **Next platform**: after TypeScript, is the third implementation Swift, Kotlin, or Kotlin Multiplatform covering both mobile platforms?
 - [ ] **Newer documents in older apps**: when an app built on generated classes meets a document newer than its metamodel, does it open it read-only as a dynamic model, or refuse it?
 - [x] **Metamodel export**: decided (December 2026). Cambium's build exports a plain evolution manifest (versions in order, each version's `.ecore`, nsURI and hash), and the TypeScript generator reads it. Neither side depends on the other's internal format (see Sharing metamodels).
-- [ ] **Reference server scope**: a minimal standalone server (enough for testing), or also run the suite against EMF.cloud's Java Model Server as a second, real-world host?
-- [ ] **Package boundaries**: is the editing domain part of the core or a separate package, as drafted here?
-- [ ] **Bindery interface**: does the TypeScript Bindery interface live in this project or in Bindery?
+- [x] **Reference server scope**: decided (December 2026). A minimal standalone server for the conformance suite; EMF.cloud is met by the later Model Hub adapter, not by running the suite against its Java Model Server (ADR 0034).
+- [x] **Package boundaries**: decided (December 2026). The editing domain is a separate package, `@sapwood/edit`, as drafted here (ADR 0029, ADR 0034).
+- [ ] **Validation's package**: does validation stay in `@sapwood/edit`, or move to the core or a package of its own, since it needs only the core?
+- [x] **Bindery interface**: decided (December 2026). It lives in Bindery, on top of `@sapwood/core`; Sapwood ships the storage handlers Bindery's browser engines use (ADR 0034).
 - [ ] **EMF baseline**: which Java EMF release is the oracle, and how are its behavior changes tracked?
 - [x] **Decimal type** for `EBigDecimal`: a minimal built-in `Decimal` in the core (ADR 0014).
 - [ ] **OCL**: leave out, or evaluate a TypeScript OCL engine as a later add-on?
