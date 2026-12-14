@@ -16,6 +16,7 @@ Each client's messages are held both ways, so a scenario decides when a change r
 }
 ```
 
+- **`metamodel`**: `metamodels/library.ecore` or `metamodels/validation.ecore`, the metamodels the server loads. The server runs with `--validate` (ADR 0040), so a change that adds a validation error is rejected.
 - **`initial`**: the resource's root objects, added by a client of its own before the scenario's clients open the resource.
 - **`nsURI`** (optional): the metamodel version the resource starts at, from the Shelf lineage in `metamodels/evolution` (ADR 0036). Every client opens with it, and new objects are made from it. Without it, the library metamodel.
 - **`clients`**: names, or `{ "name": "a", "knows": [nsURI, …] }` for a client whose resource set knows these Shelf versions too.
@@ -23,7 +24,7 @@ Each client's messages are held both ways, so a scenario decides when a change r
 
 | Step | Meaning |
 | --- | --- |
-| `{ "client": "a", "execute": { "kind": "set", "target": "/", "feature": "name", "value": "Town" } }` | Executes a command locally. Kinds: `set` (`value`), `add` (`values`, optional `index`), `remove` (`values`), `move` (`value`, `index`). `canExecute: false` expects `execute` to refuse it. |
+| `{ "client": "a", "execute": { "kind": "set", "target": "/", "feature": "name", "value": "Town" } }` | Executes a command locally. Kinds: `set` (`value`), `add` (`values`, optional `index`), `remove` (`values`), `move` (`value`, `index`), and `addRoots` (`values`, no `target`), which adds root objects to the resource. `canExecute: false` expects `execute` to refuse it. |
 | `{ "client": "a", "send": true, "replies": ["ack"] }` | Lets the client's held messages reach the server and waits for the answers to its changes, which stay held. |
 | `{ "client": "a", "receive": ["ack", "remote"] }` | Waits until these messages, in this order, have arrived, and hands them to the client. |
 | `{ "settle": true }` | Lets every message through until no client has anything pending. |

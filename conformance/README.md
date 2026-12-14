@@ -32,6 +32,23 @@ mvn -q -pl sapwood-conformance-harness exec:java
 
 This rewrites `traces/**` from `scenarios/**` and writes each `metamodels/**.ecore` as canonical JSON (`.json` beside it) for the TypeScript harness, which has no XMI reader yet. A metamodel that refers to another file, such as `metamodels/cambium/Library/2.4.0/library.ecore` to Cambium's Person, loads that file too, and both harnesses register it as a metamodel of its own. The oracle release is pinned in `java/pom.xml`.
 
+### The live oracle
+
+A scenario can also run on Java EMF as its test runs, without recording it first (ADR 0039). Start the reference server with `--conformance` and its HTTP fallback, then point the TypeScript tests at it:
+
+```bash
+cd java
+mvn -q install -DskipTests
+java -cp "sapwood-reference-server/target/classes:$(cat sapwood-reference-server/target/classpath.txt)" \
+  dev.sapwood.server.ReferenceServer --port 0 --http-port 8081 --conformance ../conformance
+```
+
+```bash
+SAPWOOD_ORACLE=http://localhost:8081 npm test
+```
+
+With `SAPWOOD_ORACLE` set, every conformance test gets its trace from `POST /oracle`; without it, from `traces/**`. A new scenario still needs its trace recorded and committed before it is merged, since CI's TypeScript job reads the files. CI's `traces` job also runs the whole suite against the live oracle.
+
 ## Scenario format (phase 0)
 
 Decided in [ADR 0002](../docs/decisions/0002-phase-0-scenario-and-trace-format.md). A scenario is a list of steps run against dynamic objects that the scenario creates and names:

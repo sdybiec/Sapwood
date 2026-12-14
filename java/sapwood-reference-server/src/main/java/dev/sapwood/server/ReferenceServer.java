@@ -58,6 +58,7 @@ public final class ReferenceServer extends WebSocketServer {
   private final CountDownLatch started = new CountDownLatch(1);
   private volatile Exception failure;
   private com.sun.net.httpserver.HttpServer http;
+  private volatile dev.sapwood.conformance.Oracle oracle;
 
   public ReferenceServer(InetSocketAddress address, Workspace workspace) {
     super(address);
@@ -387,6 +388,25 @@ public final class ReferenceServer extends WebSocketServer {
             }
           }
         }
+      } else if (path.equals("/oracle") && method.equals("POST")) {
+        dev.sapwood.conformance.Oracle live = oracle;
+        if (live == null) {
+          reply = error("the live oracle is off: start the server with --conformance <dir>");
+          status = 404;
+        } else {
+          JsonNode scenario;
+          try {
+            scenario = mapper.readTree(exchange.getRequestBody());
+          } catch (IOException e) {
+            scenario = null;
+          }
+          // The oracle runs one scenario at a time, under its own lock, apart from the workspace.
+          try {
+            reply = mapper.createObjectNode().put("type", "trace").set("trace", live.run(scenario));
+          } catch (dev.sapwood.conformance.Oracle.Failure e) {
+            reply = error(e.getMessage());
+          }
+        }
       } else {
         reply = error("no such resource: " + method + " " + path);
         status = 404;
@@ -399,6 +419,15 @@ public final class ReferenceServer extends WebSocketServer {
       exchange.sendResponseHeaders(status, body.length);
       exchange.getResponseBody().write(body);
     }
+  }
+
+  /**
+   * Turns on the live oracle over HTTP: {@code POST /oracle} with a scenario runs it on Java EMF
+   * and answers with its trace. The oracle reads metamodels and fixtures from the conformance
+   * directory it was made for.
+   */
+  public void enableOracle(dev.sapwood.conformance.Oracle oracle) {
+    this.oracle = oracle;
   }
 
   private static Map<String, String> query(String raw) {
@@ -470,9 +499,10 @@ public final class ReferenceServer extends WebSocketServer {
   }
 
   /**
-   * Runs a server: {@code [--port n] [--http-port n] [--document uri file.json] metamodel.ecore...}.
-   * The default port is 8080; port 0 picks a free one, which is printed. The HTTP fallback runs
-   * only with {@code --http-port}.
+   * Runs a server: {@code [--port n] [--http-port n] [--document uri file.json] [--evolution class
+   * dir] [--conformance dir] [--validate] metamodel.ecore...}. The default port is 8080; port 0 picks a free one,
+   * which is printed. The HTTP fallback runs only with {@code --http-port}, and the live oracle only
+   * with it and {@code --conformance}. {@code --validate} rejects changes that add validation errors.
    */
   public static void main(String[] args) throws Exception {
     int port = 8080;
@@ -480,10 +510,14 @@ public final class ReferenceServer extends WebSocketServer {
     List<Path> metamodels = new ArrayList<>();
     List<Evolution> evolutions = new ArrayList<>();
     Map<String, Path> documents = new HashMap<>();
+    Path conformance = null;
+    boolean validate = false;
     for (int i = 0; i < args.length; i++) {
       switch (args[i]) {
         case "--port" -> port = Integer.parseInt(args[++i]);
         case "--http-port" -> httpPort = Integer.parseInt(args[++i]);
+        case "--conformance" -> conformance = Path.of(args[++i]);
+        case "--validate" -> validate = true;
         case "--document" -> {
           String uri = args[++i];
           documents.put(uri, Path.of(args[++i]));
@@ -499,10 +533,14 @@ public final class ReferenceServer extends WebSocketServer {
       }
     }
     Workspace workspace = new Workspace(metamodels(metamodels), evolutions);
+    workspace.setValidating(validate);
     for (Map.Entry<String, Path> document : documents.entrySet()) {
       workspace.load(document.getKey(), Files.readAllBytes(document.getValue()));
     }
     ReferenceServer server = new ReferenceServer(new InetSocketAddress("localhost", port), workspace);
+    if (conformance != null) {
+      server.enableOracle(new dev.sapwood.conformance.Oracle(conformance));
+    }
     System.out.println("Sapwood reference server listening on port " + server.startAndWait());
     if (httpPort != null) {
       System.out.println("HTTP fallback listening on port " + server.startHttp(new InetSocketAddress("localhost", httpPort)));

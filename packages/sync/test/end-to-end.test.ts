@@ -6,7 +6,7 @@ import { create, ResourceSet, type EClass, type EList, type EObject, type EPacka
 import { AddCommand, MoveCommand, RecordingCommand, RemoveCommand, SetCommand, type Command } from "@sapwood/edit";
 import { SyncClient, type DroppedCommand, type SyncedResource, type Transport } from "../src/index.js";
 import { openSocket, serverAvailable, startServer, type RunningServer } from "./reference-server.js";
-import { library, LIBRARY_ECORE, SHELF_MODELS, shelfVersion } from "./support.js";
+import { conformanceEcore, conformanceMetamodel, SHELF_MODELS, shelfVersion } from "./support.js";
 
 /*
  * The end-to-end scenarios in conformance/end-to-end: scripted clients against the Java reference
@@ -32,7 +32,8 @@ type CommandSpec =
   | { kind: "set"; target: string; feature: string; value: Value }
   | { kind: "add"; target: string; feature: string; values: Value[]; index?: number }
   | { kind: "remove"; target: string; feature: string; values: Value[] }
-  | { kind: "move"; target: string; feature: string; value: Value; index: number };
+  | { kind: "move"; target: string; feature: string; value: Value; index: number }
+  | { kind: "addRoots"; values: Value[] };
 
 interface Expectation {
   object: string;
@@ -71,10 +72,13 @@ interface Scenario {
   final?: Expectation[];
 }
 
-/** A resource set that knows the library metamodel and the given Shelf versions. */
-function resourceSetFor(knows: readonly string[] = []): ResourceSet {
+/** The metamodels the server knows besides the Shelf lineage; a scenario names one of them. */
+const METAMODELS = ["metamodels/library.ecore", "metamodels/validation.ecore"];
+
+/** A resource set that knows the scenario's metamodel and the given Shelf versions. */
+function resourceSetFor(base: EPackage, knows: readonly string[] = []): ResourceSet {
   const resourceSet = new ResourceSet();
-  resourceSet.packageRegistry.register(library);
+  resourceSet.packageRegistry.register(base);
   knows.forEach((nsURI) => resourceSet.packageRegistry.register(shelfVersion(nsURI)));
   return resourceSet;
 }
@@ -233,6 +237,10 @@ function command(synced: SyncedResource, spec: CommandSpec, pkg: EPackage): () =
     const made = makeValue(synced, each, pkg);
     return () => made;
   };
+  if (spec.kind === "addRoots") {
+    const vs = prepare(spec.values);
+    return () => new AddRoots(synced, vs() as EObject[]);
+  }
   const found = byID(spec.target);
   const owner = (): EObject => {
     const object = found();
@@ -287,8 +295,9 @@ function pathOf(synced: SyncedResource, object: EObject): string {
 describe.skipIf(!serverAvailable)("conformance: end-to-end against the Java reference server", () => {
   let server: RunningServer | null = null;
   beforeAll(async () => {
-    // The library metamodel, and the Shelf lineage with its migrators for upgrades (ADR 0036).
-    server = await startServer([LIBRARY_ECORE], ["--evolution", "dev.sapwood.server.ShelfEvolution", SHELF_MODELS]);
+    // The scenarios' metamodels, and the Shelf lineage with its migrators for upgrades (ADR 0036).
+    // Changes that add a validation error are rejected (ADR 0040).
+    server = await startServer(METAMODELS.map(conformanceEcore), ["--validate", "--evolution", "dev.sapwood.server.ShelfEvolution", SHELF_MODELS]);
     serverOutput = (server as RunningServer).output;
   });
   afterAll(() => {
@@ -299,14 +308,19 @@ describe.skipIf(!serverAvailable)("conformance: end-to-end against the Java refe
     it(scenario.id, async () => {
       const port = (server as RunningServer).port;
       const uri = `e2e-${n}.json`;
-      const start = scenario.nsURI === undefined ? library : shelfVersion(scenario.nsURI);
+      // A scenario on the Shelf lineage starts at a version of it; any other, at its metamodel.
+      if (scenario.nsURI === undefined && !METAMODELS.includes(scenario.metamodel)) {
+        throw new Error(`${scenario.id}: the server does not know ${scenario.metamodel}`);
+      }
+      const start = scenario.nsURI === undefined ? conformanceMetamodel(scenario.metamodel) : shelfVersion(scenario.nsURI);
+      const base = start;
       const specs = scenario.clients.map((each) => (typeof each === "string" ? { name: each } : each));
       const everything = [...new Set(specs.flatMap((each) => each.knows ?? []))];
 
       /** Opens the resource on a client of its own; the promise settles as the open does. */
       const connect = async (knows: readonly string[], nsURI: string | undefined, hash?: string) => {
         const transport = new HeldTransport(await openSocket(port));
-        const client = new SyncClient(transport, resourceSetFor(knows));
+        const client = new SyncClient(transport, resourceSetFor(base, knows));
         const opening = client.open(uri, { ...(nsURI === undefined ? {} : { nsURI }), ...(hash === undefined ? {} : { hash }) });
         // An open that names a metamodel waits for its hash before it goes.
         await transport.until(() => transport.outbox.length > 0, "the open");

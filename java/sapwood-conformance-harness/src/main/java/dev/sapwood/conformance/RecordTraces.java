@@ -115,7 +115,7 @@ public final class RecordTraces {
   }
 
   /** The class path this recorder runs on, from its class loader when Maven runs it in its own JVM. */
-  private static String classPath() {
+  static String classPath() {
     java.util.List<String> entries = new java.util.ArrayList<>();
     for (ClassLoader loader = RecordTraces.class.getClassLoader(); loader != null; loader = loader.getParent()) {
       if (loader instanceof java.net.URLClassLoader urls) {

@@ -118,12 +118,12 @@ final class ScenarioRunner {
     }
     ObjectNode trace = mapper.createObjectNode();
     trace.put("scenario", scenario.get("id").asText());
-    String oracle = "Java EMF " + System.getProperty("sapwood.emf.version", "unknown");
+    String oracle = "Java EMF " + Versions.emf();
     for (JsonNode step : scenario.get("steps")) {
       String op = step.get("op").asText();
       if (op.equals("save") || op.equals("load")) {
         // Only the scenarios that read or write emfjson name its oracle.
-        oracle += ", emfjson-jackson " + System.getProperty("sapwood.emfjson.version", "unknown");
+        oracle += ", emfjson-jackson " + Versions.emfjson();
         break;
       }
     }

@@ -11,6 +11,24 @@ export const LIBRARY_ECORE = fileURLToPath(new URL("../../../conformance/metamod
 const registry = new PackageRegistry(globalRegistry);
 export const library: EPackage = loadTree(JSON.parse(readFileSync(LIBRARY_JSON, "utf8")) as TreeNode, registry);
 
+const metamodels = new Map<string, EPackage>([["metamodels/library.ecore", library]]);
+
+/** A conformance metamodel by its path in `conformance/`, such as `metamodels/validation.ecore`, loaded once. */
+export function conformanceMetamodel(path: string): EPackage {
+  let pkg = metamodels.get(path);
+  if (pkg === undefined) {
+    const json = fileURLToPath(new URL(`../../../conformance/${path.replace(/\.ecore$/, ".json")}`, import.meta.url));
+    pkg = loadTree(JSON.parse(readFileSync(json, "utf8")) as TreeNode, registry);
+    metamodels.set(path, pkg);
+  }
+  return pkg;
+}
+
+/** The file of a conformance metamodel, as the reference server loads it. */
+export function conformanceEcore(path: string): string {
+  return fileURLToPath(new URL(`../../../conformance/${path}`, import.meta.url));
+}
+
 /** A resource set that knows the library metamodel. */
 export function librarySet(): ResourceSet {
   const resourceSet = new ResourceSet();
