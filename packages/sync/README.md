@@ -30,4 +30,4 @@ The design is in `docs/decisions/0031-sync-client.md`; the messages are in ADR 0
 
 ## Tests
 
-`npm test` runs unit tests with a scripted server. The end-to-end tests in `test/server.test.ts` start the Java reference server and are skipped unless it is built: run `mvn install -DskipTests` in `java/` first (Java 17 and Maven 3.9).
+`npm test` runs unit tests with a scripted server. The end-to-end tests in `test/server.test.ts` start the Java reference server and are skipped unless it is built: run `mvn install -DskipTests` in `java/` first (Java 17 and Maven 3.9). With `SAPWOOD_REQUIRE_SERVER` set, as CI sets it, they fail instead of skipping.
