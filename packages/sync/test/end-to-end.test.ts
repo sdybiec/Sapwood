@@ -2,11 +2,11 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { EList, EObject, EStructuralFeature, JsonValue } from "@sapwood/core";
+import { create, ResourceSet, type EClass, type EList, type EObject, type EPackage, type EStructuralFeature, type JsonValue } from "@sapwood/core";
 import { AddCommand, MoveCommand, RecordingCommand, RemoveCommand, SetCommand, type Command } from "@sapwood/edit";
 import { SyncClient, type DroppedCommand, type SyncedResource, type Transport } from "../src/index.js";
 import { openSocket, serverAvailable, startServer, type RunningServer } from "./reference-server.js";
-import { librarySet, make } from "./support.js";
+import { library, LIBRARY_ECORE, SHELF_MODELS, shelfVersion } from "./support.js";
 
 /*
  * The end-to-end scenarios in conformance/end-to-end: scripted clients against the Java reference
@@ -43,20 +43,45 @@ interface Expectation {
 type Step =
   | { client: string; execute: CommandSpec; canExecute?: boolean }
   | { client: string; send: true; replies: ("ack" | "reject")[] }
-  | { client: string; receive: ("remote" | "ack" | "reject")[] }
+  | { client: string; receive: string[] }
   | { settle: true }
   | { client?: string; expect: Expectation[] }
   | { client: string; dropped: string[] }
-  | { client: string; pending: number };
+  | { client: string; pending: number }
+  | { client: string; upgrade: { target?: string }; steps?: number; problems?: number }
+  | { client: string; reopen: true }
+  | { open: string; knows?: string[]; nsURI?: string; hash?: string; error?: string }
+  | { client?: string; nsURI: string };
+
+/** A client, and the metamodel versions its resource set knows (by nsURI) besides the library. */
+interface ClientSpec {
+  name: string;
+  knows?: string[];
+}
 
 interface Scenario {
   id: string;
   description: string;
   metamodel: string;
+  /** The version the resource starts at, which every client opens with; none for the library. */
+  nsURI?: string;
   initial: NewObject[];
-  clients: string[];
+  clients: (string | ClientSpec)[];
   steps: Step[];
   final?: Expectation[];
+}
+
+/** A resource set that knows the library metamodel and the given Shelf versions. */
+function resourceSetFor(knows: readonly string[] = []): ResourceSet {
+  const resourceSet = new ResourceSet();
+  resourceSet.packageRegistry.register(library);
+  knows.forEach((nsURI) => resourceSet.packageRegistry.register(shelfVersion(nsURI)));
+  return resourceSet;
+}
+
+/** The package new objects are made from: that of the resource's first root, or the scenario's. */
+function packageOf(synced: SyncedResource, fallback: EPackage): EPackage {
+  return synced.resource.contents.get(0)?.eClass().ePackage ?? fallback;
 }
 
 const scenarios: Scenario[] = readdirSync(DIR)
@@ -117,6 +142,7 @@ class HeldTransport implements Transport {
 interface Client {
   readonly name: string;
   readonly transport: HeldTransport;
+  readonly client: SyncClient;
   readonly synced: SyncedResource;
   readonly dropped: DroppedCommand[];
 }
@@ -154,17 +180,21 @@ function target(synced: SyncedResource, path: string): EObject {
 }
 
 /** Makes a value: new objects are made once, here, so a re-executed command adds the same ones. */
-function value(synced: SyncedResource, spec: Value): unknown {
+function makeValue(synced: SyncedResource, spec: Value, pkg: EPackage): unknown {
   if (Array.isArray(spec)) {
-    return spec.map((each) => value(synced, each));
+    return spec.map((each) => makeValue(synced, each, pkg));
   }
   if (spec !== null && typeof spec === "object") {
     if ("ref" in spec) {
       return target(synced, spec.ref);
     }
-    const object = make(spec.new);
+    const eClass = pkg.getEClassifier(spec.new) as EClass | null;
+    if (eClass === null) {
+      throw new Error(`${pkg.nsURI as string} has no class ${spec.new}`);
+    }
+    const object = create(eClass);
     for (const [name, each] of Object.entries(spec.values ?? {})) {
-      const made = value(synced, each);
+      const made = makeValue(synced, each, pkg);
       const f = feature(object, name);
       if (f.many) {
         (object.eGet(f) as EList<unknown>).addAll(made as unknown[]);
@@ -177,26 +207,57 @@ function value(synced: SyncedResource, spec: Value): unknown {
   return spec;
 }
 
-/** The command to execute, as a function that builds it again for every re-execution. */
-function command(synced: SyncedResource, spec: CommandSpec): () => Command {
-  const owner = target(synced, spec.target);
-  const f = feature(owner, spec.feature);
+/**
+ * The command to execute, as a function that builds it again for every re-execution. New objects
+ * are made once, here. The target and referenced objects are the ones at their paths now, and are
+ * found again by their IDs, and the feature by name, each time: a command re-executed after the
+ * document was loaded again (as after an upgrade) applies to the same objects as they are now, and
+ * one whose object is gone can no longer execute.
+ */
+function command(synced: SyncedResource, spec: CommandSpec, pkg: EPackage): () => Command {
+  const byID = (path: string): (() => EObject | null) => {
+    const id = synced.resource.getID(target(synced, path));
+    if (id === null) {
+      throw new Error(`no ID for ${path} in ${synced.uri}`);
+    }
+    return () => synced.resource.getEObject(id);
+  };
+  const prepare = (each: Value): (() => unknown) => {
+    if (Array.isArray(each)) {
+      const parts = each.map(prepare);
+      return () => parts.map((part) => part());
+    }
+    if (each !== null && typeof each === "object" && "ref" in each) {
+      return byID(each.ref);
+    }
+    const made = makeValue(synced, each, pkg);
+    return () => made;
+  };
+  const found = byID(spec.target);
+  const owner = (): EObject => {
+    const object = found();
+    if (object === null) {
+      throw new Error(`the object at ${spec.target} is gone`);
+    }
+    return object;
+  };
+  const f = (): EStructuralFeature => feature(owner(), spec.feature);
   switch (spec.kind) {
     case "set": {
-      const v = value(synced, spec.value);
-      return () => new SetCommand(null, owner, f, v);
+      const v = prepare(spec.value);
+      return () => new SetCommand(null, owner(), f(), v());
     }
     case "add": {
-      const vs = spec.values.map((each) => value(synced, each));
-      return () => new AddCommand(null, owner, f, vs, spec.index);
+      const vs = prepare(spec.values);
+      return () => new AddCommand(null, owner(), f(), vs() as unknown[], spec.index);
     }
     case "remove": {
-      const vs = spec.values.map((each) => value(synced, each));
-      return () => new RemoveCommand(null, owner, f, vs);
+      const vs = prepare(spec.values);
+      return () => new RemoveCommand(null, owner(), f(), vs() as unknown[]);
     }
     case "move": {
-      const v = value(synced, spec.value);
-      return () => new MoveCommand(null, owner, f, v, spec.index);
+      const v = prepare(spec.value);
+      return () => new MoveCommand(null, owner(), f(), v(), spec.index);
     }
   }
 }
@@ -226,7 +287,8 @@ function pathOf(synced: SyncedResource, object: EObject): string {
 describe.skipIf(!serverAvailable)("conformance: end-to-end against the Java reference server", () => {
   let server: RunningServer | null = null;
   beforeAll(async () => {
-    server = await startServer();
+    // The library metamodel, and the Shelf lineage with its migrators for upgrades (ADR 0036).
+    server = await startServer([LIBRARY_ECORE], ["--evolution", "dev.sapwood.server.ShelfEvolution", SHELF_MODELS]);
     serverOutput = (server as RunningServer).output;
   });
   afterAll(() => {
@@ -237,33 +299,42 @@ describe.skipIf(!serverAvailable)("conformance: end-to-end against the Java refe
     it(scenario.id, async () => {
       const port = (server as RunningServer).port;
       const uri = `e2e-${n}.json`;
+      const start = scenario.nsURI === undefined ? library : shelfVersion(scenario.nsURI);
+      const specs = scenario.clients.map((each) => (typeof each === "string" ? { name: each } : each));
+      const everything = [...new Set(specs.flatMap((each) => each.knows ?? []))];
+
+      /** Opens the resource on a client of its own; the promise settles as the open does. */
+      const connect = async (knows: readonly string[], nsURI: string | undefined, hash?: string) => {
+        const transport = new HeldTransport(await openSocket(port));
+        const client = new SyncClient(transport, resourceSetFor(knows));
+        const opening = client.open(uri, { ...(nsURI === undefined ? {} : { nsURI }), ...(hash === undefined ? {} : { hash }) });
+        // An open that names a metamodel waits for its hash before it goes.
+        await transport.until(() => transport.outbox.length > 0, "the open");
+        transport.flush();
+        await transport.until(() => transport.inbox.length > 0, "the answer to the open");
+        transport.deliver();
+        return { transport, client, opening };
+      };
+
       // The resource starts with the scenario's objects, made by a client of its own.
-      const setupHeld = new HeldTransport(await openSocket(port));
-      const setup = new SyncClient(setupHeld, librarySet());
-      const opening = setup.open(uri);
-      setupHeld.flush();
-      await setupHeld.until(() => setupHeld.inbox.length > 0, "the snapshot");
-      setupHeld.deliver();
-      const seeded = await opening;
-      seeded.execute(() => new AddRoots(seeded, scenario.initial.map((spec) => value(seeded, spec) as EObject)));
-      setupHeld.flush();
-      await setupHeld.until(() => setupHeld.inbox.some((m) => m.type === "ack"), "the initial objects");
-      setupHeld.deliver();
-      setup.close();
+      const setup = await connect(everything, scenario.nsURI);
+      const seeded = await setup.opening;
+      seeded.execute(() => new AddRoots(seeded, scenario.initial.map((spec) => makeValue(seeded, spec, start) as EObject)));
+      setup.transport.flush();
+      await setup.transport.until(() => setup.transport.inbox.some((m) => m.type === "ack"), "the initial objects");
+      setup.transport.deliver();
+      setup.client.close();
 
       const clients = new Map<string, Client>();
-      for (const name of scenario.clients) {
-        const socket = await openSocket(port);
-        const transport = new HeldTransport(socket);
-        const client = new SyncClient(transport, librarySet());
-        const opened = client.open(uri);
-        transport.flush();
-        await transport.until(() => transport.inbox.length > 0, `${name}'s snapshot`);
-        transport.deliver();
-        const synced = await opened;
+      const join = async (name: string, knows: readonly string[], nsURI: string | undefined, hash?: string): Promise<void> => {
+        const { transport, client, opening } = await connect(knows, nsURI, hash);
+        const synced = await opening;
         const dropped: DroppedCommand[] = [];
         synced.onDropped((each) => dropped.push(each));
-        clients.set(name, { name, transport, synced, dropped });
+        clients.set(name, { name, transport, client, synced, dropped });
+      };
+      for (const spec of specs) {
+        await join(spec.name, spec.knows ?? [], scenario.nsURI);
       }
       const client = (name: string): Client => {
         const found = clients.get(name);
@@ -285,7 +356,39 @@ describe.skipIf(!serverAvailable)("conformance: end-to-end against the Java refe
         const at = `step ${i}: ${JSON.stringify(step)}`;
         if ("execute" in step) {
           const c = client(step.client);
-          expect(c.synced.execute(command(c.synced, step.execute)), at).toBe(step.canExecute ?? true);
+          expect(c.synced.execute(command(c.synced, step.execute, packageOf(c.synced, start))), at).toBe(step.canExecute ?? true);
+        } else if ("upgrade" in step) {
+          const c = client(step.client);
+          const upgrading = c.client.upgrade(uri, step.upgrade);
+          await c.transport.until(() => c.transport.outbox.length > 0, `${c.name}'s upgrade`);
+          c.transport.flush();
+          await c.transport.until(() => c.transport.inbox.some((m) => m.type === "upgraded" || m.type === "error"), `${c.name}'s upgrade answer`);
+          c.transport.deliver();
+          const { report } = await upgrading;
+          if (step.steps !== undefined) {
+            expect(report.steps.length, at).toBe(step.steps);
+          }
+          if (step.problems !== undefined) {
+            expect(report.problems.length, at).toBe(step.problems);
+          }
+        } else if ("reopen" in step) {
+          // After upgrade-required, the client opens the resource again by itself.
+          const c = client(step.client);
+          await c.transport.until(() => c.transport.outbox.some((text) => (JSON.parse(text) as { type: string }).type === "open"), `${c.name}'s open`);
+          c.transport.flush();
+          await c.transport.until(() => c.transport.inbox.some((m) => m.type === "snapshot" || m.type === "error"), `${c.name}'s snapshot`);
+          c.transport.deliver();
+        } else if ("open" in step) {
+          const joining = join(step.open, step.knows ?? [], step.nsURI ?? scenario.nsURI, step.hash);
+          if (step.error === undefined) {
+            await joining;
+          } else {
+            await expect(joining, at).rejects.toThrow(step.error);
+          }
+        } else if ("nsURI" in step) {
+          for (const each of step.client === undefined ? [...clients.values()] : [client(step.client)]) {
+            expect(packageOf(each.synced, start).nsURI, `${at}: ${each.name}`).toBe(step.nsURI);
+          }
         } else if ("send" in step) {
           const c = client(step.client);
           const transactions = c.transport.flush();
@@ -312,13 +415,9 @@ describe.skipIf(!serverAvailable)("conformance: end-to-end against the Java refe
       // Every client, and one that opens the resource now, ends with the server's document.
       const all = [...clients.values()];
       await settle(all);
-      const freshHeld = new HeldTransport(await openSocket(port));
-      const fresh = new SyncClient(freshHeld, librarySet());
-      const reopening = fresh.open(uri);
-      freshHeld.flush();
-      await freshHeld.until(() => freshHeld.inbox.length > 0, "the final snapshot");
-      freshHeld.deliver();
-      const latest = await reopening;
+      const freshly = await connect(everything, undefined);
+      const fresh = freshly.client;
+      const latest = await freshly.opening;
       for (const each of all) {
         expect(each.synced.document(), `${each.name} matches the server`).toEqual(latest.document());
         expect(each.synced.version, `${each.name}'s version`).toBe(latest.version);

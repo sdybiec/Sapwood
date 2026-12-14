@@ -1,0 +1,126 @@
+{
+  "id": "end-to-end/upgrade-handshake",
+  "description": "A client upgrades the server's Shelf document to 1.1.0. Opening it at the older 1.0.0 is refused as needing an upgrade; opening it at the newer 2.0.0 is refused until someone sends upgrade; opening it at 1.1.0 with an altered metamodel hash is refused. A client at 1.1.0 then edits the feature 1.1.0 added.",
+  "metamodel": "metamodels/evolution/model/sapwood.dev/Shelf/1.0.0/shelf.ecore",
+  "nsURI": "http://sapwood.dev/Shelf/1.0.0",
+  "initial": [
+    {
+      "new": "Shelf",
+      "values": {
+        "name": "Fiction",
+        "items": [
+          {
+            "new": "Item",
+            "values": {
+              "title": "Emma"
+            }
+          },
+          {
+            "new": "Item",
+            "values": {
+              "title": "Persuasion"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "clients": [
+    {
+      "name": "a",
+      "knows": [
+        "http://sapwood.dev/Shelf/1.0.0",
+        "http://sapwood.dev/Shelf/1.1.0",
+        "http://sapwood.dev/Shelf/2.0.0"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "client": "a",
+      "upgrade": {
+        "target": "http://sapwood.dev/Shelf/1.1.0"
+      },
+      "steps": 1,
+      "problems": 0
+    },
+    {
+      "open": "old",
+      "knows": [
+        "http://sapwood.dev/Shelf/1.0.0"
+      ],
+      "nsURI": "http://sapwood.dev/Shelf/1.0.0",
+      "error": "uses the newer"
+    },
+    {
+      "open": "new",
+      "knows": [
+        "http://sapwood.dev/Shelf/2.0.0"
+      ],
+      "nsURI": "http://sapwood.dev/Shelf/2.0.0",
+      "error": "send upgrade first"
+    },
+    {
+      "open": "altered",
+      "knows": [
+        "http://sapwood.dev/Shelf/1.1.0"
+      ],
+      "nsURI": "http://sapwood.dev/Shelf/1.1.0",
+      "hash": "sha256:altered",
+      "error": "metamodel hash mismatch"
+    },
+    {
+      "open": "c",
+      "knows": [
+        "http://sapwood.dev/Shelf/1.1.0"
+      ],
+      "nsURI": "http://sapwood.dev/Shelf/1.1.0"
+    },
+    {
+      "nsURI": "http://sapwood.dev/Shelf/1.1.0"
+    },
+    {
+      "client": "c",
+      "execute": {
+        "kind": "set",
+        "target": "//@items.0",
+        "feature": "pages",
+        "value": 320
+      }
+    },
+    {
+      "client": "c",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "a",
+      "receive": [
+        "remote"
+      ]
+    },
+    {
+      "expect": [
+        {
+          "object": "//@items.0",
+          "feature": "pages",
+          "value": 320
+        },
+        {
+          "object": "//@items.1",
+          "feature": "title",
+          "value": "Persuasion"
+        }
+      ]
+    }
+  ],
+  "final": [
+    {
+      "object": "//@items.0",
+      "feature": "pages",
+      "value": 320
+    }
+  ]
+}
