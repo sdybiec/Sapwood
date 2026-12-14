@@ -23,5 +23,5 @@ The specification's editing sequence (Java reference server, step 1–6) has the
 - Four end-to-end tests run TypeScript clients against the Java reference server over a real WebSocket: opening, changes with new objects, concurrent changes to different features, and a conflict that is rebased; in each, both clients and the server end with the same document. Ten unit tests script the server.
 - Running them found a server bug: a standalone server had not registered Java EMF's change metamodel, so it could not read any change. `Workspace` now registers it; the Java tests had hidden it by loading the change model in the same process.
 - Containment lists change as a whole (ADR 0021), so two clients adding to the same list at once conflict, and the second is rebased.
-- The end-to-end tests need a Java build and are skipped without one; CI does not build Java yet.
+- The end-to-end tests need a Java build and are skipped without one. CI builds the server for them and sets `SAPWOOD_REQUIRE_SERVER`, which turns a skip into a failure.
 - Not done: the `delta` path when a client reopens with pending commands, a local cache, `upgrade-required`, and joining the editing domain's command stack, whose undo would have to be sent as a change too.

@@ -6,7 +6,7 @@ Java EMF is the oracle. Each scenario is written once in a neutral JSON format, 
 
 ```
 scenarios/<family>/<name>.json   scenario scripts
-traces/<family>/<name>.json      traces recorded on Java EMF (committed, so CI needs no JVM)
+traces/<family>/<name>.json      traces recorded on Java EMF (committed; CI re-records them on Java 21 and fails if any changes)
 metamodels/                      .ecore files the scenarios use
 deviations.md                    accepted differences, each with its reason
 ```

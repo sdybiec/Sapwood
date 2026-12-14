@@ -15,6 +15,10 @@ const SERVER = fileURLToPath(new URL("../../../java/sapwood-reference-server/tar
 const classpath = existsSync(`${SERVER}classpath.txt`) ? `${SERVER}classes:${readFileSync(`${SERVER}classpath.txt`, "utf8").trim()}` : null;
 const java = spawnSync("java", ["-version"]).status === 0;
 const available = classpath !== null && java;
+if (!available && process.env.SAPWOOD_REQUIRE_SERVER !== undefined) {
+  // CI sets this, so the end-to-end tests cannot be skipped there without anyone noticing.
+  throw new Error("SAPWOOD_REQUIRE_SERVER is set, but the reference server is not built or java is not on the path");
+}
 
 let server: ChildProcess | null = null;
 let port = 0;
