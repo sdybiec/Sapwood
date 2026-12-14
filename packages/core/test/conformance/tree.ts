@@ -92,7 +92,9 @@ function segmentOf(object: EObject, container: EObject): string {
     return earlier === 0 ? name : `${name}.${earlier}`;
   }
   if (object.eClass().name === "EAnnotation") {
-    return `%${String(object.eGet("source")).replaceAll("/", "%2F")}%`;
+    // A missing source is a lone percent sign (`xmi/annotations`).
+    const source = object.eGet("source") as string | null;
+    return `%${source === null ? "%" : source.replaceAll("/", "%2F")}%`;
   }
   const feature = object.eContainmentFeature() as EReference;
   return feature.many ? `@${feature.name}.${(container.eGet(feature) as EList<EObject>).indexOf(object)}` : `@${feature.name}`;

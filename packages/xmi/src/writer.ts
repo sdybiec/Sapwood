@@ -534,7 +534,7 @@ class Writer {
         }
       } else if (!this.#isDangling(target)) {
         const inThisDocument = !target.eIsProxy() && target.eResource() === this.#resource;
-        children.push(this.#href(name, target, inThisDocument ? null : this.#typeOf(target, reference)));
+        children.push(this.#href(name, target, inThisDocument ? null : this.#referencedTypeOf(target, reference)));
       }
     }
   }
@@ -542,6 +542,18 @@ class Writer {
   /** The class to state for an object a reference holds, or null when the reference's type says it. */
   #typeOf(object: EObject, reference: EReference): string | null {
     const stated = this.#settings.saveTypeInformation || object.eClass() !== reference.eReferenceType;
+    return stated ? this.#qualifiedName(object.eClass()) : null;
+  }
+
+  /**
+   * The class to state for an object a cross-reference holds, or null. As recorded
+   * (`xmi/save-href-types`, `xmi/annotations`), Java EMF states it only when the reference's type
+   * is abstract, so that a reader could not make a proxy of that type: a reference to `EObject`,
+   * or to a concrete class holding a subclass, states nothing.
+   */
+  #referencedTypeOf(object: EObject, reference: EReference): string | null {
+    const type = reference.eReferenceType;
+    const stated = this.#settings.saveTypeInformation || (type !== null && (type.abstract || type.interface) && object.eClass() !== type);
     return stated ? this.#qualifiedName(object.eClass()) : null;
   }
 
@@ -576,7 +588,7 @@ class Writer {
       const uris = targets.map((target) => {
         const uri = this.#uriOf(target);
         // Only a target in another document states its class.
-        const type = uri.startsWith("#") ? null : this.#typeOf(target, reference);
+        const type = uri.startsWith("#") ? null : this.#referencedTypeOf(target, reference);
         return type === null ? uri : `${type} ${uri}`;
       });
       attributes.push(`${name}="${this.#escapeAttribute(uris.join(" "))}"`);
@@ -588,7 +600,7 @@ class Writer {
       return;
     }
     for (const target of targets) {
-      children.push(this.#href(name, target, this.#typeOf(target, reference)));
+      children.push(this.#href(name, target, this.#referencedTypeOf(target, reference)));
     }
   }
 

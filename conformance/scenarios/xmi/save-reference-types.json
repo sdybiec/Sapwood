@@ -1,0 +1,305 @@
+{
+  "id": "xmi/save-reference-types",
+  "level": 2,
+  "requires": "xmi",
+  "description": "XMI as Java EMF writes references into other documents: the target's class is stated only when the reference's type is abstract, in either style, unless every type is saved. A reference to EObject, or to a concrete class holding a subclass, states nothing, and reads back as a proxy of the reference's type. Contained objects state their class whenever it differs.",
+  "metamodel": "metamodels/references.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r",
+      "uri": "mem:/d/h.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "o",
+      "uri": "mem:/d/o.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "re",
+      "uri": "mem:/d/h.ecore"
+    },
+    {
+      "op": "create",
+      "class": "Holder",
+      "as": "h"
+    },
+    {
+      "op": "create",
+      "class": "Holder",
+      "as": "h2"
+    },
+    {
+      "op": "create",
+      "class": "Base",
+      "as": "b"
+    },
+    {
+      "op": "create",
+      "class": "Sub",
+      "as": "s"
+    },
+    {
+      "op": "create",
+      "class": "Holder",
+      "as": "oh"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EClass",
+      "as": "ec"
+    },
+    {
+      "op": "create",
+      "package": "http://www.eclipse.org/emf/2002/Ecore",
+      "class": "EDataType",
+      "as": "ed"
+    },
+    {
+      "op": "create",
+      "class": "Sub",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Base",
+      "as": "b2"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r",
+      "value": {
+        "ref": "h"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "re",
+      "value": {
+        "ref": "h2"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "o",
+      "value": {
+        "ref": "b"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "o",
+      "value": {
+        "ref": "s"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "o",
+      "value": {
+        "ref": "oh"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "o",
+      "value": {
+        "ref": "ec"
+      }
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "o",
+      "value": {
+        "ref": "ed"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "anything",
+      "value": {
+        "ref": "b"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "anything",
+      "value": {
+        "ref": "s"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "anything",
+      "value": {
+        "ref": "oh"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "anything",
+      "value": {
+        "ref": "ec"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "bases",
+      "value": {
+        "ref": "b"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "bases",
+      "value": {
+        "ref": "s"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "classifiers",
+      "value": {
+        "ref": "ec"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "classifiers",
+      "value": {
+        "ref": "ed"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "owned",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h",
+      "feature": "owned",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r",
+      "options": {
+        "USE_ENCODED_ATTRIBUTE_STYLE": true
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r",
+      "options": {
+        "SAVE_TYPE_INFORMATION": true
+      }
+    },
+    {
+      "op": "add",
+      "target": "h2",
+      "feature": "anything",
+      "value": {
+        "ref": "b"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h2",
+      "feature": "anything",
+      "value": {
+        "ref": "s"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h2",
+      "feature": "anything",
+      "value": {
+        "ref": "ec"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h2",
+      "feature": "bases",
+      "value": {
+        "ref": "s"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h2",
+      "feature": "classifiers",
+      "value": {
+        "ref": "ec"
+      }
+    },
+    {
+      "op": "saveXmi",
+      "resource": "re"
+    },
+    {
+      "op": "createResource",
+      "as": "d",
+      "uri": "mem:/d/copy.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "d",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+        "<references:Holder xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:ecore=\"http://www.eclipse.org/emf/2002/Ecore\" xmlns:references=\"http://sapwood.example/conformance/references/1.0.0\" anything=\"o.xmi#/0 o.xmi#/1 o.xmi#/2 o.xmi#/3\" bases=\"o.xmi#/0 o.xmi#/1\" classifiers=\"ecore:EClass o.xmi#/3 ecore:EDataType o.xmi#/4\">",
+        "  <owned xsi:type=\"references:Sub\"/>",
+        "  <owned xsi:type=\"references:Base\"/>",
+        "</references:Holder>"
+      ],
+      "names": {
+        "dh": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "d"
+    },
+    {
+      "op": "get",
+      "target": "dh",
+      "feature": "anything"
+    },
+    {
+      "op": "get",
+      "target": "dh",
+      "feature": "bases"
+    },
+    {
+      "op": "get",
+      "target": "dh",
+      "feature": "classifiers"
+    },
+    {
+      "op": "get",
+      "target": "dh",
+      "feature": "owned"
+    }
+  ]
+}
