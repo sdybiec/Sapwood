@@ -285,6 +285,7 @@ Transport is a WebSocket carrying JSON messages, with an HTTP fallback for load 
 | `reject` | server → client | transaction ID, reason (conflict, validation, permission), diagnostics |
 | `remote` | server → client | version, change description, author |
 | `close` | either | resource URI |
+| `error` | server → client | why a message could not be handled |
 
 ### Editing sequence
 

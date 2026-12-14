@@ -11,8 +11,8 @@ Phase 2 is complete; see [phase-2.md](phase-2.md). This table tracks what phase 
 | Commands: `SetCommand`, `AddCommand`, `RemoveCommand`, `MoveCommand`, `ReplaceCommand`, `DeleteCommand`, `CompoundCommand`, with undo by recording | `edit` | Done | `edit/set-command`, `edit/list-commands`, `edit/can-execute`, `edit/delete-command`; execute recorded on EMF.Edit 2.25.0, undo and redo on Java EMF's change model (ADR 0029) |
 | Command stack: linear undo and redo, save point for `isModified`, listeners; read-only resources | `edit` | Done | `edit/command-stack`, `edit/can-execute`; resources loaded read-only are read-only to the domain (unit tests) |
 | Validation: `EValidator` registry, built-in multiplicity, type, containment and unique-ID checks, `Diagnostic` trees | `edit` | Open | |
-| Reference server: a `ResourceSet` per workspace, resource versions, WebSocket transport with HTTP fallback | Java | Open | |
-| Protocol messages: `open`, `snapshot`, `delta`, `change`, `ack`, `reject`, `remote`, `close` | Java, `sync` | Open | |
+| Reference server: a `ResourceSet` per workspace, resource versions, WebSocket transport with HTTP fallback | Java | Partly | `Workspace` and `ReferenceServer` with eight end-to-end tests over a real WebSocket (ADR 0030); no HTTP fallback, storage in memory only |
+| Protocol messages: `open`, `snapshot`, `delta`, `change`, `ack`, `reject`, `remote`, `close` | Java, `sync` | Partly | Server side done, with an `error` message added (ADR 0030); the TypeScript side comes with the sync client |
 | Identity: UUIDs on creation in synchronized resources; changes refer to objects by resource URI and ID | `sync` | Open | |
 | Sync client: pending queue, resend, rebase by re-executing commands | `sync` | Open | |
 | Upgrades through Cambium: `upgrade-required`, `upgrade`, `upgraded`; the version handshake on `open` | Java, `sync` | Open | |
@@ -39,7 +39,7 @@ Carried over from phase 2:
 From the specification's open questions and carried over from phase 2:
 
 - **Package boundaries**: `@sapwood/edit` is a separate package, as the specification drafts it (ADR 0029); say if it should move into the core.
-- **Reference server scope**: a minimal standalone server, or also run the suite against EMF.cloud's Java Model Server.
+- **Reference server scope**: a minimal server of our own is built (ADR 0030); whether to also run the suite against EMF.cloud's Java Model Server is still open.
 - **Bindery interface**: whether the TypeScript Bindery interface lives here or in Bindery.
 - **Time zone of `EDate` literals**: decided (December 2026). UTC by default, and a `timeZone` option for files written by Java EMF in another zone (ADR 0028).
 - **Metamodel export format**: the evolution manifest's exact format, to be agreed with Cambium.
