@@ -17,7 +17,9 @@ Each client's messages are held both ways, so a scenario decides when a change r
 ```
 
 - **`initial`**: the resource's root objects, added by a client of its own before the scenario's clients open the resource.
-- **Values**: plain JSON for attributes; `{ "new": "Book", "values": { … } }` for a new object, made once so a re-executed command adds the same one; `{ "ref": "//@shelves.0/@books.1" }` for an object in the client's resource, by containment path.
+- **`nsURI`** (optional): the metamodel version the resource starts at, from the Shelf lineage in `metamodels/evolution` (ADR 0036). Every client opens with it, and new objects are made from it. Without it, the library metamodel.
+- **`clients`**: names, or `{ "name": "a", "knows": [nsURI, …] }` for a client whose resource set knows these Shelf versions too.
+- **Values**: plain JSON for attributes; `{ "new": "Book", "values": { … } }` for a new object, made once so a re-executed command adds the same one; `{ "ref": "//@shelves.0/@books.1" }` for an object in the client's resource, by containment path when the step runs. A command's target and references are then found again by their IDs each time it is re-executed, so it applies to the same objects after a remote change or an upgrade, and can no longer execute if one is gone.
 
 | Step | Meaning |
 | --- | --- |
@@ -28,5 +30,9 @@ Each client's messages are held both ways, so a scenario decides when a change r
 | `{ "client": "a", "expect": [{ "object": "/", "feature": "name", "value": "Town" }] }` | Checks values; without `client`, on every client. References are `{ "ref": path }`. |
 | `{ "client": "b", "dropped": ["cannot-execute"] }` | The reasons of the commands the client has dropped so far. |
 | `{ "client": "b", "pending": 1 }` | How many commands wait for the server. |
+| `{ "client": "a", "upgrade": { "target": nsURI }, "steps": 2, "problems": 0 }` | Upgrades the server's document through Cambium and checks the report's step and problem counts. |
+| `{ "client": "b", "reopen": true }` | After `upgrade-required`, lets the client's own `open` through, with anything held before it, and hands it the snapshot. |
+| `{ "open": "c", "knows": [nsURI], "nsURI": nsURI, "hash": "…", "error": "…" }` | A client that opens the resource now: it joins the scenario, or with `error`, the open must fail with that text. |
+| `{ "client": "a", "nsURI": nsURI }` | The metamodel version of the client's resource; without `client`, of every client's. |
 
 After the last step every message is let through, and each client, and a client that opens the resource afresh, must hold the same document at the same version; then `final` is checked on every client.

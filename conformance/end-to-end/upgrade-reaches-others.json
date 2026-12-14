@@ -1,0 +1,144 @@
+{
+  "id": "end-to-end/upgrade-reaches-others",
+  "description": "One client upgrades the server's Shelf document from 1.0.0 to 2.0.0, which renames an item's title to label. Another client, with a rename of the shelf not yet sent, is told to upgrade: it opens the document again at 2.0.0, executes its rename again on the upgraded document and sends it, and it is accepted.",
+  "metamodel": "metamodels/evolution/model/sapwood.dev/Shelf/1.0.0/shelf.ecore",
+  "nsURI": "http://sapwood.dev/Shelf/1.0.0",
+  "initial": [
+    {
+      "new": "Shelf",
+      "values": {
+        "name": "Fiction",
+        "items": [
+          {
+            "new": "Item",
+            "values": {
+              "title": "Emma"
+            }
+          },
+          {
+            "new": "Item",
+            "values": {
+              "title": "Persuasion"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "clients": [
+    {
+      "name": "a",
+      "knows": [
+        "http://sapwood.dev/Shelf/1.0.0",
+        "http://sapwood.dev/Shelf/2.0.0"
+      ]
+    },
+    {
+      "name": "b",
+      "knows": [
+        "http://sapwood.dev/Shelf/1.0.0",
+        "http://sapwood.dev/Shelf/2.0.0"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "client": "b",
+      "execute": {
+        "kind": "set",
+        "target": "/",
+        "feature": "name",
+        "value": "Novels"
+      }
+    },
+    {
+      "client": "a",
+      "upgrade": {
+        "target": "http://sapwood.dev/Shelf/2.0.0"
+      },
+      "steps": 2,
+      "problems": 0
+    },
+    {
+      "client": "a",
+      "nsURI": "http://sapwood.dev/Shelf/2.0.0"
+    },
+    {
+      "client": "a",
+      "expect": [
+        {
+          "object": "//@items.0",
+          "feature": "label",
+          "value": "Emma"
+        }
+      ]
+    },
+    {
+      "client": "b",
+      "receive": [
+        "upgrade-required"
+      ]
+    },
+    {
+      "client": "b",
+      "reopen": true
+    },
+    {
+      "client": "b",
+      "nsURI": "http://sapwood.dev/Shelf/2.0.0"
+    },
+    {
+      "client": "b",
+      "pending": 1
+    },
+    {
+      "client": "b",
+      "expect": [
+        {
+          "object": "/",
+          "feature": "name",
+          "value": "Novels"
+        },
+        {
+          "object": "//@items.1",
+          "feature": "label",
+          "value": "Persuasion"
+        }
+      ]
+    },
+    {
+      "client": "b",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "a",
+      "receive": [
+        "remote"
+      ]
+    },
+    {
+      "client": "b",
+      "dropped": []
+    }
+  ],
+  "final": [
+    {
+      "object": "/",
+      "feature": "name",
+      "value": "Novels"
+    },
+    {
+      "object": "//@items.0",
+      "feature": "label",
+      "value": "Emma"
+    },
+    {
+      "object": "//@items.1",
+      "feature": "label",
+      "value": "Persuasion"
+    }
+  ]
+}
