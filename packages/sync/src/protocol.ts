@@ -1,0 +1,47 @@
+import type { JsonValue } from "@sapwood/core";
+
+/**
+ * The Sapwood Protocol's messages, as the reference server sends and reads them (ADR 0030). Each
+ * is one JSON object per WebSocket frame, with a `type`; every message about a resource carries
+ * its `uri`.
+ */
+export type ClientMessage =
+  | { type: "open"; uri: string; version?: number; nsURI?: string }
+  | { type: "change"; uri: string; transaction: string; base: number; change: JsonValue }
+  | { type: "close"; uri: string };
+
+export type ServerMessage =
+  | { type: "snapshot"; uri: string; version: number; document: JsonValue }
+  | { type: "delta"; uri: string; version: number; changes: { version: number; change: JsonValue }[] }
+  | { type: "ack"; uri: string; transaction: string; version: number }
+  | { type: "reject"; uri: string; transaction: string; reason: RejectReason; diagnostics: string[] }
+  | { type: "remote"; uri: string; version: number; change: JsonValue; author: string }
+  | { type: "error"; message: string };
+
+export type RejectReason = "conflict" | "validation" | "permission";
+
+/**
+ * What the sync client needs of a connection: sending text and hearing text. A standard
+ * `WebSocket` fits through {@link webSocketTransport}; tests can script one by hand.
+ */
+export interface Transport {
+  send(text: string): void;
+  onMessage(listener: (text: string) => void): void;
+  close(): void;
+}
+
+/** The smallest part of a standard `WebSocket` that {@link webSocketTransport} uses. */
+export interface WebSocketLike {
+  send(text: string): void;
+  close(): void;
+  addEventListener(type: "message", listener: (event: { data: unknown }) => void): void;
+}
+
+/** A transport over an open WebSocket, such as the one built into browsers and Node.js 22. */
+export function webSocketTransport(socket: WebSocketLike): Transport {
+  return {
+    send: (text) => socket.send(text),
+    onMessage: (listener) => socket.addEventListener("message", (event) => listener(String(event.data))),
+    close: () => socket.close(),
+  };
+}

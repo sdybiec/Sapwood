@@ -140,9 +140,18 @@ function listChanges(changes: readonly ListChange[], feature: EStructuralFeature
  * resource at `uri`: references to model objects are relative to that URI, and the objects to
  * attach are written in full. The objects to detach are not written; a reader works them out.
  */
-export function saveChangeDescription(description: ChangeDescription, uri: URI | string): JsonValue {
+export interface ChangeSaveOptions {
+  /**
+   * The ID of each object the description brings in, written as `"@id"` with emfjson's ID option.
+   * The Sapwood Protocol sends changes this way, so new objects keep their IDs on every side.
+   */
+  ids?: (object: EObject) => string | null;
+}
+
+export function saveChangeDescription(description: ChangeDescription, uri: URI | string, options: ChangeSaveOptions = {}): JsonValue {
   const root = make("ChangeDescription");
   const resource = new Resource(uri);
+  const ids = options.ids;
   const attached = root.eGet("objectsToAttach") as EList<EObject>;
   try {
     // The objects to attach are contained by the description while it is written, as they
@@ -170,7 +179,17 @@ export function saveChangeDescription(description: ChangeDescription, uri: URI |
       ),
     );
     resource.contents.add(root);
-    return saveEmfJson(resource);
+    if (ids !== undefined) {
+      for (const object of description.objectsToAttach) {
+        for (const each of [object, ...object.eAllContents()]) {
+          const id = ids(each);
+          if (id !== null) {
+            resource.setID(each, id);
+          }
+        }
+      }
+    }
+    return saveEmfJson(resource, ids === undefined ? {} : { useIds: true });
   } finally {
     attached.clear();
   }
@@ -182,9 +201,31 @@ export function saveChangeDescription(description: ChangeDescription, uri: URI |
  * from the document. The package registry of `resourceSet` gets the change package.
  */
 export function loadChangeDescription(document: JsonValue, uri: URI | string, resourceSet: ResourceSet): ChangeDescription {
+  return load(document, uri, resourceSet, false).description;
+}
+
+/**
+ * Reads a change description as {@link loadChangeDescription} does, from a document whose objects
+ * carry their ID as `"@id"`, and the ID of each object it brings in, for the resource those
+ * objects join to take over.
+ */
+export function loadChangeDescriptionWithIds(
+  document: JsonValue,
+  uri: URI | string,
+  resourceSet: ResourceSet,
+): { description: ChangeDescription; ids: Map<EObject, string> } {
+  return load(document, uri, resourceSet, true);
+}
+
+function load(
+  document: JsonValue,
+  uri: URI | string,
+  resourceSet: ResourceSet,
+  useIds: boolean,
+): { description: ChangeDescription; ids: Map<EObject, string> } {
   resourceSet.packageRegistry.register(changePackage());
   const resource = new Resource(uri, resourceSet);
-  loadEmfJson(resource, document);
+  loadEmfJson(resource, document, { useIds });
   const root = resource.contents.get(0);
   const resolve = (object: EObject | null): EObject | null => {
     const proxy = object?.eProxyURI() ?? null;
@@ -238,7 +279,16 @@ export function loadChangeDescription(document: JsonValue, uri: URI | string, re
   }
   const attached = root.eGet("objectsToAttach") as EList<EObject>;
   description.objectsToAttach = attached.toArray();
+  const ids = new Map<EObject, string>();
+  for (const object of description.objectsToAttach) {
+    for (const each of [object, ...object.eAllContents()]) {
+      const id = resource.getID(each);
+      if (id !== null) {
+        ids.set(each, id);
+      }
+    }
+  }
   attached.clear();
   description.objectsToDetach = joined;
-  return description;
+  return { description, ids };
 }

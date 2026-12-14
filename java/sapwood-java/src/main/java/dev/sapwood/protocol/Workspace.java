@@ -20,6 +20,7 @@ import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EStructuralFeature;
 import org.eclipse.emf.ecore.change.ChangeDescription;
+import org.eclipse.emf.ecore.change.ChangePackage;
 import org.eclipse.emf.ecore.change.FeatureChange;
 import org.eclipse.emf.ecore.change.ResourceChange;
 import org.eclipse.emf.ecore.resource.Resource;
@@ -71,6 +72,8 @@ public final class Workspace {
    * in none is put in such a resource.
    */
   public Workspace(Collection<EPackage> packages) {
+    // Change documents name the change metamodel's classes; a server process may not have touched it yet.
+    resourceSet.getPackageRegistry().put(ChangePackage.eNS_URI, ChangePackage.eINSTANCE);
     for (EPackage pkg : packages) {
       resourceSet.getPackageRegistry().put(pkg.getNsURI(), pkg);
       if (pkg.eResource() == null) {

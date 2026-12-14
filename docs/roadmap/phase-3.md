@@ -12,19 +12,19 @@ Phase 2 is complete; see [phase-2.md](phase-2.md). This table tracks what phase 
 | Command stack: linear undo and redo, save point for `isModified`, listeners; read-only resources | `edit` | Done | `edit/command-stack`, `edit/can-execute`; resources loaded read-only are read-only to the domain (unit tests) |
 | Validation: `EValidator` registry, built-in multiplicity, type, containment and unique-ID checks, `Diagnostic` trees | `edit` | Open | |
 | Reference server: a `ResourceSet` per workspace, resource versions, WebSocket transport with HTTP fallback | Java | Partly | `Workspace` and `ReferenceServer` with eight end-to-end tests over a real WebSocket (ADR 0030); no HTTP fallback, storage in memory only |
-| Protocol messages: `open`, `snapshot`, `delta`, `change`, `ack`, `reject`, `remote`, `close` | Java, `sync` | Partly | Server side done, with an `error` message added (ADR 0030); the TypeScript side comes with the sync client |
-| Identity: UUIDs on creation in synchronized resources; changes refer to objects by resource URI and ID | `sync` | Open | |
-| Sync client: pending queue, resend, rebase by re-executing commands | `sync` | Open | |
+| Protocol messages: `open`, `snapshot`, `delta`, `change`, `ack`, `reject`, `remote`, `close` | Java, `sync` | Done | Server side with an `error` message (ADR 0030); TypeScript side in `@sapwood/sync` (ADR 0031) |
+| Identity: UUIDs on creation in synchronized resources; changes refer to objects by resource URI and ID | `sync` | Done | New objects keep their IDs on every client and the server (`packages/sync/test/server.test.ts`, ADR 0031) |
+| Sync client: pending queue, resend, rebase by re-executing commands | `sync` | Done | `SyncClient` with unit tests and four end-to-end tests against the Java server (ADR 0031) |
 | Upgrades through Cambium: `upgrade-required`, `upgrade`, `upgraded`; the version handshake on `open` | Java, `sync` | Open | |
 | Live oracle: any scenario run against Java EMF through the server on demand | Java | Open | |
-| End-to-end runs: interchange and change descriptions across the wire, concurrent scripted clients | conformance | Open | The gate |
+| End-to-end runs: interchange and change descriptions across the wire, concurrent scripted clients | conformance | Partly | The gate. Two TypeScript clients against the Java server, concurrent changes and a rebased conflict (ADR 0031); not yet as conformance scenarios, and not in CI |
 
 Carried over from phase 2:
 
 | Item | Package | Status | Evidence |
 | --- | --- | --- | --- |
 | Code generator input: `.genmodel` and Cambium's evolution manifest | `codegen` | Open | Waits on agreeing the manifest's format with Cambium |
-| Objects brought back by undo or redo get their IDs back | `change`, `sync` | Open | Java EMF does not keep them (`change/emfjson-ids`); synchronization needs them |
+| Objects brought back by undo or redo get their IDs back | `change`, `sync` | Done | Synchronized resources generate IDs and restore them on return; changes carry `"@id"` (ADR 0031) |
 
 ## Order of work
 

@@ -1,0 +1,33 @@
+# @sapwood/sync
+
+The sync client for **Sapwood for TypeScript**: keeps resources in step with a server that speaks the Sapwood Protocol, such as the Java reference server. One model. Every platform.
+
+Status: phase 3. The client opens resources, sends local commands, applies other clients' changes and rebases, and is run end to end against the Java reference server. A local cache and upgrades through Cambium come later.
+
+```ts
+import { SyncClient, webSocketTransport } from "@sapwood/sync";
+import { SetCommand } from "@sapwood/edit";
+
+const socket = new WebSocket("ws://localhost:8080/");
+await new Promise((resolve) => socket.addEventListener("open", resolve));
+const client = new SyncClient(webSocketTransport(socket), resourceSet);
+
+const synced = await client.open("lib.json", { nsURI: "http://example.org/library/1.0" });
+const library = synced.resource.contents.get(0);
+
+// Applies at once; the server hears of it in the background.
+synced.execute(() => new SetCommand(null, library, nameFeature, "Town"));
+synced.onDropped((dropped) => console.warn(`${dropped.label} was not kept: ${dropped.reason}`));
+await synced.whenSynced();
+```
+
+- **Commands, not deltas.** `execute` takes a function that builds the command, because a pending command is executed again on top of other clients' changes: give it a new command each time.
+- **One change at a time.** Pending commands wait in a queue; the first is sent as a change description from the server's version, the next once the server answers.
+- **Rebase.** A change from another client undoes the pending commands, applies the change and re-executes them. A command the server rejects as a conflict is re-executed and sent again, up to `maxRetries` (3); one that no longer passes `canExecute`, or that the server rejects for another reason, is dropped and reported to `onDropped`.
+- **IDs.** Objects in a synchronized resource get generated IDs, and changes name them by resource URI and ID, so a new object has the same ID on every client and on the server.
+
+The design is in `docs/decisions/0031-sync-client.md`; the messages are in ADR 0030.
+
+## Tests
+
+`npm test` runs unit tests with a scripted server. The end-to-end tests in `test/server.test.ts` start the Java reference server and are skipped unless it is built: run `mvn install -DskipTests` in `java/` first (Java 17 and Maven 3.9).
