@@ -28,6 +28,8 @@
     <emfjson.version>2.3.0</emfjson.version>
     <junit.version>5.11.4</junit.version>
     <java-websocket.version>1.6.0</java-websocket.version>
+    <!-- Cambium, which upgrades older documents on the server (ADR 0036). -->
+    <cambium.version>2.1.1</cambium.version>
     <slf4j.version>2.0.13</slf4j.version>
   </properties>
 </project>

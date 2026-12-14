@@ -15,7 +15,7 @@ Phase 2 is complete; see [phase-2.md](phase-2.md). This table tracks what phase 
 | Protocol messages: `open`, `snapshot`, `delta`, `change`, `ack`, `reject`, `remote`, `close` | Java, `sync` | Done | Server side with an `error` message (ADR 0030); TypeScript side in `@sapwood/sync` (ADR 0031) |
 | Identity: UUIDs on creation in synchronized resources; changes refer to objects by resource URI and ID | `sync` | Done | New objects keep their IDs on every client and the server (`packages/sync/test/server.test.ts`, ADR 0031) |
 | Sync client: pending queue, resend, rebase by re-executing commands | `sync` | Done | `SyncClient` with unit tests and four end-to-end tests against the Java server (ADR 0031) |
-| Upgrades through Cambium: `upgrade-required`, `upgrade`, `upgraded`; the version handshake on `open` | Java, `sync` | Open | |
+| Upgrades through Cambium: `upgrade-required`, `upgrade`, `upgraded`; the version handshake on `open` | Java, `sync` | Partly | Server side done on Cambium 2.1.1 with a Shelf test lineage, IDs kept (ADR 0036); `@sapwood/sync` doesn't handle the messages yet, no upgrade scenarios, no hash check |
 | Live oracle: any scenario run against Java EMF through the server on demand | Java | Open | |
 | End-to-end runs: interchange and change descriptions across the wire, concurrent scripted clients | conformance | Partly | The gate. Six scenarios in `conformance/end-to-end` (concurrent features, conflict and rebase, adds to one list, a command queued behind a remote change, a dropped command, new objects with IDs) run two clients against the Java server in CI (ADR 0032); upgrades not yet |
 
