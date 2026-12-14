@@ -375,6 +375,9 @@ class Writer {
       attributes.push(`xmi:id="${this.#escapeAttribute(id)}"`);
     }
     for (const feature of object.eClass().eAllStructuralFeatures) {
+      // Java EMF's save resolves the type of each feature of an object's class, set or not, when
+      // that needs no loading (`proxies/registered-package-types`).
+      feature.eResolvedType();
       if (feature.name === null || !persisted(feature)) {
         continue;
       }
@@ -477,8 +480,7 @@ class Writer {
 
   #attribute(object: EObject, feature: EAttribute, attributes: string[], children: Element[]): void {
     const name = feature.name as string;
-    const type = feature.eAttributeType as EDataType;
-    const factory = type.ePackage?.eGet("eFactoryInstance") as EFactory;
+    const [type, factory] = conversion(feature);
     const literal = (value: unknown): string | null => factory.convertToString(type, value, this.#settings.conversion);
     const nil = (): Element => {
       this.#usesXsi = true;
@@ -523,8 +525,7 @@ class Writer {
         continue;
       }
       if (!feature.isReference) {
-        const type = (feature as EAttribute).eAttributeType as EDataType;
-        const factory = type.ePackage?.eGet("eFactoryInstance") as EFactory;
+        const [type, factory] = conversion(feature as EAttribute);
         const text = factory.convertToString(type, entry.value, this.#settings.conversion);
         if (text === null) {
           this.#usesXsi = true;
@@ -799,4 +800,23 @@ function rootOf(pkg: EPackage): EPackage {
     root = outer;
   }
   return root as EPackage;
+}
+
+/**
+ * An attribute's data type and the factory that converts its values. A type that is still a proxy
+ * after looking for it without loading cannot convert anything, so saving fails with that reason.
+ */
+function conversion(feature: EAttribute): [EDataType, EFactory] {
+  const type = feature.eAttributeType;
+  const factory = (type?.ePackage?.eGet("eFactoryInstance") ?? null) as EFactory | null;
+  if (type === null || factory === null) {
+    const proxy = feature.eType?.eProxyURI() ?? null;
+    throw new SapwoodError(
+      "IllegalState",
+      proxy === null
+        ? `the type of '${feature.name ?? ""}' has no factory`
+        : `the type of '${feature.name ?? ""}' is an unresolved proxy (${proxy.toString()}): resolve the metamodel first`,
+    );
+  }
+  return [type, factory];
 }

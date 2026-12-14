@@ -64,14 +64,16 @@ export const SHELF_V1 = "http://sapwood.dev/Shelf/1.0.0";
 export const SHELF_V1_1 = "http://sapwood.dev/Shelf/1.1.0";
 export const SHELF_V2 = "http://sapwood.dev/Shelf/2.0.0";
 
-/** Each Shelf version's package, read from its .ecore file with its proxies (Ecore's data types) resolved. */
+/**
+ * Each Shelf version's package, read from its .ecore file. Its references to Ecore's data types
+ * stay proxies until something needs them, which then resolves them in place.
+ */
 const shelfPackages = new Map<string, EPackage>();
 for (const version of ["1.0.0", "1.1.0", "2.0.0"]) {
   const file = `${SHELF_MODELS}/model/sapwood.dev/Shelf/${version}/shelf.ecore`;
   const resourceSet = new ResourceSet();
   const resource = resourceSet.createResource(`file://${file}`);
   loadXmi(resource, new Uint8Array(readFileSync(file)));
-  await resourceSet.resolveAll(resource);
   const pkg = resource.contents.get(0) as EPackage;
   shelfPackages.set(pkg.nsURI as string, pkg);
 }

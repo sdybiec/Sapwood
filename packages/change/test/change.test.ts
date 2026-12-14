@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { create, EcorePackage, ResourceSet, type EClass, type EList, type EObject, type EPackage } from "@sapwood/core";
+import { create, createProxy, EcorePackage, ResourceSet, type EClass, type EList, type EObject, type EPackage } from "@sapwood/core";
 import { SapwoodError } from "@sapwood/core";
 import { ChangeRecorder, loadChangeDescription, saveChangeDescription, Transactions, type ChangeDescription } from "../src/index.js";
 import { equalize, listEdits, type ListEdit } from "../src/list-diff.js";
@@ -139,6 +139,52 @@ describe("change descriptions as emfjson", () => {
     loadChangeDescription(document, "mem:/m/change.json", set).apply();
     expect(root.eGet("name")).toBe("root");
     expect((root.eGet("labels") as EList<string>).size).toBe(0);
+  });
+});
+
+describe("change descriptions of a metamodel with proxy types", () => {
+  /**
+   * A package held in a resource set whose attribute types are proxies, as a metamodel read from an
+   * .ecore file refers to Ecore's data types, and an object of its one class in the same set.
+   */
+  const setup = (typeURI: string) => {
+    const make = (name: string): EObject => create(EcorePackage.getEClassifier(name) as EClass);
+    const pkg = make("EPackage") as EPackage;
+    pkg.eSet("name", "p");
+    pkg.eSet("nsURI", "http://sapwood.example/proxy-types");
+    const item = make("EClass") as EClass;
+    item.eSet("name", "Item");
+    const count = make("EAttribute");
+    count.eSet("name", "count");
+    count.eSet("eType", createProxy(EcorePackage.getEClassifier("EDataType") as EClass, typeURI));
+    (item.eGet("eStructuralFeatures") as EList<EObject>).add(count);
+    (pkg.eGet("eClassifiers") as EList<EObject>).add(item);
+    const set = new ResourceSet();
+    set.createResource("mem:/p.ecore").contents.add(pkg);
+    const object = create(item);
+    set.createResource("mem:/d.json").contents.add(object);
+    return { set, count, object };
+  };
+
+  it("write values of a type found without loading", () => {
+    // Before the type was looked for when needed, the value was written as missing.
+    const { set, count, object } = setup("http://www.eclipse.org/emf/2002/Ecore#//EInt");
+    const recorder = new ChangeRecorder();
+    recorder.beginRecording([set]);
+    object.eSet("count", 3);
+    const change = recorder.endRecording() as ChangeDescription;
+    expect(JSON.stringify(saveChangeDescription(change, "mem:/change.json"))).toContain('"dataValue":"0"');
+    expect(count.eGet("eType")).toBe(EcorePackage.getEClassifier("EInt"));
+  });
+
+  it("fail on a type that cannot be found, rather than drop the value", () => {
+    const { set, object } = setup("http://sapwood.example/nowhere#//Missing");
+    object.eSet("count", 3);
+    const recorder = new ChangeRecorder();
+    recorder.beginRecording([set]);
+    object.eSet("count", 4);
+    const change = recorder.endRecording() as ChangeDescription;
+    expect(() => saveChangeDescription(change, "mem:/change.json")).toThrow(/unresolved proxy/);
   });
 });
 

@@ -1051,6 +1051,10 @@ final class ScenarioRunner {
   // Lookup
 
   private EClass eClass(JsonNode step) {
+    if (step.has("classObject")) {
+      // A class read with a step, such as loadXmi, named like any other object.
+      return (EClass) object(step.get("classObject").asText());
+    }
     EPackage pkg = step.has("package") ? metamodels.byNsURI(step.get("package").asText()) : metamodel;
     EClass eClass = (EClass) pkg.getEClassifier(step.get("class").asText());
     if (eClass == null) {
