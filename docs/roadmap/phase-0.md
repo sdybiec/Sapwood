@@ -1,6 +1,6 @@
 # Phase 0 · Spike — status
 
-Phase 0 is complete. Phase 1 followed ([phase-1.md](phase-1.md)) and is complete too; work continues in [phase-2.md](phase-2.md).
+Phase 0 is complete. Phase 1 followed ([phase-1.md](phase-1.md)) and is complete too; so is phase 2 ([phase-2.md](phase-2.md)); work continues in [phase-3.md](phase-3.md).
 
 Goal: prove the core design (feature IDs, slot storage, typed notifications, containment and opposite handling, async proxies) against the first recorded traces.
 

@@ -2,7 +2,7 @@
 
 Change recording for **Sapwood for TypeScript**, shaped like Java EMF's change model. One model. Every platform.
 
-Status: phase 2. Recording, undo, redo and the serialized form are here and checked against traces recorded on Java EMF (`conformance/scenarios/change`). Transactions are Sapwood's own design, covered by unit tests.
+Status: phase 2 complete. Recording, undo, redo and the serialized form are here and checked against traces recorded on Java EMF (`conformance/scenarios/change`). Transactions are Sapwood's own design, covered by unit tests.
 
 ```ts
 import { ChangeRecorder } from "@sapwood/change";
