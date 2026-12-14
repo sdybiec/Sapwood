@@ -1,0 +1,128 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "validation",
+  "nsURI" : "http://sapwood.example/conformance/validation/1.0.0",
+  "nsPrefix" : "validation",
+  "eClassifiers" : [
+    {
+      "$id" : "//Registry",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Registry",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Registry/name",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "name",
+          "lowerBound" : 1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Registry/parts",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "parts",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Part"
+          },
+          "containment" : true,
+          "eKeys" : [
+            {
+              "$ref" : "//Part/code"
+            }
+          ]
+        },
+        {
+          "$id" : "//Registry/featured",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "featured",
+          "lowerBound" : 2,
+          "upperBound" : 3,
+          "eType" : {
+            "$ref" : "//Part"
+          }
+        },
+        {
+          "$id" : "//Registry/primary",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "primary",
+          "lowerBound" : 1,
+          "eType" : {
+            "$ref" : "//Part"
+          }
+        },
+        {
+          "$id" : "//Registry/tags",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "tags",
+          "lowerBound" : 1,
+          "upperBound" : 2,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Registry/level",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "level",
+          "eType" : {
+            "$ref" : "//Level"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Part",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Part",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Part/id",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "id",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "iD" : true
+        },
+        {
+          "$id" : "//Part/code",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "code",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Part/related",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "related",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Part"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Level",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+      "name" : "Level",
+      "eLiterals" : [
+        {
+          "$id" : "//Level/LOW",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "LOW"
+        },
+        {
+          "$id" : "//Level/HIGH",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "HIGH",
+          "value" : 1
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,9 @@ import {
   ReplaceCommand,
   SetCommand,
   UNSET_VALUE,
+  validate,
   type Command,
+  type Diagnostic,
 } from "../src/index.js";
 
 // The scenarios marked `"requires": "edit"` run here, on the core's conformance runner, with the
@@ -149,9 +151,21 @@ defineConformanceTests("edit", {
     edit.changes = 0;
     return result;
   },
+  validate: async (step, context) => encodeDiagnostic(await validate(context.object(step["target"] as string)), context),
   setReadOnly: (step, context) => {
     state(context).domain.setReadOnly(context.resource(step["resource"] as string), step["readOnly"] as boolean);
     return undefined;
   },
 });
 
+
+/** A diagnosis as traces hold it: without its message, which names objects differently in Java EMF. */
+function encodeDiagnostic(diagnostic: Diagnostic, context: StepContext): unknown {
+  return {
+    severity: diagnostic.severity,
+    source: diagnostic.source,
+    code: diagnostic.code,
+    data: diagnostic.data.map((datum) => context.encode(datum)),
+    children: diagnostic.children.map((child) => encodeDiagnostic(child, context)),
+  };
+}

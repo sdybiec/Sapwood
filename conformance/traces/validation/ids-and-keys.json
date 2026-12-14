@@ -1,0 +1,730 @@
+{
+  "scenario" : "validation/ids-and-keys",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "g"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "N",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "tags",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : "t",
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "primary",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "p1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "featured",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "p1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "featured",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "p2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "parts",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "p1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "parts",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "p2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p1"
+          },
+          "eventType" : "SET",
+          "feature" : "code",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "A",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p2"
+          },
+          "eventType" : "SET",
+          "feature" : "code",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "B",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p1"
+          },
+          "eventType" : "SET",
+          "feature" : "id",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "x1",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p2"
+          },
+          "eventType" : "SET",
+          "feature" : "id",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "x1",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "severity" : "error",
+        "source" : "org.eclipse.emf.ecore",
+        "code" : 0,
+        "data" : [
+          {
+            "ref" : "g"
+          }
+        ],
+        "children" : [
+          {
+            "severity" : "error",
+            "source" : "org.eclipse.emf.ecore",
+            "code" : 12,
+            "data" : [
+              {
+                "ref" : "p2"
+              },
+              {
+                "ref" : "p1"
+              },
+              "x1"
+            ],
+            "children" : [ ]
+          }
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "severity" : "ok",
+        "source" : "org.eclipse.emf.ecore",
+        "code" : 0,
+        "data" : [
+          {
+            "ref" : "p1"
+          }
+        ],
+        "children" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "severity" : "error",
+        "source" : "org.eclipse.emf.ecore",
+        "code" : 0,
+        "data" : [
+          {
+            "ref" : "p2"
+          }
+        ],
+        "children" : [
+          {
+            "severity" : "error",
+            "source" : "org.eclipse.emf.ecore",
+            "code" : 12,
+            "data" : [
+              {
+                "ref" : "p2"
+              },
+              {
+                "ref" : "p1"
+              },
+              "x1"
+            ],
+            "children" : [ ]
+          }
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p2"
+          },
+          "eventType" : "SET",
+          "feature" : "id",
+          "featureID" : 0,
+          "oldValue" : "x1",
+          "newValue" : "x2",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p2"
+          },
+          "eventType" : "SET",
+          "feature" : "code",
+          "featureID" : 1,
+          "oldValue" : "B",
+          "newValue" : "A",
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "parts",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "p5"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p5"
+          },
+          "eventType" : "SET",
+          "feature" : "code",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "A",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "severity" : "error",
+        "source" : "org.eclipse.emf.ecore",
+        "code" : 0,
+        "data" : [
+          {
+            "ref" : "g"
+          }
+        ],
+        "children" : [
+          {
+            "severity" : "error",
+            "source" : "org.eclipse.emf.ecore",
+            "code" : 13,
+            "data" : [
+              {
+                "ref" : "g"
+              },
+              {
+                "uri" : "http://sapwood.example/conformance/validation/1.0.0#//Registry/parts"
+              },
+              {
+                "ref" : "p2"
+              },
+              {
+                "ref" : "p1"
+              }
+            ],
+            "children" : [ ]
+          },
+          {
+            "severity" : "error",
+            "source" : "org.eclipse.emf.ecore",
+            "code" : 13,
+            "data" : [
+              {
+                "ref" : "g"
+              },
+              {
+                "uri" : "http://sapwood.example/conformance/validation/1.0.0#//Registry/parts"
+              },
+              {
+                "ref" : "p5"
+              },
+              {
+                "ref" : "p2"
+              }
+            ],
+            "children" : [ ]
+          }
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "parts",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "p6"
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "parts",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "p7"
+          },
+          "position" : 4,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "severity" : "error",
+        "source" : "org.eclipse.emf.ecore",
+        "code" : 0,
+        "data" : [
+          {
+            "ref" : "g"
+          }
+        ],
+        "children" : [
+          {
+            "severity" : "error",
+            "source" : "org.eclipse.emf.ecore",
+            "code" : 13,
+            "data" : [
+              {
+                "ref" : "g"
+              },
+              {
+                "uri" : "http://sapwood.example/conformance/validation/1.0.0#//Registry/parts"
+              },
+              {
+                "ref" : "p2"
+              },
+              {
+                "ref" : "p1"
+              }
+            ],
+            "children" : [ ]
+          },
+          {
+            "severity" : "error",
+            "source" : "org.eclipse.emf.ecore",
+            "code" : 13,
+            "data" : [
+              {
+                "ref" : "g"
+              },
+              {
+                "uri" : "http://sapwood.example/conformance/validation/1.0.0#//Registry/parts"
+              },
+              {
+                "ref" : "p5"
+              },
+              {
+                "ref" : "p2"
+              }
+            ],
+            "children" : [ ]
+          },
+          {
+            "severity" : "error",
+            "source" : "org.eclipse.emf.ecore",
+            "code" : 13,
+            "data" : [
+              {
+                "ref" : "g"
+              },
+              {
+                "uri" : "http://sapwood.example/conformance/validation/1.0.0#//Registry/parts"
+              },
+              {
+                "ref" : "p7"
+              },
+              {
+                "ref" : "p6"
+              }
+            ],
+            "children" : [ ]
+          }
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "severity" : "ok",
+        "source" : "org.eclipse.emf.ecore",
+        "code" : 0,
+        "data" : [
+          {
+            "ref" : "p2"
+          }
+        ],
+        "children" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "p3"
+          },
+          "eventType" : "SET",
+          "feature" : "id",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "x1",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "severity" : "ok",
+        "source" : "org.eclipse.emf.ecore",
+        "code" : 0,
+        "data" : [
+          {
+            "ref" : "p3"
+          }
+        ],
+        "children" : [ ]
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "g" : {
+      "eClass" : "Registry",
+      "container" : null,
+      "features" : {
+        "name" : "N",
+        "parts" : [
+          {
+            "ref" : "p1"
+          },
+          {
+            "ref" : "p2"
+          },
+          {
+            "ref" : "p5"
+          },
+          {
+            "ref" : "p6"
+          },
+          {
+            "ref" : "p7"
+          }
+        ],
+        "featured" : [
+          {
+            "ref" : "p1"
+          },
+          {
+            "ref" : "p2"
+          }
+        ],
+        "primary" : {
+          "ref" : "p1"
+        },
+        "tags" : [
+          "t"
+        ]
+      }
+    },
+    "p1" : {
+      "eClass" : "Part",
+      "container" : {
+        "ref" : "g",
+        "feature" : "parts"
+      },
+      "features" : {
+        "id" : "x1",
+        "code" : "A"
+      }
+    },
+    "p2" : {
+      "eClass" : "Part",
+      "container" : {
+        "ref" : "g",
+        "feature" : "parts"
+      },
+      "features" : {
+        "id" : "x2",
+        "code" : "A"
+      }
+    },
+    "p3" : {
+      "eClass" : "Part",
+      "container" : null,
+      "features" : {
+        "id" : "x1"
+      }
+    },
+    "p5" : {
+      "eClass" : "Part",
+      "container" : {
+        "ref" : "g",
+        "feature" : "parts"
+      },
+      "features" : {
+        "code" : "A"
+      }
+    },
+    "p6" : {
+      "eClass" : "Part",
+      "container" : {
+        "ref" : "g",
+        "feature" : "parts"
+      },
+      "features" : { }
+    },
+    "p7" : {
+      "eClass" : "Part",
+      "container" : {
+        "ref" : "g",
+        "feature" : "parts"
+      },
+      "features" : { }
+    }
+  },
+  "resources" : {
+    "r" : {
+      "uri" : "mem:/v.xmi",
+      "contents" : [
+        {
+          "ref" : "g"
+        }
+      ]
+    }
+  }
+}
