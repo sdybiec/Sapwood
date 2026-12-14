@@ -2,7 +2,7 @@
 
 XMI for **Sapwood for TypeScript**, interchangeable with Java EMF. One model. Every platform.
 
-Status: phase 2, in progress. The writer and the reader are here, and files Java EMF wrote come back byte for byte: `Ecore.ecore`, the conformance metamodels and instance documents (`conformance/fixtures/xmi`).
+Status: phase 2 complete; its gate passed in December 2026. The writer and the reader are here, and files Java EMF wrote come back byte for byte: `Ecore.ecore`, the conformance metamodels and instance documents (`conformance/fixtures/xmi`).
 
 ```ts
 import { ResourceSet } from "@sapwood/core";

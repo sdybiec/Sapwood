@@ -2,7 +2,7 @@
 
 Typed TypeScript classes from Ecore models, for **Sapwood for TypeScript**. One model. Every platform.
 
-Status: phase 2, in progress.
+Status: phase 2 complete. Reading `.genmodel` files with Cambium's evolution manifest carries over to phase 3.
 
 ```bash
 npx sapwood-codegen model/library.ecore src/generated
