@@ -12,6 +12,6 @@ export {
   type ExtensionText,
   xmiExtensions,
 } from "./extensions.js";
-export { loadXmi, rootNsURI } from "./reader.js";
+export { loadXmi, rootNsURI, type XmiLoadOptions } from "./reader.js";
 export { XmlError } from "./xml.js";
 export { createXmiFormat, ecoreFormat, saveXmi, xmiFormat, XMI_NS_URI, XSI_NS_URI, type XmiSaveOptions } from "./writer.js";

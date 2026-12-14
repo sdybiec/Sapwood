@@ -23,9 +23,9 @@ Phase 2 starts with `EFactory.createFromString` and `convertToString`, because t
 - **`Decimal`** is the in-memory type of `EBigDecimal`: a minimal built-in value (`unscaledValue: bigint`, `scale: number`), immutable, with `parse`, `toString`, `equals` and `toNumber`, and no arithmetic. It keeps the core free of dependencies, and its text is what `java.math.BigDecimal.toString()` documents, so literals round-trip exactly. This answers the specification's open "Decimal type" question, and the specification now says so.
 - **Deviation D7**: `EJavaClass` values are class names, `EJavaObject` has no literal form, and a data type whose instance class the runtime does not know is refused instead of read as null.
 
-### Proposed, for the user to confirm
+### Dates
 
-- **Dates are written in UTC** (`+0000`). Java EMF writes the JVM's time zone with its offset, so the instant survives either way, but a file Java wrote in another zone does not come back byte for byte. A literal without an offset is read as UTC; Java reads it in the JVM's zone. The recorder runs in UTC (`-Dsapwood.timeZone` overrides it for probing).
+- **Dates are written in UTC by default** (`+0000`). Java EMF writes the JVM's time zone with its offset, so the instant survives either way. A literal without an offset is read as UTC; Java reads it in the JVM's zone. The recorder runs in UTC. Since 2026-12-14 a `timeZone` option writes and reads in another zone, as Java EMF does in it (ADR 0028).
 
 ## Consequences
 

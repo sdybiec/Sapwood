@@ -1,0 +1,84 @@
+{
+  "id": "datatypes/dates-america-st-johns",
+  "level": 1,
+  "description": "EDate literals in America/St_Johns: a local mean time of -3:30:52 from 1900, written to the minute; the start of history at 1900-01-01T00:00Z; the gap and the overlap of daylight saving.",
+  "metamodel": "metamodels/catalog.ecore",
+  "timeZone": "America/St_Johns",
+  "steps": [
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1899-12-31T23:59:59.999"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1900-01-01T00:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1899-12-31T23:59:59.999+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1900-01-01T00:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1900-01-01T03:30:51.999+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1900-01-01T03:30:52.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1920-06-01T12:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1920-06-01T12:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1935-03-29T12:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1935-04-01T12:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1850-06-01T12:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-03-08T02:30:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-11-01T01:30:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-01-15T10:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-07-15T10:00:00.000+0000"
+    }
+  ]
+}

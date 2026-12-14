@@ -1,0 +1,179 @@
+{
+  "id": "datatypes/dates-europe-berlin",
+  "level": 1,
+  "description": "EDate literals in Europe/Berlin: offsets in winter and summer, local times in the gap and the overlap of daylight saving, history from 1900, the standard offset before 1900, and rollover into the gap.",
+  "metamodel": "metamodels/catalog.ecore",
+  "timeZone": "Europe/Berlin",
+  "steps": [
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-01-15T10:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-07-15T10:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-01-15T10:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-07-15T10:00:00"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-07-15T10:00"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-07-15"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-07-15T10:00:00.000-0500"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-03-29T01:59:59.999"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-03-29T02:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-03-29T02:30:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-03-29T03:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-10-25T01:59:59.999"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-10-25T02:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-10-25T02:30:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-10-25T02:59:59.999"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-10-25T03:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-03-29T00:59:59.999+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-03-29T01:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-10-25T00:30:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-10-25T01:30:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1916-05-01T00:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1945-06-01T12:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1945-06-01T12:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1893-06-01T12:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1850-06-01T12:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1899-12-31T23:59:59.999+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1900-01-01T00:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1500-06-01T12:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1582-10-15T00:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "0001-01-01T00:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1970-01-01T00:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2100-07-01T12:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-03-28T26:30:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-03-29T25:30:00.000"
+    }
+  ]
+}

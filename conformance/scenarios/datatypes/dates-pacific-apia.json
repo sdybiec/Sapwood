@@ -1,0 +1,39 @@
+{
+  "id": "datatypes/dates-pacific-apia",
+  "level": 1,
+  "description": "EDate literals in Pacific/Apia, which skipped 30 December 2011.",
+  "metamodel": "metamodels/catalog.ecore",
+  "timeZone": "Pacific/Apia",
+  "steps": [
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2011-12-29T23:59:59.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2011-12-30T12:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2011-12-31T00:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2011-12-29T12:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2011-12-30T12:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1850-01-01T12:00:00.000+0000"
+    }
+  ]
+}

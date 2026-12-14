@@ -1,0 +1,101 @@
+{
+  "id": "xmi/dates-time-zones",
+  "level": 1,
+  "requires": "xmi",
+  "description": "XMI written and read in Europe/Berlin: dates are written at the zone's offset, with daylight saving, and literals without an offset are read in the zone, so a file Java EMF wrote there comes back byte for byte.",
+  "metamodel": "metamodels/catalog.ecore",
+  "timeZone": "Europe/Berlin",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "rA",
+      "uri": "mem:/a.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Sample",
+      "as": "s"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "rA",
+      "value": {
+        "ref": "s"
+      }
+    },
+    {
+      "op": "set",
+      "target": "s",
+      "feature": "when",
+      "value": {
+        "date": 1784109600000
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "s",
+      "feature": "whens",
+      "values": [
+        {
+          "date": 1768471200000
+        },
+        {
+          "date": 1774747800000
+        },
+        {
+          "date": 1792888200000
+        },
+        {
+          "date": 1792891800000
+        },
+        {
+          "date": -3773739600000
+        },
+        {
+          "date": -2208988800000
+        }
+      ]
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rA"
+    },
+    {
+      "op": "createResource",
+      "as": "rB",
+      "uri": "mem:/b.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "rB",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+        "<catalog:Sample xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:catalog=\"http://sapwood.example/conformance/catalog/1.0.0\" when=\"2026-07-15T12:00:00.000+0200\">",
+        "  <whens>2026-01-15T11:00:00.000+0100</whens>",
+        "  <whens>2026-03-29T02:30:00.000</whens>",
+        "  <whens>2026-10-25T02:30:00.000</whens>",
+        "  <whens>2026-07-15T10:00:00.000+0000</whens>",
+        "  <whens>1850-06-01T12:00:00</whens>",
+        "</catalog:Sample>",
+        ""
+      ],
+      "names": {
+        "t": "/"
+      }
+    },
+    {
+      "op": "get",
+      "target": "t",
+      "feature": "when"
+    },
+    {
+      "op": "get",
+      "target": "t",
+      "feature": "whens"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "rB"
+    }
+  ]
+}

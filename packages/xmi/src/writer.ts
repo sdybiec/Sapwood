@@ -3,6 +3,7 @@ import {
   globalRegistry,
   MixedContent,
   SapwoodError,
+  type ConversionOptions,
   type EAttribute,
   type EClass,
   type EDataType,
@@ -79,6 +80,13 @@ export interface XmiSaveOptions {
    * of a resource whose URI is not the package's namespace URI. Default false.
    */
   readonly schemaLocation?: boolean;
+  /**
+   * The time zone dates are written in: `UTC` (the default), an offset such as `+01:00`, or an IANA
+   * name such as `Europe/Berlin`. Java EMF writes the zone of the machine it runs on; with that zone
+   * here, Sapwood writes the same text (`xmi/dates-time-zones`, ADR 0028). A format made with
+   * {@link createXmiFormat} also reads dates without an offset in this zone.
+   */
+  readonly timeZone?: string;
 }
 
 /**
@@ -111,7 +119,7 @@ export function createXmiFormat(options: XmiSaveOptions = {}): ResourceFormat {
   return {
     contentType: "application/xmi+xml",
     read(resource, contents) {
-      loadXmi(resource, contents);
+      loadXmi(resource, contents, options.timeZone === undefined ? {} : { timeZone: options.timeZone });
     },
     rootNsURI,
     write(resource) {
@@ -160,6 +168,8 @@ class Settings {
   readonly useEncodedAttributeStyle: boolean;
   readonly processDanglingHref: "throw" | "record" | "discard";
   readonly schemaLocation: boolean;
+  /** The options a data type's factory converts literals with. */
+  readonly conversion: ConversionOptions;
 
   /** `resource` is the resource to save, whose document, if it was read, gives the defaults. */
   constructor(options: XmiSaveOptions, resource: Resource | null) {
@@ -194,6 +204,7 @@ class Settings {
     this.useEncodedAttributeStyle = options.useEncodedAttributeStyle ?? false;
     this.schemaLocation = options.schemaLocation ?? false;
     this.processDanglingHref = options.processDanglingHref ?? "throw";
+    this.conversion = options.timeZone === undefined ? {} : { timeZone: options.timeZone };
     if (!["throw", "record", "discard"].includes(this.processDanglingHref)) {
       throw new SapwoodError("IllegalArgument", `'${String(this.processDanglingHref)}' is not a way to process a dangling reference`);
     }
@@ -468,7 +479,7 @@ class Writer {
     const name = feature.name as string;
     const type = feature.eAttributeType as EDataType;
     const factory = type.ePackage?.eGet("eFactoryInstance") as EFactory;
-    const literal = (value: unknown): string | null => factory.convertToString(type, value);
+    const literal = (value: unknown): string | null => factory.convertToString(type, value, this.#settings.conversion);
     const nil = (): Element => {
       this.#usesXsi = true;
       return { name, attributes: [`xsi:nil="true"`], children: [] };
@@ -514,7 +525,7 @@ class Writer {
       if (!feature.isReference) {
         const type = (feature as EAttribute).eAttributeType as EDataType;
         const factory = type.ePackage?.eGet("eFactoryInstance") as EFactory;
-        const text = factory.convertToString(type, entry.value);
+        const text = factory.convertToString(type, entry.value, this.#settings.conversion);
         if (text === null) {
           this.#usesXsi = true;
           children.push({ name, attributes: [`xsi:nil="true"`], children: [] });

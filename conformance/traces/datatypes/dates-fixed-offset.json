@@ -1,0 +1,43 @@
+{
+  "scenario" : "datatypes/dates-fixed-offset",
+  "oracle" : "Java EMF unknown",
+  "steps" : [
+    {
+      "result" : {
+        "value" : {
+          "date" : 1784109600000
+        },
+        "literal" : "2026-07-15T15:30:00.000+0530"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1784089800000
+        },
+        "literal" : "2026-07-15T10:00:00.000+0530"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -3771163800000
+        },
+        "literal" : "1850-07-01T12:00:00.000+0530"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -14815224000000
+        },
+        "literal" : "1500-07-01T17:30:00.000+0530"
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

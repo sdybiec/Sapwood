@@ -1,0 +1,313 @@
+{
+  "scenario" : "datatypes/dates-europe-berlin",
+  "oracle" : "Java EMF unknown",
+  "steps" : [
+    {
+      "result" : {
+        "value" : {
+          "date" : 1768471200000
+        },
+        "literal" : "2026-01-15T11:00:00.000+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1784109600000
+        },
+        "literal" : "2026-07-15T12:00:00.000+0200"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1768467600000
+        },
+        "literal" : "2026-01-15T10:00:00.000+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1784102400000
+        },
+        "literal" : "2026-07-15T10:00:00.000+0200"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1784102400000
+        },
+        "literal" : "2026-07-15T10:00:00.000+0200"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1784066400000
+        },
+        "literal" : "2026-07-15T00:00:00.000+0200"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1784127600000
+        },
+        "literal" : "2026-07-15T17:00:00.000+0200"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1774745999999
+        },
+        "literal" : "2026-03-29T01:59:59.999+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1774746000000
+        },
+        "literal" : "2026-03-29T03:00:00.000+0200"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1774747800000
+        },
+        "literal" : "2026-03-29T03:30:00.000+0200"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1774746000000
+        },
+        "literal" : "2026-03-29T03:00:00.000+0200"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1792886399999
+        },
+        "literal" : "2026-10-25T01:59:59.999+0200"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1792890000000
+        },
+        "literal" : "2026-10-25T02:00:00.000+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1792891800000
+        },
+        "literal" : "2026-10-25T02:30:00.000+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1792893599999
+        },
+        "literal" : "2026-10-25T02:59:59.999+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1792893600000
+        },
+        "literal" : "2026-10-25T03:00:00.000+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1774745999999
+        },
+        "literal" : "2026-03-29T01:59:59.999+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1774746000000
+        },
+        "literal" : "2026-03-29T03:00:00.000+0200"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1792888200000
+        },
+        "literal" : "2026-10-25T02:30:00.000+0200"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1792891800000
+        },
+        "literal" : "2026-10-25T02:30:00.000+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -1693706400000
+        },
+        "literal" : "1916-05-01T00:00:00.000+0200"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -775839600000
+        },
+        "literal" : "1945-06-01T12:00:00.000+0300"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -775828800000
+        },
+        "literal" : "1945-06-01T15:00:00.000+0300"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -2416741200000
+        },
+        "literal" : "1893-06-01T12:00:00.000+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -3773736000000
+        },
+        "literal" : "1850-06-01T13:00:00.000+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -2208988800001
+        },
+        "literal" : "1900-01-01T00:59:59.999+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -2208988800000
+        },
+        "literal" : "1900-01-01T01:00:00.000+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -14817819600000
+        },
+        "literal" : "1500-06-01T12:00:00.000+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -12219296400000
+        },
+        "literal" : "1582-10-15T00:00:00.000+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -62135773200000
+        },
+        "literal" : "0001-01-01T00:00:00.000+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -3600000
+        },
+        "literal" : "1970-01-01T00:00:00.000+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 4118119200000
+        },
+        "literal" : "2100-07-01T12:00:00.000+0200"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1774747800000
+        },
+        "literal" : "2026-03-29T03:30:00.000+0200"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1774827000000
+        },
+        "literal" : "2026-03-30T01:30:00.000+0200"
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

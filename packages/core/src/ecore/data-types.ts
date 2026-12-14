@@ -1,5 +1,6 @@
 import { Decimal } from "../decimal.js";
 import { illegalArgument, indexOutOfBounds } from "../errors.js";
+import { type ConversionOptions, offsetLiteral, type Zone, zoneOf } from "../time-zone.js";
 import type { EAttribute, EDataType, EEnum, EStructuralFeature } from "./metaobjects.js";
 
 // Conversion between literals and values for the data types the runtime knows, checked against Java
@@ -137,7 +138,7 @@ export function setConversion(dataType: EDataType, conversion: DataTypeConversio
 }
 
 /** Reads a literal as a value of the data type. Throws `IllegalArgument` for a literal that is not one. */
-export function createFromString(dataType: EDataType, literal: string | null): unknown {
+export function createFromString(dataType: EDataType, literal: string | null, options: ConversionOptions = {}): unknown {
   const custom = conversions.get(dataType);
   if (custom !== undefined) {
     return literal === null ? null : custom.createFromString(literal);
@@ -211,13 +212,13 @@ export function createFromString(dataType: EDataType, literal: string | null): u
     return literal;
   }
   if (name === "java.util.Date") {
-    return parseDate(literal);
+    return parseDate(literal, zoneOf(options.timeZone));
   }
   throw illegalArgument(`'${dataType.name}' has no conversion from a literal; register one on its factory`);
 }
 
 /** Writes a value of the data type as its literal. */
-export function convertToString(dataType: EDataType, value: unknown): string | null {
+export function convertToString(dataType: EDataType, value: unknown, options: ConversionOptions = {}): string | null {
   const custom = conversions.get(dataType);
   if (custom !== undefined) {
     return value === null || value === undefined ? null : custom.convertToString(value);
@@ -239,7 +240,7 @@ export function convertToString(dataType: EDataType, value: unknown): string | n
     return [...value].map((b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
   }
   if (value instanceof Date) {
-    return formatDate(value);
+    return formatDate(value, zoneOf(options.timeZone));
   }
   const name = dataType.instanceClassName ?? "";
   if (typeof value === "number") {
@@ -482,7 +483,8 @@ function trimZeros(digits: string): string {
 
 // ---------------------------------------------------------------------------------------------------
 // Dates. Java EMF reads and writes `EDate` on a calendar that is Julian before 15 October 1582 and
-// accepts out-of-range fields, rolling them over. Sapwood writes UTC.
+// accepts out-of-range fields, rolling them over. Literals are written in a time zone, UTC unless
+// another is given, and a literal without an offset is read in it (ADR 0028).
 
 const MS_PER_DAY = 86_400_000;
 /** Days from 1 January 1970 to 15 October 1582, the first Gregorian day. */
@@ -584,7 +586,7 @@ const DATE_PATTERNS = [
 ] as const;
 const TIME_SEPARATORS = ["T", ":", ":", "."] as const;
 
-function parseDate(literal: string): Date {
+function parseDate(literal: string, timeZone: Zone): Date {
   // The patterns are tried from the fullest to the barest; each may leave text unread at the end.
   for (const pattern of DATE_PATTERNS) {
     const scan = new DateScanner(literal);
@@ -604,7 +606,7 @@ function parseDate(literal: string): Date {
         time.push(field);
       }
     }
-    const zone = complete && pattern.zone ? scan.zone() : 0;
+    const zone = complete && pattern.zone ? scan.zone() : undefined;
     if (!complete || zone === null) {
       continue;
     }
@@ -616,8 +618,8 @@ function parseDate(literal: string): Date {
       days = daysFromCivil(y, m, true) + day - 1;
     }
     const [hour = 0, minute = 0, second = 0, millisecond = 0] = time;
-    const instant =
-      days * MS_PER_DAY + hour * 3_600_000 + minute * 60_000 + second * 1000 + millisecond - zone * 60_000;
+    const local = days * MS_PER_DAY + hour * 3_600_000 + minute * 60_000 + second * 1000 + millisecond;
+    const instant = zone === undefined ? timeZone.instantOf(local) : local - zone * 60_000;
     const date = new Date(instant);
     if (Number.isNaN(date.getTime())) {
       break;
@@ -627,11 +629,13 @@ function parseDate(literal: string): Date {
   throw illegalArgument(`'${literal}' is not a date`);
 }
 
-function formatDate(date: Date): string {
-  const instant = date.getTime();
-  if (Number.isNaN(instant)) {
+function formatDate(date: Date, timeZone: Zone): string {
+  if (Number.isNaN(date.getTime())) {
     throw illegalArgument("an invalid date has no literal");
   }
+  const offset = timeZone.offsetAt(date.getTime());
+  // The local time, from the whole offset, seconds of a historical offset included.
+  const instant = date.getTime() + offset;
   const days = floorDiv(instant, MS_PER_DAY);
   const rest = instant - days * MS_PER_DAY;
   const { year, month, day } = civilFromDays(days);
@@ -640,6 +644,6 @@ function formatDate(date: Date): string {
   const yearOfEra = year > 0 ? year : 1 - year;
   return (
     `${pad(yearOfEra, 4)}-${pad(month, 2)}-${pad(day, 2)}T${pad(Math.floor(rest / 3_600_000), 2)}:` +
-    `${pad(Math.floor(rest / 60_000) % 60, 2)}:${pad(Math.floor(rest / 1000) % 60, 2)}.${pad(rest % 1000, 3)}+0000`
+    `${pad(Math.floor(rest / 60_000) % 60, 2)}:${pad(Math.floor(rest / 1000) % 60, 2)}.${pad(rest % 1000, 3)}${offsetLiteral(offset)}`
   );
 }

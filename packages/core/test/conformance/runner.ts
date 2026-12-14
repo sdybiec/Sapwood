@@ -55,6 +55,11 @@ export interface Scenario {
   readonly metamodel?: string;
   /** False leaves the metamodel's nested packages out of the resource set's registry. */
   readonly nestedPackages?: boolean;
+  /**
+   * The time zone the scenario is recorded in, as a Java time zone ID: Java EMF writes and reads
+   * dates in it. Sapwood is given it as the `timeZone` option. UTC when absent.
+   */
+  readonly timeZone?: string;
   readonly steps: readonly Step[];
 }
 
@@ -86,6 +91,8 @@ export interface StepContext {
   readonly resourceSet: ResourceSet;
   /** Whatever an add-on's steps keep between the steps of one scenario run, by key. */
   readonly state: Map<string, unknown>;
+  /** The options that give the scenario's time zone, if it names one; to spread into others. */
+  readonly timeZone: { timeZone?: string };
 }
 
 /** Steps an add-on package brings to the runner, by `op`. */
@@ -112,6 +119,8 @@ export class ScenarioRunner {
   readonly #readFixture: (path: string) => unknown;
   readonly #extensions: StepExtensions;
   readonly #extensionState = new Map<string, unknown>();
+  /** The scenario's time zone as an option; empty for UTC. */
+  #timeZone: { timeZone?: string } = {};
 
   /** `readFixture` reads a JSON file by its path in the conformance directory. */
   constructor(
@@ -138,6 +147,7 @@ export class ScenarioRunner {
 
   async run(scenario: Scenario): Promise<Trace> {
     const steps: StepTrace[] = [];
+    this.#timeZone = scenario.timeZone === undefined ? {} : { timeZone: scenario.timeZone };
     for (const step of scenario.steps) {
       this.#notifications = [];
       const recorded: StepTrace = { notifications: [] };
@@ -257,8 +267,8 @@ export class ScenarioRunner {
       case "convert": {
         const dataType = this.#decode({ uri: step["dataType"] }) as EDataType;
         const factory = dataType.ePackage?.eGet("eFactoryInstance") as EFactory;
-        const value = factory.createFromString(dataType, (step["literal"] as string | null | undefined) ?? null);
-        return { value: this.#encode(value), literal: factory.convertToString(dataType, value) };
+        const value = factory.createFromString(dataType, (step["literal"] as string | null | undefined) ?? null, this.#timeZone);
+        return { value: this.#encode(value), literal: factory.convertToString(dataType, value, this.#timeZone) };
       }
       case "createResource": {
         const resource = this.#resourceSet.createResource(step["uri"] as string, { useUUIDs: step["uuids"] === true });
@@ -274,6 +284,7 @@ export class ScenarioRunner {
         const plain = (document: JsonValue): unknown =>
           JSON.parse(stringifyEmfJson(document));
         const saved = this.#standIns(plain(saveEmfJson(this.#resource(step), {
+            ...this.#timeZone,
             ...(options?.["OPTION_USE_ID"] !== undefined ? { useIds: options["OPTION_USE_ID"] } : {}),
             ...(options?.["OPTION_SERIALIZE_TYPE"] !== undefined ? { serializeTypes: options["OPTION_SERIALIZE_TYPE"] } : {}),
             ...(options?.["OPTION_SERIALIZE_DEFAULT_VALUE"] !== undefined
@@ -304,6 +315,7 @@ export class ScenarioRunner {
         const options = step["options"] as Record<string, boolean> | undefined;
         const document = step["file"] !== undefined ? this.#readFixture(step["file"] as string) : step["json"];
         loadEmfJson(resource, document as JsonValue, {
+          ...this.#timeZone,
           ...(options?.["OPTION_USE_ID"] !== undefined ? { useIds: options["OPTION_USE_ID"] } : {}),
         });
         this.#bind(resource, step["names"] as Record<string, string> | undefined);
@@ -549,6 +561,7 @@ export class ScenarioRunner {
           resourceName: (resource) => this.#resourceNames.get(resource) ?? null,
           resourceSet: this.#resourceSet,
           state: this.#extensionState,
+          timeZone: this.#timeZone,
         });
       }
     }

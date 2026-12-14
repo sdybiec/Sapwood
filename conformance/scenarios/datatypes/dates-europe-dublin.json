@@ -1,0 +1,39 @@
+{
+  "id": "datatypes/dates-europe-dublin",
+  "level": 1,
+  "description": "EDate literals in Europe/Dublin: Dublin Mean Time of -0:25:21 until 1916, summer time, and the standard offset before 1900.",
+  "metamodel": "metamodels/catalog.ecore",
+  "timeZone": "Europe/Dublin",
+  "steps": [
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1910-06-01T12:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1910-06-01T12:00:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1917-06-01T12:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-01-15T10:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2026-07-15T10:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1850-07-01T12:00:00.000+0000"
+    }
+  ]
+}

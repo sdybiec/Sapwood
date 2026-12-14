@@ -19,6 +19,8 @@ await resource.save();          // the same, through the set's URI handlers
 saveXmi(resource, { encoding: "UTF-8", lineWidth: 80 });
 // A file Java EMF wrote on Windows comes back byte for byte with its line delimiter:
 saveXmi(resource, { lineDelimiter: "\r\n" });
+// …and dates in the time zone of the machine that wrote it (UTC by default):
+saveXmi(resource, { timeZone: "Europe/Berlin" });
 set.resourceFormats.register("model", createXmiFormat({ encoding: "UTF-8" }));
 
 loadXmi(other, text);           // text or bytes; throws if the document left errors

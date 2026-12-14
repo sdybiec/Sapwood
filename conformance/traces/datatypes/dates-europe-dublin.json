@@ -1,0 +1,61 @@
+{
+  "scenario" : "datatypes/dates-europe-dublin",
+  "oracle" : "Java EMF unknown",
+  "steps" : [
+    {
+      "result" : {
+        "value" : {
+          "date" : -1880366400000
+        },
+        "literal" : "1910-06-01T11:34:39.000-0025"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -1880364879000
+        },
+        "literal" : "1910-06-01T12:00:00.000-0025"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -1659441600000
+        },
+        "literal" : "1917-06-01T13:00:00.000+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1768471200000
+        },
+        "literal" : "2026-01-15T10:00:00.000+0000"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : 1784109600000
+        },
+        "literal" : "2026-07-15T11:00:00.000+0100"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "value" : {
+          "date" : -3771144000000
+        },
+        "literal" : "1850-07-01T12:00:00.000+0000"
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : { }
+}

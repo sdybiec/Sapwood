@@ -70,6 +70,7 @@ export const xmiSteps: StepExtensions = {
         step["file"] !== undefined
           ? fixture(step["file"] as string)
           : encode((step["xml"] as string[]).join("\n"), (step["encoding"] as string | undefined) ?? "UTF-8"),
+        context.timeZone,
       );
     } finally {
       context.bind(resource, step["names"] as Record<string, string> | undefined);
@@ -83,13 +84,14 @@ export const xmiSteps: StepExtensions = {
       const given = step["options"] as Record<string, unknown> | undefined;
       const format = resource.uri.fileExtension === "ecore" ? ecoreFormat : xmiFormat;
       const saved =
-        given === undefined
+        given === undefined && context.timeZone.timeZone === undefined
           ? format.write(resource)
           : createXmiFormat({
               ...(resource.uri.fileExtension === "ecore"
                 ? { encoding: "UTF-8", lineWidth: 80, useEncodedAttributeStyle: true }
                 : {}),
               ...options(given),
+              ...context.timeZone,
             }).write(resource);
       const wanted = fixture(step["file"] as string);
       const same = saved.length === wanted.length && saved.every((byte, i) => byte === wanted[i]);
@@ -104,7 +106,7 @@ export const xmiSteps: StepExtensions = {
     }
     // `.ecore` resources save with Java EMF's Ecore defaults, as Java EMF picks them by extension.
     const resource = context.resource(step["resource"] as string);
-    const given = options(step["options"] as Record<string, unknown> | undefined);
+    const given = { ...options(step["options"] as Record<string, unknown> | undefined), ...context.timeZone };
     const text = saveXmi(
       resource,
       resource.uri.fileExtension === "ecore" ? { encoding: "UTF-8", lineWidth: 80, useEncodedAttributeStyle: true, ...given } : given,

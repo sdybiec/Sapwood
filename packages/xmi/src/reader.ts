@@ -7,6 +7,7 @@ import {
   globalRegistry,
   SapwoodError,
   URI,
+  type ConversionOptions,
   type EAttribute,
   type EFactory,
   type EList,
@@ -18,6 +19,16 @@ import {
 import { keepDocumentState, XMI_2_1_NS_URI, XMI_NS_URI } from "./document-state.js";
 import { type ExtensionAttribute, type ExtensionElement, forgetExtensions, xmiExtensions } from "./extensions.js";
 import { readXmlDeclaration, XmlError, xmlEvents } from "./xml.js";
+
+/** What {@link loadXmi} can be told. */
+export interface XmiLoadOptions {
+  /**
+   * The time zone a date literal without an offset is read in: `UTC` (the default), an offset such
+   * as `+01:00`, or an IANA name. Java EMF reads such literals in the zone of the machine it runs
+   * on (ADR 0028).
+   */
+  readonly timeZone?: string;
+}
 
 /**
  * Reads an XMI document into a resource, as Java EMF's XMI resource reads it. The document is its
@@ -33,7 +44,7 @@ import { readXmlDeclaration, XmlError, xmlEvents } from "./xml.js";
  * References into other documents become proxies; nothing is resolved. Classes are found through
  * the package registry of the resource's resource set. A document type declaration is refused.
  */
-export function loadXmi(resource: Resource, document: string | Uint8Array): void {
+export function loadXmi(resource: Resource, document: string | Uint8Array, options: XmiLoadOptions = {}): void {
   if (resource.isLoaded) {
     return;
   }
@@ -53,7 +64,7 @@ export function loadXmi(resource: Resource, document: string | Uint8Array): void
         xmlVersion: declaration.version ?? "1.0",
         xmiVersion: "2.0" as "2.0" | "2.1",
       };
-      const reader = new Reader(resource, report);
+      const reader = new Reader(resource, report, options.timeZone === undefined ? {} : { timeZone: options.timeZone });
       try {
         reader.read(text);
       } finally {
@@ -222,9 +233,12 @@ class Reader {
   readonly #byIdAttribute = new Map<string, EObject>();
   xmiVersion: "2.0" | "2.1" = "2.0";
 
-  constructor(resource: Resource, report: (kind: string, message: string) => void) {
+  readonly #conversion: ConversionOptions;
+
+  constructor(resource: Resource, report: (kind: string, message: string) => void, conversion: ConversionOptions) {
     this.#resource = resource;
     this.#report = report;
+    this.#conversion = conversion;
     this.#base = resource.uri;
   }
 
@@ -459,7 +473,7 @@ class Reader {
     if (type === null || factory === null) {
       throw new SapwoodError("IllegalArgument", `the type of '${feature.name ?? ""}' has no factory`);
     }
-    return factory.createFromString(type, literal);
+    return factory.createFromString(type, literal, this.#conversion);
   }
 
   /** Sets an attribute to a value, or adds the value if the attribute is many-valued. */
@@ -475,7 +489,7 @@ class Reader {
           // References name the object by the ID's text, whatever the attribute's type.
           const type = (feature as EAttribute).eAttributeType;
           const factory = (type?.ePackage?.eGet("eFactoryInstance") ?? null) as EFactory | null;
-          const id = typeof converted === "string" || type === null || factory === null ? String(converted) : factory.convertToString(type, converted);
+          const id = typeof converted === "string" || type === null || factory === null ? String(converted) : factory.convertToString(type, converted, this.#conversion);
           if (id !== null && !this.#byIdAttribute.has(id)) {
             this.#byIdAttribute.set(id, object);
           }

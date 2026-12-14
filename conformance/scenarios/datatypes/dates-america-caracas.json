@@ -1,0 +1,34 @@
+{
+  "id": "datatypes/dates-america-caracas",
+  "level": 1,
+  "description": "EDate literals in America/Caracas, which went from -4:00 to -4:30 in 2007 and back in 2016.",
+  "metamodel": "metamodels/catalog.ecore",
+  "timeZone": "America/Caracas",
+  "steps": [
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2007-12-09T02:15:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2007-12-09T02:45:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2016-05-01T02:45:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2010-01-01T12:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1850-07-01T12:00:00.000+0000"
+    }
+  ]
+}

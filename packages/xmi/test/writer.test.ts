@@ -28,6 +28,29 @@ const catalog = loadTree(JSON.parse(readFileSync(path, "utf8")) as TreeNode, new
 const eClass = (name: string): EClass => catalog.getEClassifier(name) as EClass;
 
 describe("xmiFormat", () => {
+  it("writes and reads dates in the zone its options name", async () => {
+    const store = new MemoryURIHandler();
+    const set = new ResourceSet();
+    set.packageRegistry.register(catalog);
+    set.uriConverter.handlers.push(store);
+    const berlin = createXmiFormat({ timeZone: "Europe/Berlin" });
+    set.resourceFormats.register("xmi", berlin);
+    set.resourceFormats.registerContentType("application/xmi+xml", berlin);
+    const resource = set.createResource("mem:/d.xmi");
+    const sample = create(eClass("Sample"));
+    const when = eClass("Sample").getEStructuralFeature("when")!;
+    sample.eSet(when, new Date(Date.UTC(2026, 6, 15, 10)));
+    resource.contents.add(sample);
+    await resource.save();
+    const text = new TextDecoder().decode((await store.read(URI.createURI("mem:/d.xmi"))).contents);
+    expect(text).toContain('when="2026-07-15T12:00:00.000+0200"');
+
+    await store.write(URI.createURI("mem:/e.xmi"), new TextEncoder().encode(text.replace("+0200", "")), "application/xmi+xml");
+    const loaded = set.createResource("mem:/e.xmi");
+    await loaded.load();
+    expect((loaded.contents.get(0).eGet(when) as Date).getTime()).toBe(Date.UTC(2026, 6, 15, 10));
+  });
+
   it("writes through a resource set's format registry, one byte for each character", async () => {
     const store = new MemoryURIHandler();
     const set = new ResourceSet();

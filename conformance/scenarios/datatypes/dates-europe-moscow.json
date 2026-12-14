@@ -1,0 +1,44 @@
+{
+  "id": "datatypes/dates-europe-moscow",
+  "level": 1,
+  "description": "EDate literals in Europe/Moscow, whose standard offset changed: the gap of 2011, the overlap of 2014, and the standard offset before 1900.",
+  "metamodel": "metamodels/catalog.ecore",
+  "timeZone": "Europe/Moscow",
+  "steps": [
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2011-03-27T02:30:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2014-10-26T00:30:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2014-10-26T01:30:00.000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2014-10-25T21:30:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2014-10-25T22:30:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "2013-06-01T12:00:00.000+0000"
+    },
+    {
+      "op": "convert",
+      "dataType": "http://www.eclipse.org/emf/2002/Ecore#//EDate",
+      "literal": "1850-01-01T12:00:00.000+0000"
+    }
+  ]
+}
