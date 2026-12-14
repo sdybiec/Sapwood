@@ -96,3 +96,4 @@ export { Decimal } from "./decimal.js";
 export { formatSupport } from "./format-support.js";
 export type { DataTypeConversion } from "./ecore/data-types.js";
 export type { ConversionOptions } from "./time-zone.js";
+export { canonicalMetamodel, metamodelHash } from "./metamodel-hash.js";

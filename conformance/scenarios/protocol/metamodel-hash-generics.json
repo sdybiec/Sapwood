@@ -1,0 +1,12 @@
+{
+  "id": "protocol/metamodel-hash-generics",
+  "level": 2,
+  "metamodel": "metamodels/shapes.ecore",
+  "description": "The content hash of a package with operations, parameters and generic types.",
+  "steps": [
+    {
+      "op": "metamodelHash",
+      "nsURI": "http://sapwood.example/conformance/shapes/1.0.0"
+    }
+  ]
+}

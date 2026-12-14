@@ -7,9 +7,11 @@ import {
 import type { Command } from "@sapwood/edit";
 import {
   loadEmfJson,
+  metamodelHash,
   SapwoodError,
   saveEmfJson,
   type EObject,
+  type EPackage,
   type JsonValue,
   type Resource,
   type ResourceSet,
@@ -38,6 +40,11 @@ export interface SyncClientOptions {
 export interface OpenOptions {
   /** The namespace URI of the resource's metamodel, for the server to check. */
   nsURI?: string;
+  /**
+   * The metamodel's content hash, for the server to check (ADR 0038), such as the one a generated
+   * package records. Default: the hash of the package registered at `nsURI`, if there is one.
+   */
+  hash?: string;
 }
 
 /** Options for {@link SyncClient.upgrade} and {@link SyncClient.upgradeDocument}. */
@@ -86,6 +93,7 @@ export class SyncClient {
   readonly #options: SyncClientOptions;
   readonly #resources = new Map<string, SyncedResource>();
   readonly #documentUpgrades = new Map<string, { resolve: (upgraded: UpgradedDocument) => void; reject: (error: Error) => void }>();
+  readonly #hashes = new WeakMap<EPackage, Promise<string>>();
   #transactions = 0;
   #documents = 0;
 
@@ -110,7 +118,7 @@ export class SyncClient {
     }
     const synced = this.#follow(uri);
     const opened = synced.internalWhenOpen();
-    this.internalSend({ type: "open", uri, ...(options.nsURI === undefined ? {} : { nsURI: options.nsURI }) });
+    this.internalOpen(uri, options.nsURI, options.hash);
     return opened;
   }
 
@@ -155,6 +163,28 @@ export class SyncClient {
   }
 
   /** @internal */
+  /**
+   * Sends `open`, with the metamodel's hash when the namespace URI names a registered package: the
+   * hash given, or the package's own, worked out once per package. @internal
+   */
+  internalOpen(uri: string, nsURI: string | undefined, hash?: string): void {
+    if (nsURI === undefined) {
+      this.internalSend({ type: "open", uri });
+      return;
+    }
+    const pkg = this.#resourceSet.packageRegistry.getEPackage(nsURI);
+    if (hash !== undefined || pkg === null) {
+      this.internalSend({ type: "open", uri, nsURI, ...(hash === undefined ? {} : { hash }) });
+      return;
+    }
+    let hashed = this.#hashes.get(pkg);
+    if (hashed === undefined) {
+      hashed = metamodelHash(pkg);
+      this.#hashes.set(pkg, hashed);
+    }
+    void hashed.then((ours) => this.internalSend({ type: "open", uri, nsURI, hash: ours }));
+  }
+
   internalSend(message: ClientMessage): void {
     this.#transport.send(JSON.stringify(message));
   }
@@ -420,7 +450,7 @@ export class SyncedResource {
       return;
     }
     this.#reopening = nsURI;
-    client.internalSend({ type: "open", uri: this.uri, nsURI });
+    client.internalOpen(this.uri, nsURI);
   }
 
   #snapshot(document: JsonValue, version: number): void {

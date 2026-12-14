@@ -344,7 +344,7 @@ The runtime detects which metamodel version a document uses and never migrates a
 
 - `open` carries the client's nsURI and metamodel hash. If the server's document is newer, it replies `upgrade-required` with the target version; the client fetches that metamodel and the upgraded snapshot. If the client's is newer, the server answers with an error: a client upgrades the server's document with `upgrade`, never as a side effect of `open`.
 - When the server upgrades a document it holds, every other client with it open gets `upgrade-required` and has to open it again (ADR 0036).
-- A different hash for the same nsURI is an error: one side holds an unpublished or altered metamodel.
+- A different hash for the same nsURI is an error: one side holds an unpublished or altered metamodel. The hash is `sha256:` and the SHA-256 of the metamodel's canonical form, the same in both runtimes and independent of file formatting and location (ADR 0038).
 - Pending offline changes recorded against the old version are not migrated. After the upgrade, the client re-executes its pending commands against the new version by feature name, and reports those that no longer apply, as in a rebase.
 
 ## Browser persistence, Bindery and Tessera

@@ -1,0 +1,16 @@
+{
+  "id": "protocol/metamodel-hash",
+  "level": 2,
+  "metamodel": "metamodels/library.ecore",
+  "description": "A metamodel's content hash, as open carries it: the same from Sapwood for Java and Sapwood for TypeScript, for a plain package and for Ecore itself.",
+  "steps": [
+    {
+      "op": "metamodelHash",
+      "nsURI": "http://sapwood.example/conformance/library/1.0.0"
+    },
+    {
+      "op": "metamodelHash",
+      "nsURI": "http://www.eclipse.org/emf/2002/Ecore"
+    }
+  ]
+}

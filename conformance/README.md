@@ -92,6 +92,7 @@ A scenario is recorded in UTC unless it names a Java time zone ID in `"timeZone"
 | `operations` | `class`, optional `package` | `{ "count", "all": [{ "operation", "id", "ownId", "override", "isOverrideOf" }], "byId" }`: each of the class's operations as `Class.name(Type, Type)` with its ID in the class and in its own class, what overrides it and what it overrides; `byId` looks up IDs -1 to `count` |
 | `invoke` | `target` (a name, `{ "uri" }` for a metamodel object or `{ "factory": nsURI }`), `operation` (URI), `args`, optional `nullArgs` | what `eInvoke` returns. An error an operation throws is recorded by its own kind |
 | `dumpPackage` | `nsURI`, optional `exclude` (feature names) | the package as a canonical tree |
+| `metamodelHash` | `nsURI` | the registered package's content hash, `sha256:` and hex, as the Sapwood Protocol's `open` carries it (ADR 0038). Java's comes from Sapwood for Java's `MetamodelHash` |
 | `uri` | `value` (the URI text, or the text to escape), `call`, optional `args` | what Java EMF's `URI` answers: a text, a boolean, null, or for `parts` every part and the true questions under `flags` |
 | `setModified`, `setTrackingModification` | `resource`, `value` | none |
 | `isModified`, `isTrackingModification` | `resource` | boolean |

@@ -1,0 +1,24 @@
+{
+  "id": "protocol/metamodel-hash-nested",
+  "level": 2,
+  "metamodel": "metamodels/nested.ecore",
+  "description": "The content hash of a package and of each of its subpackages.",
+  "steps": [
+    {
+      "op": "metamodelHash",
+      "nsURI": "http://sapwood.example/conformance/nested/1.0.0"
+    },
+    {
+      "op": "metamodelHash",
+      "nsURI": "http://sapwood.example/conformance/nested/1.0.0/inner"
+    },
+    {
+      "op": "metamodelHash",
+      "nsURI": "http://sapwood.example/conformance/nested/1.0.0/inner/deep"
+    },
+    {
+      "op": "metamodelHash",
+      "nsURI": "http://sapwood.example/conformance/nested/1.0.0/side"
+    }
+  ]
+}

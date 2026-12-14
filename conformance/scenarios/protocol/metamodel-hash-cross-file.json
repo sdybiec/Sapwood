@@ -1,0 +1,16 @@
+{
+  "id": "protocol/metamodel-hash-cross-file",
+  "level": 2,
+  "metamodel": "metamodels/cambium/Library/2.4.0/library.ecore",
+  "description": "The content hash of Cambium's Library 2.4.0, whose classes refer to Person in another file: the reference is written by Person's namespace URI, so the hash does not depend on where the files are.",
+  "steps": [
+    {
+      "op": "metamodelHash",
+      "nsURI": "http://www.humanfactor.com/Library/2.4.0"
+    },
+    {
+      "op": "metamodelHash",
+      "nsURI": "http://www.humanfactor.com/Person/1.1.0"
+    }
+  ]
+}

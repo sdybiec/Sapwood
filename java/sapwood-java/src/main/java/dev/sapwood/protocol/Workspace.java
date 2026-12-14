@@ -64,6 +64,7 @@ public final class Workspace {
 
   private final ObjectMapper mapper = new ObjectMapper();
   private final ResourceSet resourceSet = new ResourceSetImpl();
+  private final Map<String, String> hashes = new HashMap<>();
   private final Map<String, Document> documents = new HashMap<>();
   private final List<Evolution> evolutions = new ArrayList<>();
   private int upgrades;
@@ -265,6 +266,15 @@ public final class Workspace {
   }
 
   /** The lineage that {@code nsURI} is a version of, if the workspace has one. */
+  /**
+   * The content hash of the registered package with namespace URI {@code nsURI} ({@link
+   * MetamodelHash}), if there is one. Packages don't change once registered, so each is hashed once.
+   */
+  public synchronized Optional<String> hash(String nsURI) {
+    EPackage pkg = resourceSet.getPackageRegistry().getEPackage(nsURI);
+    return pkg == null ? Optional.empty() : Optional.of(hashes.computeIfAbsent(nsURI, key -> MetamodelHash.of(pkg)));
+  }
+
   public Optional<Evolution> evolution(String nsURI) {
     return evolutions.stream().filter(evolution -> evolution.contains(nsURI)).findFirst();
   }

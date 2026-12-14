@@ -26,6 +26,7 @@ await synced.whenSynced();
 - **Rebase.** A change from another client undoes the pending commands, applies the change and re-executes them. A command the server rejects as a conflict is re-executed and sent again, up to `maxRetries` (3); one that no longer passes `canExecute`, or that the server rejects for another reason, is dropped and reported to `onDropped`.
 - **IDs.** Objects in a synchronized resource get generated IDs, and changes name them by resource URI and ID, so a new object has the same ID on every client and on the server.
 - **Upgrades** (ADR 0036). `open` with an older version than the server's document rejects with `UpgradeRequired`, naming the newer nsURI: open it again with that one. When another client upgrades an open resource, the client hears it through `onUpgradeRequired`; if the resource set has the new version's package, it opens the resource again at that version and re-executes the pending commands on it, dropping those that no longer can. `client.upgrade(uri)` upgrades the server's document and follows it; `client.upgradeDocument(document)` upgrades a document without the server keeping it. Both give Cambium's report.
+- **Metamodel hash** (ADR 0038). An `open` that names an `nsURI` also carries the metamodel's hash: `OpenOptions.hash`, or else the hash of the package registered at that nsURI. A server whose metamodel differs refuses the open.
 
 The design is in `docs/decisions/0031-sync-client.md`; the messages are in ADR 0030.
 
