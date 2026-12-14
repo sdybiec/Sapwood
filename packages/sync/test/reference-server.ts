@@ -1,0 +1,59 @@
+import { spawn, spawnSync, type ChildProcess } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { LIBRARY_ECORE } from "./support.js";
+
+/*
+ * Starts the Java reference server for end-to-end tests. It needs Java and a build of the server
+ * (`mvn install -DskipTests` in java/); without them the tests are skipped, unless
+ * SAPWOOD_REQUIRE_SERVER is set, as CI sets it, and then they fail.
+ */
+const SERVER = fileURLToPath(new URL("../../../java/sapwood-reference-server/target/", import.meta.url));
+const classpath = existsSync(`${SERVER}classpath.txt`) ? `${SERVER}classes:${readFileSync(`${SERVER}classpath.txt`, "utf8").trim()}` : null;
+const java = spawnSync("java", ["-version"]).status === 0;
+
+/** Whether the reference server can be started here. */
+export const serverAvailable = classpath !== null && java;
+
+if (!serverAvailable && process.env.SAPWOOD_REQUIRE_SERVER !== undefined) {
+  // CI sets this, so the end-to-end tests cannot be skipped there without anyone noticing.
+  throw new Error("SAPWOOD_REQUIRE_SERVER is set, but the reference server is not built or java is not on the path");
+}
+
+/** A running reference server. */
+export interface RunningServer {
+  readonly port: number;
+  stop(): void;
+}
+
+/** Starts a reference server that knows the given metamodels, on a free port. */
+export async function startServer(metamodels: readonly string[] = [LIBRARY_ECORE]): Promise<RunningServer> {
+  const child: ChildProcess = spawn("java", ["-cp", classpath as string, "dev.sapwood.server.ReferenceServer", "--port", "0", ...metamodels], {
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  const port = await new Promise<number>((resolve, reject) => {
+    let output = "";
+    child.stdout?.on("data", (chunk: Buffer) => {
+      output += chunk.toString();
+      const found = /listening on port (\d+)/.exec(output);
+      if (found !== null) {
+        resolve(Number(found[1]));
+      }
+    });
+    child.stderr?.on("data", (chunk: Buffer) => {
+      output += chunk.toString();
+    });
+    child.on("exit", (code) => reject(new Error(`the server stopped (${String(code)}): ${output}`)));
+  });
+  return { port, stop: () => child.kill() };
+}
+
+/** Opens a WebSocket to the server. */
+export async function openSocket(port: number): Promise<WebSocket> {
+  const socket = new WebSocket(`ws://localhost:${port}/`);
+  await new Promise<void>((resolve, reject) => {
+    socket.addEventListener("open", () => resolve());
+    socket.addEventListener("error", () => reject(new Error("cannot connect to the server")));
+  });
+  return socket;
+}

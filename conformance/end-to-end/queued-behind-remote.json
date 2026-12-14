@@ -1,0 +1,138 @@
+{
+  "id": "end-to-end/queued-behind-remote",
+  "description": "A client renames the library and queues a new book behind it. Another client's change reaches the server first; the rename is applied after it, and the queued book is executed again on top before it is sent.",
+  "metamodel": "metamodels/library.ecore",
+  "initial": [
+    {
+      "new": "Library",
+      "values": {
+        "name": "City",
+        "shelves": [
+          {
+            "new": "Shelf",
+            "values": {
+              "label": "Fiction",
+              "books": [
+                {
+                  "new": "Book",
+                  "values": {
+                    "title": "Dune"
+                  }
+                },
+                {
+                  "new": "Book",
+                  "values": {
+                    "title": "Emma"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "clients": [
+    "a",
+    "b"
+  ],
+  "steps": [
+    {
+      "client": "b",
+      "execute": {
+        "kind": "set",
+        "target": "/",
+        "feature": "name",
+        "value": "Town"
+      }
+    },
+    {
+      "client": "b",
+      "execute": {
+        "kind": "add",
+        "target": "//@shelves.0",
+        "feature": "books",
+        "values": [
+          {
+            "new": "Book",
+            "values": {
+              "title": "Walden"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "client": "a",
+      "execute": {
+        "kind": "set",
+        "target": "//@shelves.0",
+        "feature": "label",
+        "value": "Novels"
+      }
+    },
+    {
+      "client": "a",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "b",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "b",
+      "receive": [
+        "remote",
+        "ack"
+      ]
+    },
+    {
+      "client": "b",
+      "pending": 1
+    },
+    {
+      "client": "b",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "a",
+      "receive": [
+        "ack",
+        "remote",
+        "remote"
+      ]
+    },
+    {
+      "client": "b",
+      "receive": [
+        "ack"
+      ]
+    }
+  ],
+  "final": [
+    {
+      "object": "/",
+      "feature": "name",
+      "value": "Town"
+    },
+    {
+      "object": "//@shelves.0",
+      "feature": "label",
+      "value": "Novels"
+    },
+    {
+      "object": "//@shelves.0/@books.2",
+      "feature": "title",
+      "value": "Walden"
+    }
+  ]
+}

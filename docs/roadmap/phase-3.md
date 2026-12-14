@@ -17,7 +17,7 @@ Phase 2 is complete; see [phase-2.md](phase-2.md). This table tracks what phase 
 | Sync client: pending queue, resend, rebase by re-executing commands | `sync` | Done | `SyncClient` with unit tests and four end-to-end tests against the Java server (ADR 0031) |
 | Upgrades through Cambium: `upgrade-required`, `upgrade`, `upgraded`; the version handshake on `open` | Java, `sync` | Open | |
 | Live oracle: any scenario run against Java EMF through the server on demand | Java | Open | |
-| End-to-end runs: interchange and change descriptions across the wire, concurrent scripted clients | conformance | Partly | The gate. Two TypeScript clients against the Java server, concurrent changes and a rebased conflict (ADR 0031); run in CI (`end-to-end` job); not yet as conformance scenarios |
+| End-to-end runs: interchange and change descriptions across the wire, concurrent scripted clients | conformance | Partly | The gate. Six scenarios in `conformance/end-to-end` (concurrent features, conflict and rebase, adds to one list, a command queued behind a remote change, a dropped command, new objects with IDs) run two clients against the Java server in CI (ADR 0032); upgrades not yet |
 
 Carried over from phase 2:
 

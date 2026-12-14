@@ -1,0 +1,126 @@
+{
+  "id": "end-to-end/same-list-adds",
+  "description": "Two clients add a book to the same shelf at once. A containment list changes as a whole, so the second add conflicts; it is executed again after the first and both books are kept, in the order the server took them.",
+  "metamodel": "metamodels/library.ecore",
+  "initial": [
+    {
+      "new": "Library",
+      "values": {
+        "name": "City",
+        "shelves": [
+          {
+            "new": "Shelf",
+            "values": {
+              "label": "Fiction",
+              "books": [
+                {
+                  "new": "Book",
+                  "values": {
+                    "title": "Dune"
+                  }
+                },
+                {
+                  "new": "Book",
+                  "values": {
+                    "title": "Emma"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "clients": [
+    "a",
+    "b"
+  ],
+  "steps": [
+    {
+      "client": "a",
+      "execute": {
+        "kind": "add",
+        "target": "//@shelves.0",
+        "feature": "books",
+        "values": [
+          {
+            "new": "Book",
+            "values": {
+              "title": "Ulysses"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "client": "b",
+      "execute": {
+        "kind": "add",
+        "target": "//@shelves.0",
+        "feature": "books",
+        "values": [
+          {
+            "new": "Book",
+            "values": {
+              "title": "Walden"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "client": "a",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "b",
+      "send": true,
+      "replies": [
+        "reject"
+      ]
+    },
+    {
+      "client": "b",
+      "receive": [
+        "remote",
+        "reject"
+      ]
+    },
+    {
+      "client": "b",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "a",
+      "receive": [
+        "ack",
+        "remote"
+      ]
+    },
+    {
+      "client": "b",
+      "receive": [
+        "ack"
+      ]
+    }
+  ],
+  "final": [
+    {
+      "object": "//@shelves.0/@books.2",
+      "feature": "title",
+      "value": "Ulysses"
+    },
+    {
+      "object": "//@shelves.0/@books.3",
+      "feature": "title",
+      "value": "Walden"
+    }
+  ]
+}
