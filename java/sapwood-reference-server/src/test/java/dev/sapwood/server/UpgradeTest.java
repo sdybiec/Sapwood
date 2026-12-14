@@ -128,6 +128,21 @@ class UpgradeTest {
   }
 
   @Test
+  void anUpgradedDocumentIsStoredAtItsNewVersion(@org.junit.jupiter.api.io.TempDir Path dir) throws Exception {
+    Workspace stored = new Workspace(List.of(), List.of(new ShelfEvolution().apply(MODELS)));
+    stored.setStore(dir);
+    stored.load(URI_, OLD_DOCUMENT.getBytes(StandardCharsets.UTF_8));
+    stored.upgrade(URI_, V2);
+
+    // A workspace started afresh on the same store has the upgraded document, IDs and all.
+    Workspace again = new Workspace(List.of(), List.of(new ShelfEvolution().apply(MODELS)));
+    again.setStore(dir);
+    assertEquals(1, again.version(URI_));
+    assertEquals(V2, again.nsURI(URI_).orElseThrow());
+    assertEquals(stored.snapshot(URI_), again.snapshot(URI_));
+  }
+
+  @Test
   void openWithANewerVersionAsksForAnUpgradeThenTheUpgradeKeepsIds() throws Exception {
     Client client = new Client();
     JsonNode required = client.ask(open(V2));

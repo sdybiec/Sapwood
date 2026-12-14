@@ -57,6 +57,9 @@ public final class Workspace {
   private static final class Document {
     final JsonUuidResource resource;
     int version;
+    /** The file the store keeps the document in, and the version it holds, or null before it is stored. */
+    String storedFile;
+    int storedVersion;
     final List<Entry> history = new ArrayList<>();
     final List<Set<String>> touched = new ArrayList<>();
 
@@ -69,6 +72,8 @@ public final class Workspace {
   private final ResourceSet resourceSet = new ResourceSetImpl();
   private final Map<String, String> hashes = new HashMap<>();
   private final Map<String, Document> documents = new HashMap<>();
+  /** Where documents are kept as XMI files, or null to keep them in memory only. */
+  private java.nio.file.Path store;
   private final List<Evolution> evolutions = new ArrayList<>();
   private int upgrades;
 
@@ -144,6 +149,7 @@ public final class Workspace {
     loaded.version = 0;
     loaded.history.clear();
     loaded.touched.clear();
+    persist(uri, loaded, loaded.version);
   }
 
   /** The resource at {@code uri}, empty at version 0 if the workspace did not have it. */
@@ -232,10 +238,130 @@ public final class Workspace {
         return new Rejected("validation", introduced);
       }
     }
+    try {
+      persist(uri, document, document.version + 1);
+    } catch (UncheckedIOException e) {
+      // Not stored, so not applied: the document stays as the file has it.
+      description.apply();
+      throw e;
+    }
     document.version++;
     document.history.add(new Entry(document.version, change));
     document.touched.add(touched);
     return new Applied(document.version, change);
+  }
+
+  /**
+   * Keeps every document as a plain XMI file in {@code dir}, with the objects' IDs as their {@code
+   * xmi:id}s, and {@code index.json} naming each document's URI, file and version. Documents already
+   * stored there are loaded now, at their versions; the changes that led to them are not kept, so
+   * a client that knows an older version gets a snapshot. Each file is written to a temporary file
+   * and moved into place, after every change, load and upgrade; a change that cannot be stored is
+   * not applied.
+   */
+  public synchronized void setStore(java.nio.file.Path dir) throws IOException {
+    java.nio.file.Files.createDirectories(dir);
+    store = dir;
+    java.nio.file.Path index = dir.resolve("index.json");
+    if (!java.nio.file.Files.exists(index)) {
+      return;
+    }
+    for (JsonNode entry : mapper.readTree(index.toFile()).path("documents")) {
+      Document document = document(entry.get("uri").asText());
+      readXmi(dir.resolve(entry.get("file").asText()), document.resource);
+      document.version = entry.get("version").asInt();
+      document.history.clear();
+      document.touched.clear();
+      document.storedVersion = document.version;
+      document.storedFile = entry.get("file").asText();
+    }
+  }
+
+  /** A resource set for XMI files, which finds the workspace's metamodels but holds none of its documents. */
+  private ResourceSet xmiResourceSet() {
+    ResourceSet xmiSet = new ResourceSetImpl();
+    xmiSet.setPackageRegistry(resourceSet.getPackageRegistry());
+    return xmiSet;
+  }
+
+  private void readXmi(java.nio.file.Path file, JsonUuidResource target) throws IOException {
+    org.eclipse.emf.ecore.xmi.impl.XMIResourceImpl xmi =
+        new org.eclipse.emf.ecore.xmi.impl.XMIResourceImpl(URI.createFileURI(file.toAbsolutePath().toString()));
+    xmiResourceSet().getResources().add(xmi);
+    xmi.load(null);
+    org.eclipse.emf.ecore.util.EcoreUtil.Copier copier = new org.eclipse.emf.ecore.util.EcoreUtil.Copier();
+    Collection<EObject> roots = copier.copyAll(xmi.getContents());
+    copier.copyReferences();
+    target.getContents().clear();
+    target.getContents().addAll(roots);
+    copier.forEach(
+        (original, copy) -> {
+          String id = xmi.getID(original);
+          if (id != null) {
+            target.setID(copy, id);
+          }
+        });
+  }
+
+  /** Writes a document to the store, if there is one, as being at {@code version}. */
+  private void persist(String uri, Document document, int version) {
+    if (store == null) {
+      return;
+    }
+    try {
+      String file = java.net.URLEncoder.encode(uri, java.nio.charset.StandardCharsets.UTF_8) + ".xmi";
+      java.nio.file.Path path = store.resolve(file);
+      org.eclipse.emf.ecore.xmi.impl.XMIResourceImpl xmi =
+          new org.eclipse.emf.ecore.xmi.impl.XMIResourceImpl(URI.createFileURI(path.toAbsolutePath().toString()));
+      xmiResourceSet().getResources().add(xmi);
+      org.eclipse.emf.ecore.util.EcoreUtil.Copier copier = new org.eclipse.emf.ecore.util.EcoreUtil.Copier();
+      Collection<EObject> roots = copier.copyAll(document.resource.getContents());
+      copier.copyReferences();
+      xmi.getContents().addAll(roots);
+      copier.forEach(
+          (original, copy) -> {
+            String id = document.resource.getID(original);
+            if (id != null) {
+              xmi.setID(copy, id);
+            }
+          });
+      ByteArrayOutputStream out = new ByteArrayOutputStream();
+      xmi.save(out, Map.of(org.eclipse.emf.ecore.xmi.XMLResource.OPTION_ENCODING, "UTF-8"));
+      replace(path, out.toByteArray());
+      int previousVersion = document.storedVersion;
+      String previousFile = document.storedFile;
+      document.storedVersion = version;
+      document.storedFile = file;
+      try {
+        writeIndex();
+      } catch (IOException e) {
+        document.storedVersion = previousVersion;
+        document.storedFile = previousFile;
+        throw e;
+      }
+    } catch (IOException e) {
+      throw new UncheckedIOException("could not store " + uri + ": " + e.getMessage(), e);
+    }
+  }
+
+  private void writeIndex() throws IOException {
+    com.fasterxml.jackson.databind.node.ObjectNode index = mapper.createObjectNode();
+    com.fasterxml.jackson.databind.node.ArrayNode entries = index.putArray("documents");
+    new java.util.TreeMap<>(documents).forEach(
+        (uri, document) -> {
+          if (document.storedFile != null) {
+            entries.addObject().put("uri", uri).put("file", document.storedFile).put("version", document.storedVersion);
+          }
+        });
+    replace(store.resolve("index.json"), mapper.writerWithDefaultPrettyPrinter().writeValueAsBytes(index));
+  }
+
+  /** Writes a file whole: to a temporary file beside it, then moved over it. */
+  private static void replace(java.nio.file.Path path, byte[] content) throws IOException {
+    java.nio.file.Path temporary = path.resolveSibling("." + path.getFileName() + ".tmp");
+    java.nio.file.Files.write(temporary, content);
+    java.nio.file.Files.move(
+        temporary, path, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
   }
 
   /**
@@ -381,6 +507,7 @@ public final class Workspace {
     document.version++;
     document.history.clear();
     document.touched.clear();
+    persist(uri, document, document.version);
     return new Upgrade(result.target, document.version, snapshot(uri), result.report);
   }
 
