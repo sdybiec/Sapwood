@@ -86,6 +86,8 @@ export interface StepContext {
   object(name: string): EObject;
   /** A value as traces hold it: objects by their names. */
   encode(value: unknown): unknown;
+  /** A value as scenarios write it, for a feature: objects by their names, data by their literals. */
+  decode(value: unknown, feature?: EStructuralFeature): unknown;
   /** The name a scenario gave a resource, or null. */
   resourceName(resource: Resource): string | null;
   readonly resourceSet: ResourceSet;
@@ -558,6 +560,7 @@ export class ScenarioRunner {
           bind: (resource, names) => this.#bind(resource, names),
           object: (name) => this.#object(name),
           encode: (value) => this.#encode(value),
+          decode: (value, feature) => this.#decode(value, feature),
           resourceName: (resource) => this.#resourceNames.get(resource) ?? null,
           resourceSet: this.#resourceSet,
           state: this.#extensionState,

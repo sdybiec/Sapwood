@@ -22,6 +22,7 @@
     <emf.ecore.version>2.44.0</emf.ecore.version>
     <emf.xmi.version>2.41.0</emf.xmi.version>
     <emf.change.version>2.18.0</emf.change.version>
+    <emf.edit.version>2.25.0</emf.edit.version>
     <jackson.version>2.18.2</jackson.version>
     <emfjson.version>2.3.0</emfjson.version>
     <junit.version>5.11.4</junit.version>

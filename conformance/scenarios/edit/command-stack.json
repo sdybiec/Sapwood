@@ -1,0 +1,320 @@
+{
+  "id": "edit/command-stack",
+  "level": 2,
+  "requires": "edit",
+  "description": "The command stack: what can be undone and redone, the commands on top, the most recent one, the save point, flush, listeners, compound commands, and that executing drops what could be redone.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "res",
+      "uri": "mem:/models/lib.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b3"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w2"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "writers",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "writers",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "title",
+      "value": "One"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "tags",
+      "value": "a"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "tags",
+      "value": "b"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c1",
+      "target": "b1",
+      "feature": "title",
+      "value": "Uno"
+    },
+    {
+      "op": "stackExecute",
+      "command": "c1"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c2",
+      "target": "b2",
+      "feature": "title",
+      "value": "Two"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c3",
+      "target": "b2",
+      "feature": "pages",
+      "value": 12
+    },
+    {
+      "op": "command",
+      "kind": "compound",
+      "as": "c4",
+      "commands": [
+        "c2",
+        "c3"
+      ]
+    },
+    {
+      "op": "stackExecute",
+      "command": "c4"
+    },
+    {
+      "op": "commandState",
+      "command": "c4"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "title"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "pages"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c5",
+      "target": "b2",
+      "feature": "pages",
+      "value": 7
+    },
+    {
+      "op": "stackExecute",
+      "command": "c5"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "saveIsDone"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c6",
+      "target": "b3",
+      "feature": "title",
+      "value": "Three"
+    },
+    {
+      "op": "stackExecute",
+      "command": "c6"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "saveIsDone"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c7",
+      "target": "b3",
+      "feature": "pages",
+      "value": 1
+    },
+    {
+      "op": "stackExecute",
+      "command": "c7"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "flush"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c8",
+      "target": "b3",
+      "feature": "pages",
+      "value": 2
+    },
+    {
+      "op": "stackExecute",
+      "command": "c8"
+    },
+    {
+      "op": "stackState"
+    }
+  ]
+}

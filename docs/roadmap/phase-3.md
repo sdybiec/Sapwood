@@ -8,8 +8,8 @@ Phase 2 is complete; see [phase-2.md](phase-2.md). This table tracks what phase 
 
 | Item | Package | Status | Evidence |
 | --- | --- | --- | --- |
-| Commands: `SetCommand`, `AddCommand`, `RemoveCommand`, `MoveCommand`, `ReplaceCommand`, `DeleteCommand`, `CompoundCommand`, with undo by recording | `edit` | Open | |
-| Command stack: linear undo and redo, save point for `isModified`, listeners; read-only resources | `edit` | Open | |
+| Commands: `SetCommand`, `AddCommand`, `RemoveCommand`, `MoveCommand`, `ReplaceCommand`, `DeleteCommand`, `CompoundCommand`, with undo by recording | `edit` | Done | `edit/set-command`, `edit/list-commands`, `edit/can-execute`, `edit/delete-command`; execute recorded on EMF.Edit 2.25.0, undo and redo on Java EMF's change model (ADR 0029) |
+| Command stack: linear undo and redo, save point for `isModified`, listeners; read-only resources | `edit` | Done | `edit/command-stack`, `edit/can-execute`; resources loaded read-only are read-only to the domain (unit tests) |
 | Validation: `EValidator` registry, built-in multiplicity, type, containment and unique-ID checks, `Diagnostic` trees | `edit` | Open | |
 | Reference server: a `ResourceSet` per workspace, resource versions, WebSocket transport with HTTP fallback | Java | Open | |
 | Protocol messages: `open`, `snapshot`, `delta`, `change`, `ack`, `reject`, `remote`, `close` | Java, `sync` | Open | |
@@ -38,7 +38,7 @@ Carried over from phase 2:
 
 From the specification's open questions and carried over from phase 2:
 
-- **Package boundaries**: whether the editing domain is part of the core or the separate `@sapwood/edit` package drafted in the specification.
+- **Package boundaries**: `@sapwood/edit` is a separate package, as the specification drafts it (ADR 0029); say if it should move into the core.
 - **Reference server scope**: a minimal standalone server, or also run the suite against EMF.cloud's Java Model Server.
 - **Bindery interface**: whether the TypeScript Bindery interface lives here or in Bindery.
 - **Time zone of `EDate` literals**: decided (December 2026). UTC by default, and a `timeZone` option for files written by Java EMF in another zone (ADR 0028).

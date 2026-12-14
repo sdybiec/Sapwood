@@ -36,6 +36,12 @@
       <version>${emf.change.version}</version>
     </dependency>
     <dependency>
+      <!-- Commands, the command stack and the editing domain: the oracle for @sapwood/edit. -->
+      <groupId>org.eclipse.emf</groupId>
+      <artifactId>org.eclipse.emf.edit</artifactId>
+      <version>${emf.edit.version}</version>
+    </dependency>
+    <dependency>
       <groupId>org.eclipse.emfcloud</groupId>
       <artifactId>emfjson-jackson</artifactId>
       <version>${emfjson.version}</version>

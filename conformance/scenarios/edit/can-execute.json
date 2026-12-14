@@ -1,0 +1,387 @@
+{
+  "id": "edit/can-execute",
+  "level": 2,
+  "requires": "edit",
+  "description": "Which commands can execute: values that are or are not in the list, indexes out of range, unique lists, empty values, and owners in read-only resources. A command that cannot execute leaves the stack as it is.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "res",
+      "uri": "mem:/models/lib.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Shelf",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b3"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w2"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "shelves",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "writers",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "writers",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "title",
+      "value": "One"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "tags",
+      "value": "a"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "tags",
+      "value": "b"
+    },
+    {
+      "op": "createResource",
+      "as": "ro",
+      "uri": "mem:/models/ro.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "rb"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "ro",
+      "value": {
+        "ref": "rb"
+      }
+    },
+    {
+      "op": "command",
+      "kind": "add",
+      "as": "e1",
+      "target": "s1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b1"
+        }
+      ]
+    },
+    {
+      "op": "command",
+      "kind": "add",
+      "as": "e2",
+      "target": "s1",
+      "feature": "books",
+      "values": []
+    },
+    {
+      "op": "command",
+      "kind": "add",
+      "as": "e3",
+      "target": "s1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b3"
+        }
+      ],
+      "index": 5
+    },
+    {
+      "op": "command",
+      "kind": "add",
+      "as": "e4",
+      "target": "b1",
+      "feature": "tags",
+      "values": [
+        "a"
+      ]
+    },
+    {
+      "op": "command",
+      "kind": "add",
+      "as": "e5",
+      "target": "s1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b3"
+        }
+      ],
+      "index": 2
+    },
+    {
+      "op": "command",
+      "kind": "remove",
+      "as": "e6",
+      "target": "s1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b3"
+        }
+      ]
+    },
+    {
+      "op": "command",
+      "kind": "remove",
+      "as": "e7",
+      "target": "s1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b1"
+        },
+        {
+          "ref": "b3"
+        }
+      ]
+    },
+    {
+      "op": "command",
+      "kind": "move",
+      "as": "e8",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b3"
+      },
+      "index": 0
+    },
+    {
+      "op": "command",
+      "kind": "move",
+      "as": "e9",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      },
+      "index": 9
+    },
+    {
+      "op": "command",
+      "kind": "move",
+      "as": "e10",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      },
+      "index": 1
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "e11",
+      "target": "b1",
+      "feature": "title",
+      "value": "One"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "e12",
+      "target": "b1",
+      "feature": "tags",
+      "index": 7,
+      "value": "z"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "e13",
+      "target": "b1",
+      "feature": "title",
+      "value": null
+    },
+    {
+      "op": "command",
+      "kind": "replace",
+      "as": "e14",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b3"
+      },
+      "values": [
+        {
+          "ref": "b2"
+        }
+      ]
+    },
+    {
+      "op": "command",
+      "kind": "replace",
+      "as": "e15",
+      "target": "s1",
+      "feature": "books",
+      "value": {
+        "ref": "b1"
+      },
+      "values": [
+        {
+          "ref": "b3"
+        }
+      ]
+    },
+    {
+      "op": "setReadOnly",
+      "resource": "ro",
+      "readOnly": true
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "e16",
+      "target": "rb",
+      "feature": "title",
+      "value": "RO"
+    },
+    {
+      "op": "command",
+      "kind": "add",
+      "as": "e17",
+      "target": "rb",
+      "feature": "tags",
+      "values": [
+        "q"
+      ]
+    },
+    {
+      "op": "command",
+      "kind": "add",
+      "as": "e18",
+      "target": "s1",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "rb"
+        }
+      ]
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "e19",
+      "target": "s2",
+      "feature": "books",
+      "values": [
+        {
+          "ref": "b3"
+        }
+      ]
+    },
+    {
+      "op": "setReadOnly",
+      "resource": "ro",
+      "readOnly": false
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "e20",
+      "target": "rb",
+      "feature": "title",
+      "value": "RO"
+    },
+    {
+      "op": "stackExecute",
+      "command": "e1"
+    },
+    {
+      "op": "stackState"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "books"
+    }
+  ]
+}
