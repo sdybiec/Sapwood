@@ -15,6 +15,6 @@ The specification asks for a live oracle: "any scenario can run against Java EMF
 ## Consequences
 
 - A new scenario can be written and checked against Java EMF in one step: start the server with `--conformance`, then run the TypeScript tests with `SAPWOOD_ORACLE`. Recorded traces stay the source of truth for CI and for anyone without a JVM, so a new scenario's trace is still recorded and committed before it's merged.
-- The server's tests run every scenario through `POST /oracle` and check that it answers with the trace the recorder wrote. On a Java release other than 21, which recorded the traces, scenarios in named zones are checked for their shape only, since zone data differs between releases.
-- CI's `traces` job, on Java 21, also runs the whole TypeScript suite against the live oracle.
+- The server's tests run every scenario through `POST /oracle` and check that it answers with the trace the recorder wrote. Some traces depend on the Java release that records them: dates in named zones on its zone data, and `datatypes/floats` on Java 19's change to the digits `Double.toString` and `Float.toString` pick (JDK-4511638; Sapwood for TypeScript matches the newer rule, which is also JavaScript's). On a release other than 21, which recorded the traces, those scenarios are checked for their shape only.
+- CI's `traces` job, on Java 21, runs that test in full, and also runs the whole TypeScript suite against the live oracle.
 - The server reads any file under the conformance directory a scenario names. It listens on localhost only and is not hardened, like the rest of the reference server.

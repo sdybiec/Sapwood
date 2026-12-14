@@ -25,8 +25,14 @@ import org.junit.jupiter.api.Test;
 class OracleTest {
   private static final ObjectMapper MAPPER = new ObjectMapper();
   private static final Path CONFORMANCE = Path.of("../../conformance").toAbsolutePath().normalize();
-  /** The Java release the recorded traces come from; dates in named zones depend on its zone data. */
+  /** The Java release the recorded traces come from. */
   private static final int RECORDED_ON = 21;
+  /**
+   * Scenarios whose traces depend on the Java release, besides those in named time zones, whose
+   * dates depend on its zone data: Java 19 changed how {@code Double.toString} and {@code
+   * Float.toString} pick digits (JDK-4511638), so {@code 8.41E21} was {@code 8.409999999999999E21}.
+   */
+  private static final java.util.Set<String> RELEASE_DEPENDENT = java.util.Set.of("datatypes/floats");
 
   private static ReferenceServer server;
   private static int httpPort;
@@ -72,8 +78,9 @@ class OracleTest {
       JsonNode trace = reply.get("trace");
       Path recorded = CONFORMANCE.resolve("traces").resolve(CONFORMANCE.resolve("scenarios").relativize(file));
       JsonNode want = MAPPER.readTree(recorded.toFile());
-      if (scenario.hasNonNull("timeZone") && Runtime.version().feature() != RECORDED_ON) {
-        // Another release's zone data may give other offsets; such a run is checked for its shape only.
+      boolean dependsOnRelease = scenario.hasNonNull("timeZone") || RELEASE_DEPENDENT.contains(scenario.get("id").asText());
+      if (dependsOnRelease && Runtime.version().feature() != RECORDED_ON) {
+        // Another release gives other zone offsets or digits; CI's traces job checks these on Java 21.
         assertEquals(want.get("steps").size(), trace.get("steps").size(), file.toString());
         continue;
       }

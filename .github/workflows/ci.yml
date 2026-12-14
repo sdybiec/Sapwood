@@ -32,7 +32,8 @@ jobs:
         run: mvn -B install
 
   traces:
-    # The traces were recorded on Java 21; dates in named time zones depend on the JDK's zone data.
+    # The traces were recorded on Java 21: dates in named time zones depend on the JDK's zone data,
+    # and Java 19 changed the digits Double.toString picks.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -52,6 +53,9 @@ jobs:
           git status --porcelain conformance
           git diff --stat --exit-code conformance
           test -z "$(git status --porcelain conformance)"
+      - name: Check that the live oracle answers every scenario with its recorded trace
+        working-directory: java
+        run: mvn -B -q -pl sapwood-reference-server test -Dtest=OracleTest
       - uses: actions/setup-node@v4
         with:
           node-version: 22
