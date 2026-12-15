@@ -94,7 +94,7 @@ const scenarios: Scenario[] = readdirSync(DIR)
   .map((name) => JSON.parse(readFileSync(join(DIR, name), "utf8")) as Scenario);
 
 /** The reference server's output so far, quoted when a wait times out. */
-let serverOutput = (): string => "";
+let serverOutput = (): Promise<string> => Promise.resolve("");
 
 /** A transport that holds messages both ways until the script lets them through. */
 class HeldTransport implements Transport {
@@ -139,7 +139,8 @@ class HeldTransport implements Transport {
       }
       await new Promise((resolve) => setTimeout(resolve, 10));
     }
-    throw new Error(`timed out waiting for ${what}; held: ${JSON.stringify(this.inbox.map((m) => m.type))}; server output:\n${serverOutput()}`);
+    // The server's threads show whether it is stuck or never had the message.
+    throw new Error(`timed out waiting for ${what}; held: ${JSON.stringify(this.inbox.map((m) => m.type))}; server output and threads:\n${await serverOutput()}`);
   }
 }
 
@@ -298,7 +299,7 @@ describe.skipIf(!serverAvailable)("conformance: end-to-end against the Java refe
     // The scenarios' metamodels, and the Shelf lineage with its migrators for upgrades (ADR 0036).
     // Changes that add a validation error are rejected (ADR 0040).
     server = await startServer(METAMODELS.map(conformanceEcore), ["--validate", "--evolution", "dev.sapwood.server.ShelfEvolution", SHELF_MODELS]);
-    serverOutput = (server as RunningServer).output;
+    serverOutput = (server as RunningServer).threadDump;
   });
   afterAll(() => {
     server?.stop();

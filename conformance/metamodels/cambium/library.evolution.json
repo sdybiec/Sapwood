@@ -1,0 +1,20 @@
+{
+  "format" : "cambium-evolution-manifest/1",
+  "name" : "Library",
+  "models" : [ {
+    "version" : "2.4.0",
+    "packages" : [ {
+      "packageId" : "Library",
+      "version" : "2.4.0",
+      "nsURI" : "http://www.humanfactor.com/Library/2.4.0",
+      "ecore" : "Library/2.4.0/library.ecore",
+      "hash" : "sha256:9a422d4e699cdc221a91d28ba75e535db4e2ec9945f5cb56486a5e92aaf2c377"
+    }, {
+      "packageId" : "Person",
+      "version" : "1.1.0",
+      "nsURI" : "http://www.humanfactor.com/Person/1.1.0",
+      "ecore" : "Person/1.1.0/person.ecore",
+      "hash" : "sha256:1091581199abac9d4dc43503af397ab03657f1666bc00bb03ace3373a42836d0"
+    } ]
+  } ]
+}

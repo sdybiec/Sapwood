@@ -2,48 +2,57 @@ package dev.sapwood.protocol;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
+/** The evolution manifest is Cambium's evolution written out (ADR 0042). */
 class EvolutionManifestTest {
-  private static final Path METAMODELS = Path.of("../../conformance/metamodels");
+  private static final Path CAMBIUM = Path.of("../../conformance/metamodels/cambium").toAbsolutePath().normalize();
+  private static final Map<String, String> FILES = Map.of("Library", "library.ecore", "Person", "person.ecore");
 
-  @Test
-  void theCommittedShelfManifestIsWhatJavaWrites() throws Exception {
-    Path dir = METAMODELS.resolve("evolution");
-    JsonNode committed = new ObjectMapper().readTree(Files.readString(dir.resolve("shelf.evolution.json")));
-    assertEquals(committed, EvolutionManifest.of(dir.resolve("model"), "shelf.ecore", "Shelf", dir));
+  /** Library 2.4.0 with Person 1.1.0 declared as its dependent package, as Cambium declares it. */
+  static Evolution library() {
+    return Evolution.fromModelDirectory(CAMBIUM, FILES, "Library", List.of(),
+        Map.of("2.4.0", List.of(new Evolution.Dependency("Person", "1.1.0"))));
   }
 
   @Test
-  void listsVersionsOldestFirstWithTheirHashes() {
-    Path dir = METAMODELS.resolve("evolution");
-    JsonNode manifest = EvolutionManifest.of(dir.resolve("model"), "shelf.ecore", "Shelf", dir);
-    assertEquals("cambium-evolution-manifest/1", manifest.get("format").asText());
-    assertEquals(3, manifest.get("versions").size());
-    assertEquals("1.0.0", manifest.get("versions").get(0).get("version").asText());
-    assertEquals("2.0.0", manifest.get("versions").get(2).get("version").asText());
-    assertEquals("model/sapwood.dev/Shelf/1.1.0/shelf.ecore", manifest.get("versions").get(1).get("ecore").asText());
-    assertEquals("http://sapwood.dev/Shelf/2.0.0", manifest.get("versions").get(2).get("nsURI").asText());
-    assertEquals(0, manifest.get("versions").get(0).get("requires").size());
+  void writesTheCommittedLibraryManifest() throws Exception {
+    JsonNode committed = new ObjectMapper().readTree(CAMBIUM.resolve("library.evolution.json").toFile());
+    assertEquals(committed, EvolutionManifest.of(library().model(), CAMBIUM));
   }
 
   @Test
-  void namesThePackagesOfOtherFamiliesAVersionRefersTo() throws Exception {
-    Path dir = METAMODELS.resolve("cambium");
-    JsonNode manifest = EvolutionManifest.of(dir, "library.ecore", "Library", dir);
-    JsonNode version = manifest.get("versions").get(0);
-    assertEquals("Library/2.4.0/library.ecore", version.get("ecore").asText());
-    assertEquals(1, version.get("requires").size());
-    assertEquals("http://www.humanfactor.com/Person/1.1.0", version.get("requires").get(0).asText());
+  void listsTheRootPackageFirstThenItsDependents() {
+    JsonNode manifest = EvolutionManifest.of(library().model(), CAMBIUM);
+    assertEquals("Library", manifest.get("name").asText());
+    JsonNode packages = manifest.get("models").get(0).get("packages");
+    assertEquals(2, packages.size());
+    assertEquals("http://www.humanfactor.com/Library/2.4.0", packages.get(0).get("nsURI").asText());
+    assertEquals("Library/2.4.0/library.ecore", packages.get(0).get("ecore").asText());
+    assertEquals("Person", packages.get(1).get("packageId").asText());
+    assertEquals("1.1.0", packages.get(1).get("version").asText());
+    assertEquals("Person/1.1.0/person.ecore", packages.get(1).get("ecore").asText());
+    assertTrue(packages.get(1).get("hash").asText().startsWith("sha256:"));
   }
 
   @Test
-  void refusesAFamilyWithNoVersions() {
-    assertThrows(IllegalArgumentException.class, () -> EvolutionManifest.of(METAMODELS.resolve("evolution/model"), "shelf.ecore", "Nothing", METAMODELS));
+  void refusesAReferenceToAnUndeclaredPackage() {
+    Evolution undeclared = Evolution.fromModelDirectory(CAMBIUM, FILES, "Library", List.of(), Map.of());
+    IllegalArgumentException e =
+        assertThrows(IllegalArgumentException.class, () -> EvolutionManifest.of(undeclared.model(), CAMBIUM));
+    assertTrue(e.getMessage().contains("http://www.humanfactor.com/Person/1.1.0"), e.getMessage());
+  }
+
+  @Test
+  void refusesADependencyOnAMissingVersion() {
+    assertThrows(IllegalStateException.class, () -> Evolution.fromModelDirectory(CAMBIUM, FILES, "Library", List.of(),
+        Map.of("2.4.0", List.of(new Evolution.Dependency("Person", "9.9.9")))));
   }
 }

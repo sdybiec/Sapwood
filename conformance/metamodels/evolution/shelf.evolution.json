@@ -1,23 +1,32 @@
 {
   "format" : "cambium-evolution-manifest/1",
-  "family" : "Shelf",
-  "versions" : [ {
+  "name" : "Shelf",
+  "models" : [ {
     "version" : "1.0.0",
-    "nsURI" : "http://sapwood.dev/Shelf/1.0.0",
-    "ecore" : "model/sapwood.dev/Shelf/1.0.0/shelf.ecore",
-    "hash" : "sha256:ba937af63ab0eabf5c4c1cc4f85e3cf1bf26b0e576edebed9632d5c2d55f2ac3",
-    "requires" : [ ]
+    "packages" : [ {
+      "packageId" : "Shelf",
+      "version" : "1.0.0",
+      "nsURI" : "http://sapwood.dev/Shelf/1.0.0",
+      "ecore" : "model/sapwood.dev/Shelf/1.0.0/shelf.ecore",
+      "hash" : "sha256:ba937af63ab0eabf5c4c1cc4f85e3cf1bf26b0e576edebed9632d5c2d55f2ac3"
+    } ]
   }, {
     "version" : "1.1.0",
-    "nsURI" : "http://sapwood.dev/Shelf/1.1.0",
-    "ecore" : "model/sapwood.dev/Shelf/1.1.0/shelf.ecore",
-    "hash" : "sha256:23dfc542df79c10a32bad820640969b55fe5b62cf91c6aff569bffe51e6e60d7",
-    "requires" : [ ]
+    "packages" : [ {
+      "packageId" : "Shelf",
+      "version" : "1.1.0",
+      "nsURI" : "http://sapwood.dev/Shelf/1.1.0",
+      "ecore" : "model/sapwood.dev/Shelf/1.1.0/shelf.ecore",
+      "hash" : "sha256:23dfc542df79c10a32bad820640969b55fe5b62cf91c6aff569bffe51e6e60d7"
+    } ]
   }, {
     "version" : "2.0.0",
-    "nsURI" : "http://sapwood.dev/Shelf/2.0.0",
-    "ecore" : "model/sapwood.dev/Shelf/2.0.0/shelf.ecore",
-    "hash" : "sha256:acbbcc018fc6f150dad5d64029e4f07106b92eaad251c04a1fcb17c5dd5498bd",
-    "requires" : [ ]
+    "packages" : [ {
+      "packageId" : "Shelf",
+      "version" : "2.0.0",
+      "nsURI" : "http://sapwood.dev/Shelf/2.0.0",
+      "ecore" : "model/sapwood.dev/Shelf/2.0.0/shelf.ecore",
+      "hash" : "sha256:acbbcc018fc6f150dad5d64029e4f07106b92eaad251c04a1fcb17c5dd5498bd"
+    } ]
   } ]
 }

@@ -8,6 +8,7 @@ import {
   type EClassifier,
   type EDataType,
   type EEnum,
+  type EObject,
   type EOperation,
   type EPackage,
   type EParameter,
@@ -160,8 +161,67 @@ function named(name: string, id: string): string {
  * the packages in it and to Ecore.
  */
 export function generate(pkg: EPackage, options: GenerateOptions = {}): GeneratedFile[] {
+  return generateModel([pkg], options);
+}
+
+/** The package an object is in, or is. */
+function packageOf(object: EObject): EPackage | null {
+  for (let at: EObject | null = object; at !== null; at = at.eContainer()) {
+    if (at.eClass().name === "EPackage" && at.eClass().ePackage?.nsURI === "http://www.eclipse.org/emf/2002/Ecore") {
+      return at as EPackage;
+    }
+  }
+  return null;
+}
+
+/** The package at the top of the tree `p` is in. */
+function topOf(p: EPackage): EPackage {
+  let top = p;
+  for (let at = p.eContainer() as EPackage | null; at !== null; at = at.eContainer() as EPackage | null) {
+    top = at;
+  }
+  return top;
+}
+
+/**
+ * Generates the packages of one model version, as Cambium's model holds them (ADR 0042): its root
+ * package, whose files go at the top, and the dependent packages it refers to, each in a folder
+ * named after it. A class of one package may have features typed by another's classes, which it
+ * imports; the root package's module imports the modules of the packages its metamodel refers to,
+ * so that they are registered first. Each package must be the one root of its own resource.
+ */
+export function generateModel(roots: readonly EPackage[], options: GenerateOptions = {}): GeneratedFile[] {
+  if (roots.length === 0) {
+    throw new Error("a model needs a root package");
+  }
   const core = options.coreModule ?? "@sapwood/core";
-  const packages = packageTree(pkg);
+  const folders = new Map<EPackage, string>();
+  roots.forEach((root, index) => {
+    if (root.eContainer() !== null) {
+      throw new Error(`package '${root.name as string}' is nested in another, so it cannot be a model's package`);
+    }
+    folders.set(root, index === 0 ? "" : identifier(root.name, "package name"));
+  });
+  const packages = roots.flatMap(packageTree);
+  const dirs = new Set<string>();
+  for (const p of packages) {
+    let dir = folders.get(topOf(p)) as string;
+    for (let at: EPackage | null = p; at !== null && at !== topOf(p); at = at.eContainer() as EPackage | null) {
+      dir = posix.join(dir, at.name as string);
+    }
+    if (dirs.has(dir)) {
+      throw new Error(`two packages would be generated in the folder '${dir || "."}'`);
+    }
+    dirs.add(dir);
+    for (const c of p.eClassifiers) {
+      for (const s of c.eClass().name === "EClass" ? (c as EClass).eSuperTypes : []) {
+        const top = s.ePackage === null ? null : topOf(s.ePackage);
+        if (top !== null && top !== topOf(p) && folders.has(top)) {
+          throw new Error(`class '${c.name as string}' extends '${s.name as string}' of another of the model's packages, which the generator does not handle yet`);
+        }
+      }
+    }
+  }
   const prefixes = new Set<string>();
   for (const p of packages) {
     const prefix = prefixOf(p, options);
@@ -173,11 +233,32 @@ export function generate(pkg: EPackage, options: GenerateOptions = {}): Generate
     }
     prefixes.add(prefix);
   }
-  return packages.flatMap((p) => new Generator(pkg, p, core, options).files());
+  // Each metamodel is embedded as if its resource were at its namespace URI, so that references
+  // between the model's packages name namespace URIs, not paths of the machine generating them.
+  const resources = roots.map((root) => root.eResource());
+  const uris = resources.map((resource) => resource?.uri ?? null);
+  roots.forEach((root, i) => {
+    const resource = resources[i];
+    if (resource != null) {
+      resource.uri = URI.createURI(root.nsURI as string);
+    }
+  });
+  try {
+    return packages.flatMap((p) => new Generator(folders, p, core, options).files());
+  } finally {
+    resources.forEach((resource, i) => {
+      if (resource != null) {
+        resource.uri = uris[i] as URI;
+      }
+    });
+  }
 }
 
 class Generator {
+  /** The top package of this package's tree. */
   readonly #root: EPackage;
+  /** The model's packages, each with the folder its tree is generated in. */
+  readonly #folders: ReadonlyMap<EPackage, string>;
   readonly #pkg: EPackage;
   readonly #core: string;
   readonly #name: string;
@@ -187,8 +268,9 @@ class Generator {
   /** For the file being written: the constants it uses from other packages' modules. */
   #imported = new Map<EPackage, Set<string>>();
 
-  constructor(root: EPackage, pkg: EPackage, core: string, options: GenerateOptions) {
-    this.#root = root;
+  constructor(folders: ReadonlyMap<EPackage, string>, pkg: EPackage, core: string, options: GenerateOptions) {
+    this.#folders = folders;
+    this.#root = topOf(pkg);
     this.#pkg = pkg;
     this.#core = core;
     this.#options = options;
@@ -207,13 +289,18 @@ class Generator {
     return `${p.name as string}-package`;
   }
 
-  /** A package's folder under the root's: `""` for the root, `inner/deep` for a nested one. */
+  /**
+   * A package's folder in the generated output: `""` for the model's root package, `inner/deep`
+   * for one nested in it, and the folder of a dependent package's tree before the same.
+   */
   #dirOf(p: EPackage): string {
+    const top = topOf(p);
     const names: string[] = [];
-    for (let at: EPackage | null = p; at !== null && at !== this.#root; at = at.eContainer() as EPackage | null) {
+    for (let at: EPackage | null = p; at !== null && at !== top; at = at.eContainer() as EPackage | null) {
       names.unshift(at.name as string);
     }
-    return names.join("/");
+    const base = this.#folders.get(top) ?? "";
+    return posix.join(base, ...names).replace(/^\.$/, "");
   }
 
   /** The import path, from this package's folder, of a module in another package's folder. */
@@ -304,6 +391,21 @@ class Generator {
     lines.push(`export const ${this.#name}Package: EPackage = ${path};`);
   }
 
+  /** The model's other top packages that this package's tree refers to, in the model's order. */
+  #referencedPackages(): EPackage[] {
+    const found = new Set<EPackage>();
+    for (const object of [this.#pkg, ...this.#pkg.eAllContents()]) {
+      for (const target of object.eCrossReferences()) {
+        const owner = packageOf(target);
+        const top = owner === null ? null : topOf(owner);
+        if (top !== null && top !== this.#root && this.#folders.has(top)) {
+          found.add(top);
+        }
+      }
+    }
+    return [...this.#folders.keys()].filter((p) => found.has(p));
+  }
+
   #packageFile(classes: readonly EClass[], enums: readonly EEnum[]): string {
     const lines: string[] = [this.#header()];
     if (this.#pkg !== this.#root) {
@@ -311,6 +413,10 @@ class Generator {
       return this.#packageConstants(lines, classes, enums);
     }
     lines.push(`import { ETypedElement, globalRegistry, loadEmfJson, Resource, type EClass, type EClassifier, type EEnum, type EOperation, type EPackage, type EStructuralFeature } from "${this.#core}";`);
+    for (const other of this.#referencedPackages()) {
+      lines.push(`// Registers the '${other.name as string}' package, whose types this one's metamodel refers to.`);
+      lines.push(`import "${this.#path(other, this.#packageModuleOf(other))}";`);
+    }
     lines.push("");
     lines.push(`const NS_URI = ${JSON.stringify(this.#pkg.nsURI)};`);
     lines.push("");
@@ -490,14 +596,10 @@ class Generator {
     return first !== null && this.#local(first) ? first : null;
   }
 
-  /** Whether a classifier is generated here: in the root package or a package nested in it. */
+  /** Whether a classifier is generated here: in one of the model's packages or a package nested in one. */
   #local(classifier: EClassifier | null): boolean {
-    for (let p = classifier?.ePackage ?? null; p !== null; p = p.eContainer() as EPackage | null) {
-      if (p === this.#root) {
-        return true;
-      }
-    }
-    return false;
+    const p = classifier?.ePackage ?? null;
+    return p !== null && this.#folders.has(topOf(p));
   }
 
   /** The TypeScript type of a feature's value, with the names it needs from the core and from other classes. */
@@ -837,6 +939,12 @@ class Generator {
     }
     for (const sub of this.#pkg.eSubpackages) {
       lines.push(`export * as ${sub.name as string} from "./${sub.name as string}/index.js";`);
+    }
+    // The model's root package's index also exports its dependent packages, each as a namespace.
+    for (const [other, folder] of this.#dirOf(this.#pkg) === "" ? this.#folders : []) {
+      if (folder !== "") {
+        lines.push(`export * as ${other.name as string} from "./${folder}/index.js";`);
+      }
     }
     lines.push("");
     return lines.join("\n");

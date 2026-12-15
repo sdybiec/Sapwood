@@ -2,7 +2,7 @@
 
 Typed TypeScript classes from Ecore models, for **Sapwood for TypeScript**. One model. Every platform.
 
-Status: phase 3. Reads `.ecore` files, `.genmodel` files (ADR 0043) and a draft of Cambium's evolution manifest (ADR 0042).
+Status: phase 3. Reads `.ecore` files, `.genmodel` files (ADR 0043) and a draft of Cambium's evolution manifest (ADR 0042), one npm package per model evolution.
 
 ```bash
 npx sapwood-codegen model/library.ecore src/generated
@@ -39,11 +39,13 @@ Generated and dynamic objects share a resource and a change stream: the generate
 
 A nested package's files go in a folder of its name, and the root's index exports it as a namespace, such as `inner.deep`.
 
-## Families from an evolution manifest
+## A model evolution from its manifest
 
-`generateFamily(manifest, outDir)`, or `sapwood-codegen <family>.evolution.json <output folder>`, builds a metamodel family from its evolution manifest (ADR 0042, a draft format still to be agreed with Cambium). Each version's `.ecore` file is read and checked against the manifest's nsURI and hash. The output is the newest version's classes, as for a single `.ecore` file, and `versions.ts`, with every version's nsURI, hash and metamodel, and `registerOlderVersions(registry)` to register the older versions for version detection.
+`generateEvolution(manifest, outDir)`, or `sapwood-codegen <name>.evolution.json <output folder>`, builds the one npm package of a Cambium model evolution from its evolution manifest (ADR 0042, a draft format still to be agreed with Cambium). Each package's `.ecore` file is read and checked against the manifest's nsURI and hash. The output is the newest model version's classes: its root package's at the top, as for a single `.ecore` file, and each dependent package's in a folder of its name, which the root's index exports as a namespace, with features typed by its classes. `versions.ts` has every package of every model version, with its nsURI, hash and metamodel, the model versions with their packages, and `registerOlderVersions(registry)` to register the older versions for version detection.
 
-Not yet supported: families whose versions refer to other families.
+`generateModel(packages)` generates the packages of one model version, root first, without a manifest.
+
+Not yet supported: a class extending a class of another of the model's packages.
 
 ## Input from a `.genmodel`
 
