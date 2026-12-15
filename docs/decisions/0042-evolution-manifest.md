@@ -42,6 +42,19 @@ Sapwood's side:
 - **Reader and generator:** `generateEvolution(manifest, outDir)` in `@sapwood/codegen` (and `sapwood-codegen <manifest>.json <out>`) reads every package, resolves the references between them, checks each nsURI and hash, and refuses a mismatch. It generates typed classes for the newest model version: its root package at the top and each dependent package in a folder of its name, with features typed by the dependent packages' classes. The root package's module imports its dependent packages' modules, so that they are registered first, and its embedded metamodel names them by namespace URI. `versions.ts` holds every package of every model version once, as emfjson with its nsURI and hash, the model versions with their packages, and `registerOlderVersions(registry)`, which registers the older ones, dependent packages before their root.
 - **Fixtures:** `conformance/metamodels/evolution/shelf.evolution.json` (the Shelf evolution the reference server runs) and `conformance/metamodels/cambium/library.evolution.json` (Library 2.4.0 with Person 1.1.0) are written by the Java writer and committed. Java tests check that the writer still produces them; the TypeScript generator reads them, so every hash in them is checked in both runtimes.
 
+## Settled for the format to be agreed with Cambium (December 2026)
+
+- **Writer and staleness:** the manifest is derived from the `.evolution`, so nobody keeps it by hand. Cambium's build writes it, as a goal of its Maven plugin run on every build of a model project; Sapwood's `EvolutionManifest` stays only for Sapwood's own tests. A copy committed anywhere, such as Sapwood's fixtures, is checked by a test that writes it again. The reader's hash check refuses a manifest that no longer matches its files.
+- **Publishing:** the manifest goes inside the model project's published artifact, next to the `.ecore` and `.genmodel` files it names, with paths relative to it. A consumer generates from the published artifact.
+- **Generated packages:** a package Cambium knows by its `.genmodel` is listed with its `.genmodel` path. The TypeScript generator finds the `.ecore` through it, and takes its prefixes, copyright text and feature settings (ADR 0043).
+- **Hash:** Cambium's plugin uses Sapwood for Java's `MetamodelHash`. Sapwood owns the hash's definition (ADR 0038), checked across both runtimes by conformance scenarios.
+- **Resource descriptors:** each model version carries its file extension and content type, so the generated npm package can register itself for its documents. Migrators and load options stay out: the TypeScript runtime never migrates.
+- **Order:** a model evolution is one line of versions, by version number. The writer refuses an evolution whose migrators do not link its versions oldest to newest in that order.
+- **npm package name:** not in the manifest. The project that generates the TypeScript names its package.
+- **Shared packages:** a dependent package stays generated into each evolution's npm package that holds it. A package is frozen at its version, so the copies are identical, and whichever is imported first registers it.
+
+Still to build on Sapwood's side: `.genmodel` entries, resource descriptors and the order check in the writer and the generator. Still to build on Cambium's side: the Maven goal.
+
 ## Consequences
 
 - There is one source of truth: Cambium's evolution. The manifest only carries it to a reader that has no Cambium.
