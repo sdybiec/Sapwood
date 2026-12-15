@@ -42,4 +42,4 @@ Sapwood's side:
 - Cambium needs only a JSON export; neither side depends on the other's internal model.
 - The manifest is a draft: names and fields may change when Cambium agrees the format, which changes `format`'s version.
 - A family whose versions require other families is refused by the generator for now: a reference into another family's file would be embedded as that file's path. How a family's package depends on another family's package (an npm dependency named in the manifest, for instance) is part of the format still to be agreed.
-- `.genmodel` input is not part of this. Reading GenModel files needs the GenModel metamodel, which is not among the clean-room rules' allowed sources; it stays open.
+- `.genmodel` input is not part of this. Reading GenModel files needs the GenModel metamodel; it was added to the clean-room rules' allowed sources (December 2026), so `.genmodel` input can be built next.
