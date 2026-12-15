@@ -2,10 +2,10 @@ import { mkdtemp, readdir, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { PackageRegistry, globalRegistry, ResourceSet } from "@sapwood/core";
+import { PackageRegistry, ResourceFormatRegistry, globalRegistry, ResourceSet, type ResourceFormat } from "@sapwood/core";
 import { describe, expect, it } from "vitest";
 import { generateEvolution, generateModel, readEvolution } from "../src/index.js";
-import { EVOLUTION, PACKAGES, registerOlderVersions, VERSIONS } from "./generated/shelf/versions.js";
+import { EVOLUTION, PACKAGES, registerDocuments, registerOlderVersions, VERSIONS } from "./generated/shelf/versions.js";
 import { ShelfFeatures, shelfPackage } from "./generated/shelf/shelf-package.js";
 import { library240Package } from "./generated/cambium-library/library240-package.js";
 import { Library240Factory } from "./generated/cambium-library/library240-factory.js";
@@ -18,6 +18,8 @@ const at = (path: string): string => fileURLToPath(new URL(path, import.meta.url
 // checks that both runtimes agree on every hash.
 const SHELF = at("../../../conformance/metamodels/evolution/shelf.evolution.json");
 const LIBRARY = at("../../../conformance/metamodels/cambium/library.evolution.json");
+// The same model as Cambium declares it: generated packages, each known by its .genmodel.
+const GENERATED_LIBRARY = at("../../../conformance/metamodels/cambium/library-generated.evolution.json");
 
 /** Every `.ts` file under `dir`, by its path relative to it. */
 async function written(dir: string): Promise<string[]> {
@@ -72,7 +74,11 @@ describe("an evolution generated from its manifest", () => {
 
   it("puts a model's dependent package in its own folder of the same npm package", () => {
     expect(LIBRARY_VERSIONS).toEqual([
-      { version: "2.4.0", packages: ["http://www.humanfactor.com/Library/2.4.0", "http://www.humanfactor.com/Person/1.1.0"] },
+      {
+        version: "2.4.0",
+        resource: { extension: "xmi", contentType: "http://www.humanfactor.com/Library/2.4.0" },
+        packages: ["http://www.humanfactor.com/Library/2.4.0", "http://www.humanfactor.com/Person/1.1.0"],
+      },
     ]);
     expect(globalRegistry.getEPackage("http://www.humanfactor.com/Person/1.1.0")).toBe(person110Package);
     const library = library240Package.getEClassifier("Library") as unknown as { getEStructuralFeature(name: string): { eType: unknown } | null };
@@ -91,6 +97,41 @@ describe("an evolution generated from its manifest", () => {
     resourceSet.createResource("l.json").contents.add(library);
     expect(person.eContainer()).toBe(library);
     expect(await readFile(at("./generated/cambium-library/index.ts"), "utf8")).toContain('export * as person110 from "./person110/index.js";');
+  });
+
+  it("registers a format for every model version's documents", () => {
+    const registry = new ResourceFormatRegistry();
+    const format: ResourceFormat = { read: () => undefined, write: () => new Uint8Array() };
+    registerDocuments(format, registry);
+    expect(registry.getFormat("a/b.xmi")).toBe(format);
+    expect(registry.getFormat("a/b", "http://sapwood.dev/Shelf/1.0.0")).toBe(format);
+    expect(registry.getFormat("a/b.json")).toBeNull();
+  });
+
+  it("is what the generator writes for a model whose packages are known by their .genmodel", async () => {
+    await checkGenerated(GENERATED_LIBRARY, at("./generated/cambium-library-genmodel"));
+  });
+
+  it("generates a .genmodel's package with its settings and the same metamodel as its .ecore", async () => {
+    const out = at("./generated/cambium-library-genmodel");
+    // The .genmodel's prefixes name the constants; its property None leaves 'patrons' without an accessor.
+    expect(await readFile(join(out, "library240-factory.ts"), "utf8")).toContain("export const LibraryFactory = {");
+    expect(await readFile(join(out, "person110/person110-factory.ts"), "utf8")).toContain("export const PersonFactory = {");
+    const library = await readFile(join(out, "Library.ts"), "utf8");
+    expect(library).toContain("'patrons' has no accessor: its genmodel property is None.");
+    expect(library).toMatch(/eGet\(feature: typeof LibraryPackage\.LIBRARY__PATRONS\): EList<Person>;/);
+    const metamodel = (path: string): Promise<string> => readFile(path, "utf8").then((text) => text.slice(text.indexOf("const METAMODEL"), text.indexOf("\n};\n")));
+    expect(await metamodel(join(out, "library240-package.ts"))).toBe(await metamodel(at("./generated/cambium-library/library240-package.ts")));
+  });
+
+  it("refuses an entry that names both an .ecore file and a .genmodel", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "sapwood-evolution-"));
+    const manifest = JSON.parse(await readFile(GENERATED_LIBRARY, "utf8")) as { models: { packages: { ecore?: string; genmodel: string }[] }[] };
+    const entry = manifest.models[0]?.packages[0] as { ecore?: string; genmodel: string };
+    entry.ecore = "Library/2.4.0/library.ecore";
+    const path = join(dir, "m.json");
+    await writeFile(path, JSON.stringify(manifest));
+    await expect(readEvolution(path)).rejects.toThrow(/must name either an \.ecore file or a \.genmodel/);
   });
 
   it("refuses a package whose hash is not the manifest's", async () => {

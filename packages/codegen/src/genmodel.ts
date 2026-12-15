@@ -56,11 +56,13 @@ export interface GenModelInput {
 /**
  * Reads a `.genmodel` file with the GenModel metamodel, and the `.ecore` files its packages are
  * for. Takes the model's `copyrightText`, each package's `prefix`, and each feature's `property`.
+ * Into `resourceSet` when given, where an `.ecore` file already read is used as it is.
  */
-export async function readGenModel(genModelPath: string): Promise<GenModelInput> {
-  const resourceSet = new ResourceSet();
-  const registry = registryWithGenModel();
-  resourceSet.packageRegistry.register(registry.getEPackage(GENMODEL_NS_URI) as EPackage);
+export async function readGenModel(genModelPath: string, resourceSet: ResourceSet = new ResourceSet()): Promise<GenModelInput> {
+  // In a resource set given, an .ecore file already read there is shared, not read again.
+  if (resourceSet.packageRegistry.getEPackage(GENMODEL_NS_URI) === null) {
+    resourceSet.packageRegistry.register(registryWithGenModel().getEPackage(GENMODEL_NS_URI) as EPackage);
+  }
   const resource = resourceSet.createResource(pathToFileURL(resolve(genModelPath)).href);
   loadXmi(resource, new Uint8Array(await readFile(genModelPath)));
   const genModel = resource.contents.get(0);

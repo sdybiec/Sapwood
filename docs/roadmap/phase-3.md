@@ -23,7 +23,7 @@ Carried over from phase 2:
 
 | Item | Package | Status | Evidence |
 | --- | --- | --- | --- |
-| Code generator input: `.genmodel` and Cambium's evolution manifest | `codegen` | Partly | A draft manifest format (ADR 0042, proposed): Sapwood for Java writes it from Cambium's evolution, with dependent packages declared per model version, and `generateEvolution` reads it, checks every package's hash, generates the newest model version's root and dependent packages as one npm package and embeds every package's metamodel. `.genmodel` input reads prefixes, copyright text and feature properties (ADR 0043). Open: Cambium's agreement on the manifest format |
+| Code generator input: `.genmodel` and Cambium's evolution manifest | `codegen` | Partly | A draft manifest format (ADR 0042, proposed): Sapwood for Java writes it from Cambium's evolution, with dependent packages declared per model version, and `generateEvolution` reads it, checks every package's hash, generates the newest model version's root and dependent packages as one npm package and embeds every package's metamodel. `.genmodel` input reads prefixes, copyright text and feature properties (ADR 0043). Generated packages are listed by their `.genmodel`, model versions carry their file extension and content type, and the writer checks the version order. Open: Cambium's Maven goal that writes the manifest (the format is settled in ADR 0042) |
 | Objects brought back by undo or redo get their IDs back | `change`, `sync` | Done | Synchronized resources generate IDs and restore them on return; changes carry `"@id"` (ADR 0031) |
 
 ## Order of work
@@ -44,5 +44,5 @@ From the specification's open questions and carried over from phase 2:
 - **Bindery interface**: decided (December 2026). It lives in Bindery; Sapwood ships the storage handlers (ADR 0034).
 - **UTC on the wire**: decided (December 2026). Protocol messages write dates in UTC; the server's emfjson mapper is fixed to UTC (ADR 0034).
 - **Time zone of `EDate` literals**: decided (December 2026). UTC by default, and a `timeZone` option for files written by Java EMF in another zone (ADR 0028).
-- **Metamodel export format**: the evolution manifest's exact format, to be agreed with Cambium. ADR 0042 is the draft Sapwood builds against.
+- **Metamodel export format**: settled in ADR 0042 (December 2026). Cambium's build writes the manifest and ships it in the model's artifact; what remains is building it on both sides.
 - **EMF baseline**: how behavior changes in later Java EMF releases are tracked.

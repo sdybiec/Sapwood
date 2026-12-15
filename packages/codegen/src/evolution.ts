@@ -1,10 +1,11 @@
 import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { metamodelHash, ResourceSet, saveEmfJson, URI, type EList, type EObject, type EPackage, type Resource } from "@sapwood/core";
+import { metamodelHash, ResourceSet, saveEmfJson, URI, type EList, type EObject, type EPackage, type EStructuralFeature, type Resource } from "@sapwood/core";
 import { loadXmi } from "@sapwood/xmi";
 import { writeGenerated } from "./ecore-file.js";
-import { generateModel, type GeneratedFile, type GenerateOptions } from "./generator.js";
+import { generateModel, type FeatureProperty, type GeneratedFile, type GenerateOptions } from "./generator.js";
+import { readGenModel, type GenModelInput } from "./genmodel.js";
 
 /** The format of evolution manifest that this generator reads (ADR 0042, proposed). */
 export const MANIFEST_FORMAT = "cambium-evolution-manifest/1";
@@ -16,15 +17,27 @@ export interface ManifestPackage {
   /** The package's own version, which a dependent package keeps across model versions. */
   readonly version: string;
   readonly nsURI: string;
-  /** The package's `.ecore` file, relative to the manifest. */
-  readonly ecore: string;
+  /** The package's `.ecore` file, relative to the manifest. A package has this or `genmodel`. */
+  readonly ecore?: string;
+  /**
+   * A generated package's `.genmodel`, relative to the manifest: the package is the `.ecore` it
+   * names, generated with its prefix, copyright text and feature settings (ADR 0043).
+   */
+  readonly genmodel?: string;
   /** The package's content hash (ADR 0038). */
   readonly hash: string;
+}
+
+/** The documents of a model version: their file extension and content type. */
+export interface ManifestResource {
+  readonly extension?: string;
+  readonly contentType?: string;
 }
 
 /** One version of a model: its root package first, then the dependent packages declared for it. */
 export interface ManifestModel {
   readonly version: string;
+  readonly resource?: ManifestResource;
   readonly packages: readonly ManifestPackage[];
 }
 
@@ -40,11 +53,14 @@ export interface EvolutionManifest {
 export interface EvolutionPackage {
   readonly entry: ManifestPackage;
   readonly pkg: EPackage;
+  /** The settings a `.genmodel` gives the package: its prefix, feature properties and copyright text. */
+  readonly options: GenerateOptions;
 }
 
 /** One model version: its packages, read, root first. */
 export interface EvolutionModel {
   readonly version: string;
+  readonly resource?: ManifestResource;
   readonly packages: readonly EvolutionPackage[];
 }
 
@@ -63,32 +79,53 @@ export async function readEvolution(manifestPath: string): Promise<{ manifest: E
   }
   // One resource set, so that a reference from one package's file to another's resolves.
   const resourceSet = new ResourceSet();
-  const read = new Map<string, EPackage>();
+  const genModels = new Map<string, GenModelInput>();
+  /** Each entry's package and settings, by the file the entry names. */
+  const read = new Map<string, { pkg: EPackage; options: GenerateOptions }>();
+  const fileOf = (entry: ManifestPackage): string => {
+    const file = entry.genmodel ?? entry.ecore;
+    if (file === undefined || (entry.genmodel !== undefined && entry.ecore !== undefined)) {
+      throw new Error(`${manifest.name}: ${entry.packageId} ${entry.version} must name either an .ecore file or a .genmodel`);
+    }
+    return `${entry.genmodel === undefined ? "ecore" : "genmodel"}:${resolve(dirname(manifestPath), file)}`;
+  };
   for (const model of manifest.models) {
     if (model.packages.length === 0) {
       throw new Error(`${manifest.name} ${model.version} lists no package`);
     }
     for (const entry of model.packages) {
-      const path = resolve(dirname(manifestPath), entry.ecore);
-      if (read.has(path)) {
+      const key = fileOf(entry);
+      if (read.has(key)) {
         continue;
       }
-      const resource = resourceSet.createResource(pathToFileURL(path).href);
-      loadXmi(resource, new Uint8Array(await readFile(path)));
+      const path = key.slice(key.indexOf(":") + 1);
+      if (entry.genmodel !== undefined) {
+        const input = genModels.get(path) ?? (await readGenModel(path, resourceSet));
+        genModels.set(path, input);
+        read.set(key, genModelPackage(input, entry, path));
+        continue;
+      }
+      const uri = pathToFileURL(path).href;
+      let resource = resourceSet.getResource(uri);
+      if (resource === null) {
+        resource = resourceSet.createResource(uri);
+        loadXmi(resource, new Uint8Array(await readFile(path)));
+      }
       const pkg = resource.contents.get(0) as EPackage | undefined;
       if (resource.contents.size !== 1 || pkg === undefined) {
         throw new Error(`'${path}' must hold exactly one package`);
       }
-      read.set(path, pkg);
+      read.set(key, { pkg, options: {} });
     }
   }
-  linkPackages([...read.values()]);
+  linkPackages([...new Set([...read.values()].map((each) => each.pkg))]);
   const models: EvolutionModel[] = [];
   for (const model of manifest.models) {
     const packages: EvolutionPackage[] = [];
     for (const entry of model.packages) {
-      const path = resolve(dirname(manifestPath), entry.ecore);
-      const pkg = read.get(path) as EPackage;
+      const key = fileOf(entry);
+      const path = key.slice(key.indexOf(":") + 1);
+      const { pkg, options } = read.get(key) as { pkg: EPackage; options: GenerateOptions };
       const label = `${manifest.name} ${model.version}, ${entry.packageId} ${entry.version}`;
       if (pkg.nsURI !== entry.nsURI) {
         throw new Error(`${label}: the manifest says ${entry.nsURI}, but '${path}' is ${String(pkg.nsURI)}`);
@@ -97,9 +134,9 @@ export async function readEvolution(manifestPath: string): Promise<{ manifest: E
       if (hash !== entry.hash) {
         throw new Error(`${label}: '${path}' has the hash ${hash}, not the manifest's ${entry.hash}`);
       }
-      packages.push({ entry, pkg });
+      packages.push({ entry, pkg, options });
     }
-    models.push({ version: model.version, packages });
+    models.push({ version: model.version, ...(model.resource === undefined ? {} : { resource: model.resource }), packages });
   }
   return { manifest, models };
 }
@@ -110,6 +147,32 @@ export async function readEvolution(manifestPath: string): Promise<{ manifest: E
  * Other references, such as to Ecore's data types, stay as they were read, so that they keep
  * naming their namespace URIs.
  */
+/**
+ * The package a `.genmodel` entry names, by its nsURI, with the `.genmodel`'s settings for that
+ * package and the packages nested in it: a `.genmodel` can also hold the packages of others, such
+ * as Cambium's Library holds Person, whose own entry's `.genmodel` gives theirs.
+ */
+function genModelPackage(input: GenModelInput, entry: ManifestPackage, path: string): { pkg: EPackage; options: GenerateOptions } {
+  const pkg = input.packages.find((p) => p.nsURI === entry.nsURI);
+  if (pkg === undefined) {
+    throw new Error(`'${path}' has no top-level package ${entry.nsURI}`);
+  }
+  const inTree = (p: EPackage | null): boolean => {
+    for (let at = p; at !== null; at = at.eContainer() as EPackage | null) {
+      if (at === pkg) {
+        return true;
+      }
+    }
+    return false;
+  };
+  const prefixes = new Map([...(input.options.prefixes ?? new Map<EPackage, string>())].filter(([p]) => inTree(p)));
+  const featureProperties = new Map(
+    [...(input.options.featureProperties ?? new Map<EStructuralFeature, FeatureProperty>())].filter(([f]) => inTree(f.eContainingClass?.ePackage ?? null)),
+  );
+  const copyright = input.options.copyright;
+  return { pkg, options: { ...(copyright === undefined ? {} : { copyright }), prefixes, featureProperties } };
+}
+
 function linkPackages(packages: readonly EPackage[]): void {
   const byFile = new Map<string, EPackage>();
   for (const pkg of packages) {
@@ -155,7 +218,19 @@ function linkPackages(packages: readonly EPackage[]): void {
 export async function generateEvolution(manifestPath: string, outDir: string, options: GenerateOptions = {}): Promise<GeneratedFile[]> {
   const { manifest, models } = await readEvolution(manifestPath);
   const newest = models[models.length - 1] as EvolutionModel;
-  const files = [...generateModel(newest.packages.map((p) => p.pkg), options), versionsFile(manifest, models, options)];
+  // Each package keeps its own .genmodel's prefix and feature settings; the copyright text is the
+  // root package's. Options given win over them.
+  const prefixes = new Map<EPackage, string>();
+  const featureProperties = new Map<EStructuralFeature, FeatureProperty>();
+  for (const { options: own } of newest.packages) {
+    own.prefixes?.forEach((prefix, p) => prefixes.set(p, prefix));
+    own.featureProperties?.forEach((property, f) => featureProperties.set(f, property));
+  }
+  options.prefixes?.forEach((prefix, p) => prefixes.set(p, prefix));
+  options.featureProperties?.forEach((property, f) => featureProperties.set(f, property));
+  const copyright = options.copyright ?? newest.packages[0]?.options.copyright;
+  const merged: GenerateOptions = { ...options, ...(copyright === undefined ? {} : { copyright }), prefixes, featureProperties };
+  const files = [...generateModel(newest.packages.map((p) => p.pkg), merged), versionsFile(manifest, models, options)];
   await writeGenerated(files, outDir);
   return files;
 }
@@ -171,7 +246,7 @@ function versionsFile(manifest: EvolutionManifest, models: EvolutionModel[], opt
   const lines: string[] = [];
   lines.push(`// Generated by @sapwood/codegen from the evolution manifest of ${manifest.name}. Do not edit.`);
   lines.push("");
-  lines.push(`import { ETypedElement, globalRegistry, loadEmfJson, Resource, type EClassifier, type EPackage, type JsonValue, type PackageRegistry } from ${JSON.stringify(core)};`);
+  lines.push(`import { defaultResourceFormats, ETypedElement, globalRegistry, loadEmfJson, Resource, type EClassifier, type EPackage, type JsonValue, type PackageRegistry, type ResourceFormat, type ResourceFormatRegistry } from ${JSON.stringify(core)};`);
   lines.push("");
   lines.push("/** One package of the evolution: its lineage and version, nsURI, content hash and metamodel as emfjson. */");
   lines.push("export interface EvolutionPackage {");
@@ -182,9 +257,10 @@ function versionsFile(manifest: EvolutionManifest, models: EvolutionModel[], opt
   lines.push("  readonly metamodel: JsonValue;");
   lines.push("}");
   lines.push("");
-  lines.push("/** One model version: the nsURIs of its packages, its root package first. */");
+  lines.push("/** One model version: its documents' file extension and content type, and the nsURIs of its packages, its root package first. */");
   lines.push("export interface ModelVersion {");
   lines.push("  readonly version: string;");
+  lines.push("  readonly resource?: { readonly extension?: string; readonly contentType?: string };");
   lines.push("  readonly packages: readonly string[];");
   lines.push("}");
   lines.push("");
@@ -207,7 +283,8 @@ function versionsFile(manifest: EvolutionManifest, models: EvolutionModel[], opt
   lines.push("/** Every model version, oldest first. The classes in this package are for the last. */");
   lines.push("export const VERSIONS: readonly ModelVersion[] = [");
   for (const model of models) {
-    lines.push(`  { version: ${JSON.stringify(model.version)}, packages: ${JSON.stringify(model.packages.map((p) => p.entry.nsURI))} },`);
+    const resource = model.resource === undefined ? "" : ` resource: ${JSON.stringify(model.resource)},`;
+    lines.push(`  { version: ${JSON.stringify(model.version)},${resource} packages: ${JSON.stringify(model.packages.map((p) => p.entry.nsURI))} },`);
   }
   lines.push("];");
   lines.push("");
@@ -241,6 +318,22 @@ function versionsFile(manifest: EvolutionManifest, models: EvolutionModel[], opt
   lines.push("    }");
   lines.push("  }");
   lines.push("  return registered;");
+  lines.push("}");
+  lines.push("");
+  lines.push("/**");
+  lines.push(" * Registers `format` for the documents of every model version, by their file extensions and");
+  lines.push(" * content types, so that a resource set reads and writes them with it. The format is the");
+  lines.push(" * application's to give, such as `xmiFormat` from `@sapwood/xmi`.");
+  lines.push(" */");
+  lines.push("export function registerDocuments(format: ResourceFormat, registry: ResourceFormatRegistry = defaultResourceFormats): void {");
+  lines.push("  for (const { resource } of VERSIONS) {");
+  lines.push("    if (resource?.extension !== undefined) {");
+  lines.push("      registry.register(resource.extension, format);");
+  lines.push("    }");
+  lines.push("    if (resource?.contentType !== undefined) {");
+  lines.push("      registry.registerContentType(resource.contentType, format);");
+  lines.push("    }");
+  lines.push("  }");
   lines.push("}");
   lines.push("");
   return { path: "versions.ts", contents: lines.join("\n") };

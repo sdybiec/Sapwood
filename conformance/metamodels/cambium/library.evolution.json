@@ -3,6 +3,10 @@
   "name" : "Library",
   "models" : [ {
     "version" : "2.4.0",
+    "resource" : {
+      "extension" : "xmi",
+      "contentType" : "http://www.humanfactor.com/Library/2.4.0"
+    },
     "packages" : [ {
       "packageId" : "Library",
       "version" : "2.4.0",
