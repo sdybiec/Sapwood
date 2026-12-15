@@ -940,6 +940,12 @@ class Generator {
     for (const sub of this.#pkg.eSubpackages) {
       lines.push(`export * as ${sub.name as string} from "./${sub.name as string}/index.js";`);
     }
+    // The model's root package's index also exports its dependent packages, each as a namespace.
+    for (const [other, folder] of this.#dirOf(this.#pkg) === "" ? this.#folders : []) {
+      if (folder !== "") {
+        lines.push(`export * as ${other.name as string} from "./${folder}/index.js";`);
+      }
+    }
     lines.push("");
     return lines.join("\n");
   }

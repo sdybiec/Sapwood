@@ -6,3 +6,4 @@ export { BookImpl, type Book } from "./Book.js";
 export { LibraryImpl, type Library } from "./Library.js";
 export { WriterImpl, type Writer } from "./Writer.js";
 export { BookCategory } from "./BookCategory.js";
+export * as person110 from "./person110/index.js";

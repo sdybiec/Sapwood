@@ -90,6 +90,7 @@ describe("an evolution generated from its manifest", () => {
     const resourceSet = new ResourceSet();
     resourceSet.createResource("l.json").contents.add(library);
     expect(person.eContainer()).toBe(library);
+    expect(await readFile(at("./generated/cambium-library/index.ts"), "utf8")).toContain('export * as person110 from "./person110/index.js";');
   });
 
   it("refuses a package whose hash is not the manifest's", async () => {
