@@ -7,7 +7,7 @@ The specification is `docs/spec/sapwood-spec.md`. When code and spec disagree, t
 ## Clean-room rules (non-negotiable)
 
 - Never port, translate or paraphrase source code from Java EMF (`org.eclipse.emf.*`), ecore.js, ecore-ts, soft.ts, CrossEcore or any other Ecore implementation. Do not open their source files to "check how they did it."
-- Allowed sources: the Ecore metamodel (`Ecore.ecore`), Java EMF's published Javadoc, the EMF book, the specification in this repo, and **behavior observed through the conformance suite** (recorded Java EMF traces).
+- Allowed sources: the Ecore metamodel (`Ecore.ecore`), the GenModel metamodel (`GenModel.ecore`, for reading `.genmodel` files), Java EMF's published Javadoc, the EMF book, the specification in this repo, and **behavior observed through the conformance suite** (recorded Java EMF traces).
 - When EMF behavior is unclear, write a conformance scenario, record it on Java EMF via the reference server, and implement to the trace. Do not guess.
 - The Java code in `java/` may use Java EMF as a library (it is the oracle); that is not porting.
 

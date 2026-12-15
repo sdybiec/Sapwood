@@ -233,7 +233,7 @@ The runtime reads and writes XMI 2.x and emfjson so that Java EMF loads its outp
 
 A generator turns `.ecore` (and optionally `.genmodel`) into typed TypeScript classes that subclass the reflective core, so generated and dynamic objects interoperate in the same resource and the same change stream.
 
-- **Input**: `.ecore`, with optional `.genmodel` for package names, instance type names and custom data types. The generator runs on Node.js as a CLI and a build-tool plugin, so Java and Eclipse are not required.
+- **Input**: `.ecore`, or a `.genmodel` and the `.ecore` files it names, whose package prefixes, copyright text and feature properties (`Editable`, `Readonly`, `None`) shape the generated API (ADR 0043). Data types' instance types come from the `.ecore`. The generator runs on Node.js as a CLI and a build-tool plugin, so Java and Eclipse are not required.
 - **Output per package**: a package module (metamodel built from embedded emfjson at load), a factory, one interface and one class per `EClass`, enums as frozen literal objects, and a `.d.ts`-clean public surface.
 - **Accessors**: typed getters and setters (`library.name`, `library.books`) that delegate to the slot array by feature ID. They produce the same notifications as `eSet` and `eGet`.
 - **Multiple inheritance**: Ecore allows several supertypes and TypeScript allows one base class. The first supertype is the base class; the others contribute interfaces and mixin accessors, as Java EMF does with its "first supertype extends" rule.
@@ -337,6 +337,7 @@ The runtime detects which metamodel version a document uses and never migrates a
   - an evolution manifest listing versions in order, their nsURIs and a content hash per version;
   - generated TypeScript classes for the newest version only, matching Cambium's policy of generated code for the newest version and dynamic packages for older ones.
 - Published versions never change. A metamodel change means a new version, a new nsURI and a new Cambium migrator.
+- The manifest's draft format is in ADR 0042 (proposed, to be agreed with Cambium).
 - The server also serves metamodels at runtime, by nsURI (metamodel and hash) and by family (the evolution manifest), backed by Cambium's evolution registry. Generic tools working with dynamic models fetch them on demand and cache them.
 - Applications built on generated classes cannot adopt a new version at runtime; they need a release with the new npm package. Until then they open newer documents read-only or not at all (see Open questions).
 

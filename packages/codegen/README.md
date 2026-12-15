@@ -2,7 +2,7 @@
 
 Typed TypeScript classes from Ecore models, for **Sapwood for TypeScript**. One model. Every platform.
 
-Status: phase 2 complete. Reading `.genmodel` files with Cambium's evolution manifest carries over to phase 3.
+Status: phase 3. Reads `.ecore` files, `.genmodel` files (ADR 0043) and a draft of Cambium's evolution manifest (ADR 0042).
 
 ```bash
 npx sapwood-codegen model/library.ecore src/generated
@@ -39,4 +39,12 @@ Generated and dynamic objects share a resource and a change stream: the generate
 
 A nested package's files go in a folder of its name, and the root's index exports it as a namespace, such as `inner.deep`.
 
-Not yet supported: `.genmodel` files and Cambium's evolution manifest.
+## Families from an evolution manifest
+
+`generateFamily(manifest, outDir)`, or `sapwood-codegen <family>.evolution.json <output folder>`, builds a metamodel family from its evolution manifest (ADR 0042, a draft format still to be agreed with Cambium). Each version's `.ecore` file is read and checked against the manifest's nsURI and hash. The output is the newest version's classes, as for a single `.ecore` file, and `versions.ts`, with every version's nsURI, hash and metamodel, and `registerOlderVersions(registry)` to register the older versions for version detection.
+
+Not yet supported: families whose versions refer to other families.
+
+## Input from a `.genmodel`
+
+`generateFromGenModel(genmodel, outDir)`, or `sapwood-codegen <model>.genmodel <output folder>`, reads a genmodel and the `.ecore` files it names (ADR 0043). It uses three settings: the model's `copyrightText`, put at the top of every file; each package's `prefix`, which names its `Package`, `Features`, `Operations` and `Factory` constants; and each feature's `property`, where `Readonly` gives a getter only and `None` no accessor. The same can be given without a genmodel as the `copyright`, `prefixes` and `featureProperties` options.

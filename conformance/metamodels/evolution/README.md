@@ -9,3 +9,5 @@ Three versions of one small package, laid out as Cambium's model directory expec
 | 2.0.0 | `http://sapwood.dev/Shelf/2.0.0` | `Item.title` is renamed `label` |
 
 Published versions never change: a change to the lineage is a new version with a new migrator.
+
+`shelf.evolution.json` is the lineage's evolution manifest (ADR 0042), written by Sapwood for Java's `EvolutionManifest`. `EvolutionManifestTest` checks that the writer still produces it, and `@sapwood/codegen` generates the family from it in `packages/codegen/test/generated/shelf`.

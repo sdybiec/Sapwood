@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" copyrightText="Copyright (c) Sapwood contributors.&#xA;SPDX-License-Identifier: EPL-2.0"
+    modelDirectory="/library/src" modelPluginID="library" modelName="Library" importerID="org.eclipse.emf.importer.ecore"
+    complianceLevel="17.0">
+  <foreignModel>library.ecore</foreignModel>
+  <genPackages prefix="Lib" basePackage="example" ecorePackage="library.ecore#/">
+    <genClasses ecoreClass="library.ecore#//Library"/>
+    <genClasses ecoreClass="library.ecore#//Book">
+      <genFeatures property="Readonly" createChild="false" ecoreFeature="ecore:EAttribute library.ecore#//Book/title"/>
+      <genFeatures property="None" createChild="false" ecoreFeature="ecore:EAttribute library.ecore#//Book/notes"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>

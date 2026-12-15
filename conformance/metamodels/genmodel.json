@@ -1,0 +1,4709 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "genmodel",
+  "nsURI" : "http://www.eclipse.org/emf/2002/GenModel",
+  "nsPrefix" : "genmodel",
+  "eClassifiers" : [
+    {
+      "$id" : "//GenModel",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "GenModel",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//GenBase"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//GenModel/copyrightText",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "copyrightText",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/modelDirectory",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "modelDirectory",
+          "eType" : {
+            "$ref" : "//Path"
+          }
+        },
+        {
+          "$id" : "//GenModel/creationCommands",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "creationCommands",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "defaultValueLiteral" : "true"
+        },
+        {
+          "$id" : "//GenModel/creationIcons",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "creationIcons",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "defaultValueLiteral" : "true"
+        },
+        {
+          "$id" : "//GenModel/creationSubmenus",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "creationSubmenus",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/editDirectory",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "editDirectory",
+          "eType" : {
+            "$ref" : "//Path"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenModel/editorDirectory",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "editorDirectory",
+          "eType" : {
+            "$ref" : "//Path"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenModel/modelPluginID",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "modelPluginID",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/templateDirectory",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "templateDirectory",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/runtimeJar",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "runtimeJar",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/foreignModel",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "foreignModel",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/dynamicTemplates",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "dynamicTemplates",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/redirection",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "redirection",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/forceOverwrite",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "forceOverwrite",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/nonExternalizedStringTag",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "nonExternalizedStringTag",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/modelName",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "modelName",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/modelPluginClass",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "modelPluginClass",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/editPluginClass",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "editPluginClass",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenModel/editorPluginClass",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "editorPluginClass",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenModel/updateClasspath",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "updateClasspath",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "defaultValueLiteral" : "true"
+        },
+        {
+          "$id" : "//GenModel/generateSchema",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "generateSchema",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/nonNLSMarkers",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "nonNLSMarkers",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "defaultValueLiteral" : "false"
+        },
+        {
+          "$id" : "//GenModel/staticPackages",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "staticPackages",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/modelPluginVariables",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "modelPluginVariables",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/rootExtendsInterface",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "rootExtendsInterface",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "defaultValueLiteral" : "org.eclipse.emf.ecore.EObject"
+        },
+        {
+          "$id" : "//GenModel/rootExtendsClass",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "rootExtendsClass",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "defaultValueLiteral" : "org.eclipse.emf.ecore.impl.EObjectImpl"
+        },
+        {
+          "$id" : "//GenModel/rootImplementsInterface",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "rootImplementsInterface",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/suppressEMFTypes",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "suppressEMFTypes",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/suppressEMFMetaData",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "suppressEMFMetaData",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/suppressEMFModelTags",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "suppressEMFModelTags",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/suppressInterfaces",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "suppressInterfaces",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/featureMapWrapperInterface",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "featureMapWrapperInterface",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/featureMapWrapperInternalInterface",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "featureMapWrapperInternalInterface",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/featureMapWrapperClass",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "featureMapWrapperClass",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/runtimeCompatibility",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "runtimeCompatibility",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/richClientPlatform",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "richClientPlatform",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "volatile" : true,
+          "transient" : true,
+          "derived" : true
+        },
+        {
+          "$id" : "//GenModel/reflectiveDelegation",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "reflectiveDelegation",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "volatile" : true,
+          "derived" : true
+        },
+        {
+          "$id" : "//GenModel/codeFormatting",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "codeFormatting",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/commentFormatting",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "commentFormatting",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/testsDirectory",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "testsDirectory",
+          "eType" : {
+            "$ref" : "//Path"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenModel/testSuiteClass",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "testSuiteClass",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenModel/booleanFlagsField",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "booleanFlagsField",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/booleanFlagsReservedBits",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "booleanFlagsReservedBits",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          },
+          "defaultValueLiteral" : "-1"
+        },
+        {
+          "$id" : "//GenModel/importerID",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "importerID",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/bundleManifest",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "bundleManifest",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "defaultValueLiteral" : "true"
+        },
+        {
+          "$id" : "//GenModel/featureDelegation",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "featureDelegation",
+          "eType" : {
+            "$ref" : "//GenDelegationKind"
+          }
+        },
+        {
+          "$id" : "//GenModel/containmentProxies",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "containmentProxies",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/minimalReflectiveMethods",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "minimalReflectiveMethods",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "defaultValueLiteral" : "true"
+        },
+        {
+          "$id" : "//GenModel/suppressContainment",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "suppressContainment",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/suppressNotification",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "suppressNotification",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/arrayAccessors",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "arrayAccessors",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/suppressUnsettable",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "suppressUnsettable",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/facadeHelperClass",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenModel/facadeHelperClass/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenModel/facadeHelperClass/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "The default value must be always equals to JMerger.DEFAULT_FACADE_HELPER_CLASS."
+                }
+              ]
+            }
+          ],
+          "name" : "facadeHelperClass",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "defaultValueLiteral" : "org.eclipse.emf.codegen.merge.java.facade.ast.ASTFacadeHelper"
+        },
+        {
+          "$id" : "//GenModel/complianceLevel",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "complianceLevel",
+          "eType" : {
+            "$ref" : "//GenJDKLevel"
+          }
+        },
+        {
+          "$id" : "//GenModel/suppressGenModelAnnotations",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "suppressGenModelAnnotations",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "defaultValueLiteral" : "true"
+        },
+        {
+          "$id" : "//GenModel/copyrightFields",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "copyrightFields",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "defaultValueLiteral" : "true"
+        },
+        {
+          "$id" : "//GenModel/binaryCompatibleReflectiveMethods",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "binaryCompatibleReflectiveMethods",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/publicConstructors",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "publicConstructors",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/templatePluginVariables",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "templatePluginVariables",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/providerRootExtendsClass",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "providerRootExtendsClass",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/editPluginID",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "editPluginID",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/editPluginVariables",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "editPluginVariables",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/editorPluginID",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "editorPluginID",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/editorPluginVariables",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "editorPluginVariables",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/testsPluginID",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "testsPluginID",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/testsPluginVariables",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "testsPluginVariables",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/optimizedHasChildren",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "optimizedHasChildren",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/tableProviders",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "tableProviders",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/colorProviders",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "colorProviders",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/fontProviders",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "fontProviders",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/runtimeVersion",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "runtimeVersion",
+          "eType" : {
+            "$ref" : "//GenRuntimeVersion"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenModel/language",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "language",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/packedEnums",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "packedEnums",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/genPackages",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genPackages",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//GenPackage"
+          },
+          "containment" : true,
+          "eOpposite" : {
+            "$ref" : "//GenPackage/genModel"
+          }
+        },
+        {
+          "$id" : "//GenModel/usedGenPackages",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "usedGenPackages",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//GenPackage"
+          }
+        },
+        {
+          "$id" : "//GenModel/interfaceNamePattern",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "interfaceNamePattern",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/classNamePattern",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "classNamePattern",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/operationReflection",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "operationReflection",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "defaultValueLiteral" : "false"
+        },
+        {
+          "$id" : "//GenModel/richAjaxPlatform",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "richAjaxPlatform",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "volatile" : true,
+          "transient" : true,
+          "derived" : true
+        },
+        {
+          "$id" : "//GenModel/runtimePlatform",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "runtimePlatform",
+          "eType" : {
+            "$ref" : "//GenRuntimePlatform"
+          }
+        },
+        {
+          "$id" : "//GenModel/importOrganizing",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "importOrganizing",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/pluginKey",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "pluginKey",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenModel/decoration",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "decoration",
+          "eType" : {
+            "$ref" : "//GenDecoration"
+          }
+        },
+        {
+          "$id" : "//GenModel/styleProviders",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "styleProviders",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/cleanup",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "cleanup",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/oSGiCompatible",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "oSGiCompatible",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/eclipsePlatformVersion",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenModel/eclipsePlatformVersion/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenModel/eclipsePlatformVersion/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                },
+                {
+                  "$id" : "//GenModel/eclipsePlatformVersion/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedIsSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenModel/eclipsePlatformVersion/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedUnsetVisibility",
+                  "value" : "true"
+                }
+              ]
+            }
+          ],
+          "name" : "eclipsePlatformVersion",
+          "eType" : {
+            "$ref" : "//GenEclipsePlatformVersion"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenModel/modelDocumentation",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenModel/modelDocumentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenModel/modelDocumentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                },
+                {
+                  "$id" : "//GenModel/modelDocumentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedIsSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenModel/modelDocumentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedUnsetVisibility",
+                  "value" : "true"
+                }
+              ]
+            }
+          ],
+          "name" : "modelDocumentation",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenModel/autoResizeProperties",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenModel/autoResizeProperties/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenModel/autoResizeProperties/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                }
+              ]
+            }
+          ],
+          "name" : "autoResizeProperties",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/autoExpandProperties",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenModel/autoExpandProperties/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenModel/autoExpandProperties/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                }
+              ]
+            }
+          ],
+          "name" : "autoExpandProperties",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          }
+        },
+        {
+          "$id" : "//GenModel/findAction",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenModel/findAction/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenModel/findAction/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                }
+              ]
+            }
+          ],
+          "name" : "findAction",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/expandAllAction",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenModel/expandAllAction/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenModel/expandAllAction/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                }
+              ]
+            }
+          ],
+          "name" : "expandAllAction",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/collapseAllAction",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenModel/collapseAllAction/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenModel/collapseAllAction/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                }
+              ]
+            }
+          ],
+          "name" : "collapseAllAction",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/revertAction",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenModel/revertAction/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenModel/revertAction/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                }
+              ]
+            }
+          ],
+          "name" : "revertAction",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenModel/codeStyle",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenModel/codeStyle/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenModel/codeStyle/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.19"
+                }
+              ]
+            }
+          ],
+          "name" : "codeStyle",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//GenCodeStyle"
+          }
+        },
+        {
+          "$id" : "//GenModel/oSGiStyle",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenModel/oSGiStyle/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenModel/oSGiStyle/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.33"
+                }
+              ]
+            }
+          ],
+          "name" : "oSGiStyle",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//GenOSGiStyle"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//GenPackage",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "GenPackage",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//GenBase"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//GenPackage/prefix",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "prefix",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenPackage/basePackage",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "basePackage",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenPackage/resource",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "resource",
+          "eType" : {
+            "$ref" : "//GenResourceKind"
+          }
+        },
+        {
+          "$id" : "//GenPackage/disposableProviderFactory",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "disposableProviderFactory",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenPackage/adapterFactory",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "adapterFactory",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "defaultValueLiteral" : "true"
+        },
+        {
+          "$id" : "//GenPackage/loadInitialization",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "loadInitialization",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenPackage/interfacePackageSuffix",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "interfacePackageSuffix",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "defaultValueLiteral" : ""
+        },
+        {
+          "$id" : "//GenPackage/metaDataPackageSuffix",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "metaDataPackageSuffix",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "defaultValueLiteral" : ""
+        },
+        {
+          "$id" : "//GenPackage/classPackageSuffix",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "classPackageSuffix",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "defaultValueLiteral" : "impl"
+        },
+        {
+          "$id" : "//GenPackage/utilityPackageSuffix",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "utilityPackageSuffix",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "defaultValueLiteral" : "util"
+        },
+        {
+          "$id" : "//GenPackage/providerPackageSuffix",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "providerPackageSuffix",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "defaultValueLiteral" : "provider"
+        },
+        {
+          "$id" : "//GenPackage/presentationPackageSuffix",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "presentationPackageSuffix",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "defaultValueLiteral" : "presentation"
+        },
+        {
+          "$id" : "//GenPackage/testsPackageSuffix",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "testsPackageSuffix",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "defaultValueLiteral" : "tests"
+        },
+        {
+          "$id" : "//GenPackage/generateExampleClass",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "generateExampleClass",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "defaultValueLiteral" : "true"
+        },
+        {
+          "$id" : "//GenPackage/literalsInterface",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "literalsInterface",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "defaultValueLiteral" : "true"
+        },
+        {
+          "$id" : "//GenPackage/dataTypeConverters",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "dataTypeConverters",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenPackage/multipleEditorPages",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "multipleEditorPages",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "defaultValueLiteral" : "true"
+        },
+        {
+          "$id" : "//GenPackage/generateModelWizard",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "generateModelWizard",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "defaultValueLiteral" : "true"
+        },
+        {
+          "$id" : "//GenPackage/extensibleProviderFactory",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "extensibleProviderFactory",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenPackage/childCreationExtenders",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "childCreationExtenders",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenPackage/contentTypeIdentifier",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "contentTypeIdentifier",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenPackage/fileExtensions",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "fileExtensions",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenPackage/ecorePackage",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "ecorePackage",
+          "lowerBound" : 1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage"
+          }
+        },
+        {
+          "$id" : "//GenPackage/genModel",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genModel",
+          "eType" : {
+            "$ref" : "//GenModel"
+          },
+          "transient" : true,
+          "eOpposite" : {
+            "$ref" : "//GenModel/genPackages"
+          }
+        },
+        {
+          "$id" : "//GenPackage/genEnums",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genEnums",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//GenEnum"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//GenPackage/genDataTypes",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genDataTypes",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//GenDataType"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//GenPackage/genClasses",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genClasses",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//GenClass"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//GenPackage/nestedGenPackages",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "nestedGenPackages",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//GenPackage"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//GenPackage/genClassifiers",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genClassifiers",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//GenClassifier"
+          },
+          "changeable" : false,
+          "volatile" : true,
+          "transient" : true,
+          "resolveProxies" : false,
+          "eOpposite" : {
+            "$ref" : "//GenClassifier/genPackage"
+          }
+        },
+        {
+          "$id" : "//GenPackage/publicationLocation",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "publicationLocation",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenPackage/documentation",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenPackage/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenPackage/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                },
+                {
+                  "$id" : "//GenPackage/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedIsSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenPackage/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedUnsetVisibility",
+                  "value" : "true"
+                }
+              ]
+            }
+          ],
+          "name" : "documentation",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenPackage/loadInitializationFileExtension",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenPackage/loadInitializationFileExtension/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenPackage/loadInitializationFileExtension/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.15"
+                }
+              ]
+            }
+          ],
+          "name" : "loadInitializationFileExtension",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "defaultValueLiteral" : "ecore"
+        },
+        {
+          "$id" : "//GenPackage/familyTreeInitialization",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenPackage/familyTreeInitialization/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenPackage/familyTreeInitialization/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "Whether this package's implementation class should directly initialize its entirely family containment tree.\n@since 2.31"
+                },
+                {
+                  "$id" : "//GenPackage/familyTreeInitialization/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "propertyDescription",
+                  "value" : "Whether this package's implementation class should directly initialize its entirely family containment tree"
+                }
+              ]
+            }
+          ],
+          "name" : "familyTreeInitialization",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//GenClass",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "GenClass",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//GenClassifier"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//GenClass/provider",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "provider",
+          "eType" : {
+            "$ref" : "//GenProviderKind"
+          }
+        },
+        {
+          "$id" : "//GenClass/image",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "image",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "defaultValueLiteral" : "true"
+        },
+        {
+          "$id" : "//GenClass/dynamic",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "dynamic",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenClass/ecoreClass",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "ecoreClass",
+          "lowerBound" : 1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EClass"
+          }
+        },
+        {
+          "$id" : "//GenClass/genFeatures",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genFeatures",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//GenFeature"
+          },
+          "containment" : true,
+          "eOpposite" : {
+            "$ref" : "//GenFeature/genClass"
+          }
+        },
+        {
+          "$id" : "//GenClass/genOperations",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genOperations",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//GenOperation"
+          },
+          "containment" : true,
+          "eOpposite" : {
+            "$ref" : "//GenOperation/genClass"
+          }
+        },
+        {
+          "$id" : "//GenClass/labelFeature",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "labelFeature",
+          "eType" : {
+            "$ref" : "//GenFeature"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//GenFeature",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "GenFeature",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//GenTypedElement"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//GenFeature/property",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "property",
+          "eType" : {
+            "$ref" : "//GenPropertyKind"
+          }
+        },
+        {
+          "$id" : "//GenFeature/notify",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "notify",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "defaultValueLiteral" : "true"
+        },
+        {
+          "$id" : "//GenFeature/children",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "children",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenFeature/createChild",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "createChild",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenFeature/propertyCategory",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "propertyCategory",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenFeature/propertyFilterFlags",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "propertyFilterFlags",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenFeature/propertyDescription",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "propertyDescription",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenFeature/propertyMultiLine",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "propertyMultiLine",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenFeature/propertySortChoices",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "propertySortChoices",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//GenFeature/genClass",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genClass",
+          "lowerBound" : 1,
+          "eType" : {
+            "$ref" : "//GenClass"
+          },
+          "transient" : true,
+          "eOpposite" : {
+            "$ref" : "//GenClass/genFeatures"
+          }
+        },
+        {
+          "$id" : "//GenFeature/ecoreFeature",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "ecoreFeature",
+          "lowerBound" : 1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EStructuralFeature"
+          }
+        },
+        {
+          "$id" : "//GenFeature/suppressedGetVisibility",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenFeature/suppressedGetVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenFeature/suppressedGetVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                },
+                {
+                  "$id" : "//GenFeature/suppressedGetVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedIsSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenFeature/suppressedGetVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedUnsetVisibility",
+                  "value" : "true"
+                }
+              ]
+            }
+          ],
+          "name" : "suppressedGetVisibility",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenFeature/suppressedSetVisibility",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenFeature/suppressedSetVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenFeature/suppressedSetVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                },
+                {
+                  "$id" : "//GenFeature/suppressedSetVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedIsSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenFeature/suppressedSetVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedUnsetVisibility",
+                  "value" : "true"
+                }
+              ]
+            }
+          ],
+          "name" : "suppressedSetVisibility",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenFeature/suppressedIsSetVisibility",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenFeature/suppressedIsSetVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenFeature/suppressedIsSetVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                },
+                {
+                  "$id" : "//GenFeature/suppressedIsSetVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedIsSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenFeature/suppressedIsSetVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedUnsetVisibility",
+                  "value" : "true"
+                }
+              ]
+            }
+          ],
+          "name" : "suppressedIsSetVisibility",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenFeature/suppressedUnsetVisibility",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenFeature/suppressedUnsetVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenFeature/suppressedUnsetVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                },
+                {
+                  "$id" : "//GenFeature/suppressedUnsetVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedIsSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenFeature/suppressedUnsetVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedUnsetVisibility",
+                  "value" : "true"
+                }
+              ]
+            }
+          ],
+          "name" : "suppressedUnsetVisibility",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenFeature/get",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenFeature/get/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenFeature/get/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                },
+                {
+                  "$id" : "//GenFeature/get/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedGetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenFeature/get/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenFeature/get/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.3",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedIsSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenFeature/get/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.4",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedUnsetVisibility",
+                  "value" : "true"
+                }
+              ]
+            }
+          ],
+          "name" : "get",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenFeature/propertyEditorFactory",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenFeature/propertyEditorFactory/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenFeature/propertyEditorFactory/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                },
+                {
+                  "$id" : "//GenFeature/propertyEditorFactory/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedIsSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenFeature/propertyEditorFactory/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedUnsetVisibility",
+                  "value" : "true"
+                }
+              ]
+            }
+          ],
+          "name" : "propertyEditorFactory",
+          "eType" : {
+            "$ref" : "//PropertyEditorFactory"
+          },
+          "unsettable" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//GenBase",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "GenBase",
+      "abstract" : true,
+      "eOperations" : [
+        {
+          "$id" : "//GenBase/getGenAnnotation",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation",
+          "name" : "getGenAnnotation",
+          "eType" : {
+            "$ref" : "//GenAnnotation"
+          },
+          "eParameters" : [
+            {
+              "$id" : "//GenBase/getGenAnnotation/source",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter",
+              "name" : "source",
+              "eType" : {
+                "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+              }
+            }
+          ]
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//GenBase/genAnnotations",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genAnnotations",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//GenAnnotation"
+          },
+          "containment" : true,
+          "eOpposite" : {
+            "$ref" : "//GenAnnotation/genBase"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//GenEnum",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "eAnnotations" : [
+        {
+          "$id" : "//GenEnum/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+          "source" : "http://www.eclipse.org/emf/2002/Ecore",
+          "details" : [
+            {
+              "$id" : "//GenEnum/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%/@details.0",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+              "key" : "constraints",
+              "value" : "NoEcoreDataType"
+            }
+          ]
+        }
+      ],
+      "name" : "GenEnum",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//GenDataType"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//GenEnum/typeSafeEnumCompatible",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "typeSafeEnumCompatible",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "defaultValueLiteral" : "true"
+        },
+        {
+          "$id" : "//GenEnum/ecoreEnum",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "ecoreEnum",
+          "lowerBound" : 1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum"
+          }
+        },
+        {
+          "$id" : "//GenEnum/genEnumLiterals",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genEnumLiterals",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//GenEnumLiteral"
+          },
+          "containment" : true,
+          "eOpposite" : {
+            "$ref" : "//GenEnumLiteral/genEnum"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//GenEnumLiteral",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "GenEnumLiteral",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//GenBase"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//GenEnumLiteral/genEnum",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genEnum",
+          "lowerBound" : 1,
+          "eType" : {
+            "$ref" : "//GenEnum"
+          },
+          "transient" : true,
+          "eOpposite" : {
+            "$ref" : "//GenEnum/genEnumLiterals"
+          }
+        },
+        {
+          "$id" : "//GenEnumLiteral/ecoreEnumLiteral",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "ecoreEnumLiteral",
+          "lowerBound" : 1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral"
+          }
+        },
+        {
+          "$id" : "//GenEnumLiteral/documentation",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEnumLiteral/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEnumLiteral/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                },
+                {
+                  "$id" : "//GenEnumLiteral/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedIsSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenEnumLiteral/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedUnsetVisibility",
+                  "value" : "true"
+                }
+              ]
+            }
+          ],
+          "name" : "documentation",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "unsettable" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//GenClassifier",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "GenClassifier",
+      "abstract" : true,
+      "eSuperTypes" : [
+        {
+          "$ref" : "//GenBase"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//GenClassifier/genPackage",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genPackage",
+          "lowerBound" : 1,
+          "eType" : {
+            "$ref" : "//GenPackage"
+          },
+          "changeable" : false,
+          "volatile" : true,
+          "transient" : true,
+          "resolveProxies" : false,
+          "eOpposite" : {
+            "$ref" : "//GenPackage/genClassifiers"
+          }
+        },
+        {
+          "$id" : "//GenClassifier/genTypeParameters",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genTypeParameters",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//GenTypeParameter"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//GenClassifier/documentation",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenClassifier/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenClassifier/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                },
+                {
+                  "$id" : "//GenClassifier/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedIsSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenClassifier/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedUnsetVisibility",
+                  "value" : "true"
+                }
+              ]
+            }
+          ],
+          "name" : "documentation",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "unsettable" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//GenDataType",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "GenDataType",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//GenClassifier"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//GenDataType/ecoreDataType",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "ecoreDataType",
+          "lowerBound" : 1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType"
+          }
+        },
+        {
+          "$id" : "//GenDataType/create",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenDataType/create/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenDataType/create/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                },
+                {
+                  "$id" : "//GenDataType/create/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedGetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenDataType/create/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenDataType/create/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.3",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedIsSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenDataType/create/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.4",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedUnsetVisibility",
+                  "value" : "true"
+                }
+              ]
+            }
+          ],
+          "name" : "create",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenDataType/convert",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenDataType/convert/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenDataType/convert/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                },
+                {
+                  "$id" : "//GenDataType/convert/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedGetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenDataType/convert/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenDataType/convert/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.3",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedIsSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenDataType/convert/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.4",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedUnsetVisibility",
+                  "value" : "true"
+                }
+              ]
+            }
+          ],
+          "name" : "convert",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenDataType/propertyEditorFactory",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenDataType/propertyEditorFactory/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenDataType/propertyEditorFactory/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                },
+                {
+                  "$id" : "//GenDataType/propertyEditorFactory/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedIsSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenDataType/propertyEditorFactory/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedUnsetVisibility",
+                  "value" : "true"
+                }
+              ]
+            }
+          ],
+          "name" : "propertyEditorFactory",
+          "eType" : {
+            "$ref" : "//PropertyEditorFactory"
+          },
+          "unsettable" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//GenOperation",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "GenOperation",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//GenTypedElement"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//GenOperation/genClass",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genClass",
+          "lowerBound" : 1,
+          "eType" : {
+            "$ref" : "//GenClass"
+          },
+          "transient" : true,
+          "eOpposite" : {
+            "$ref" : "//GenClass/genOperations"
+          }
+        },
+        {
+          "$id" : "//GenOperation/ecoreOperation",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "ecoreOperation",
+          "lowerBound" : 1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EOperation"
+          }
+        },
+        {
+          "$id" : "//GenOperation/genParameters",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genParameters",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//GenParameter"
+          },
+          "containment" : true,
+          "eOpposite" : {
+            "$ref" : "//GenParameter/genOperation"
+          }
+        },
+        {
+          "$id" : "//GenOperation/genTypeParameters",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genTypeParameters",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//GenTypeParameter"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//GenOperation/suppressedVisibility",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenOperation/suppressedVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenOperation/suppressedVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                },
+                {
+                  "$id" : "//GenOperation/suppressedVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedIsSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenOperation/suppressedVisibility/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedUnsetVisibility",
+                  "value" : "true"
+                }
+              ]
+            }
+          ],
+          "name" : "suppressedVisibility",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          },
+          "unsettable" : true
+        },
+        {
+          "$id" : "//GenOperation/body",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenOperation/body/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenOperation/body/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                },
+                {
+                  "$id" : "//GenOperation/body/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedGetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenOperation/body/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenOperation/body/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.3",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedIsSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenOperation/body/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.4",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedUnsetVisibility",
+                  "value" : "true"
+                }
+              ]
+            }
+          ],
+          "name" : "body",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "unsettable" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//GenParameter",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "GenParameter",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//GenTypedElement"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//GenParameter/genOperation",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genOperation",
+          "lowerBound" : 1,
+          "eType" : {
+            "$ref" : "//GenOperation"
+          },
+          "transient" : true,
+          "eOpposite" : {
+            "$ref" : "//GenOperation/genParameters"
+          }
+        },
+        {
+          "$id" : "//GenParameter/ecoreParameter",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "ecoreParameter",
+          "lowerBound" : 1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EParameter"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//GenProviderKind",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+      "name" : "GenProviderKind",
+      "eLiterals" : [
+        {
+          "$id" : "//GenProviderKind/Singleton",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Singleton"
+        },
+        {
+          "$id" : "//GenProviderKind/Stateful",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Stateful",
+          "value" : 1
+        },
+        {
+          "$id" : "//GenProviderKind/None",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "None",
+          "value" : 2
+        }
+      ]
+    },
+    {
+      "$id" : "//GenPropertyKind",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+      "name" : "GenPropertyKind",
+      "eLiterals" : [
+        {
+          "$id" : "//GenPropertyKind/Editable",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Editable"
+        },
+        {
+          "$id" : "//GenPropertyKind/Readonly",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Readonly",
+          "value" : 1
+        },
+        {
+          "$id" : "//GenPropertyKind/None",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "None",
+          "value" : 2
+        }
+      ]
+    },
+    {
+      "$id" : "//GenResourceKind",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+      "name" : "GenResourceKind",
+      "eLiterals" : [
+        {
+          "$id" : "//GenResourceKind/None",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "None"
+        },
+        {
+          "$id" : "//GenResourceKind/Basic",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Basic",
+          "value" : 1
+        },
+        {
+          "$id" : "//GenResourceKind/XMI",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "XMI",
+          "value" : 2
+        },
+        {
+          "$id" : "//GenResourceKind/XML",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "XML",
+          "value" : 3
+        }
+      ]
+    },
+    {
+      "$id" : "//GenTypedElement",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "GenTypedElement",
+      "abstract" : true,
+      "eSuperTypes" : [
+        {
+          "$ref" : "//GenBase"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//GenTypedElement/documentation",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenTypedElement/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenTypedElement/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                },
+                {
+                  "$id" : "//GenTypedElement/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedIsSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenTypedElement/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedUnsetVisibility",
+                  "value" : "true"
+                }
+              ]
+            }
+          ],
+          "name" : "documentation",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "unsettable" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//GenDelegationKind",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+      "name" : "GenDelegationKind",
+      "eLiterals" : [
+        {
+          "$id" : "//GenDelegationKind/None",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "None"
+        },
+        {
+          "$id" : "//GenDelegationKind/Reflective",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Reflective",
+          "value" : 1
+        },
+        {
+          "$id" : "//GenDelegationKind/Virtual",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Virtual",
+          "value" : 2
+        },
+        {
+          "$id" : "//GenDelegationKind/Dynamic",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Dynamic",
+          "value" : 3
+        }
+      ]
+    },
+    {
+      "$id" : "//GenAnnotation",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "GenAnnotation",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//GenBase"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//GenAnnotation/source",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "source",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//GenAnnotation/details",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "details",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry"
+          },
+          "containment" : true,
+          "resolveProxies" : false
+        },
+        {
+          "$id" : "//GenAnnotation/genBase",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "genBase",
+          "eType" : {
+            "$ref" : "//GenBase"
+          },
+          "transient" : true,
+          "eOpposite" : {
+            "$ref" : "//GenBase/genAnnotations"
+          }
+        },
+        {
+          "$id" : "//GenAnnotation/references",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "references",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+          }
+        },
+        {
+          "$id" : "//GenAnnotation/contents",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "contents",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EObject"
+          },
+          "containment" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//GenJDKLevel",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+      "name" : "GenJDKLevel",
+      "eLiterals" : [
+        {
+          "$id" : "//GenJDKLevel/JDK14",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "JDK14",
+          "literal" : "1.4"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK50",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "JDK50",
+          "value" : 1,
+          "literal" : "5.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK60",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "JDK60",
+          "value" : 2,
+          "literal" : "6.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK70",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "JDK70",
+          "value" : 3,
+          "literal" : "7.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK80",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "JDK80",
+          "value" : 4,
+          "literal" : "8.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK90",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenJDKLevel/JDK90/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenJDKLevel/JDK90/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                }
+              ]
+            }
+          ],
+          "name" : "JDK90",
+          "value" : 5,
+          "literal" : "9.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK100",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenJDKLevel/JDK100/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenJDKLevel/JDK100/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                }
+              ]
+            }
+          ],
+          "name" : "JDK100",
+          "value" : 6,
+          "literal" : "10.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK110",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenJDKLevel/JDK110/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenJDKLevel/JDK110/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.16"
+                }
+              ]
+            }
+          ],
+          "name" : "JDK110",
+          "value" : 7,
+          "literal" : "11.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK120",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenJDKLevel/JDK120/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenJDKLevel/JDK120/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.17"
+                }
+              ]
+            }
+          ],
+          "name" : "JDK120",
+          "value" : 8,
+          "literal" : "12.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK130",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenJDKLevel/JDK130/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenJDKLevel/JDK130/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.19"
+                }
+              ]
+            }
+          ],
+          "name" : "JDK130",
+          "value" : 9,
+          "literal" : "13.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK140",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenJDKLevel/JDK140/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenJDKLevel/JDK140/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.21"
+                }
+              ]
+            }
+          ],
+          "name" : "JDK140",
+          "value" : 10,
+          "literal" : "14.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK150",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenJDKLevel/JDK150/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenJDKLevel/JDK150/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.22"
+                }
+              ]
+            }
+          ],
+          "name" : "JDK150",
+          "value" : 11,
+          "literal" : "15.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK160",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenJDKLevel/JDK160/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenJDKLevel/JDK160/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.24"
+                }
+              ]
+            }
+          ],
+          "name" : "JDK160",
+          "value" : 12,
+          "literal" : "16.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK170",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenJDKLevel/JDK170/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenJDKLevel/JDK170/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.25"
+                }
+              ]
+            }
+          ],
+          "name" : "JDK170",
+          "value" : 13,
+          "literal" : "17.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK180",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenJDKLevel/JDK180/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenJDKLevel/JDK180/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.27"
+                }
+              ]
+            }
+          ],
+          "name" : "JDK180",
+          "value" : 14,
+          "literal" : "18.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK190",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenJDKLevel/JDK190/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenJDKLevel/JDK190/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.30"
+                }
+              ]
+            }
+          ],
+          "name" : "JDK190",
+          "value" : 15,
+          "literal" : "19.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK200",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenJDKLevel/JDK200/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenJDKLevel/JDK200/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.32"
+                }
+              ]
+            }
+          ],
+          "name" : "JDK200",
+          "value" : 16,
+          "literal" : "20.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK210",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenJDKLevel/JDK210/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenJDKLevel/JDK210/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.34"
+                }
+              ]
+            }
+          ],
+          "name" : "JDK210",
+          "value" : 17,
+          "literal" : "21.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK220",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenJDKLevel/JDK220/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenJDKLevel/JDK220/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.36"
+                }
+              ]
+            }
+          ],
+          "name" : "JDK220",
+          "value" : 18,
+          "literal" : "22.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK230",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenJDKLevel/JDK230/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenJDKLevel/JDK230/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.38"
+                }
+              ]
+            }
+          ],
+          "name" : "JDK230",
+          "value" : 19,
+          "literal" : "23.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK240",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenJDKLevel/JDK240/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenJDKLevel/JDK240/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.41"
+                }
+              ]
+            }
+          ],
+          "name" : "JDK240",
+          "value" : 20,
+          "literal" : "24.0"
+        },
+        {
+          "$id" : "//GenJDKLevel/JDK250",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenJDKLevel/JDK250/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenJDKLevel/JDK250/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.42"
+                }
+              ]
+            }
+          ],
+          "name" : "JDK250",
+          "value" : 21,
+          "literal" : "25.0"
+        }
+      ]
+    },
+    {
+      "$id" : "//GenTypeParameter",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "GenTypeParameter",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//GenBase"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//GenTypeParameter/ecoreTypeParameter",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "ecoreTypeParameter",
+          "lowerBound" : 1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//ETypeParameter"
+          }
+        },
+        {
+          "$id" : "//GenTypeParameter/documentation",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenTypeParameter/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenTypeParameter/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                },
+                {
+                  "$id" : "//GenTypeParameter/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.1",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedIsSetVisibility",
+                  "value" : "true"
+                },
+                {
+                  "$id" : "//GenTypeParameter/documentation/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.2",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "suppressedUnsetVisibility",
+                  "value" : "true"
+                }
+              ]
+            }
+          ],
+          "name" : "documentation",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "unsettable" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//GenRuntimeVersion",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+      "name" : "GenRuntimeVersion",
+      "eLiterals" : [
+        {
+          "$id" : "//GenRuntimeVersion/EMF22",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "EMF22",
+          "literal" : "2.2"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF23",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "EMF23",
+          "value" : 1,
+          "literal" : "2.3"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF24",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "EMF24",
+          "value" : 2,
+          "literal" : "2.4"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF25",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "EMF25",
+          "value" : 3,
+          "literal" : "2.5"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF26",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "EMF26",
+          "value" : 4,
+          "literal" : "2.6"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF27",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "EMF27",
+          "value" : 5,
+          "literal" : "2.7"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF28",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "EMF28",
+          "value" : 6,
+          "literal" : "2.8"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF29",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "EMF29",
+          "value" : 7,
+          "literal" : "2.9"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF210",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "EMF210",
+          "value" : 8,
+          "literal" : "2.10"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF211",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "EMF211",
+          "value" : 9,
+          "literal" : "2.11"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF212",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "EMF212",
+          "value" : 10,
+          "literal" : "2.12"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF213",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "EMF213",
+          "value" : 11,
+          "literal" : "2.13"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF214",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF214/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF214/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.14"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF214",
+          "value" : 12,
+          "literal" : "2.14"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF215",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF215/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF215/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.16"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF215",
+          "value" : 13,
+          "literal" : "2.15"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF216",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF216/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF216/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.16"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF216",
+          "value" : 14,
+          "literal" : "2.16"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF217",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF217/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF217/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.17"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF217",
+          "value" : 15,
+          "literal" : "2.17"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF218",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF218/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF218/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.18"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF218",
+          "value" : 16,
+          "literal" : "2.18"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF219",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF219/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF219/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.19"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF219",
+          "value" : 17,
+          "literal" : "2.19"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF220",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF220/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF220/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.20"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF220",
+          "value" : 18,
+          "literal" : "2.20"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF221",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF221/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF221/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.21"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF221",
+          "value" : 19,
+          "literal" : "2.21"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF222",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF222/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF222/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.22"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF222",
+          "value" : 20,
+          "literal" : "2.22"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF223",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF223/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF223/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.23"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF223",
+          "value" : 21,
+          "literal" : "2.23"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF224",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF224/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF224/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.24"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF224",
+          "value" : 22,
+          "literal" : "2.24"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF225",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF225/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF225/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.25"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF225",
+          "value" : 23,
+          "literal" : "2.25"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF226",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF226/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF226/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.26"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF226",
+          "value" : 24,
+          "literal" : "2.26"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF227",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF227/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF227/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.27"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF227",
+          "value" : 25,
+          "literal" : "2.27"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF228",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF228/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF228/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.28"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF228",
+          "value" : 26,
+          "literal" : "2.28"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF229",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF229/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF229/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.29"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF229",
+          "value" : 27,
+          "literal" : "2.29"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF230",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF230/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF230/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.30"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF230",
+          "value" : 28,
+          "literal" : "2.30"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF231",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF231/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF231/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.31"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF231",
+          "value" : 29,
+          "literal" : "2.31"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF232",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF232/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF232/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.32"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF232",
+          "value" : 30,
+          "literal" : "2.32"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF233",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF233/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF233/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.33"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF233",
+          "value" : 31,
+          "literal" : "2.33"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF234",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF234/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF234/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.34"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF234",
+          "value" : 32,
+          "literal" : "2.34"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF235",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF235/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF235/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.35"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF235",
+          "value" : 33,
+          "literal" : "2.35"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF236",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF236/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF236/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.36"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF236",
+          "value" : 34,
+          "literal" : "2.36"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF237",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF237/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF237/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.37"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF237",
+          "value" : 35,
+          "literal" : "2.37"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF238",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF238/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF238/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.38"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF238",
+          "value" : 36,
+          "literal" : "2.38"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF239",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF239/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF239/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.39"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF239",
+          "value" : 37,
+          "literal" : "2.39"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF240",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF240/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF240/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.40"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF240",
+          "value" : 38,
+          "literal" : "2.40"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF241",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF241/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF241/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.41"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF241",
+          "value" : 39,
+          "literal" : "2.41"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF242",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF242/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF242/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.42"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF242",
+          "value" : 40,
+          "literal" : "2.42"
+        },
+        {
+          "$id" : "//GenRuntimeVersion/EMF243",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenRuntimeVersion/EMF243/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenRuntimeVersion/EMF243/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.43"
+                }
+              ]
+            }
+          ],
+          "name" : "EMF243",
+          "value" : 41,
+          "literal" : "2.43"
+        }
+      ]
+    },
+    {
+      "$id" : "//GenRuntimePlatform",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+      "name" : "GenRuntimePlatform",
+      "eLiterals" : [
+        {
+          "$id" : "//GenRuntimePlatform/IDE",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "IDE"
+        },
+        {
+          "$id" : "//GenRuntimePlatform/RCP",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "RCP",
+          "value" : 1
+        },
+        {
+          "$id" : "//GenRuntimePlatform/RAP",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "RAP",
+          "value" : 2
+        },
+        {
+          "$id" : "//GenRuntimePlatform/GWT",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "GWT",
+          "value" : 3
+        }
+      ]
+    },
+    {
+      "$id" : "//GenDecoration",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+      "name" : "GenDecoration",
+      "eLiterals" : [
+        {
+          "$id" : "//GenDecoration/None",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "None"
+        },
+        {
+          "$id" : "//GenDecoration/Manual",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Manual",
+          "value" : 1
+        },
+        {
+          "$id" : "//GenDecoration/Live",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Live",
+          "value" : 2
+        }
+      ]
+    },
+    {
+      "$id" : "//GenEclipsePlatformVersion",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+      "eAnnotations" : [
+        {
+          "$id" : "//GenEclipsePlatformVersion/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+          "source" : "http://www.eclipse.org/emf/2002/GenModel",
+          "details" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+              "key" : "documentation",
+              "value" : "@since 2.14"
+            }
+          ]
+        }
+      ],
+      "name" : "GenEclipsePlatformVersion",
+      "eLiterals" : [
+        {
+          "$id" : "//GenEclipsePlatformVersion/Juno",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Juno"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Kepler",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Kepler",
+          "value" : 1
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Luna",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Luna",
+          "value" : 2
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Mars",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Mars",
+          "value" : 3
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Neon",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Neon",
+          "value" : 4
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Oxygen",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Oxygen",
+          "value" : 5
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Photon",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Photon",
+          "value" : 6
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2018_09",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2018_09/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2018_09/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.16"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2018_09",
+          "value" : 7,
+          "literal" : "2018-09"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2018_12",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2018_12/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2018_12/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.16"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2018_12",
+          "value" : 8,
+          "literal" : "2018-12"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2019_03",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2019_03/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2019_03/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.17"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2019_03",
+          "value" : 9,
+          "literal" : "2019-03"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2019_06",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2019_06/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2019_06/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.18"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2019_06",
+          "value" : 10,
+          "literal" : "2019-06"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2019_09",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2019_09/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2019_09/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.19"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2019_09",
+          "value" : 11,
+          "literal" : "2019-09"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2019_12",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2019_12/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2019_12/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.20"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2019_12",
+          "value" : 12,
+          "literal" : "2019-12"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2020_03",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2020_03/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2020_03/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.21"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2020_03",
+          "value" : 13,
+          "literal" : "2020-03"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2020_06",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2020_06/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2020_06/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.22"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2020_06",
+          "value" : 14,
+          "literal" : "2020-06"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2020_09",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2020_09/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2020_09/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.23"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2020_09",
+          "value" : 15,
+          "literal" : "2020-09"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2020_12",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2020_12/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2020_12/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.24"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2020_12",
+          "value" : 16,
+          "literal" : "2020-12"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2021_03",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2021_03/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2021_03/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.25"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2021_03",
+          "value" : 17,
+          "literal" : "2021-03"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2021_06",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2021_06/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2021_06/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.26"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2021_06",
+          "value" : 18,
+          "literal" : "2021-06"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2021_09",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2021_09/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2021_09/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.27"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2021_09",
+          "value" : 19,
+          "literal" : "2021-09"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2021_12",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2021_12/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2021_12/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.28"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2021_12",
+          "value" : 20,
+          "literal" : "2021-12"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2022_03",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2022_03/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2022_03/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.29"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2022_03",
+          "value" : 21,
+          "literal" : "2022-03"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2022_06",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2022_06/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2022_06/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.30"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2022_06",
+          "value" : 22,
+          "literal" : "2022-06"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2022_09",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2022_09/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2022_09/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.31"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2022_09",
+          "value" : 23,
+          "literal" : "2022-09"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2022_12",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2022_12/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2022_12/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.32"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2022_12",
+          "value" : 24,
+          "literal" : "2022-12"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2023_03",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2023_03/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2023_03/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.33"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2023_03",
+          "value" : 25,
+          "literal" : "2023-03"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2023_06",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2023_06/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2023_06/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.34"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2023_06",
+          "value" : 26,
+          "literal" : "2023-06"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2023_09",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2023_09/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2023_09/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.35"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2023_09",
+          "value" : 27,
+          "literal" : "2023-09"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2023_12",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2023_12/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2023_12/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.36"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2023_12",
+          "value" : 28,
+          "literal" : "2023-12"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2024_03",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2024_03/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2024_03/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.37"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2024_03",
+          "value" : 29,
+          "literal" : "2024-03"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2024_06",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2024_06/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2024_06/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.38"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2024_06",
+          "value" : 30,
+          "literal" : "2024-06"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2024_09",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2024_09/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2024_09/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.39"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2024_09",
+          "value" : 31,
+          "literal" : "2024-09"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2024_12",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2024_12/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2024_12/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.40"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2024_12",
+          "value" : 32,
+          "literal" : "2024-12"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2025_03",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2025_03/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2025_03/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.41"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2025_03",
+          "value" : 33,
+          "literal" : "2025-03"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2025_06",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2025_06/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2025_06/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.42"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2025_06",
+          "value" : 34,
+          "literal" : "2025-06"
+        },
+        {
+          "$id" : "//GenEclipsePlatformVersion/Eclipse_2025_09",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "eAnnotations" : [
+            {
+              "$id" : "//GenEclipsePlatformVersion/Eclipse_2025_09/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http://www.eclipse.org/emf/2002/GenModel",
+              "details" : [
+                {
+                  "$id" : "//GenEclipsePlatformVersion/Eclipse_2025_09/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "documentation",
+                  "value" : "@since 2.43"
+                }
+              ]
+            }
+          ],
+          "name" : "Eclipse_2025_09",
+          "value" : 35,
+          "literal" : "2025-09"
+        }
+      ]
+    },
+    {
+      "$id" : "//Path",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "eAnnotations" : [
+        {
+          "$id" : "//Path/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+          "source" : "http://www.eclipse.org/emf/2002/Ecore",
+          "details" : [
+            {
+              "$id" : "//Path/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FEcore%/@details.0",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+              "key" : "constraints",
+              "value" : "WellFormedPath"
+            }
+          ]
+        },
+        {
+          "$id" : "//Path/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+          "source" : "http://www.eclipse.org/emf/2002/GenModel",
+          "details" : [
+            {
+              "$id" : "//Path/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+              "key" : "documentation",
+              "value" : "@since 2.14"
+            }
+          ]
+        }
+      ],
+      "name" : "Path",
+      "instanceClassName" : "java.lang.String"
+    },
+    {
+      "$id" : "//PropertyEditorFactory",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EDataType",
+      "eAnnotations" : [
+        {
+          "$id" : "//PropertyEditorFactory/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+          "source" : "http://www.eclipse.org/emf/2002/GenModel",
+          "details" : [
+            {
+              "$id" : "//PropertyEditorFactory/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+              "key" : "documentation",
+              "value" : "@since 2.14"
+            }
+          ]
+        }
+      ],
+      "name" : "PropertyEditorFactory",
+      "instanceClassName" : "java.lang.String"
+    },
+    {
+      "$id" : "//GenCodeStyle",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+      "eAnnotations" : [
+        {
+          "$id" : "//GenCodeStyle/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+          "source" : "http://www.eclipse.org/emf/2002/GenModel",
+          "details" : [
+            {
+              "$id" : "//GenCodeStyle/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+              "key" : "documentation",
+              "value" : "@since 2.19"
+            }
+          ]
+        }
+      ],
+      "name" : "GenCodeStyle",
+      "eLiterals" : [
+        {
+          "$id" : "//GenCodeStyle/UnnecessaryElse",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "UnnecessaryElse"
+        },
+        {
+          "$id" : "//GenCodeStyle/SwitchMissingDefaultCase",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "SwitchMissingDefaultCase",
+          "value" : 1
+        },
+        {
+          "$id" : "//GenCodeStyle/UnnecessaryAssignmentBeforeReturn",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "UnnecessaryAssignmentBeforeReturn",
+          "value" : 2
+        },
+        {
+          "$id" : "//GenCodeStyle/UnnecessaryDeprecatedMethod",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "UnnecessaryDeprecatedMethod",
+          "value" : 3
+        }
+      ]
+    },
+    {
+      "$id" : "//GenOSGiStyle",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+      "eAnnotations" : [
+        {
+          "$id" : "//GenOSGiStyle/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+          "source" : "http://www.eclipse.org/emf/2002/GenModel",
+          "details" : [
+            {
+              "$id" : "//GenOSGiStyle/%http:%2F%2Fwww.eclipse.org%2Femf%2F2002%2FGenModel%/@details.0",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+              "key" : "documentation",
+              "value" : "@since 2.33"
+            }
+          ]
+        }
+      ],
+      "name" : "GenOSGiStyle",
+      "eLiterals" : [
+        {
+          "$id" : "//GenOSGiStyle/ProvideCapabilityGeneratedPackage",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "ProvideCapabilityGeneratedPackage"
+        }
+      ]
+    }
+  ]
+}

@@ -21,6 +21,12 @@ export async function readEcoreFile(ecorePath: string): Promise<EPackage> {
  */
 export async function generateFromEcore(ecorePath: string, outDir: string, options: GenerateOptions = {}): Promise<GeneratedFile[]> {
   const files = generate(await readEcoreFile(ecorePath), options);
+  await writeGenerated(files, outDir);
+  return files;
+}
+
+/** Writes generated files into a folder, which is created if needed. */
+export async function writeGenerated(files: GeneratedFile[], outDir: string): Promise<void> {
   await mkdir(outDir, { recursive: true });
   for (const file of files) {
     const path = join(outDir, file.path);
@@ -32,5 +38,4 @@ export async function generateFromEcore(ecorePath: string, outDir: string, optio
       await writeFile(path, file.contents);
     }
   }
-  return files;
 }

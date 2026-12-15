@@ -15,3 +15,7 @@ Sapwood for TypeScript is written from scratch. Implementers work from the Ecore
 - More work up front than adopting an existing library.
 - Behavior questions are settled by recording Java EMF traces, which makes the conformance suite the first thing to build.
 - The runtime's design (feature IDs, slot storage, typed notifications, async proxies) is free to fit TypeScript and the browser.
+
+## Amendment (December 2026)
+
+The GenModel metamodel (`GenModel.ecore`) joins the allowed sources, so that the code generator can read `.genmodel` files. Like `Ecore.ecore`, it is a model, not implementation code; Java EMF's code generator source stays off limits.
