@@ -24,7 +24,7 @@ import { LibraryFactory, LibraryPackage } from "./generated/index.js";
 
 const book = LibraryFactory.createBook();
 book.title = "Dune";                       // the same notification as eSet
-book.eGet(LibraryPackage.BOOK__TITLE);     // string | null: typed by feature ID, as Java EMF numbers them
+book.eGet(LibraryPackage.BOOK__TITLE);     // string | null: typed by feature ID, as Java EMF numbers them in the object's class
 ```
 
 For each package the generator writes:
@@ -43,9 +43,9 @@ A nested package's files go in a folder of its name, and the root's index export
 
 `generateEvolution(manifest, outDir)`, or `sapwood-codegen <name>.evolution.json <output folder>`, builds the one npm package of a Cambium model evolution from its evolution manifest (ADR 0042, a draft format still to be agreed with Cambium). Each package's `.ecore` file, or for a generated package its `.genmodel`, is read and checked against the manifest's nsURI and hash; a `.genmodel` gives its package's prefix, feature settings and copyright text. The output is the newest model version's classes: its root package's at the top, as for a single `.ecore` file, and each dependent package's in a folder of its name, which the root's index exports as a namespace, with features typed by its classes. `versions.ts` has every package of every model version, with its nsURI, hash and metamodel, the model versions with their packages, `registerOlderVersions(registry)` to register the older versions for version detection, and `registerDocuments(format, registry)` to register a format, such as `xmiFormat` from `@sapwood/xmi`, for every model version's file extension and content type.
 
-`generateModel(packages)` generates the packages of one model version, root first, without a manifest.
+`generateModel(packages)` generates the packages of one model version, root first, without a manifest; `generateFromEcoreFiles(paths, outDir)` reads them from `.ecore` files that refer to each other.
 
-Not yet supported: a class extending a class of another of the model's packages.
+A class may extend a class of another of the model's packages: its implementation extends that package's generated class (ADR 0044). A class that some class of the model mixes in, through a supertype other than the first, gets no `eGet` and `eSet` overloads typed by feature ID, because its feature IDs name other features in that class; use its feature objects (`…Features`) there.
 
 ## Input from a `.genmodel`
 

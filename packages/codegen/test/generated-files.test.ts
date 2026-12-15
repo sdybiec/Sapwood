@@ -2,25 +2,31 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { generate, generateFromEcore, readEcoreFile } from "../src/index.js";
+import { generate, generateFromEcore, generateFromEcoreFiles, generateModel, readEcoreFile, readEcoreFiles } from "../src/index.js";
 
 // The generated code for a conformance metamodel is checked in, under `test/generated`, so that
 // the type checker sees it and the conformance tests run against it. Run the tests with
 // SAPWOOD_REGENERATE=1 to write it again; otherwise this test fails when it is out of date.
 const at = (path: string): string => fileURLToPath(new URL(path, import.meta.url));
-const FIXTURES = [
+// A fixture of several files is a model whose root package comes first.
+const FIXTURES: { ecore: string | string[]; out: string }[] = [
   { ecore: at("../../../conformance/metamodels/library.ecore"), out: at("./generated/library") },
   { ecore: at("../../../conformance/metamodels/shapes.ecore"), out: at("./generated/shapes") },
   { ecore: at("../../../conformance/metamodels/nested.ecore"), out: at("./generated/nested") },
+  {
+    ecore: [at("../../../conformance/metamodels/split/shop.ecore"), at("../../../conformance/metamodels/split/common.ecore")],
+    out: at("./generated/split"),
+  },
 ];
 
 describe("the checked-in generated code", () => {
   for (const fixture of FIXTURES) {
-    it(`is what the generator writes for ${fixture.ecore.split("/").pop() as string}`, async () => {
+    const paths = typeof fixture.ecore === "string" ? [fixture.ecore] : fixture.ecore;
+    it(`is what the generator writes for ${paths.map((path) => path.split("/").pop() as string).join(" and ")}`, async () => {
       if (process.env["SAPWOOD_REGENERATE"] === "1") {
-        await generateFromEcore(fixture.ecore, fixture.out);
+        await (typeof fixture.ecore === "string" ? generateFromEcore(fixture.ecore, fixture.out) : generateFromEcoreFiles(fixture.ecore, fixture.out));
       }
-      const files = generate(await readEcoreFile(fixture.ecore));
+      const files = typeof fixture.ecore === "string" ? generate(await readEcoreFile(fixture.ecore)) : generateModel(await readEcoreFiles(fixture.ecore));
       const written = (await readdir(fixture.out, { recursive: true })).filter((path) => path.endsWith(".ts"));
       expect(written.sort()).toEqual(files.map((f) => f.path).sort());
       for (const file of files) {

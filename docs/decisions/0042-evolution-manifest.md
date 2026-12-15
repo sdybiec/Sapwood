@@ -61,5 +61,5 @@ Sapwood's side of these is built: the Java writer lists a generated package by i
 
 - There is one source of truth: Cambium's evolution. The manifest only carries it to a reader that has no Cambium.
 - One npm package per model evolution: a dependent package is generated with the root package that holds it. A package two evolutions both hold is generated in each, once per npm package, and registered by whichever is imported first.
-- A class that extends a class of another of the model's packages is refused by the generator for now, as the generated metamodel module only resolves feature types across packages.
+- A class may extend a class of another of the model's packages (ADR 0044).
 - The manifest is a draft: names and fields may change when Cambium agrees the format, which changes `format`'s version.

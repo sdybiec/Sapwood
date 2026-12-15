@@ -6,7 +6,7 @@
  */
 export { constantName, generate, generateModel, type FeatureProperty, type GeneratedFile, type GenerateOptions } from "./generator.js";
 export { generateFromGenModel, GENMODEL_NS_URI, readGenModel, type GenModelInput } from "./genmodel.js";
-export { generateFromEcore, readEcoreFile, writeGenerated } from "./ecore-file.js";
+export { generateFromEcore, generateFromEcoreFiles, readEcoreFile, readEcoreFiles, writeGenerated } from "./ecore-file.js";
 export {
   generateEvolution,
   MANIFEST_FORMAT,
