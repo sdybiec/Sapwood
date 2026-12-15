@@ -284,7 +284,13 @@ public final class ReferenceServer extends WebSocketServer {
       return error("a change message needs a transaction, a base version and a change");
     }
     String transaction = message.get("transaction").asText();
-    Workspace.Outcome outcome = workspace.change(uri, message.get("base").asInt(), message.get("change"));
+    Workspace.Outcome outcome;
+    try {
+      outcome = workspace.change(uri, message.get("base").asInt(), message.get("change"));
+    } catch (java.io.UncheckedIOException e) {
+      // The store could not write it, so the workspace did not apply it.
+      return error(e.getMessage());
+    }
     if (outcome instanceof Workspace.Rejected rejected) {
       return reject(uri, transaction, rejected.reason(), rejected.diagnostics());
     }
@@ -500,9 +506,10 @@ public final class ReferenceServer extends WebSocketServer {
 
   /**
    * Runs a server: {@code [--port n] [--http-port n] [--document uri file.json] [--evolution class
-   * dir] [--conformance dir] [--validate] metamodel.ecore...}. The default port is 8080; port 0 picks a free one,
+   * dir] [--conformance dir] [--validate] [--store dir] metamodel.ecore...}. The default port is 8080; port 0 picks a free one,
    * which is printed. The HTTP fallback runs only with {@code --http-port}, and the live oracle only
-   * with it and {@code --conformance}. {@code --validate} rejects changes that add validation errors.
+   * with it and {@code --conformance}. {@code --validate} rejects changes that add validation errors, and {@code --store} keeps documents as
+   * XMI files in a directory, loading those already there.
    */
   public static void main(String[] args) throws Exception {
     int port = 8080;
@@ -512,12 +519,14 @@ public final class ReferenceServer extends WebSocketServer {
     Map<String, Path> documents = new HashMap<>();
     Path conformance = null;
     boolean validate = false;
+    Path store = null;
     for (int i = 0; i < args.length; i++) {
       switch (args[i]) {
         case "--port" -> port = Integer.parseInt(args[++i]);
         case "--http-port" -> httpPort = Integer.parseInt(args[++i]);
         case "--conformance" -> conformance = Path.of(args[++i]);
         case "--validate" -> validate = true;
+        case "--store" -> store = Path.of(args[++i]);
         case "--document" -> {
           String uri = args[++i];
           documents.put(uri, Path.of(args[++i]));
@@ -534,6 +543,9 @@ public final class ReferenceServer extends WebSocketServer {
     }
     Workspace workspace = new Workspace(metamodels(metamodels), evolutions);
     workspace.setValidating(validate);
+    if (store != null) {
+      workspace.setStore(store);
+    }
     for (Map.Entry<String, Path> document : documents.entrySet()) {
       workspace.load(document.getKey(), Files.readAllBytes(document.getValue()));
     }
