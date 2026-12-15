@@ -233,7 +233,7 @@ The runtime reads and writes XMI 2.x and emfjson so that Java EMF loads its outp
 
 A generator turns `.ecore` (and optionally `.genmodel`) into typed TypeScript classes that subclass the reflective core, so generated and dynamic objects interoperate in the same resource and the same change stream.
 
-- **Input**: `.ecore`, with optional `.genmodel` for package names, instance type names and custom data types. The generator runs on Node.js as a CLI and a build-tool plugin, so Java and Eclipse are not required.
+- **Input**: `.ecore`, or a `.genmodel` and the `.ecore` files it names, whose package prefixes, copyright text and feature properties (`Editable`, `Readonly`, `None`) shape the generated API (ADR 0043). Data types' instance types come from the `.ecore`. The generator runs on Node.js as a CLI and a build-tool plugin, so Java and Eclipse are not required.
 - **Output per package**: a package module (metamodel built from embedded emfjson at load), a factory, one interface and one class per `EClass`, enums as frozen literal objects, and a `.d.ts`-clean public surface.
 - **Accessors**: typed getters and setters (`library.name`, `library.books`) that delegate to the slot array by feature ID. They produce the same notifications as `eSet` and `eGet`.
 - **Multiple inheritance**: Ecore allows several supertypes and TypeScript allows one base class. The first supertype is the base class; the others contribute interfaces and mixin accessors, as Java EMF does with its "first supertype extends" rule.

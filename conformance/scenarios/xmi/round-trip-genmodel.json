@@ -1,0 +1,13 @@
+{
+  "id": "xmi/round-trip-genmodel",
+  "level": 2,
+  "requires": "xmi",
+  "description": "A .genmodel file read with the GenModel metamodel and written again: settings on the model, a package, classes and features, and references into the .ecore file, which stay proxies. The saved bytes equal the file's.",
+  "metamodel": "metamodels/genmodel.ecore",
+  "steps": [
+    { "op": "createResource", "as": "g", "uri": "mem:/fixtures/xmi/library.genmodel" },
+    { "op": "loadXmi", "resource": "g", "file": "fixtures/xmi/library.genmodel" },
+    { "op": "diagnostics", "resource": "g" },
+    { "op": "saveXmi", "resource": "g" }
+  ]
+}

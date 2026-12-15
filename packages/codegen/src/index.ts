@@ -4,7 +4,8 @@
  * and the change stream. Run it with `generate`, from the command line as `sapwood-codegen`, or
  * in a Vite or Rollup build with `sapwoodCodegen`.
  */
-export { constantName, generate, type GeneratedFile, type GenerateOptions } from "./generator.js";
+export { constantName, generate, type FeatureProperty, type GeneratedFile, type GenerateOptions } from "./generator.js";
+export { generateFromGenModel, GENMODEL_NS_URI, readGenModel, type GenModelInput } from "./genmodel.js";
 export { generateFromEcore, readEcoreFile, writeGenerated } from "./ecore-file.js";
 export {
   generateFamily,
