@@ -19,6 +19,7 @@ The manifest is one `EModelEvolution` written out, and it becomes one npm packag
   "models": [
     {
       "version": "2.4.0",
+      "resource": { "extension": "xmi", "contentType": "http://www.humanfactor.com/Library/2.4.0" },
       "packages": [
         { "packageId": "Library", "version": "2.4.0", "nsURI": "http://www.humanfactor.com/Library/2.4.0",
           "ecore": "Library/2.4.0/library.ecore", "hash": "sha256:9a422d4e…" },
@@ -33,7 +34,8 @@ The manifest is one `EModelEvolution` written out, and it becomes one npm packag
 - **`format`** names the format and its major version; a reader refuses any other.
 - **`name`** is the evolution's name, or its root package's ID when it has none.
 - **`models`** are the evolution's model versions, oldest first. Each lists the packages Cambium's `EModel` holds, in its order: the root package first, then its dependent packages.
-- **Each package** has its Cambium package ID, its own version, its nsURI, its `.ecore` file relative to the manifest, and its content hash, the same hash the Sapwood Protocol's `open` carries (ADR 0038).
+- **Each package** has its Cambium package ID, its own version, its nsURI, its `.ecore` file relative to the manifest (or, for a generated package, its `.genmodel` in place of it), and its content hash, the same hash the Sapwood Protocol's `open` carries (ADR 0038). A generated package's hash is that of the `.ecore` its `.genmodel` names.
+- **`resource`**, where Cambium's model version has a resource descriptor, gives its documents' file extension and content type.
 
 Sapwood's side:
 
@@ -53,7 +55,7 @@ Sapwood's side:
 - **npm package name:** not in the manifest. The project that generates the TypeScript names its package.
 - **Shared packages:** a dependent package stays generated into each evolution's npm package that holds it. A package is frozen at its version, so the copies are identical, and whichever is imported first registers it.
 
-Still to build on Sapwood's side: `.genmodel` entries, resource descriptors and the order check in the writer and the generator. Still to build on Cambium's side: the Maven goal.
+Sapwood's side of these is built: the Java writer lists a generated package by its `.genmodel` (computing the hash from the `.ecore` it names), writes each model version's resource descriptor, and checks the order; the TypeScript generator reads `.genmodel` entries into one resource set with the other files (so a `.genmodel` that also holds a dependent package, as Cambium's Library holds Person, shares it), generates each package with its own `.genmodel`'s prefix and feature settings and the root's copyright text, and writes `registerDocuments(format, registry)` in `versions.ts`, which registers a format the application gives for every model version's extension and content type. The fixture `conformance/metamodels/cambium/library-generated.evolution.json` is Library 2.4.0 as Cambium declares it, with Cambium's own `.genmodel` files. Still to build on Cambium's side: the Maven goal.
 
 ## Consequences
 

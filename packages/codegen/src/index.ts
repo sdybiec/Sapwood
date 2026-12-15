@@ -16,5 +16,6 @@ export {
   type EvolutionPackage,
   type ManifestModel,
   type ManifestPackage,
+  type ManifestResource,
 } from "./evolution.js";
 export { sapwoodCodegen, type CodegenModel, type CodegenPlugin, type CodegenPluginOptions } from "./plugin.js";

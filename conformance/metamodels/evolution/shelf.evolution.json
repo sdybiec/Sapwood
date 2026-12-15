@@ -3,6 +3,10 @@
   "name" : "Shelf",
   "models" : [ {
     "version" : "1.0.0",
+    "resource" : {
+      "extension" : "xmi",
+      "contentType" : "http://sapwood.dev/Shelf/1.0.0"
+    },
     "packages" : [ {
       "packageId" : "Shelf",
       "version" : "1.0.0",
@@ -12,6 +16,10 @@
     } ]
   }, {
     "version" : "1.1.0",
+    "resource" : {
+      "extension" : "xmi",
+      "contentType" : "http://sapwood.dev/Shelf/1.1.0"
+    },
     "packages" : [ {
       "packageId" : "Shelf",
       "version" : "1.1.0",
@@ -21,6 +29,10 @@
     } ]
   }, {
     "version" : "2.0.0",
+    "resource" : {
+      "extension" : "xmi",
+      "contentType" : "http://sapwood.dev/Shelf/2.0.0"
+    },
     "packages" : [ {
       "packageId" : "Shelf",
       "version" : "2.0.0",
