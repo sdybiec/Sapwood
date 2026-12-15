@@ -729,6 +729,9 @@ export class ScenarioRunner {
     if (value === null || value === undefined) {
       return null;
     }
+    if (value instanceof SapwoodError) {
+      return { error: value.kind };
+    }
     if (value instanceof Resource) {
       return { resource: this.#resourceNames.get(value) };
     }

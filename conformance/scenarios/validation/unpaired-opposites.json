@@ -1,0 +1,92 @@
+{
+  "id": "validation/unpaired-opposites",
+  "level": 3,
+  "requires": "edit",
+  "description": "Two documents that refer to each other, written so that their references disagree: a writer lists a book whose author is another writer. Each reference is a proxy while its document is loaded alone, and resolving it sets no opposite. Validation reports, on each side, the reference whose opposite does not point back (code 16), after the proxies that cannot be resolved (code 4).",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "a",
+      "uri": "mem:/a.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "b",
+      "uri": "mem:/b.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "a",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"A\">",
+        "  <writers books=\"b.xmi#//@shelves.0/@books.0 missing.xmi#//x\"/>",
+        "  <writers/>",
+        "</library:Library>"
+      ],
+      "names": {
+        "libA": "/",
+        "w1": "//@writers.0",
+        "w2": "//@writers.1"
+      }
+    },
+    {
+      "op": "loadXmi",
+      "resource": "b",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"B\">",
+        "  <shelves>",
+        "    <books title=\"T\" author=\"a.xmi#//@writers.1\"/>",
+        "  </shelves>",
+        "  <writers/>",
+        "</library:Library>"
+      ],
+      "names": {
+        "libB": "/",
+        "book": "//@shelves.0/@books.0",
+        "wb": "//@writers.0"
+      }
+    },
+    {
+      "op": "resolveAll",
+      "resource": "a"
+    },
+    {
+      "op": "resolveAll",
+      "resource": "b"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "book",
+      "feature": "author"
+    },
+    {
+      "op": "validate",
+      "target": "libA"
+    },
+    {
+      "op": "validate",
+      "target": "libB"
+    },
+    {
+      "op": "validate",
+      "target": "w1"
+    },
+    {
+      "op": "validate",
+      "target": "book"
+    }
+  ]
+}

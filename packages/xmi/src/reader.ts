@@ -507,13 +507,12 @@ class Reader {
    * The references of one feature, as Java EMF takes them. A target that is already there is
    * taken at once; one that is not waits for the end of the document. For a reference with an
    * opposite one end does the work: the many-valued end of a pair with a single-valued end, and
-   * otherwise the end that is read second.
+   * otherwise the end that is read second. That holds within the document only: a reference to
+   * an object in another document is kept as a proxy on either end (`validation/unpaired-opposites`).
    */
   #references(object: EObject, feature: EReference, value: string): void {
     const opposite = feature.eOpposite;
-    if (!feature.many && opposite !== null && opposite.many) {
-      return;
-    }
+    const otherEndDoesTheWork = !feature.many && opposite !== null && opposite.many;
     let position = 0;
     let type: EClass | null = null;
     for (const token of tokens(value)) {
@@ -535,6 +534,9 @@ class Reader {
         continue;
       }
       type = null;
+      if (otherEndDoesTheWork) {
+        continue;
+      }
       const fragment = hash === 0 ? token.slice(1) : token;
       const target = this.#find(fragment);
       if (target !== null) {
