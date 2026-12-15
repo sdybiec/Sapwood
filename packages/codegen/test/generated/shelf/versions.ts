@@ -2,20 +2,28 @@
 
 import { ETypedElement, globalRegistry, loadEmfJson, Resource, type EClassifier, type EPackage, type JsonValue, type PackageRegistry } from "@sapwood/core";
 
-/** One version of the family: its nsURI, its content hash and its metamodel as emfjson. */
-export interface FamilyVersion {
+/** One package of the evolution: its lineage and version, nsURI, content hash and metamodel as emfjson. */
+export interface EvolutionPackage {
+  readonly packageId: string;
   readonly version: string;
   readonly nsURI: string;
   readonly hash: string;
   readonly metamodel: JsonValue;
 }
 
-/** The family's name, as its evolution manifest gives it. */
-export const FAMILY = "Shelf";
+/** One model version: the nsURIs of its packages, its root package first. */
+export interface ModelVersion {
+  readonly version: string;
+  readonly packages: readonly string[];
+}
 
-/** Every version of the family, oldest first. The classes in this package are for the last. */
-export const VERSIONS: readonly FamilyVersion[] = [
-  {
+/** The evolution's name, as its manifest gives it. */
+export const EVOLUTION = "Shelf";
+
+/** Every package of every model version, each once, by nsURI. */
+export const PACKAGES: ReadonlyMap<string, EvolutionPackage> = new Map([
+  ["http://sapwood.dev/Shelf/1.0.0", {
+    packageId: "Shelf",
     version: "1.0.0",
     nsURI: "http://sapwood.dev/Shelf/1.0.0",
     hash: "sha256:ba937af63ab0eabf5c4c1cc4f85e3cf1bf26b0e576edebed9632d5c2d55f2ac3",
@@ -65,8 +73,9 @@ export const VERSIONS: readonly FamilyVersion[] = [
         }
       ]
     },
-  },
-  {
+  }],
+  ["http://sapwood.dev/Shelf/1.1.0", {
+    packageId: "Shelf",
     version: "1.1.0",
     nsURI: "http://sapwood.dev/Shelf/1.1.0",
     hash: "sha256:23dfc542df79c10a32bad820640969b55fe5b62cf91c6aff569bffe51e6e60d7",
@@ -124,8 +133,9 @@ export const VERSIONS: readonly FamilyVersion[] = [
         }
       ]
     },
-  },
-  {
+  }],
+  ["http://sapwood.dev/Shelf/2.0.0", {
+    packageId: "Shelf",
     version: "2.0.0",
     nsURI: "http://sapwood.dev/Shelf/2.0.0",
     hash: "sha256:acbbcc018fc6f150dad5d64029e4f07106b92eaad251c04a1fcb17c5dd5498bd",
@@ -183,33 +193,44 @@ export const VERSIONS: readonly FamilyVersion[] = [
         }
       ]
     },
-  },
+  }],
+]);
+
+/** Every model version, oldest first. The classes in this package are for the last. */
+export const VERSIONS: readonly ModelVersion[] = [
+  { version: "1.0.0", packages: ["http://sapwood.dev/Shelf/1.0.0"] },
+  { version: "1.1.0", packages: ["http://sapwood.dev/Shelf/1.1.0"] },
+  { version: "2.0.0", packages: ["http://sapwood.dev/Shelf/2.0.0"] },
 ];
 
 /**
- * Registers every version but the newest (which this package's own module registers when it is
- * imported), so that documents made with an older version are recognized as needing an upgrade.
- * A version already registered is left as it is. Returns the packages registered.
+ * Registers the packages of every model version but the newest (whose packages this package's own
+ * modules register when they are imported), so that documents made with an older version are
+ * recognized as needing an upgrade. A package already registered is left as it is. A model's
+ * dependent packages are registered before its root package, which refers to them. Returns the
+ * packages registered.
  */
 export function registerOlderVersions(registry: PackageRegistry = globalRegistry): EPackage[] {
   const registered: EPackage[] = [];
-  for (const version of VERSIONS.slice(0, -1)) {
-    if (registry.getEPackage(version.nsURI) !== null) {
-      continue;
-    }
-    const resource = new Resource(version.nsURI);
-    loadEmfJson(resource, version.metamodel);
-    const pkg = resource.contents.get(0) as EPackage;
-    // Types in other packages, such as Ecore's data types, are read as proxies and looked up first.
-    for (const object of pkg.eAllContents()) {
-      const uri = object instanceof ETypedElement ? (object.eType?.eProxyURI() ?? null) : null;
-      const type = uri === null ? null : (registry.getEObject(uri.toString()) as EClassifier | null);
-      if (type !== null) {
-        object.eSet("eType", type);
+  for (const model of VERSIONS.slice(0, -1)) {
+    for (const nsURI of [...model.packages].reverse()) {
+      if (registry.getEPackage(nsURI) !== null) {
+        continue;
       }
+      const resource = new Resource(nsURI);
+      loadEmfJson(resource, (PACKAGES.get(nsURI) as EvolutionPackage).metamodel);
+      const pkg = resource.contents.get(0) as EPackage;
+      // Types in other packages, such as Ecore's data types, are read as proxies and looked up first.
+      for (const object of pkg.eAllContents()) {
+        const uri = object instanceof ETypedElement ? (object.eType?.eProxyURI() ?? null) : null;
+        const type = uri === null ? null : (registry.getEObject(uri.toString()) as EClassifier | null);
+        if (type !== null) {
+          object.eSet("eType", type);
+        }
+      }
+      registry.register(pkg);
+      registered.push(pkg);
     }
-    registry.register(pkg);
-    registered.push(pkg);
   }
   return registered;
 }

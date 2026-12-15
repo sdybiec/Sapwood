@@ -1,6 +1,7 @@
 package dev.sapwood.protocol;
 
 import com.humanfactor.emf.emodel.EModel;
+import com.humanfactor.emf.emodel.EPackageDescriptorType;
 import com.humanfactor.emf.emodel.EModelEvolution;
 import com.humanfactor.emf.emodel.VersionedEPackageDescriptor;
 import com.humanfactor.emf.emodel.epackage.util.VersionedEPackageException;
@@ -38,15 +39,21 @@ import org.eclipse.emf.ecore.xmi.XMLResource;
 import org.eclipse.emf.ecore.xmi.impl.XMIResourceImpl;
 
 /**
- * A metamodel lineage and its migrators, run by Cambium. The server uses it to upgrade documents
- * that use an older version of a metamodel to a newer one (ADR 0036).
+ * A model evolution and its migrators, run by Cambium: Cambium's {@link EModelEvolution} is the one
+ * description of it. The server uses it to upgrade documents that use an older version of a
+ * metamodel to a newer one (ADR 0036), and {@link EvolutionManifest} exports it for the code
+ * generator (ADR 0042).
  *
- * <p>The versions are {@code .ecore} files in a model directory laid out as Cambium expects,
- * {@code <base>/model/<host>/<packageId>/<version>/<file>.ecore}, each with an nsURI of the form
- * {@code http://<host>/<packageId>/<version>}. The migrators are Cambium {@link CopierMigrator}s,
- * one per step.
+ * <p>{@link #fromModelDirectory} builds one from {@code .ecore} files under a model directory, each
+ * with an nsURI of the form {@code http://<host>/<packageId>/<version>}. The migrators are Cambium
+ * {@link CopierMigrator}s, one per step. Each model version is its root package's version and the
+ * dependent packages declared for it, as in Cambium. {@link #of} takes an evolution Cambium built
+ * some other way.
  */
 public final class Evolution {
+
+  /** A package another lineage's version {@code version} of {@code packageId}, used by a model version. */
+  public record Dependency(String packageId, String version) {}
 
   /** One migration step, by the nsURIs of its source and target versions. */
   public record Step(String from, String to) {}
@@ -141,17 +148,55 @@ public final class Evolution {
   }
 
   /**
-   * The lineage of the package {@code packageId} in the model directory under {@code base}, whose
-   * versions are {@code .ecore} files called {@code ecoreFileName}, linked by {@code migrators}.
+   * The lineage of the package {@code packageId} in the model directory {@code <base>/model}, whose
+   * versions are {@code .ecore} files called {@code ecoreFileName}, linked by {@code migrators}. It
+   * has no dependent packages.
    */
   public static Evolution fromDirectory(Path base, String ecoreFileName, String packageId, List<? extends Migrator> migrators) {
-    String url = base.toUri().toString();
-    String baseUrl = url.endsWith("/") ? url : url + "/";
-    try {
-      return new Evolution(new EModelEvolutionBuilderFactory(new Builder(baseUrl, ecoreFileName, packageId, migrators)).createEModelEvolution());
-    } catch (Exception e) {
-      throw new IllegalStateException("cannot build the evolution of " + packageId + " from " + base + ": " + e.getMessage(), e);
+    return fromModelDirectory(base.resolve("model"), Map.of(packageId, ecoreFileName), packageId, migrators, Map.of());
+  }
+
+  /**
+   * The evolution of the root package {@code rootPackageId}, from the {@code .ecore} files under
+   * {@code modelDirectory}. {@code ecoreFileNames} names each package's files, the root's and those
+   * of the packages it depends on. The root's versions are linked by {@code migrators};
+   * {@code dependencies} declares, by the root's version, the packages each model version also
+   * holds, as Cambium's {@code EModel.dependentEPackages} does.
+   */
+  public static Evolution fromModelDirectory(
+      Path modelDirectory,
+      Map<String, String> ecoreFileNames,
+      String rootPackageId,
+      List<? extends Migrator> migrators,
+      Map<String, List<Dependency>> dependencies) {
+    if (!ecoreFileNames.containsKey(rootPackageId)) {
+      throw new IllegalArgumentException("no .ecore file name for the root package " + rootPackageId);
     }
+    for (List<Dependency> list : dependencies.values()) {
+      for (Dependency dependency : list) {
+        if (!ecoreFileNames.containsKey(dependency.packageId())) {
+          throw new IllegalArgumentException("no .ecore file name for the dependent package " + dependency.packageId());
+        }
+      }
+    }
+    String url = modelDirectory.toUri().toString();
+    String modelUrl = url.endsWith("/") ? url : url + "/";
+    try {
+      Builder builder = new Builder(modelUrl, ecoreFileNames, rootPackageId, migrators, dependencies);
+      return new Evolution(new EModelEvolutionBuilderFactory(builder).createEModelEvolution());
+    } catch (Exception e) {
+      throw new IllegalStateException("cannot build the evolution of " + rootPackageId + " from " + modelDirectory + ": " + e.getMessage(), e);
+    }
+  }
+
+  /** An evolution Cambium built. Problems are reported for the steps whose migrators are {@link Migrator}s. */
+  public static Evolution of(EModelEvolution evolution) {
+    return new Evolution(evolution);
+  }
+
+  /** Cambium's description of this evolution. */
+  public EModelEvolution model() {
+    return evolution;
   }
 
   /** Every version's root package, oldest first. */
@@ -247,16 +292,30 @@ public final class Evolution {
   private static final class Builder extends BaseEvolutionBuilder {
     private final EPackageEvolutionBuilderFactory factory;
     private final String packageId;
+    private final List<String> packageIds;
     private final List<? extends Migrator> migrators;
+    private final Map<String, List<Dependency>> dependencies;
 
-    Builder(String baseUrl, String ecoreFileName, String packageId, List<? extends Migrator> migrators) {
+    Builder(String modelUrl, Map<String, String> ecoreFileNames, String packageId, List<? extends Migrator> migrators,
+        Map<String, List<Dependency>> dependencies) {
       this.packageId = packageId;
       this.migrators = migrators;
+      this.dependencies = dependencies;
+      List<String> ids = new ArrayList<>();
+      ids.add(packageId);
+      ecoreFileNames.keySet().stream().filter(id -> !id.equals(packageId)).sorted().forEach(ids::add);
+      this.packageIds = ids;
       this.factory =
           new ModelDirectoryEPackageEvolutionBuilderFactory() {
             @Override
+            protected URI getModelDirectory() {
+              return URI.createURI(modelUrl);
+            }
+
+            @Override
             protected String[] getEcoreFileNames(String id) {
-              return new String[] {ecoreFileName};
+              String name = ecoreFileNames.get(id);
+              return name == null ? new String[0] : new String[] {name};
             }
 
             @Override
@@ -276,7 +335,7 @@ public final class Evolution {
 
             @Override
             protected String getPluginBaseURL() {
-              return baseUrl;
+              return modelUrl;
             }
           };
     }
@@ -288,7 +347,7 @@ public final class Evolution {
 
     @Override
     protected String[] getPackageIds() {
-      return new String[] {packageId};
+      return packageIds.toArray(new String[0]);
     }
 
     @Override
@@ -299,6 +358,30 @@ public final class Evolution {
     @Override
     public void buildEModels() throws VersionedEPackageException {
       buildEModelsFromScan(packageId, new ArrayList<IMigrator>(migrators));
+      for (Map.Entry<String, List<Dependency>> entry : dependencies.entrySet()) {
+        EModel model = null;
+        for (EModel candidate : eModelEvolution.getModels()) {
+          if (candidate.getVersionId().toString().equals(entry.getKey())) {
+            model = candidate;
+          }
+        }
+        if (model == null) {
+          throw new VersionedEPackageException("no version " + entry.getKey() + " of " + packageId + " to declare dependencies for");
+        }
+        for (Dependency dependency : entry.getValue()) {
+          VersionedEPackageDescriptor descriptor;
+          try {
+            descriptor = eModelEvolution.findEPackageDescriptor(
+                dependency.packageId(), new VersionIdentifier(dependency.version()), EPackageDescriptorType.DYNAMIC);
+          } catch (VersionException e) {
+            throw new VersionedEPackageException(e);
+          }
+          if (descriptor == null) {
+            throw new VersionedEPackageException("no version " + dependency.version() + " of " + dependency.packageId());
+          }
+          model.getDependentEPackages().add(descriptor);
+        }
+      }
     }
 
     @Override

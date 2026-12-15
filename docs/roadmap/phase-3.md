@@ -23,7 +23,7 @@ Carried over from phase 2:
 
 | Item | Package | Status | Evidence |
 | --- | --- | --- | --- |
-| Code generator input: `.genmodel` and Cambium's evolution manifest | `codegen` | Partly | A draft manifest format (ADR 0042, proposed): Sapwood for Java writes it, and `generateFamily` reads it, checks every version's hash, generates the newest version's classes and embeds every version's metamodel. `.genmodel` input reads prefixes, copyright text and feature properties (ADR 0043). Open: Cambium's agreement on the manifest format, and families that require other families |
+| Code generator input: `.genmodel` and Cambium's evolution manifest | `codegen` | Partly | A draft manifest format (ADR 0042, proposed): Sapwood for Java writes it from Cambium's evolution, with dependent packages declared per model version, and `generateEvolution` reads it, checks every package's hash, generates the newest model version's root and dependent packages as one npm package and embeds every package's metamodel. `.genmodel` input reads prefixes, copyright text and feature properties (ADR 0043). Open: Cambium's agreement on the manifest format |
 | Objects brought back by undo or redo get their IDs back | `change`, `sync` | Done | Synchronized resources generate IDs and restore them on return; changes carry `"@id"` (ADR 0031) |
 
 ## Order of work

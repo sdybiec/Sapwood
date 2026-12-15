@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { generateFromEcore } from "./ecore-file.js";
-import { generateFamily } from "./family.js";
+import { generateEvolution } from "./evolution.js";
 import { generateFromGenModel } from "./genmodel.js";
 
 const usage = "usage: sapwood-codegen <model.ecore | model.genmodel | evolution manifest.json> <output folder> [--core <module>]";
@@ -29,9 +29,9 @@ async function main(args: readonly string[]): Promise<number> {
   }
   const [ecore, out] = positional as [string, string];
   const options = coreModule === undefined ? {} : { coreModule };
-  // A JSON input is a family's evolution manifest (ADR 0042), a .genmodel a genmodel (ADR 0043); anything else is an .ecore file.
+  // A JSON input is a model evolution's manifest (ADR 0042), a .genmodel a genmodel (ADR 0043); anything else is an .ecore file.
   const files = ecore.endsWith(".json")
-    ? await generateFamily(ecore, out, options)
+    ? await generateEvolution(ecore, out, options)
     : ecore.endsWith(".genmodel")
       ? await generateFromGenModel(ecore, out, options)
       : await generateFromEcore(ecore, out, options);

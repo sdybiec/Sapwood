@@ -332,13 +332,13 @@ The runtime detects which metamodel version a document uses and never migrates a
 
 ### Sharing metamodels
 
-- Cambium's model evolution (the versioned `.ecore` files and the `.evolution` model) is the single source of truth. Cambium's build exports a plain evolution manifest (the versions in order, with each version's `.ecore`, nsURI and content hash), and the TypeScript generator reads that manifest, not the `.evolution` model, to build an npm package per model family containing:
-  - every version's metamodel as emfjson, so older versions can be detected and viewed;
-  - an evolution manifest listing versions in order, their nsURIs and a content hash per version;
-  - generated TypeScript classes for the newest version only, matching Cambium's policy of generated code for the newest version and dynamic packages for older ones.
+- Cambium's model evolution (the versioned `.ecore` files and the `.evolution` model) is the single source of truth. Cambium's build exports a plain evolution manifest (the model versions in order, each with its root package and the dependent packages declared for it, and each package's `.ecore`, nsURI and content hash), and the TypeScript generator reads that manifest, not the `.evolution` model, to build one npm package per model evolution containing:
+  - every package of every model version as emfjson, so older versions can be detected and viewed;
+  - the model versions in order, with their packages' nsURIs and a content hash per package;
+  - generated TypeScript classes for the newest model version only, its root package and its dependent packages, matching Cambium's policy of generated code for the newest version and dynamic packages for older ones.
 - Published versions never change. A metamodel change means a new version, a new nsURI and a new Cambium migrator.
 - The manifest's draft format is in ADR 0042 (proposed, to be agreed with Cambium).
-- The server also serves metamodels at runtime, by nsURI (metamodel and hash) and by family (the evolution manifest), backed by Cambium's evolution registry. Generic tools working with dynamic models fetch them on demand and cache them.
+- The server also serves metamodels at runtime, by nsURI (metamodel and hash) and by model evolution (the evolution manifest), backed by Cambium's evolution registry. Generic tools working with dynamic models fetch them on demand and cache them.
 - Applications built on generated classes cannot adopt a new version at runtime; they need a release with the new npm package. Until then they open newer documents read-only or not at all (see Open questions).
 
 ### Version handshake when syncing
@@ -476,7 +476,7 @@ The first two decisions shape phase 1 and should be settled before work starts.
 - [ ] **Protocol split**: when to move the Sapwood Protocol into its own specification, and whether its schema is versioned separately from the implementations.
 - [ ] **Next platform**: after TypeScript, is the third implementation Swift, Kotlin, or Kotlin Multiplatform covering both mobile platforms?
 - [ ] **Newer documents in older apps**: when an app built on generated classes meets a document newer than its metamodel, does it open it read-only as a dynamic model, or refuse it?
-- [x] **Metamodel export**: decided (December 2026). Cambium's build exports a plain evolution manifest (versions in order, each version's `.ecore`, nsURI and hash), and the TypeScript generator reads it. Neither side depends on the other's internal format (see Sharing metamodels).
+- [x] **Metamodel export**: decided (December 2026). Cambium's build exports a plain evolution manifest (model versions in order, each with its packages' `.ecore`, nsURI and hash), and the TypeScript generator reads it to build one npm package per model evolution. Neither side depends on the other's internal format (see Sharing metamodels).
 - [x] **Reference server scope**: decided (December 2026). A minimal standalone server for the conformance suite; EMF.cloud is met by the later Model Hub adapter, not by running the suite against its Java Model Server (ADR 0034).
 - [x] **Package boundaries**: decided (December 2026). The editing domain is a separate package, `@sapwood/edit`, as drafted here (ADR 0029, ADR 0034).
 - [ ] **Validation's package**: does validation stay in `@sapwood/edit`, or move to the core or a package of its own, since it needs only the core?
