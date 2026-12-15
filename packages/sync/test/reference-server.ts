@@ -28,6 +28,8 @@ export interface RunningServer {
   readonly port: number;
   /** What the server has written to its output and error streams so far, for failure messages. */
   output(): string;
+  /** Asks the server's JVM for a dump of its threads, and returns its output once the dump is in. */
+  threadDump(): Promise<string>;
   stop(): void;
 }
 
@@ -57,7 +59,16 @@ export async function startServer(metamodels: readonly string[] = [LIBRARY_ECORE
   child.stderr?.on("data", (chunk: Buffer) => {
     log += chunk.toString();
   });
-  return { port, output: () => log, stop: () => child.kill() };
+  const threadDump = async (): Promise<string> => {
+    const before = log.length;
+    // A JVM writes a dump of every thread to its output on SIGQUIT, and keeps running.
+    child.kill("SIGQUIT");
+    for (let i = 0; i < 50 && !log.slice(before).includes("JNI global refs"); i++) {
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    }
+    return log;
+  };
+  return { port, output: () => log, threadDump, stop: () => child.kill() };
 }
 
 /** Opens a WebSocket to the server. */
