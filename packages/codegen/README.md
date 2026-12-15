@@ -39,4 +39,8 @@ Generated and dynamic objects share a resource and a change stream: the generate
 
 A nested package's files go in a folder of its name, and the root's index exports it as a namespace, such as `inner.deep`.
 
-Not yet supported: `.genmodel` files and Cambium's evolution manifest.
+## Families from an evolution manifest
+
+`generateFamily(manifest, outDir)`, or `sapwood-codegen <family>.evolution.json <output folder>`, builds a metamodel family from its evolution manifest (ADR 0042, a draft format still to be agreed with Cambium). Each version's `.ecore` file is read and checked against the manifest's nsURI and hash. The output is the newest version's classes, as for a single `.ecore` file, and `versions.ts`, with every version's nsURI, hash and metamodel, and `registerOlderVersions(registry)` to register the older versions for version detection.
+
+Not yet supported: `.genmodel` files, and families whose versions refer to other families.

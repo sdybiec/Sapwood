@@ -337,6 +337,7 @@ The runtime detects which metamodel version a document uses and never migrates a
   - an evolution manifest listing versions in order, their nsURIs and a content hash per version;
   - generated TypeScript classes for the newest version only, matching Cambium's policy of generated code for the newest version and dynamic packages for older ones.
 - Published versions never change. A metamodel change means a new version, a new nsURI and a new Cambium migrator.
+- The manifest's draft format is in ADR 0042 (proposed, to be agreed with Cambium).
 - The server also serves metamodels at runtime, by nsURI (metamodel and hash) and by family (the evolution manifest), backed by Cambium's evolution registry. Generic tools working with dynamic models fetch them on demand and cache them.
 - Applications built on generated classes cannot adopt a new version at runtime; they need a release with the new npm package. Until then they open newer documents read-only or not at all (see Open questions).
 

@@ -23,7 +23,7 @@ Carried over from phase 2:
 
 | Item | Package | Status | Evidence |
 | --- | --- | --- | --- |
-| Code generator input: `.genmodel` and Cambium's evolution manifest | `codegen` | Open | Waits on agreeing the manifest's format with Cambium |
+| Code generator input: `.genmodel` and Cambium's evolution manifest | `codegen` | Partly | A draft manifest format (ADR 0042, proposed): Sapwood for Java writes it, and `generateFamily` reads it, checks every version's hash, generates the newest version's classes and embeds every version's metamodel. Open: Cambium's agreement on the format, families that require other families, and `.genmodel` input |
 | Objects brought back by undo or redo get their IDs back | `change`, `sync` | Done | Synchronized resources generate IDs and restore them on return; changes carry `"@id"` (ADR 0031) |
 
 ## Order of work
@@ -44,5 +44,5 @@ From the specification's open questions and carried over from phase 2:
 - **Bindery interface**: decided (December 2026). It lives in Bindery; Sapwood ships the storage handlers (ADR 0034).
 - **UTC on the wire**: decided (December 2026). Protocol messages write dates in UTC; the server's emfjson mapper is fixed to UTC (ADR 0034).
 - **Time zone of `EDate` literals**: decided (December 2026). UTC by default, and a `timeZone` option for files written by Java EMF in another zone (ADR 0028).
-- **Metamodel export format**: the evolution manifest's exact format, to be agreed with Cambium.
+- **Metamodel export format**: the evolution manifest's exact format, to be agreed with Cambium. ADR 0042 is the draft Sapwood builds against.
 - **EMF baseline**: how behavior changes in later Java EMF releases are tracked.
