@@ -31,6 +31,9 @@
     "@sapwood/core": "0.0.0",
     "@sapwood/change": "0.0.0"
   },
+  "devDependencies": {
+    "@sapwood/xmi": "0.0.0"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.test.json",

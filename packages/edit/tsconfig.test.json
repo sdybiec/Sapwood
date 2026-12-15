@@ -11,6 +11,9 @@
       ],
       "@sapwood/change": [
         "../change/src/index.ts"
+      ],
+      "@sapwood/xmi": [
+        "../xmi/src/index.ts"
       ]
     }
   },

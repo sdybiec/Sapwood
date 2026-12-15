@@ -1660,6 +1660,11 @@ final class ScenarioRunner {
               : diagnostic.getClass().getSimpleName().replaceAll("Exception$", "");
       return mapper.createObjectNode().put("diagnostic", kind);
     }
+    if (value instanceof RuntimeException thrown) {
+      // An exception carried as data, as a validation diagnostic carries the one a check threw:
+      // its text holds object identities, so only its kind is recorded, as for a step's error.
+      return mapper.createObjectNode().put("error", errorKind(thrown));
+    }
     if (value instanceof Collection<?> collection) {
       ArrayNode array = mapper.createArrayNode();
       collection.forEach(e -> array.add(encode(e)));

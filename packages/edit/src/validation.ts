@@ -4,6 +4,7 @@ import {
   EDataType,
   EFactory,
   EReference,
+  SapwoodError,
   type EList,
   type EObject,
   type EStructuralFeature,
@@ -45,6 +46,10 @@ export const EObjectDiagnosticCode = {
   REFERENCE_NOT_CONTAINED: 3,
   /** A proxy that cannot be resolved. */
   PROXY_UNRESOLVED: 4,
+  /** A reference with an opposite holds an object whose opposite does not point back. */
+  OPPOSITE_NOT_PAIRED: 16,
+  /** Checking the object failed, such as a proxy that resolves to an object of the wrong type. */
+  EXCEPTION: -1,
   /** Another object of the same resource, earlier in it, has the same ID. */
   ID_NOT_UNIQUE: 12,
   /** An earlier value of a reference with keys has the same key. */
@@ -127,7 +132,25 @@ export class Diagnostician {
   async validate(object: EObject): Promise<Diagnostic> {
     const children: Diagnostic[] = [];
     for (const each of [object, ...object.eAllContents()]) {
-      await this.#resolve(each);
+      try {
+        await this.#resolve(each);
+      } catch (e) {
+        // As recorded (`validation/wrong-type`), a failure while checking an object, such as a
+        // proxy that resolves to an object of the wrong type, is reported as an error that
+        // carries it, and the object's other checks are not made.
+        if (!(e instanceof SapwoodError)) {
+          throw e;
+        }
+        children.push({
+          severity: "error",
+          source: ECORE_DIAGNOSTIC_SOURCE,
+          code: EObjectDiagnosticCode.EXCEPTION,
+          message: `Checking ${label(each)} failed: ${e.message}`,
+          data: [each, e],
+          children: [],
+        });
+        continue;
+      }
       children.push(...this.#check(each));
     }
     const severity = children.reduce<Severity>((most, c) => (RANK[c.severity] > RANK[most] ? c.severity : most), "ok");
@@ -176,6 +199,26 @@ export class Diagnostician {
             EObjectDiagnosticCode.PROXY_UNRESOLVED,
             `The feature '${reference.name}' of ${label(object)} holds a proxy that cannot be resolved: ${String(value.eProxyURI())}`,
             [object, reference, value],
+          );
+        }
+      }
+    }
+    for (const reference of references) {
+      const opposite = reference.eOpposite;
+      if (opposite === null) {
+        continue;
+      }
+      for (const value of values(object, reference)) {
+        if (value.eIsProxy()) {
+          continue;
+        }
+        const back = value.eGet(opposite);
+        const paired = opposite.many ? (back as EList<EObject>).toArray().includes(object) : back === object;
+        if (!paired) {
+          error(
+            EObjectDiagnosticCode.OPPOSITE_NOT_PAIRED,
+            `The feature '${reference.name}' of ${label(object)} refers to ${label(value)}, whose '${opposite.name}' does not refer back`,
+            [object, reference, value, opposite],
           );
         }
       }

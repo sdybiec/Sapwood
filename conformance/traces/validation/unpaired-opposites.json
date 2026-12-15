@@ -1,0 +1,446 @@
+{
+  "scenario" : "validation/unpaired-opposites",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "a"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Library"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "a"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "a"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "b"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Library"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "b"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "b"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "books",
+          "featureID" : 1,
+          "oldValue" : {
+            "unnamed" : "Book",
+            "proxy" : "mem:/b.xmi#//@shelves.0/@books.0"
+          },
+          "newValue" : {
+            "ref" : "book"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "book"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "author",
+          "featureID" : 8,
+          "oldValue" : {
+            "unnamed" : "Writer",
+            "proxy" : "mem:/a.xmi#//@writers.1"
+          },
+          "newValue" : {
+            "ref" : "w2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "book"
+        },
+        {
+          "unnamed" : "Book",
+          "proxy" : "mem:/missing.xmi#//x"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "w2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "severity" : "error",
+        "source" : "org.eclipse.emf.ecore",
+        "code" : 0,
+        "data" : [
+          {
+            "ref" : "libA"
+          }
+        ],
+        "children" : [
+          {
+            "severity" : "error",
+            "source" : "org.eclipse.emf.ecore",
+            "code" : 4,
+            "data" : [
+              {
+                "ref" : "w1"
+              },
+              {
+                "uri" : "http://sapwood.example/conformance/library/1.0.0#//Writer/books"
+              },
+              {
+                "unnamed" : "Book",
+                "proxy" : "mem:/missing.xmi#//x"
+              }
+            ],
+            "children" : [ ]
+          },
+          {
+            "severity" : "error",
+            "source" : "org.eclipse.emf.ecore",
+            "code" : 16,
+            "data" : [
+              {
+                "ref" : "w1"
+              },
+              {
+                "uri" : "http://sapwood.example/conformance/library/1.0.0#//Writer/books"
+              },
+              {
+                "ref" : "book"
+              },
+              {
+                "uri" : "http://sapwood.example/conformance/library/1.0.0#//Book/author"
+              }
+            ],
+            "children" : [ ]
+          }
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "severity" : "error",
+        "source" : "org.eclipse.emf.ecore",
+        "code" : 0,
+        "data" : [
+          {
+            "ref" : "libB"
+          }
+        ],
+        "children" : [
+          {
+            "severity" : "error",
+            "source" : "org.eclipse.emf.ecore",
+            "code" : 16,
+            "data" : [
+              {
+                "ref" : "book"
+              },
+              {
+                "uri" : "http://sapwood.example/conformance/library/1.0.0#//Book/author"
+              },
+              {
+                "ref" : "w2"
+              },
+              {
+                "uri" : "http://sapwood.example/conformance/library/1.0.0#//Writer/books"
+              }
+            ],
+            "children" : [ ]
+          }
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "severity" : "error",
+        "source" : "org.eclipse.emf.ecore",
+        "code" : 0,
+        "data" : [
+          {
+            "ref" : "w1"
+          }
+        ],
+        "children" : [
+          {
+            "severity" : "error",
+            "source" : "org.eclipse.emf.ecore",
+            "code" : 4,
+            "data" : [
+              {
+                "ref" : "w1"
+              },
+              {
+                "uri" : "http://sapwood.example/conformance/library/1.0.0#//Writer/books"
+              },
+              {
+                "unnamed" : "Book",
+                "proxy" : "mem:/missing.xmi#//x"
+              }
+            ],
+            "children" : [ ]
+          },
+          {
+            "severity" : "error",
+            "source" : "org.eclipse.emf.ecore",
+            "code" : 16,
+            "data" : [
+              {
+                "ref" : "w1"
+              },
+              {
+                "uri" : "http://sapwood.example/conformance/library/1.0.0#//Writer/books"
+              },
+              {
+                "ref" : "book"
+              },
+              {
+                "uri" : "http://sapwood.example/conformance/library/1.0.0#//Book/author"
+              }
+            ],
+            "children" : [ ]
+          }
+        ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "severity" : "error",
+        "source" : "org.eclipse.emf.ecore",
+        "code" : 0,
+        "data" : [
+          {
+            "ref" : "book"
+          }
+        ],
+        "children" : [
+          {
+            "severity" : "error",
+            "source" : "org.eclipse.emf.ecore",
+            "code" : 16,
+            "data" : [
+              {
+                "ref" : "book"
+              },
+              {
+                "uri" : "http://sapwood.example/conformance/library/1.0.0#//Book/author"
+              },
+              {
+                "ref" : "w2"
+              },
+              {
+                "uri" : "http://sapwood.example/conformance/library/1.0.0#//Writer/books"
+              }
+            ],
+            "children" : [ ]
+          }
+        ]
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "libA" : {
+      "eClass" : "Library",
+      "container" : null,
+      "features" : {
+        "name" : "A",
+        "writers" : [
+          {
+            "ref" : "w1"
+          },
+          {
+            "ref" : "w2"
+          }
+        ]
+      }
+    },
+    "w1" : {
+      "eClass" : "Writer",
+      "container" : {
+        "ref" : "libA",
+        "feature" : "writers"
+      },
+      "features" : {
+        "books" : [
+          {
+            "ref" : "book"
+          },
+          {
+            "unnamed" : "Book",
+            "proxy" : "mem:/missing.xmi#//x"
+          }
+        ]
+      }
+    },
+    "w2" : {
+      "eClass" : "Writer",
+      "container" : {
+        "ref" : "libA",
+        "feature" : "writers"
+      },
+      "features" : { }
+    },
+    "libB" : {
+      "eClass" : "Library",
+      "container" : null,
+      "features" : {
+        "name" : "B",
+        "shelves" : [
+          {
+            "unnamed" : "Shelf"
+          }
+        ],
+        "writers" : [
+          {
+            "ref" : "wb"
+          }
+        ]
+      }
+    },
+    "book" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : null,
+        "feature" : "books"
+      },
+      "features" : {
+        "title" : "T",
+        "shelf" : {
+          "unnamed" : "Shelf"
+        },
+        "author" : {
+          "ref" : "w2"
+        }
+      }
+    },
+    "wb" : {
+      "eClass" : "Writer",
+      "container" : {
+        "ref" : "libB",
+        "feature" : "writers"
+      },
+      "features" : { }
+    }
+  },
+  "resources" : {
+    "a" : {
+      "uri" : "mem:/a.xmi",
+      "contents" : [
+        {
+          "ref" : "libA"
+        }
+      ]
+    },
+    "b" : {
+      "uri" : "mem:/b.xmi",
+      "contents" : [
+        {
+          "ref" : "libB"
+        }
+      ]
+    }
+  }
+}

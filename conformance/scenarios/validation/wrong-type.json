@@ -1,0 +1,62 @@
+{
+  "id": "validation/wrong-type",
+  "level": 3,
+  "requires": "edit",
+  "description": "A reference whose proxy resolves to an object of another class than the reference's type: a library's featured book names a writer in another document. Resolving it fails as WrongType and leaves the proxy in place. Validation, which resolves proxies, reports it as an error on the object.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "a",
+      "uri": "mem:/a.xmi"
+    },
+    {
+      "op": "createResource",
+      "as": "b",
+      "uri": "mem:/b.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "a",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"A\" featured=\"b.xmi#//@writers.0\"/>"
+      ],
+      "names": {
+        "libA": "/"
+      }
+    },
+    {
+      "op": "loadXmi",
+      "resource": "b",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<library:Library xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:library=\"http://sapwood.example/conformance/library/1.0.0\" name=\"B\">",
+        "  <writers/>",
+        "</library:Library>"
+      ],
+      "names": {
+        "libB": "/",
+        "wb": "//@writers.0"
+      }
+    },
+    {
+      "op": "resolveAll",
+      "resource": "a"
+    },
+    {
+      "op": "get",
+      "target": "libA",
+      "feature": "featured"
+    },
+    {
+      "op": "validate",
+      "target": "libA"
+    },
+    {
+      "op": "get",
+      "target": "libA",
+      "feature": "featured"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { xmiSteps } from "../../xmi/test/xmi-steps.js";
 import { defineConformanceTests } from "../../core/test/conformance/harness.js";
 import type { Step, StepContext } from "../../core/test/conformance/runner.js";
 import type { EObject, EStructuralFeature } from "@sapwood/core";
@@ -100,6 +101,8 @@ function command(step: Step, context: StepContext): Command {
 }
 
 defineConformanceTests("edit", {
+  // Scenarios that build their models from XMI documents, such as two that refer to each other.
+  ...xmiSteps,
   command: (step, context) => {
     const made = command(step, context);
     const name = step["as"] as string;
