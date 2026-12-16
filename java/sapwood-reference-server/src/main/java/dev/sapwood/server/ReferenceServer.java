@@ -52,6 +52,9 @@ import org.java_websocket.server.WebSocketServer;
 public final class ReferenceServer extends WebSocketServer {
   private final ObjectMapper mapper = new ObjectMapper();
   private final Workspace workspace;
+  /** With {@code -Dsapwood.trace=true}, the server prints every connection and message to stderr. */
+  private static final boolean TRACE = Boolean.getBoolean("sapwood.trace");
+
   private final Map<WebSocket, Set<String>> subscriptions = new HashMap<>();
   private final Map<WebSocket, String> clients = new HashMap<>();
   private final AtomicInteger nextClient = new AtomicInteger(1);
@@ -89,6 +92,9 @@ public final class ReferenceServer extends WebSocketServer {
 
   @Override
   public synchronized void onOpen(WebSocket connection, ClientHandshake handshake) {
+    if (TRACE) {
+      System.err.println("trace: connected client-" + nextClient.get());
+    }
     subscriptions.put(connection, new LinkedHashSet<>());
     clients.put(connection, "client-" + nextClient.getAndIncrement());
   }
@@ -113,6 +119,9 @@ public final class ReferenceServer extends WebSocketServer {
 
   @Override
   public synchronized void onMessage(WebSocket connection, String text) {
+    if (TRACE) {
+      System.err.println("trace: <- " + clients.get(connection) + " " + text.substring(0, Math.min(80, text.length())));
+    }
     JsonNode message;
     try {
       message = mapper.readTree(text);
@@ -469,12 +478,19 @@ public final class ReferenceServer extends WebSocketServer {
   }
 
   private void send(WebSocket connection, JsonNode message) {
+    if (TRACE) {
+      System.err.println("trace: -> " + clients.get(connection) + " " + message.path("type").asText());
+    }
     if (connection.isOpen()) {
       try {
         connection.send(mapper.writeValueAsString(message));
       } catch (IOException e) {
         throw new UncheckedIOException(e);
       }
+    } else {
+      // A dropped answer leaves the client waiting: say so where it can be seen.
+      System.err.println("dropped a " + message.path("type").asText() + " message to " + clients.get(connection)
+          + ": the connection is " + connection.getReadyState());
     }
   }
 

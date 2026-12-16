@@ -5,6 +5,7 @@ import static dev.sapwood.server.ShelfEvolution.V1_1;
 import static dev.sapwood.server.ShelfEvolution.V2;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.fail;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -56,6 +57,18 @@ class UpgradeTest {
   final class Client implements WebSocket.Listener {
     final BlockingQueue<JsonNode> received = new LinkedBlockingQueue<>();
     final StringBuilder partial = new StringBuilder();
+    volatile String closed;
+
+    @Override
+    public java.util.concurrent.CompletionStage<?> onClose(WebSocket webSocket, int statusCode, String reason) {
+      closed = "closed with " + statusCode + " " + reason;
+      return null;
+    }
+
+    @Override
+    public void onError(WebSocket webSocket, Throwable error) {
+      closed = "failed: " + error;
+    }
     final WebSocket socket =
         HttpClient.newHttpClient().newWebSocketBuilder().buildAsync(java.net.URI.create("ws://localhost:" + port + "/"), this).join();
 
@@ -81,7 +94,9 @@ class UpgradeTest {
 
     JsonNode next() throws InterruptedException {
       JsonNode message = received.poll(10, TimeUnit.SECONDS);
-      assertNotNull(message, "no message from the server");
+      if (message == null) {
+        fail("no message from the server" + (closed == null ? "" : " (the socket " + closed + ")") + "\n" + Diagnostics.threadDump());
+      }
       return message;
     }
 
