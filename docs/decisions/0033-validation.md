@@ -6,7 +6,7 @@ The specification asks for "an `EValidator` registry with multiplicity, type, co
 
 ## Decision
 
-- **In `@sapwood/edit`**, as the specification's package table places it: `Diagnostician`, `ValidatorRegistry`, `validate`, the `Diagnostic` type and the codes of the built-in checks (`EObjectDiagnosticCode`).
+- **In `@sapwood/edit`**, as the specification's package table placed it (moved to `@sapwood/validation` in December 2026, ADR 0047): `Diagnostician`, `ValidatorRegistry`, `validate`, the `Diagnostic` type and the codes of the built-in checks (`EObjectDiagnosticCode`).
 - **Asynchronous.** Java EMF's validation resolves the proxies an object holds, loading resources as needed, and replaces them in place. Sapwood resolves proxies asynchronously, so `validate` returns a promise. An object outside a resource set has nothing to resolve through; its proxies are reported.
 - **A diagnosis, as recorded** (`validation/multiplicity`, `validation/references`, `validation/ids-and-keys`, `validation/order`, on Java EMF 2.44.0):
   - The root has the object validated as its data, source `org.eclipse.emf.ecore`, code 0, and the severity of its most serious child. Every problem is a direct child, for the object and everything it contains, in content order.

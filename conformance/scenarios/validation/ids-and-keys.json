@@ -1,7 +1,7 @@
 {
   "id": "validation/ids-and-keys",
   "level": 3,
-  "requires": "edit",
+  "requires": "validation",
   "description": "IDs and keys: an object whose ID an earlier object of its resource also has is reported with that object (code 12); a value of a reference with keys whose key an earlier value also has is reported against the last such value (code 13). A missing key is a key like any other.",
   "metamodel": "metamodels/validation.ecore",
   "steps": [

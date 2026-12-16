@@ -432,7 +432,8 @@ The runtime ships as small, dependency-free ES modules under EPL-2.0, with perfo
 | `core` | Ecore bootstrap, EObject, EList, notifications, resources, URIs, emfjson | Browser, Node.js, workers |
 | `xmi` | XMI reader and writer | Browser, Node.js |
 | `change` | Change recorder, change model, transactions | Browser, Node.js |
-| `edit` | Editing domain, commands, command stack, validation | Browser, Node.js |
+| `edit` | Editing domain, commands, command stack | Browser, Node.js |
+| `validation` | Validation: built-in checks, constraints, `Diagnostic` trees | Browser, Node.js, workers |
 | `sync` | Sync client, local cache, pending queue | Browser |
 | `react`, `signals` | UI bindings | Browser |
 | `codegen` | Generator CLI and build plugins | Node.js |
@@ -480,7 +481,7 @@ The first two decisions shape phase 1 and should be settled before work starts.
 - [x] **Metamodel export**: decided (December 2026). Cambium's build exports a plain evolution manifest (model versions in order, each with its packages' `.ecore`, nsURI and hash), and the TypeScript generator reads it to build one npm package per model evolution. Neither side depends on the other's internal format (see Sharing metamodels).
 - [x] **Reference server scope**: decided (December 2026). A minimal standalone server for the conformance suite; EMF.cloud is met by the later Model Hub adapter, not by running the suite against its Java Model Server (ADR 0034).
 - [x] **Package boundaries**: decided (December 2026). The editing domain is a separate package, `@sapwood/edit`, as drafted here (ADR 0029, ADR 0034).
-- [ ] **Validation's package**: does validation stay in `@sapwood/edit`, or move to the core or a package of its own, since it needs only the core?
+- [x] **Validation's package**: decided (December 2026). Validation is a package of its own, `@sapwood/validation`, which depends only on the core (ADR 0047).
 - [x] **Bindery interface**: decided (December 2026). It lives in Bindery, on top of `@sapwood/core`; Sapwood ships the storage handlers Bindery's browser engines use (ADR 0034).
 - [x] **EMF baseline**: decided (December 2026). The oracle is pinned (Ecore 2.44.0, XMI 2.41.0, Change 2.18.0, Edit 2.25.0, Common 2.47.0); a weekly canary re-records the traces on the newest releases and fails on any behavior change, and a newer behavior becomes the baseline through a pull request that bumps the pins (ADR 0046).
 - [x] **Decimal type** for `EBigDecimal`: a minimal built-in `Decimal` in the core (ADR 0014).

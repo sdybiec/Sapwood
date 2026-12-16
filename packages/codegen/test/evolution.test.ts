@@ -20,6 +20,7 @@ const SHELF = at("../../../conformance/metamodels/evolution/shelf.evolution.json
 const LIBRARY = at("../../../conformance/metamodels/cambium/library.evolution.json");
 // The same model as Cambium declares it: generated packages, each known by its .genmodel.
 const GENERATED_LIBRARY = at("../../../conformance/metamodels/cambium/library-generated.evolution.json");
+const SHARED_GENMODEL = at("../../../conformance/metamodels/cambium-shared/library.evolution.json");
 
 /** Every `.ts` file under `dir`, by its path relative to it. */
 async function written(dir: string): Promise<string[]> {
@@ -110,6 +111,14 @@ describe("an evolution generated from its manifest", () => {
 
   it("is what the generator writes for a model whose packages are known by their .genmodel", async () => {
     await checkGenerated(GENERATED_LIBRARY, at("./generated/cambium-library-genmodel"));
+  });
+
+  it("reads each of the packages one .genmodel holds, linked to each other, with Java's hashes", async () => {
+    // Cambium's Library 2.3.0 bundle keeps Library and its dependent Person 1.1.1 in one .genmodel.
+    const evolution = await readEvolution(SHARED_GENMODEL);
+    const packages = evolution.models[0]?.packages ?? [];
+    expect(packages.map((each) => each.pkg.nsURI)).toEqual(["http://www.humanfactor.com/Library/2.3.0", "http://www.humanfactor.com/Person/1.1.1"]);
+    expect(packages[0]?.pkg).not.toBe(packages[1]?.pkg);
   });
 
   it("generates a .genmodel's package with its settings and the same metamodel as its .ecore", async () => {

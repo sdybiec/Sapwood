@@ -12,15 +12,18 @@ import com.humanfactor.emf.emodel.EModelFactory;
 import com.humanfactor.emf.emodel.EPackageEvolution;
 import com.humanfactor.emf.emodel.GeneratedEPackageDescriptor;
 import com.humanfactor.emf.upgrade.VersionIdentifier;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import org.eclipse.emf.common.util.URI;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 /** The evolution manifest is Cambium's evolution written out (ADR 0042). */
 class EvolutionManifestTest {
   private static final Path CAMBIUM = Path.of("../../conformance/metamodels/cambium").toAbsolutePath().normalize();
+  private static final Path SHARED = Path.of("../../conformance/metamodels/cambium-shared").toAbsolutePath().normalize();
   private static final Path SHELF = Path.of("../../conformance/metamodels/evolution").toAbsolutePath().normalize();
   private static final Map<String, String> FILES = Map.of("Library", "library.ecore", "Person", "person.ecore");
 
@@ -54,6 +57,77 @@ class EvolutionManifestTest {
     }
     evolution.getModels().add(model);
     return evolution;
+  }
+
+  /** An evolution of one model version whose generated packages are given as {@code id, version, nsURI, genmodel URI}. */
+  static EModelEvolution generated(String version, String[]... packages) throws Exception {
+    EModelFactory factory = EModelFactory.eINSTANCE;
+    EModelEvolution evolution = factory.createEModelEvolution();
+    EModel model = factory.createEModel();
+    model.setVersionId(new VersionIdentifier(version));
+    for (String[] each : packages) {
+      EPackageEvolution lineage = factory.createEPackageEvolution();
+      lineage.setPackageId(each[0]);
+      GeneratedEPackageDescriptor descriptor = factory.createGeneratedEPackageDescriptor();
+      descriptor.setVersionId(new VersionIdentifier(each[1]));
+      descriptor.setNsURI(each[2]);
+      descriptor.setGenModelURI(URI.createURI(each[3]));
+      lineage.getGeneratedEPackageDescriptors().add(descriptor);
+      evolution.getPackageEvolutions().add(lineage);
+      model.getDependentEPackages().add(descriptor);
+    }
+    evolution.getModels().add(model);
+    return evolution;
+  }
+
+  /** Library 2.3.0 as Cambium's test bundle has it: Library and Person 1.1.1 in one .genmodel. */
+  static EModelEvolution sharedGenModel() throws Exception {
+    String genModel = URI.createFileURI(SHARED.resolve("Library/2.3.0/library.genmodel").toString()).toString();
+    return generated("2.3.0",
+        new String[] {"Library", "2.3.0", "http://www.humanfactor.com/Library/2.3.0", genModel},
+        new String[] {"Person", "1.1.1", "http://www.humanfactor.com/Person/1.1.1", genModel});
+  }
+
+  @Test
+  void writesTheCommittedManifestOfOneGenModelWithTwoPackages() throws Exception {
+    JsonNode committed = new ObjectMapper().readTree(SHARED.resolve("library.evolution.json").toFile());
+    assertEquals(committed, EvolutionManifest.of(sharedGenModel(), SHARED));
+  }
+
+  @Test
+  void copiesPackagesFromAJarBesideTheManifest(@TempDir Path dir) throws Exception {
+    // Library 2.4.0 and Person 1.1.0 in a jar, under Cambium's model/<host>/<Model>/<version>/ layout.
+    Path jar = dir.resolve("library-model.jar");
+    try (java.util.zip.ZipOutputStream zip = new java.util.zip.ZipOutputStream(Files.newOutputStream(jar))) {
+      for (String file : List.of("Library/2.4.0/library.genmodel", "Library/2.4.0/library.ecore",
+          "Person/1.1.0/person.genmodel", "Person/1.1.0/person.ecore")) {
+        zip.putNextEntry(new java.util.zip.ZipEntry("model/www.humanfactor.com/" + file));
+        zip.write(Files.readAllBytes(CAMBIUM.resolve(file)));
+        zip.closeEntry();
+      }
+    }
+    String inJar = "archive:" + URI.createFileURI(jar.toString()) + "!/model/www.humanfactor.com/";
+    EModelEvolution evolution = generated("2.4.0",
+        new String[] {"Library", "2.4.0", "http://www.humanfactor.com/Library/2.4.0", inJar + "Library/2.4.0/library.genmodel"},
+        new String[] {"Person", "1.1.0", "http://www.humanfactor.com/Person/1.1.0", inJar + "Person/1.1.0/person.genmodel"});
+
+    Path out = dir.resolve("out/library.evolution.json");
+    Files.createDirectories(out.getParent());
+    EvolutionManifest.write(evolution, out);
+
+    JsonNode packages = new ObjectMapper().readTree(out.toFile()).get("models").get(0).get("packages");
+    assertEquals("model/www.humanfactor.com/Library/2.4.0/library.genmodel", packages.get(0).get("genmodel").asText());
+    assertEquals("model/www.humanfactor.com/Person/1.1.0/person.genmodel", packages.get(1).get("genmodel").asText());
+    // The same hashes as the files read from disk, and every file the .genmodels name is copied.
+    JsonNode onDisk = EvolutionManifest.of(generatedLibrary(), CAMBIUM).get("models").get(0).get("packages");
+    assertEquals(onDisk.get(0).get("hash"), packages.get(0).get("hash"));
+    assertEquals(onDisk.get(1).get("hash"), packages.get(1).get("hash"));
+    for (String file : List.of("Library/2.4.0/library.genmodel", "Library/2.4.0/library.ecore",
+        "Person/1.1.0/person.genmodel", "Person/1.1.0/person.ecore")) {
+      Path copy = out.getParent().resolve("model/www.humanfactor.com/" + file);
+      assertTrue(Files.exists(copy), copy.toString());
+      assertEquals(Files.readString(CAMBIUM.resolve(file)), Files.readString(copy));
+    }
   }
 
   @Test

@@ -13,23 +13,31 @@ import com.humanfactor.emf.emodel.Migrator;
 import com.humanfactor.emf.emodel.ResourceDescriptor;
 import com.humanfactor.emf.emodel.VersionedEPackageDescriptor;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.function.Function;
 import org.eclipse.emf.codegen.ecore.genmodel.GenModel;
 import org.eclipse.emf.codegen.ecore.genmodel.GenModelPackage;
 import org.eclipse.emf.codegen.ecore.genmodel.GenPackage;
+import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EcorePackage;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
+import org.eclipse.emf.ecore.resource.URIConverter;
+import org.eclipse.emf.ecore.resource.impl.ExtensibleURIConverterImpl;
 import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
 import org.eclipse.emf.ecore.xmi.impl.EcoreResourceFactoryImpl;
 import org.eclipse.emf.ecore.util.EcoreUtil;
@@ -56,6 +64,20 @@ public final class EvolutionManifest {
 
   /** The manifest of {@code evolution}, with paths relative to {@code manifestDir}. */
   public static ObjectNode of(EModelEvolution evolution, Path manifestDir) {
+    return build(evolution, manifestDir, new TreeMap<>());
+  }
+
+  /**
+   * Builds the manifest and gathers, in {@code copies}, the files it names that are not on disk:
+   * a package Cambium reads from a jar or a {@code platform:/plugin} bundle is named by its path
+   * inside that container, under {@code manifestDir}, and {@link #write} copies it there, so the
+   * manifest's folder holds every file it names and their relative references keep working.
+   */
+  private static ObjectNode build(EModelEvolution evolution, Path manifestDir, Map<String, URI> copies) {
+    return build(evolution, manifestDir, copies, converter(evolution));
+  }
+
+  private static ObjectNode build(EModelEvolution evolution, Path manifestDir, Map<String, URI> copies, URIConverter converter) {
     List<EModel> models = new ArrayList<>(evolution.getModels());
     if (models.isEmpty()) {
       throw new IllegalArgumentException("the evolution has no model versions");
@@ -86,6 +108,7 @@ public final class EvolutionManifest {
       ArrayNode packages = version.putArray("packages");
       Set<String> held = new HashSet<>();
       ResourceSet resourceSet = genModelResourceSet();
+      resourceSet.setURIConverter(converter);
       List<EPackage> loaded = new ArrayList<>();
       for (VersionedEPackageDescriptor descriptor : model.getDependentEPackages()) {
         String kind;
@@ -93,14 +116,19 @@ public final class EvolutionManifest {
         EPackage pkg;
         if (descriptor instanceof DynamicEPackageDescriptor dynamic) {
           kind = "ecore";
-          file = Path.of(dynamic.getEcoreFileURI().toFileString());
           pkg = descriptor.getEPackage();
+          file = located(dynamic.getEcoreFileURI(), base, copies, converter);
         } else if (descriptor instanceof GeneratedEPackageDescriptor generated && generated.getGenModelURI() != null) {
           // A generated package is described by its .genmodel; its metamodel is the .ecore the
           // .genmodel names, read in one resource set with the model version's other files.
           kind = "genmodel";
-          file = Path.of(fileOf(generated.getGenModelURI()));
+          mapBundle(generated, converter);
           pkg = genModelPackage(generated, resourceSet);
+          file = located(generated.getGenModelURI(), base, copies, converter);
+          // The .ecore files the .genmodel names travel with it.
+          for (Resource ecore : genModelEcores(generated, resourceSet)) {
+            located(ecore.getURI(), base, copies, converter);
+          }
         } else {
           throw new IllegalArgumentException("version " + model.getVersionId() + " of " + packageId(descriptor)
               + " has neither an .ecore file nor a .genmodel");
@@ -132,8 +160,18 @@ public final class EvolutionManifest {
 
   /** Writes the manifest of {@code evolution} to {@code out}, with paths relative to its folder. */
   public static void write(EModelEvolution evolution, Path out) {
-    ObjectNode manifest = of(evolution, out.toAbsolutePath().getParent());
+    Path dir = out.toAbsolutePath().getParent();
+    Map<String, URI> copies = new TreeMap<>();
+    URIConverter converter = converter(evolution);
+    ObjectNode manifest = build(evolution, dir, copies, converter);
     try {
+      for (Map.Entry<String, URI> copy : copies.entrySet()) {
+        Path target = dir.resolve(copy.getKey());
+        Files.createDirectories(target.getParent());
+        try (InputStream in = converter.createInputStream(copy.getValue())) {
+          Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);
+        }
+      }
       Files.writeString(out, new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT).writeValueAsString(manifest) + "\n");
     } catch (IOException e) {
       throw new UncheckedIOException(e);
@@ -195,11 +233,112 @@ public final class EvolutionManifest {
     throw new IllegalArgumentException(descriptor.getGenModelURI() + " has no package " + descriptor.getNsURI());
   }
 
-  private static String fileOf(org.eclipse.emf.common.util.URI uri) {
-    if (!uri.isFile()) {
-      throw new IllegalArgumentException("not a file: " + uri);
+  /**
+   * Where the manifest finds the file at {@code uri}: a file on disk where it is, and a file in a
+   * jar ({@code archive:} or {@code jar:}) or a bundle ({@code platform:/plugin} or
+   * {@code platform:/resource}) at its path inside that container, under {@code base}, recorded in
+   * {@code copies}. Two different files at the same path are refused.
+   */
+  private static Path located(URI uri, Path base, Map<String, URI> copies, URIConverter converter) {
+    URI normalized = converter.normalize(uri);
+    if (normalized.isFile()) {
+      return Path.of(normalized.toFileString());
     }
-    return uri.toFileString();
+    String inside = insideContainer(normalized);
+    if (inside == null) {
+      throw new IllegalArgumentException("cannot place " + uri + " beside the manifest: it is neither a file, nor in a jar or a bundle");
+    }
+    URI earlier = copies.putIfAbsent(inside, normalized);
+    if (earlier != null && !earlier.equals(normalized)) {
+      throw new IllegalArgumentException(uri + " and " + earlier + " would both be copied to " + inside);
+    }
+    return base.resolve(inside);
+  }
+
+  /**
+   * A converter that reads what Cambium reads: standalone, Cambium makes {@code platform:/plugin}
+   * URIs resolvable through the URI map of the resource set it loads packages into, so that map is
+   * taken over, with the global one, from the resource sets the evolution's packages are in.
+   */
+  private static URIConverter converter(EModelEvolution evolution) {
+    URIConverter converter = new ExtensibleURIConverterImpl();
+    converter.getURIMap().putAll(URIConverter.URI_MAP);
+    List<ResourceSet> sources = new ArrayList<>();
+    if (evolution.eResource() != null && evolution.eResource().getResourceSet() != null) {
+      sources.add(evolution.eResource().getResourceSet());
+    }
+    for (EModel model : evolution.getModels()) {
+      for (VersionedEPackageDescriptor descriptor : model.getDependentEPackages()) {
+        if (descriptor instanceof DynamicEPackageDescriptor) {
+          EPackage pkg = descriptor.getEPackage();
+          if (pkg != null && pkg.eResource() != null && pkg.eResource().getResourceSet() != null) {
+            sources.add(pkg.eResource().getResourceSet());
+          }
+        }
+      }
+    }
+    for (ResourceSet source : sources) {
+      converter.getURIMap().putAll(source.getURIConverter().getURIMap());
+    }
+    return converter;
+  }
+
+  /**
+   * Makes the {@code platform:/plugin/<bundle>/} of a generated package's {@code .genmodel}
+   * readable when nothing maps it yet: the bundle is the jar or folder the package's generated
+   * class was loaded from.
+   */
+  private static void mapBundle(GeneratedEPackageDescriptor descriptor, URIConverter converter) {
+    URI genModel = descriptor.getGenModelURI();
+    if (!genModel.isPlatformPlugin() || genModel.segmentCount() < 2) {
+      return;
+    }
+    URI bundle = URI.createPlatformPluginURI(genModel.segment(1) + "/", false);
+    if (!converter.normalize(bundle).equals(bundle)) {
+      return;
+    }
+    EPackage pkg = descriptor.getEPackage();
+    java.security.CodeSource source = pkg == null ? null : pkg.getClass().getProtectionDomain().getCodeSource();
+    if (source == null || source.getLocation() == null) {
+      return;
+    }
+    URI location = URI.createURI(source.getLocation().toString());
+    URI root = location.isFile() && location.toFileString().endsWith(".jar")
+        ? URI.createURI("archive:" + location + "!/")
+        : (location.hasTrailingPathSeparator() ? location : location.appendSegment(""));
+    converter.getURIMap().put(bundle, root);
+  }
+
+  /** The path of a jar's or a bundle's file inside its container, or null for any other URI. */
+  private static String insideContainer(URI uri) {
+    String text = uri.toString();
+    int bang = text.lastIndexOf("!/");
+    if ((uri.isArchive() || "jar".equals(uri.scheme())) && bang >= 0) {
+      return text.substring(bang + 2);
+    }
+    if (uri.isPlatformPlugin() || uri.isPlatformResource()) {
+      // platform:/plugin/<bundle>/<path>: the segments after the bundle's name.
+      List<String> segments = uri.segmentsList();
+      return segments.size() > 2 ? String.join("/", segments.subList(2, segments.size())) : null;
+    }
+    return null;
+  }
+
+  /** The resources of the {@code .ecore} files that a generated descriptor's {@code .genmodel} names. */
+  private static Set<Resource> genModelEcores(GeneratedEPackageDescriptor descriptor, ResourceSet resourceSet) {
+    Set<Resource> ecores = new LinkedHashSet<>();
+    Resource resource = resourceSet.getResource(descriptor.getGenModelURI(), true);
+    for (EObject object : resource.getContents()) {
+      if (object instanceof GenModel genModel) {
+        for (GenPackage genPackage : genModel.getAllGenPackagesWithClassifiers()) {
+          EPackage pkg = genPackage.getEcorePackage();
+          if (pkg != null && pkg.eResource() != null && pkg.eResource() != resource) {
+            ecores.add(pkg.eResource());
+          }
+        }
+      }
+    }
+    return ecores;
   }
 
   private static String packageId(VersionedEPackageDescriptor descriptor) {

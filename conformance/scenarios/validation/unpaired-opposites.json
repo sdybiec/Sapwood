@@ -1,7 +1,7 @@
 {
   "id": "validation/unpaired-opposites",
   "level": 3,
-  "requires": "edit",
+  "requires": "validation",
   "description": "Two documents that refer to each other, written so that their references disagree: a writer lists a book whose author is another writer. Each reference is a proxy while its document is loaded alone, and resolving it sets no opposite. Validation reports, on each side, the reference whose opposite does not point back (code 16), after the proxies that cannot be resolved (code 4).",
   "metamodel": "metamodels/library.ecore",
   "steps": [

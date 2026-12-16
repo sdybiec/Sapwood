@@ -1,7 +1,7 @@
 {
   "id": "validation/multiplicity",
   "level": 3,
-  "requires": "edit",
+  "requires": "validation",
   "description": "The multiplicity check: a required single-valued feature must be set, and a many-valued one must hold between its lower and upper bound of values. An empty string counts as set. Each failing feature is one child of the diagnosis, in feature order.",
   "metamodel": "metamodels/validation.ecore",
   "steps": [

@@ -80,25 +80,30 @@ export async function readEvolution(manifestPath: string): Promise<{ manifest: E
   // One resource set, so that a reference from one package's file to another's resolves.
   const resourceSet = new ResourceSet();
   const genModels = new Map<string, GenModelInput>();
-  /** Each entry's package and settings, by the file the entry names. */
+  /**
+   * Each entry's package and settings, by the file the entry names and, for a .genmodel, which can
+   * hold several packages, the entry's nsURI as well.
+   */
   const read = new Map<string, { pkg: EPackage; options: GenerateOptions }>();
   const fileOf = (entry: ManifestPackage): string => {
     const file = entry.genmodel ?? entry.ecore;
     if (file === undefined || (entry.genmodel !== undefined && entry.ecore !== undefined)) {
       throw new Error(`${manifest.name}: ${entry.packageId} ${entry.version} must name either an .ecore file or a .genmodel`);
     }
-    return `${entry.genmodel === undefined ? "ecore" : "genmodel"}:${resolve(dirname(manifestPath), file)}`;
+    return resolve(dirname(manifestPath), file);
   };
+  const keyOf = (entry: ManifestPackage): string =>
+    entry.genmodel === undefined ? `ecore:${fileOf(entry)}` : `genmodel:${fileOf(entry)}#${entry.nsURI}`;
   for (const model of manifest.models) {
     if (model.packages.length === 0) {
       throw new Error(`${manifest.name} ${model.version} lists no package`);
     }
     for (const entry of model.packages) {
-      const key = fileOf(entry);
+      const key = keyOf(entry);
       if (read.has(key)) {
         continue;
       }
-      const path = key.slice(key.indexOf(":") + 1);
+      const path = fileOf(entry);
       if (entry.genmodel !== undefined) {
         const input = genModels.get(path) ?? (await readGenModel(path, resourceSet));
         genModels.set(path, input);
@@ -123,8 +128,8 @@ export async function readEvolution(manifestPath: string): Promise<{ manifest: E
   for (const model of manifest.models) {
     const packages: EvolutionPackage[] = [];
     for (const entry of model.packages) {
-      const key = fileOf(entry);
-      const path = key.slice(key.indexOf(":") + 1);
+      const key = keyOf(entry);
+      const path = fileOf(entry);
       const { pkg, options } = read.get(key) as { pkg: EPackage; options: GenerateOptions };
       const label = `${manifest.name} ${model.version}, ${entry.packageId} ${entry.version}`;
       if (pkg.nsURI !== entry.nsURI) {
