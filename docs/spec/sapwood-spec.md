@@ -482,7 +482,7 @@ The first two decisions shape phase 1 and should be settled before work starts.
 - [x] **Package boundaries**: decided (December 2026). The editing domain is a separate package, `@sapwood/edit`, as drafted here (ADR 0029, ADR 0034).
 - [ ] **Validation's package**: does validation stay in `@sapwood/edit`, or move to the core or a package of its own, since it needs only the core?
 - [x] **Bindery interface**: decided (December 2026). It lives in Bindery, on top of `@sapwood/core`; Sapwood ships the storage handlers Bindery's browser engines use (ADR 0034).
-- [ ] **EMF baseline**: which Java EMF release is the oracle, and how are its behavior changes tracked?
+- [x] **EMF baseline**: decided (December 2026). The oracle is pinned (Ecore 2.44.0, XMI 2.41.0, Change 2.18.0, Edit 2.25.0, Common 2.47.0); a weekly canary re-records the traces on the newest releases and fails on any behavior change, and a newer behavior becomes the baseline through a pull request that bumps the pins (ADR 0046).
 - [x] **Decimal type** for `EBigDecimal`: a minimal built-in `Decimal` in the core (ADR 0014).
 - [ ] **OCL**: leave out, or evaluate a TypeScript OCL engine as a later add-on?
 - [ ] **Governance**: when, if ever, to propose Sapwood to Eclipse EMF Cloud.

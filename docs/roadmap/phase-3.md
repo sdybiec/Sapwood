@@ -45,4 +45,4 @@ From the specification's open questions and carried over from phase 2:
 - **UTC on the wire**: decided (December 2026). Protocol messages write dates in UTC; the server's emfjson mapper is fixed to UTC (ADR 0034).
 - **Time zone of `EDate` literals**: decided (December 2026). UTC by default, and a `timeZone` option for files written by Java EMF in another zone (ADR 0028).
 - **Metamodel export format**: settled in ADR 0042 (December 2026). Cambium's build writes the manifest and ships it in the model's artifact; what remains is building it on both sides.
-- **EMF baseline**: how behavior changes in later Java EMF releases are tracked.
+- **EMF baseline**: decided (December 2026). Pinned, with a weekly canary on the newest releases; a newer behavior becomes the baseline (ADR 0046).

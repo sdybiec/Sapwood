@@ -19,11 +19,14 @@
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <!-- The Java EMF release used as the conformance oracle. -->
+    <!-- The Java EMF release used as the conformance oracle (ADR 0046). The weekly canary,
+         emf-canary.sh, overrides these with the newest releases. -->
     <emf.ecore.version>2.44.0</emf.ecore.version>
     <emf.xmi.version>2.41.0</emf.xmi.version>
     <emf.change.version>2.18.0</emf.change.version>
     <emf.edit.version>2.25.0</emf.edit.version>
+    <!-- Pinned too, so the oracle does not depend on which module's choice Maven meets first. -->
+    <emf.common.version>2.47.0</emf.common.version>
     <jackson.version>2.18.2</jackson.version>
     <emfjson.version>2.3.0</emfjson.version>
     <junit.version>5.11.4</junit.version>
@@ -32,4 +35,14 @@
     <cambium.version>2.1.1</cambium.version>
     <slf4j.version>2.0.13</slf4j.version>
   </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.eclipse.emf</groupId>
+        <artifactId>org.eclipse.emf.common</artifactId>
+        <version>${emf.common.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
 </project>

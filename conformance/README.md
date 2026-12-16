@@ -22,6 +22,8 @@ deviations.md                    accepted differences, each with its reason
 
 ## Recording traces
 
+The traces are recorded on a pinned Java EMF release, the baseline, set in `java/pom.xml` (ADR 0046). The weekly `EMF canary` workflow runs `java/emf-canary.sh`, which re-records every trace on the newest releases without changing the pins and fails, listing the traces, if any trace changes beyond the `oracle` line that names the release. To move the baseline, bump the pins, re-record, change Sapwood to match, and add a row to ADR 0046's log.
+
 Traces are recorded by the Java harness in `java/sapwood-conformance-harness` and committed, so the TypeScript suite runs without a JVM:
 
 ```bash
