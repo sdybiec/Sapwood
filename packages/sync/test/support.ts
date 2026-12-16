@@ -48,6 +48,7 @@ export function make(className: string, values: Record<string, unknown> = {}): E
 export class ScriptedTransport implements Transport {
   readonly sent: Record<string, JsonValue>[] = [];
   #listener: ((text: string) => void) | null = null;
+  #closed: (() => void) | null = null;
   closed = false;
 
   send(text: string): void {
@@ -58,8 +59,18 @@ export class ScriptedTransport implements Transport {
     this.#listener = listener;
   }
 
+  onClose(listener: () => void): void {
+    this.#closed = listener;
+  }
+
   close(): void {
     this.closed = true;
+  }
+
+  /** The connection is lost: the client hears that it closed. */
+  drop(): void {
+    this.closed = true;
+    this.#closed?.();
   }
 
   deliver(message: ServerMessage): void {

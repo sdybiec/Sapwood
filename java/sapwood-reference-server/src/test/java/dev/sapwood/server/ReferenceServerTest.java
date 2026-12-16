@@ -324,6 +324,9 @@ class ReferenceServerTest {
     assertEquals(2, delta.get("version").asInt());
     assertEquals(1, delta.get("changes").size());
     assertEquals(2, delta.get("changes").get(0).get("version").asInt());
+    // Each change carries the transaction ID its client gave it, so a client that lost its
+    // connection finds its own (ADR 0045).
+    assertEquals("t2", delta.get("changes").get(0).get("transaction").asText());
 
     assertEquals("snapshot", b.open(7).get("type").asText());
   }

@@ -18,8 +18,12 @@ import {
 } from "@sapwood/core";
 import type { ClientMessage, RejectReason, ServerMessage, Transport, UpgradeReport } from "./protocol.js";
 
-/** Why a command left the pending queue without reaching the server. */
-export type DropReason = "cannot-execute" | RejectReason | "retries";
+/**
+ * Why a command left the pending queue without reaching the server. `unconfirmed`: it was on its
+ * way when the connection was lost, and the server, answering with its whole document, could not
+ * say whether it applied it (ADR 0045).
+ */
+export type DropReason = "cannot-execute" | RejectReason | "retries" | "unconfirmed";
 
 /** A command the client gave up on: reported so the application can tell the user. */
 export interface DroppedCommand {
@@ -34,6 +38,11 @@ export interface SyncClientOptions {
   onError?: (message: string) => void;
   /** How often a command rejected as a conflict is re-executed and sent again. Default 3. */
   maxRetries?: number;
+  /**
+   * Starts every transaction ID this client sends, so that the server's history tells this
+   * client's changes from others'. Default: a random UUID.
+   */
+  clientId?: string;
 }
 
 /** Options for {@link SyncClient.open}. */
@@ -88,7 +97,9 @@ export function changeURI(uri: string): string {
  * commands re-executed on top (ADR 0031).
  */
 export class SyncClient {
-  readonly #transport: Transport;
+  /** The connection, or null while the client works offline. */
+  #transport: Transport | null = null;
+  readonly #clientId: string;
   readonly #resourceSet: ResourceSet;
   readonly #options: SyncClientOptions;
   readonly #resources = new Map<string, SyncedResource>();
@@ -98,14 +109,74 @@ export class SyncClient {
   #documents = 0;
 
   constructor(transport: Transport, resourceSet: ResourceSet, options: SyncClientOptions = {}) {
-    this.#transport = transport;
     this.#resourceSet = resourceSet;
     this.#options = options;
-    transport.onMessage((text) => this.#receive(text));
+    this.#clientId = options.clientId ?? randomId();
+    this.#attach(transport);
   }
 
   get resourceSet(): ResourceSet {
     return this.#resourceSet;
+  }
+
+  /** Whether the client has a connection. Without one, commands still execute and wait in the queue. */
+  get connected(): boolean {
+    return this.#transport !== null;
+  }
+
+  /**
+   * Closes the connection and works offline: commands still execute locally and wait in their
+   * resources' queues until {@link reconnect}. A transport that tells the client it closed has the
+   * same effect.
+   */
+  disconnect(): void {
+    const transport = this.#transport;
+    if (transport === null) {
+      return;
+    }
+    this.#offline();
+    transport.close();
+  }
+
+  /**
+   * Continues over a new connection (ADR 0045). Each open resource is opened again from the last
+   * version the server confirmed; the server's changes since then are applied, a change of ours
+   * that the server took before the connection was lost is recognized by its transaction ID, and
+   * the pending commands are re-executed on top and sent.
+   */
+  reconnect(transport: Transport): void {
+    if (this.#transport !== null) {
+      throw new SapwoodError("IllegalState", "the client is connected: disconnect first");
+    }
+    this.#attach(transport);
+    for (const synced of [...this.#resources.values()]) {
+      synced.internalReconnect();
+    }
+  }
+
+  #attach(transport: Transport): void {
+    this.#transport = transport;
+    transport.onMessage((text) => {
+      if (this.#transport === transport) {
+        this.#receive(text);
+      }
+    });
+    transport.onClose?.(() => {
+      if (this.#transport === transport) {
+        this.#offline();
+      }
+    });
+  }
+
+  #offline(): void {
+    this.#transport = null;
+    for (const [uri, waiting] of [...this.#documentUpgrades]) {
+      this.#documentUpgrades.delete(uri);
+      waiting.reject(new SapwoodError("IllegalState", "the connection was lost"));
+    }
+    for (const synced of this.#resources.values()) {
+      synced.internalOffline();
+    }
   }
 
   /**
@@ -117,6 +188,7 @@ export class SyncClient {
       throw new SapwoodError("IllegalState", `the resource is already open: ${uri}`);
     }
     const synced = this.#follow(uri);
+    synced.internalOpenedWith(options.nsURI, options.hash);
     const opened = synced.internalWhenOpen();
     this.internalOpen(uri, options.nsURI, options.hash);
     return opened;
@@ -132,6 +204,9 @@ export class SyncClient {
     if (open !== undefined && open.pendingCount > 0) {
       throw new SapwoodError("IllegalState", `cannot upgrade a resource with pending commands: ${uri}`);
     }
+    if (this.#transport === null) {
+      throw new SapwoodError("IllegalState", `cannot upgrade offline: ${uri}`);
+    }
     const synced = open ?? this.#follow(uri);
     const upgraded = synced.internalWhenUpgraded();
     this.internalSend({ type: "upgrade", uri, ...(options.target === undefined ? {} : { target: options.target }) });
@@ -140,6 +215,9 @@ export class SyncClient {
 
   /** Asks the server to upgrade an emfjson document with IDs, which it gives back without keeping. */
   upgradeDocument(document: JsonValue, options: UpgradeOptions = {}): Promise<UpgradedDocument> {
+    if (this.#transport === null) {
+      return Promise.reject(new SapwoodError("IllegalState", "cannot upgrade a document offline"));
+    }
     this.#documents += 1;
     const uri = `upgrade:/document-${this.#documents}`;
     const upgraded = new Promise<UpgradedDocument>((resolve, reject) => this.#documentUpgrades.set(uri, { resolve, reject }));
@@ -159,7 +237,8 @@ export class SyncClient {
     for (const synced of [...this.#resources.values()]) {
       synced.close();
     }
-    this.#transport.close();
+    this.#transport?.close();
+    this.#transport = null;
   }
 
   /** @internal */
@@ -167,14 +246,15 @@ export class SyncClient {
    * Sends `open`, with the metamodel's hash when the namespace URI names a registered package: the
    * hash given, or the package's own, worked out once per package. @internal
    */
-  internalOpen(uri: string, nsURI: string | undefined, hash?: string): void {
+  internalOpen(uri: string, nsURI: string | undefined, hash?: string, version?: number): void {
+    const known = version === undefined ? {} : { version };
     if (nsURI === undefined) {
-      this.internalSend({ type: "open", uri });
+      this.internalSend({ type: "open", uri, ...known });
       return;
     }
     const pkg = this.#resourceSet.packageRegistry.getEPackage(nsURI);
     if (hash !== undefined || pkg === null) {
-      this.internalSend({ type: "open", uri, nsURI, ...(hash === undefined ? {} : { hash }) });
+      this.internalSend({ type: "open", uri, ...known, nsURI, ...(hash === undefined ? {} : { hash }) });
       return;
     }
     let hashed = this.#hashes.get(pkg);
@@ -182,17 +262,24 @@ export class SyncClient {
       hashed = metamodelHash(pkg);
       this.#hashes.set(pkg, hashed);
     }
-    void hashed.then((ours) => this.internalSend({ type: "open", uri, nsURI, hash: ours }));
+    const transport = this.#transport;
+    void hashed.then((ours) => {
+      // Sent only over the connection it was meant for: a reconnect opens the resource again.
+      if (this.#transport === transport) {
+        this.internalSend({ type: "open", uri, ...known, nsURI, hash: ours });
+      }
+    });
   }
 
+  /** Sends a message; offline, it is not sent, and reconnecting brings the resources back in step. */
   internalSend(message: ClientMessage): void {
-    this.#transport.send(JSON.stringify(message));
+    this.#transport?.send(JSON.stringify(message));
   }
 
   /** @internal */
   internalTransaction(): string {
     this.#transactions += 1;
-    return `t${this.#transactions}`;
+    return `${this.#clientId}:${this.#transactions}`;
   }
 
   /** @internal */
@@ -271,6 +358,13 @@ export class SyncedResource {
   #upgraded: { resolve: (upgraded: { resource: SyncedResource; report: UpgradeReport }) => void; reject: (error: Error) => void } | null = null;
   /** The version the server upgraded the resource to, while it is being opened again. */
   #reopening: string | null = null;
+  /** The namespace URI and hash it is opened with, to open it again after a reconnect. */
+  #nsURI: string | undefined;
+  #hash: string | undefined;
+  /** After a reconnect, until the server answers the open: nothing is sent meanwhile. */
+  #resuming = false;
+  /** The command that was on its way when the connection was lost: the server may have it. */
+  #unconfirmed: Pending | null = null;
   readonly #upgradeRequired: ((nsURI: string) => void)[] = [];
 
   /** @internal */
@@ -347,6 +441,45 @@ export class SyncedResource {
   }
 
   /** @internal */
+  internalOpenedWith(nsURI: string | undefined, hash: string | undefined): void {
+    this.#nsURI = nsURI;
+    this.#hash = hash;
+  }
+
+  /**
+   * The connection was lost. A command on its way may or may not have reached the server; it
+   * stays at the head of the queue until the reconnect tells. @internal
+   */
+  internalOffline(): void {
+    if (this.#inFlight !== null) {
+      this.#unconfirmed = this.#inFlight;
+      this.#inFlight = null;
+    }
+    // Changes that came in while ours was on its way come again in the reconnect's delta.
+    this.#arrived.splice(0);
+    this.#resuming = false;
+    const upgraded = this.#upgraded;
+    this.#upgraded = null;
+    upgraded?.reject(new SapwoodError("IllegalState", `the connection was lost during the upgrade of ${this.uri}`));
+  }
+
+  /** Opens the resource again over a new connection, from the last version the server confirmed. @internal */
+  internalReconnect(): void {
+    const client = this.#client;
+    if (client === null) {
+      return;
+    }
+    if (this.#reopening !== null) {
+      client.internalOpen(this.uri, this.#reopening);
+    } else if (this.#version < 0) {
+      client.internalOpen(this.uri, this.#nsURI, this.#hash);
+    } else {
+      this.#resuming = true;
+      client.internalOpen(this.uri, this.#nsURI, this.#hash, this.#version);
+    }
+  }
+
+  /** @internal */
   internalWhenOpen(): Promise<SyncedResource> {
     return new Promise((resolve, reject) => {
       this.#opened = { resolve, reject };
@@ -378,6 +511,10 @@ export class SyncedResource {
 
   /** @internal */
   internalReceive(message: Exclude<ServerMessage, { type: "error" }>): void {
+    if (this.#resuming && (message.type === "snapshot" || message.type === "delta")) {
+      this.#resume(message);
+      return;
+    }
     switch (message.type) {
       case "snapshot":
         this.#snapshot(message.document, message.version);
@@ -406,6 +543,8 @@ export class SyncedResource {
         this.#upgradeRequiredBy(message.nsURI);
         return;
       case "upgraded": {
+        this.#nsURI = message.nsURI;
+        this.#hash = undefined;
         this.#snapshot(message.document, message.version ?? 0);
         this.#replay([]);
         this.#sendNext();
@@ -450,7 +589,42 @@ export class SyncedResource {
       return;
     }
     this.#reopening = nsURI;
+    this.#nsURI = nsURI;
+    this.#hash = undefined;
     client.internalOpen(this.uri, nsURI);
+  }
+
+  /**
+   * The server's answer to the open a reconnect sent. A delta holds the changes since the last
+   * version we had: the pending commands are taken out, the changes applied in order, and the
+   * pending commands re-executed on top, except ours that the server took, which its transaction
+   * ID shows. A snapshot means the server no longer has those changes: the document replaces
+   * ours, and a command that was on its way is reported as unconfirmed rather than sent twice.
+   */
+  #resume(message: Extract<ServerMessage, { type: "snapshot" | "delta" }>): void {
+    this.#resuming = false;
+    const unconfirmed = this.#unconfirmed;
+    this.#unconfirmed = null;
+    if (message.type === "delta") {
+      this.#undoPending();
+      for (const each of message.changes) {
+        if (unconfirmed !== null && each.transaction === unconfirmed.transaction && this.#pending[0] === unconfirmed) {
+          // Ours, applied before the connection was lost: it is no longer pending.
+          this.#pending.shift();
+        }
+        this.#applyServerChange(each.change);
+        this.#version = each.version;
+      }
+      this.#version = message.version;
+    } else {
+      this.#snapshot(message.document, message.version);
+      if (unconfirmed !== null && this.#pending[0] === unconfirmed) {
+        this.#pending.shift();
+        this.#report({ label: unconfirmed.label, reason: "unconfirmed", diagnostics: [] });
+      }
+    }
+    this.#replay([]);
+    this.#sendNext();
   }
 
   #snapshot(document: JsonValue, version: number): void {
@@ -586,7 +760,7 @@ export class SyncedResource {
   #sendNext(): void {
     const client = this.#client;
     const next = this.#pending[0];
-    if (client === null || this.#inFlight !== null || this.#reopening !== null || next === undefined) {
+    if (client === null || !client.connected || this.#resuming || this.#inFlight !== null || this.#reopening !== null || next === undefined) {
       this.#settle();
       return;
     }
@@ -661,4 +835,10 @@ export class SyncedResource {
   document(): JsonValue {
     return saveEmfJson(this.resource, { useIds: true });
   }
+}
+
+/** A random ID for a client, from the platform's random UUIDs where it has them. */
+function randomId(): string {
+  const crypto = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto;
+  return crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 }

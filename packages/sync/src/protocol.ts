@@ -13,7 +13,7 @@ export type ClientMessage =
 
 export type ServerMessage =
   | { type: "snapshot"; uri: string; version: number; document: JsonValue }
-  | { type: "delta"; uri: string; version: number; changes: { version: number; change: JsonValue }[] }
+  | { type: "delta"; uri: string; version: number; changes: { version: number; change: JsonValue; transaction?: string }[] }
   | { type: "ack"; uri: string; transaction: string; version: number }
   | { type: "reject"; uri: string; transaction: string; reason: RejectReason; diagnostics: string[] }
   | { type: "remote"; uri: string; version: number; change: JsonValue; author: string }
@@ -30,12 +30,15 @@ export interface UpgradeReport {
 }
 
 /**
- * What the sync client needs of a connection: sending text and hearing text. A standard
- * `WebSocket` fits through {@link webSocketTransport}; tests can script one by hand.
+ * What the sync client needs of a connection: sending text and hearing text, and, where the
+ * connection can tell, hearing that it closed. A standard `WebSocket` fits through
+ * {@link webSocketTransport}; tests can script one by hand.
  */
 export interface Transport {
   send(text: string): void;
   onMessage(listener: (text: string) => void): void;
+  /** Hears that the connection closed or was lost; the client then works offline (ADR 0045). */
+  onClose?(listener: () => void): void;
   close(): void;
 }
 
@@ -51,6 +54,7 @@ export function webSocketTransport(socket: WebSocketLike): Transport {
   return {
     send: (text) => socket.send(text),
     onMessage: (listener) => socket.addEventListener("message", (event) => listener(String(event.data))),
+    onClose: (listener) => (socket as unknown as { addEventListener(type: "close", listener: () => void): void }).addEventListener("close", listener),
     close: () => socket.close(),
   };
 }

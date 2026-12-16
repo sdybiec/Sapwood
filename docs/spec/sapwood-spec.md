@@ -277,7 +277,7 @@ Transport is a WebSocket carrying JSON messages, with an HTTP fallback for load 
 | --- | --- | --- |
 | `open` | client → server | resource URI, last known version (or none), metamodel nsURI and hash |
 | `snapshot` | server → client | resource in emfjson, current version |
-| `delta` | server → client | changes since the client's version, when the server still has them |
+| `delta` | server → client | changes since the client's version, when the server still has them, each with the transaction ID its client gave it |
 | `upgrade-required` | server → client | resource URI, the document's newer metamodel nsURI |
 | `upgrade` | client → server | resource URI, the document (or none, for the one the server holds), target nsURI (default: newest) |
 | `upgraded` | server → client | upgraded document and its nsURI, new version if the server holds it, Cambium migration report (steps and problems) |
@@ -298,6 +298,7 @@ Documents and change descriptions in these messages write dates in UTC, whatever
 4. If the base is stale, the server checks whether the change touches any object and feature changed since that base. If not, it applies the change as in step 3.
 5. If it does, the server replies `reject` with reason `conflict`.
 6. On `remote` or `reject`, the client undoes its pending changes, applies the server's changes and re-executes its pending commands (commands, not recorded deltas), then resends. A command that no longer passes `canExecute` is dropped and reported to the user.
+7. Offline, commands still run and queue. On reconnect the client opens each resource again from the last version the server confirmed and rebases its queue on the `delta`, finding a change of its own that the server applied before the connection was lost by its transaction ID (ADR 0045).
 
 ### Identity rules
 

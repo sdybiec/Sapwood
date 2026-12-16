@@ -51,8 +51,15 @@ public final class Workspace {
   /** The change is not applied. {@code reason} is {@code conflict} or {@code validation}. */
   public record Rejected(String reason, List<String> diagnostics) implements Outcome {}
 
-  /** An applied change, by the version it made. */
-  public record Entry(int version, JsonNode change) {}
+  /**
+   * An applied change, by the version it made, with the transaction ID the client gave it, or
+   * null. A client that lost its connection finds its own change by that ID (ADR 0045).
+   */
+  public record Entry(int version, JsonNode change, String transaction) {
+    public Entry(int version, JsonNode change) {
+      this(version, change, null);
+    }
+  }
 
   private static final class Document {
     final JsonUuidResource resource;
@@ -191,6 +198,14 @@ public final class Workspace {
    * @param change the change description, in the Sapwood Protocol's change format
    */
   public synchronized Outcome change(String uri, int base, JsonNode change) {
+    return change(uri, base, change, null);
+  }
+
+  /**
+   * Applies a change as {@link #change(String, int, JsonNode)} does, and records the transaction
+   * ID the client gave it in the history.
+   */
+  public synchronized Outcome change(String uri, int base, JsonNode change, String transaction) {
     Document document = document(uri);
     if (base < 0 || base > document.version) {
       return new Rejected("conflict", List.of("version " + base + " is not a version of " + uri));
@@ -246,7 +261,7 @@ public final class Workspace {
       throw e;
     }
     document.version++;
-    document.history.add(new Entry(document.version, change));
+    document.history.add(new Entry(document.version, change, transaction));
     document.touched.add(touched);
     return new Applied(document.version, change);
   }
