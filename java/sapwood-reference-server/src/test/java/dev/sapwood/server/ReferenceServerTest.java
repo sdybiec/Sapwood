@@ -131,7 +131,7 @@ class ReferenceServerTest {
     JsonNode next() throws InterruptedException {
       JsonNode message = received.poll(10, TimeUnit.SECONDS);
       if (message == null) {
-        fail("no message from the server" + (closed == null ? "" : " (the socket " + closed + ")") + "\n" + Diagnostics.threadDump());
+        fail("no message from the server on port " + port + " (hex " + Integer.toHexString(port).toUpperCase() + ")" + (closed == null ? "" : " (the socket " + closed + ")") + "\n" + Diagnostics.threadDump());
       }
       return message;
     }
@@ -353,13 +353,15 @@ class ReferenceServerTest {
     a.open(null);
     b.open(null);
     a.send(MAPPER.createObjectNode().put("type", "close").put("uri", URI_));
-    JsonNode reply = b.change("t1", 0, b.edit(contents -> contents.add(b.create("Library"))));
-    assertEquals("ack", reply.get("type").asText());
-    a.assertNothingMore();
-
-    reply = a.change("t2", 1, MAPPER.createObjectNode());
+    // close has no answer; a's own rejected change, on the same connection, shows the server has
+    // processed it before b changes (messages from different clients are not ordered).
+    JsonNode reply = a.change("t2", 0, MAPPER.createObjectNode());
     assertEquals("reject", reply.get("type").asText());
     assertEquals("permission", reply.get("reason").asText());
+
+    reply = b.change("t1", 0, b.edit(contents -> contents.add(b.create("Library"))));
+    assertEquals("ack", reply.get("type").asText());
+    a.assertNothingMore();
   }
 
   @Test
