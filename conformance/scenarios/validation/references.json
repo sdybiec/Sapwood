@@ -1,7 +1,7 @@
 {
   "id": "validation/references",
   "level": 3,
-  "requires": "edit",
+  "requires": "validation",
   "description": "References: validation resolves the proxies an object holds and reports, value by value, each one that cannot be resolved (code 4) and, for an object in a resource, each object it refers to that is in no resource (code 3). An object in another resource is fine, and an object in no resource may refer to anything.",
   "metamodel": "metamodels/validation.ecore",
   "steps": [

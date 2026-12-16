@@ -18,16 +18,3 @@ export {
   UNSET_VALUE,
 } from "./commands.js";
 export { EditingDomain } from "./domain.js";
-export {
-  Diagnostician,
-  ECORE_DIAGNOSTIC_SOURCE,
-  EObjectDiagnosticCode,
-  globalValidators,
-  validate,
-  ValidatorRegistry,
-  type Constraint,
-  type ConstraintContext,
-  type ConstraintOptions,
-  type Diagnostic,
-  type Severity,
-} from "./validation.js";

@@ -1,7 +1,7 @@
 {
   "id": "validation/order",
   "level": 3,
-  "requires": "edit",
+  "requires": "validation",
   "description": "The order of a diagnosis: objects in content order, each one's multiplicity, proxy, reference, ID and key checks in that order.",
   "metamodel": "metamodels/validation.ecore",
   "steps": [
