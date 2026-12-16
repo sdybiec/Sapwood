@@ -1,0 +1,110 @@
+{
+  "id": "codegen/supertypes-across-packages",
+  "level": 2,
+  "requires": "xmi",
+  "description": "A metamodel in two files, whose classes extend classes of the other package: feature IDs follow the supertypes across the packages, and a document of them is written with both namespaces.",
+  "metamodel": "metamodels/split/shop.ecore",
+  "steps": [
+    {
+      "op": "featureIds",
+      "class": "Product"
+    },
+    {
+      "op": "featureIds",
+      "class": "Gadget"
+    },
+    {
+      "op": "featureIds",
+      "class": "Named",
+      "package": "http://sapwood.example/conformance/common/1.0.0"
+    },
+    {
+      "op": "createResource",
+      "as": "doc",
+      "uri": "mem:/shop.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Shop",
+      "as": "s"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "doc",
+      "value": {
+        "ref": "s"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Gadget",
+      "as": "g"
+    },
+    {
+      "op": "add",
+      "target": "s",
+      "feature": "products",
+      "value": {
+        "ref": "g"
+      }
+    },
+    {
+      "op": "set",
+      "target": "g",
+      "feature": "name",
+      "value": "Lamp"
+    },
+    {
+      "op": "set",
+      "target": "g",
+      "feature": "price",
+      "value": 19.5
+    },
+    {
+      "op": "set",
+      "target": "g",
+      "feature": "sku",
+      "value": "L-1"
+    },
+    {
+      "op": "set",
+      "target": "g",
+      "feature": "watts",
+      "value": 40
+    },
+    {
+      "op": "create",
+      "class": "Tag",
+      "package": "http://sapwood.example/conformance/common/1.0.0",
+      "as": "t"
+    },
+    {
+      "op": "set",
+      "target": "t",
+      "feature": "label",
+      "value": "light"
+    },
+    {
+      "op": "add",
+      "target": "g",
+      "feature": "tags",
+      "value": {
+        "ref": "t"
+      }
+    },
+    {
+      "op": "get",
+      "target": "g",
+      "feature": "name"
+    },
+    {
+      "op": "get",
+      "target": "g",
+      "feature": "price"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "doc"
+    }
+  ]
+}

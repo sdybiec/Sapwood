@@ -1,0 +1,288 @@
+{
+  "scenario" : "codegen/supertypes-across-packages",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "result" : [
+        "name",
+        "price",
+        "sku",
+        "tags"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "name",
+        "price",
+        "sku",
+        "tags",
+        "watts"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        "name"
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "doc"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "doc"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s"
+          },
+          "eventType" : "ADD",
+          "feature" : "products",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "g"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "Lamp",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "price",
+          "featureID" : 1,
+          "oldValue" : 0.0,
+          "newValue" : 19.5,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "sku",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : "L-1",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "SET",
+          "feature" : "watts",
+          "featureID" : 4,
+          "oldValue" : 0,
+          "newValue" : 40,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "t"
+          },
+          "eventType" : "SET",
+          "feature" : "label",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "light",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "g"
+          },
+          "eventType" : "ADD",
+          "feature" : "tags",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "t"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "Lamp",
+      "notifications" : [ ]
+    },
+    {
+      "result" : 19.5,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<shop:Shop xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:shop=\"http://sapwood.example/conformance/shop/1.0.0\">",
+          "  <products xsi:type=\"shop:Gadget\" name=\"Lamp\" price=\"19.5\" sku=\"L-1\" watts=\"40\">",
+          "    <tags label=\"light\"/>",
+          "  </products>",
+          "</shop:Shop>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "doc"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "s" : {
+      "eClass" : "Shop",
+      "container" : null,
+      "features" : {
+        "products" : [
+          {
+            "ref" : "g"
+          }
+        ]
+      }
+    },
+    "g" : {
+      "eClass" : "Gadget",
+      "container" : {
+        "ref" : "s",
+        "feature" : "products"
+      },
+      "features" : {
+        "name" : "Lamp",
+        "price" : 19.5,
+        "sku" : "L-1",
+        "tags" : [
+          {
+            "ref" : "t"
+          }
+        ],
+        "watts" : 40
+      }
+    },
+    "t" : {
+      "eClass" : "Tag",
+      "container" : {
+        "ref" : "g",
+        "feature" : "tags"
+      },
+      "features" : {
+        "label" : "light"
+      }
+    }
+  },
+  "resources" : {
+    "doc" : {
+      "uri" : "mem:/shop.xmi",
+      "contents" : [
+        {
+          "ref" : "s"
+        }
+      ]
+    }
+  }
+}

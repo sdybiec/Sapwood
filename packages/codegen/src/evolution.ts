@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { metamodelHash, ResourceSet, saveEmfJson, URI, type EList, type EObject, type EPackage, type EStructuralFeature, type Resource } from "@sapwood/core";
+import { metamodelHash, ResourceSet, saveEmfJson, URI, type EPackage, type EStructuralFeature, type Resource } from "@sapwood/core";
 import { loadXmi } from "@sapwood/xmi";
-import { writeGenerated } from "./ecore-file.js";
+import { linkPackages, writeGenerated } from "./ecore-file.js";
 import { generateModel, type FeatureProperty, type GeneratedFile, type GenerateOptions } from "./generator.js";
 import { readGenModel, type GenModelInput } from "./genmodel.js";
 
@@ -171,41 +171,6 @@ function genModelPackage(input: GenModelInput, entry: ManifestPackage, path: str
   );
   const copyright = input.options.copyright;
   return { pkg, options: { ...(copyright === undefined ? {} : { copyright }), prefixes, featureProperties } };
-}
-
-function linkPackages(packages: readonly EPackage[]): void {
-  const byFile = new Map<string, EPackage>();
-  for (const pkg of packages) {
-    byFile.set((pkg.eResource() as Resource).uri.toString(), pkg);
-  }
-  for (const pkg of packages) {
-    for (const object of pkg.eAllContents()) {
-      for (const feature of ["eType", "eSuperTypes"] as const) {
-        if (!object.eClass().getEStructuralFeature(feature)) {
-          continue;
-        }
-        const value = object.eGet(feature) as EObject | EList<EObject> | null;
-        const targets = value === null ? [] : "eProxyURI" in value ? [value] : [...value];
-        for (const target of targets) {
-          const uri = target.eProxyURI();
-          const other = uri === null ? undefined : byFile.get(uri.trimFragment().toString());
-          if (uri === null || other === undefined) {
-            continue;
-          }
-          const resolved = (other.eResource() as Resource).getEObject(uri.fragment ?? "");
-          if (resolved === null) {
-            throw new Error(`'${uri.toString()}' names nothing in '${uri.trimFragment().toString()}'`);
-          }
-          if (feature === "eType") {
-            object.eSet(feature, resolved);
-          } else {
-            const list = value as EList<EObject>;
-            list.set(list.indexOf(target), resolved);
-          }
-        }
-      }
-    }
-  }
 }
 
 /**

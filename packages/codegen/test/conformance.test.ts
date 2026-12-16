@@ -5,6 +5,7 @@ import { xmiSteps } from "../../xmi/test/xmi-steps.js";
 import { BookImpl, LibraryFactory, LibraryPackage, libraryPackage, NamedImpl } from "./generated/library/index.js";
 import { ShapesFactory, ShapesOperations, shapesPackage } from "./generated/shapes/index.js";
 import { inner, outerPackage, OuterFactory } from "./generated/nested/index.js";
+import { common, GadgetImpl, ShopFactory, ShopPackage, shopPackage } from "./generated/split/index.js";
 
 // The scenarios recorded on Java EMF for the library metamodel, run against the generated
 // classes: generated objects must behave exactly as dynamic ones (docs/decisions/0025).
@@ -13,6 +14,7 @@ const generated = {
     "metamodels/library.ecore": libraryPackage,
     "metamodels/shapes.ecore": shapesPackage,
     "metamodels/nested.ecore": outerPackage,
+    "metamodels/split/shop.ecore": shopPackage,
   },
   label: "generated classes",
 };
@@ -73,5 +75,35 @@ describe("nested packages", () => {
     deep.mode = inner.Mode.OFF;
     expect(holder.items.get(0)?.name).toBe("d");
     expect(create(inner.InnerPackage.LEAF)).toBeInstanceOf(inner.LeafImpl);
+  });
+});
+
+describe("classes that extend classes of another of the model's packages", () => {
+  it("are generated on the other package's generated classes", () => {
+    const gadget = ShopFactory.createGadget();
+    expect(gadget).toBeInstanceOf(GadgetImpl);
+    expect(gadget).toBeInstanceOf(common.NamedImpl);
+    gadget.name = "Lamp";
+    gadget.price = 19.5;
+    gadget.watts = 40;
+    const tag = common.CommonFactory.createTag();
+    tag.label = "light";
+    gadget.tags.add(tag);
+    expect([gadget.name, gadget.price, gadget.watts, gadget.tags.get(0)?.label]).toEqual(["Lamp", 19.5, 40, "light"]);
+    expect(create(common.CommonPackage.TAG)).toBeInstanceOf(common.TagImpl);
+  });
+
+  it("type eGet by the feature IDs of the object's own class", () => {
+    const gadget = ShopFactory.createGadget();
+    gadget.name = "Lamp";
+    gadget.price = 2;
+    const name: string | null = gadget.eGet(ShopPackage.GADGET__NAME);
+    const price: number = gadget.eGet(ShopPackage.GADGET__PRICE);
+    expect([name, price]).toEqual(["Lamp", 2]);
+    // Priced is mixed in: its feature ID 0 names price in Priced but name in Gadget, so Priced
+    // has no overload typed by it, and a feature ID reads the object's own class's feature.
+    expect(common.CommonPackage.PRICED__PRICE).toBe(0);
+    expect(gadget.eGet(common.CommonPackage.PRICED__PRICE)).toBe("Lamp");
+    expect(gadget.eGet(common.CommonFeatures.PRICED__PRICE)).toBe(2);
   });
 });

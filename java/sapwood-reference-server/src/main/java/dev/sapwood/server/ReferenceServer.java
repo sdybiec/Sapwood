@@ -190,7 +190,11 @@ public final class ReferenceServer extends WebSocketServer {
       reply.put("type", "delta").put("uri", uri).put("version", workspace.version(uri));
       ArrayNode list = reply.putArray("changes");
       for (Workspace.Entry entry : changes.get()) {
-        list.addObject().put("version", entry.version()).set("change", entry.change());
+        ObjectNode each = list.addObject().put("version", entry.version());
+        each.set("change", entry.change());
+        if (entry.transaction() != null) {
+          each.put("transaction", entry.transaction());
+        }
       }
     } else {
       reply.put("type", "snapshot").put("uri", uri).put("version", workspace.version(uri));
@@ -286,7 +290,7 @@ public final class ReferenceServer extends WebSocketServer {
     String transaction = message.get("transaction").asText();
     Workspace.Outcome outcome;
     try {
-      outcome = workspace.change(uri, message.get("base").asInt(), message.get("change"));
+      outcome = workspace.change(uri, message.get("base").asInt(), message.get("change"), transaction);
     } catch (java.io.UncheckedIOException e) {
       // The store could not write it, so the workspace did not apply it.
       return error(e.getMessage());

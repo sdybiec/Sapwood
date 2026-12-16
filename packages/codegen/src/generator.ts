@@ -213,14 +213,6 @@ export function generateModel(roots: readonly EPackage[], options: GenerateOptio
       throw new Error(`two packages would be generated in the folder '${dir || "."}'`);
     }
     dirs.add(dir);
-    for (const c of p.eClassifiers) {
-      for (const s of c.eClass().name === "EClass" ? (c as EClass).eSuperTypes : []) {
-        const top = s.ePackage === null ? null : topOf(s.ePackage);
-        if (top !== null && top !== topOf(p) && folders.has(top)) {
-          throw new Error(`class '${c.name as string}' extends '${s.name as string}' of another of the model's packages, which the generator does not handle yet`);
-        }
-      }
-    }
   }
   const prefixes = new Set<string>();
   for (const p of packages) {
@@ -243,8 +235,26 @@ export function generateModel(roots: readonly EPackage[], options: GenerateOptio
       resource.uri = URI.createURI(root.nsURI as string);
     }
   });
+  // A class mixed in through a supertype other than the first can number its features
+  // differently from a class of the model that extends it, so the feature IDs of its package's
+  // constants would name other features there. Such a class gets no overloads typed by feature
+  // ID: they would type another feature's value in that subclass.
+  const mixins = new Set<EClass>();
+  for (const p of packages) {
+    for (const c of p.eClassifiers) {
+      if (c.eClass().name !== "EClass") {
+        continue;
+      }
+      const sub = c as EClass;
+      for (const s of sub.eAllSuperTypes) {
+        if (s.eAllStructuralFeatures.some((f, id) => sub.getFeatureID(f) !== id)) {
+          mixins.add(s);
+        }
+      }
+    }
+  }
   try {
-    return packages.flatMap((p) => new Generator(folders, p, core, options).files());
+    return packages.flatMap((p) => new Generator(folders, mixins, p, core, options).files());
   } finally {
     resources.forEach((resource, i) => {
       if (resource != null) {
@@ -259,6 +269,8 @@ class Generator {
   readonly #root: EPackage;
   /** The model's packages, each with the folder its tree is generated in. */
   readonly #folders: ReadonlyMap<EPackage, string>;
+  /** The classes whose feature IDs differ in a subclass of the model, which mixes them in. */
+  readonly #mixins: ReadonlySet<EClass>;
   readonly #pkg: EPackage;
   readonly #core: string;
   readonly #name: string;
@@ -268,8 +280,9 @@ class Generator {
   /** For the file being written: the constants it uses from other packages' modules. */
   #imported = new Map<EPackage, Set<string>>();
 
-  constructor(folders: ReadonlyMap<EPackage, string>, pkg: EPackage, core: string, options: GenerateOptions) {
+  constructor(folders: ReadonlyMap<EPackage, string>, mixins: ReadonlySet<EClass>, pkg: EPackage, core: string, options: GenerateOptions) {
     this.#folders = folders;
+    this.#mixins = mixins;
     this.#root = topOf(pkg);
     this.#pkg = pkg;
     this.#core = core;
@@ -412,7 +425,11 @@ class Generator {
       this.#nestedPackageStart(lines);
       return this.#packageConstants(lines, classes, enums);
     }
-    lines.push(`import { ETypedElement, globalRegistry, loadEmfJson, Resource, type EClass, type EClassifier, type EEnum, type EOperation, type EPackage, type EStructuralFeature } from "${this.#core}";`);
+    // Supertypes in another of the model's packages are read as proxies too, and resolved alike.
+    const foreignSupertypes = [this.#pkg, ...this.#pkg.eAllContents()].some(
+      (object) => object.eClass().name === "EClass" && [...(object as EClass).eSuperTypes].some((s) => s.ePackage === null || topOf(s.ePackage) !== this.#root),
+    );
+    lines.push(`import { ${foreignSupertypes ? "EClass, " : ""}ETypedElement, globalRegistry, loadEmfJson, Resource, ${foreignSupertypes ? "" : "type EClass, "}type EClassifier, type EEnum, type EOperation, type EPackage, type EStructuralFeature } from "${this.#core}";`);
     for (const other of this.#referencedPackages()) {
       lines.push(`// Registers the '${other.name as string}' package, whose types this one's metamodel refers to.`);
       lines.push(`import "${this.#path(other, this.#packageModuleOf(other))}";`);
@@ -435,6 +452,17 @@ class Generator {
     lines.push("    if (type !== null) {");
     lines.push('      object.eSet("eType", type);');
     lines.push("    }");
+    if (foreignSupertypes) {
+      lines.push("    if (object instanceof EClass) {");
+      lines.push("      for (let i = 0; i < object.eSuperTypes.size; i++) {");
+      lines.push("        const uri = (object.eSuperTypes.get(i) as EClass).eProxyURI();");
+      lines.push("        const resolved = uri === null ? null : (globalRegistry.getEObject(uri.toString()) as EClass | null);");
+      lines.push("        if (resolved !== null) {");
+      lines.push("          object.eSuperTypes.set(i, resolved);");
+      lines.push("        }");
+      lines.push("      }");
+      lines.push("    }");
+    }
     lines.push("  }");
     lines.push("  // The package and every package nested in it are registered under their namespace URIs.");
     lines.push("  const all = (p: EPackage): EPackage[] => [p, ...[...p.eSubpackages].flatMap(all)];");
@@ -693,10 +721,11 @@ class Generator {
       accessors.push("");
     }
     // Typed overloads by feature ID, for every feature of the class, inherited ones included, so
-    // they stay compatible with those of the supertypes. Other references fall to the last overload.
+    // they stay compatible with those of the supertypes. Other references fall to the last
+    // overload. A class the model mixes in gets none (see generateModel).
     const typed: string[] = [];
     const setters: string[] = [];
-    c.eAllStructuralFeatures.forEach((f) => {
+    (this.#mixins.has(c) ? [] : c.eAllStructuralFeatures).forEach((f) => {
       const type = this.#type(f, core, classes);
       const key = `typeof ${this.#prefix}Package.${constantName(name)}__${constantName(f.name as string)}`;
       typed.push(`eGet(feature: ${key}): ${type};`);

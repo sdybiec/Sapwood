@@ -1,0 +1,79 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "shop",
+  "nsURI" : "http://sapwood.example/conformance/shop/1.0.0",
+  "nsPrefix" : "shop",
+  "eClassifiers" : [
+    {
+      "$id" : "//Shop",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Shop",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Shop/products",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "products",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Product"
+          },
+          "containment" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//Product",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Product",
+      "eSuperTypes" : [
+        {
+          "$ref" : "http://sapwood.example/conformance/common/1.0.0#//Named"
+        },
+        {
+          "$ref" : "http://sapwood.example/conformance/common/1.0.0#//Priced"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Product/sku",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "sku",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Product/tags",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "tags",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://sapwood.example/conformance/common/1.0.0#//Tag"
+          },
+          "containment" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//Gadget",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Gadget",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Product"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Gadget/watts",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "watts",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          }
+        }
+      ]
+    }
+  ]
+}

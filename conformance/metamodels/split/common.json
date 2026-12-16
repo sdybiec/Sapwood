@@ -1,0 +1,57 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "common",
+  "nsURI" : "http://sapwood.example/conformance/common/1.0.0",
+  "nsPrefix" : "common",
+  "eClassifiers" : [
+    {
+      "$id" : "//Named",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Named",
+      "abstract" : true,
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Named/name",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "name",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Priced",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Priced",
+      "abstract" : true,
+      "interface" : true,
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Priced/price",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "price",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EDouble"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Tag",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Tag",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Tag/label",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "label",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@ The Java side of Sapwood. It uses Java EMF as a library rather than replacing it
 | --- | --- | --- |
 | `sapwood-java` | Protocol adapter over Java EMF: maps EMF change descriptions to and from the Sapwood Protocol | `ChangeFormat` reads and writes the change format; `Workspace` applies clients' changes with versions and conflict checks (ADR 0030) |
 | `sapwood-conformance-harness` | Runs conformance scenarios on Java EMF, on emfjson-jackson for the emfjson format and on EMF.Edit for commands, and records traces | Records scenario traces (see `conformance/README.md`) |
-| `sapwood-reference-server` | Minimal sync server for end-to-end tests; runs Cambium to upgrade older documents | Serves `open`, `change` and `close` over WebSocket (ADR 0030); upgrades not yet |
+| `sapwood-reference-server` | Minimal sync server for end-to-end tests; runs Cambium to upgrade older documents | Serves the protocol over WebSocket, with an HTTP fallback, upgrades through Cambium, validation and XMI storage (ADR 0030, 0035, 0036, 0040, 0041) |
 
 Requirements: Java 17 and Maven 3.9.
 

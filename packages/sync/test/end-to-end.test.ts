@@ -52,7 +52,9 @@ type Step =
   | { client: string; upgrade: { target?: string }; steps?: number; problems?: number }
   | { client: string; reopen: true }
   | { open: string; knows?: string[]; nsURI?: string; hash?: string; error?: string }
-  | { client?: string; nsURI: string };
+  | { client?: string; nsURI: string }
+  | { client: string; disconnect: true; flush?: boolean }
+  | { client: string; reconnect: true; answer?: "delta" | "snapshot" };
 
 /** A client, and the metamodel versions its resource set knows (by nsURI) besides the library. */
 interface ClientSpec {
@@ -146,7 +148,8 @@ class HeldTransport implements Transport {
 
 interface Client {
   readonly name: string;
-  readonly transport: HeldTransport;
+  /** Replaced by a reconnect. */
+  transport: HeldTransport;
   readonly client: SyncClient;
   readonly synced: SyncedResource;
   readonly dropped: DroppedCommand[];
@@ -400,6 +403,35 @@ describe.skipIf(!serverAvailable)("conformance: end-to-end against the Java refe
           } else {
             await expect(joining, at).rejects.toThrow(step.error);
           }
+        } else if ("disconnect" in step) {
+          // The connection is lost. With flush, what the client sent so far reaches the server
+          // first, and the server answers it, but the answers are lost with the connection.
+          const c = client(step.client);
+          if (step.flush === true) {
+            const transactions = c.transport.flush();
+            await c.transport.until(
+              () => c.transport.inbox.filter((m) => (m.type === "ack" || m.type === "reject") && transactions.includes(m.transaction as string)).length >= transactions.length,
+              `${c.name}'s answers before the connection is lost`,
+            );
+          }
+          c.transport.outbox.splice(0);
+          c.transport.inbox.splice(0);
+          c.client.disconnect();
+          expect(c.client.connected, at).toBe(false);
+        } else if ("reconnect" in step) {
+          // A new connection: the client opens the resource again and hears the server's answer.
+          const c = client(step.client);
+          const transport = new HeldTransport(await openSocket(port));
+          c.transport = transport;
+          c.client.reconnect(transport);
+          await transport.until(() => transport.outbox.length > 0, `${c.name}'s open`);
+          const opens = transport.outbox.length;
+          transport.flush();
+          await transport.until(() => transport.inbox.filter((m) => m.type === "delta" || m.type === "snapshot" || m.type === "error").length >= opens, `${c.name}'s answer to the open`);
+          if (step.answer !== undefined) {
+            expect(transport.inbox[0]?.type, at).toBe(step.answer);
+          }
+          transport.deliver();
         } else if ("nsURI" in step) {
           for (const each of step.client === undefined ? [...clients.values()] : [client(step.client)]) {
             expect(packageOf(each.synced, start).nsURI, `${at}: ${each.name}`).toBe(step.nsURI);

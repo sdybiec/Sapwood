@@ -35,5 +35,7 @@ Each client's messages are held both ways, so a scenario decides when a change r
 | `{ "client": "b", "reopen": true }` | After `upgrade-required`, lets the client's own `open` through, with anything held before it, and hands it the snapshot. |
 | `{ "open": "c", "knows": [nsURI], "nsURI": nsURI, "hash": "…", "error": "…" }` | A client that opens the resource now: it joins the scenario, or with `error`, the open must fail with that text. |
 | `{ "client": "a", "nsURI": nsURI }` | The metamodel version of the client's resource; without `client`, of every client's. |
+| `{ "client": "b", "disconnect": true, "flush": true }` | The client loses its connection and works offline (ADR 0045). With `flush`, what it sent so far reaches the server and is answered first, but the answers are lost. |
+| `{ "client": "b", "reconnect": true, "answer": "delta" }` | A new connection: the client opens the resource again from its last version and hears the answer, `delta` or `snapshot`. |
 
 After the last step every message is let through, and each client, and a client that opens the resource afresh, must hold the same document at the same version; then `final` is checked on every client.

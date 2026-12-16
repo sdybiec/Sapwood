@@ -16,7 +16,7 @@ Phase 3 needs a server that speaks the Sapwood Protocol on Java EMF, so changes 
   | --- | --- |
   | `open` | `uri`, `version` (optional, last known), `nsURI` (optional) |
   | `snapshot` | `uri`, `version`, `document` (emfjson with `@id`) |
-  | `delta` | `uri`, `version` (current), `changes`: `[{ version, change }]` |
+  | `delta` | `uri`, `version` (current), `changes`: `[{ version, change, transaction? }]`; `transaction` is the ID the client gave the change, when it gave one (ADR 0045) |
   | `change` | `uri`, `transaction`, `base`, `change` |
   | `ack` | `uri`, `transaction`, `version` |
   | `reject` | `uri`, `transaction`, `reason`, `diagnostics` (strings) |
