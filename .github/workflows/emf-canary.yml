@@ -1,0 +1,32 @@
+name: EMF canary
+
+# Re-records every conformance trace on the newest Java EMF releases, without changing the pinned
+# baseline, and fails if any trace's behavior changed (ADR 0046). A failure is the signal to bump
+# the baseline in a pull request, where the traces job shows the same changes.
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          # The traces were recorded on Java 21, as in the CI traces job.
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - name: Re-record the traces on the newest Java EMF releases
+        run: java/emf-canary.sh
+      - name: Keep the changed traces for review
+        if: failure()
+        run: |
+          git diff -I '"oracle" : ' -- conformance > "$RUNNER_TEMP/emf-canary.diff"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: emf-canary-diff
+          path: ${{ runner.temp }}/emf-canary.diff
