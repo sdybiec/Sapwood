@@ -1,0 +1,74 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "person",
+  "nsURI" : "http://www.humanfactor.com/Person/1.1.1",
+  "nsPrefix" : "com.humanfactor.emf.emodel.manager.test.person",
+  "eClassifiers" : [
+    {
+      "$id" : "//Person",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Person",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Person/lastName",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "lastName",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Person/firstName",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "firstName",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Person/gender",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "gender",
+          "eType" : {
+            "$ref" : "//Gender"
+          }
+        },
+        {
+          "$id" : "//Person/profession",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "profession",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Person/memberId",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "memberId",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Gender",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+      "name" : "Gender",
+      "eLiterals" : [
+        {
+          "$id" : "//Gender/male",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "male"
+        },
+        {
+          "$id" : "//Gender/female",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "female",
+          "value" : 1
+        }
+      ]
+    }
+  ]
+}

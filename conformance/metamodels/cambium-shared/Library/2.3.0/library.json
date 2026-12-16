@@ -1,0 +1,243 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "library",
+  "nsURI" : "http://www.humanfactor.com/Library/2.3.0",
+  "nsPrefix" : "com.humanfactor.emf.emodel.manager.test.library",
+  "eClassifiers" : [
+    {
+      "$id" : "//Book",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Book",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Book/title",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "title",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Book/pages",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "pages",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          },
+          "defaultValueLiteral" : "100"
+        },
+        {
+          "$id" : "//Book/category",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "category",
+          "eType" : {
+            "$ref" : "//BookCategory"
+          }
+        },
+        {
+          "$id" : "//Book/author",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "author",
+          "lowerBound" : 1,
+          "eType" : {
+            "$ref" : "//Writer"
+          },
+          "eOpposite" : {
+            "$ref" : "//Writer/books"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Library",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Library",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Library/name",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "name",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Library/writers",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "writers",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Writer"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//Library/books",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//Library/books/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Library/books/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "kind",
+                  "value" : "group"
+                }
+              ]
+            }
+          ],
+          "name" : "books",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EFeatureMapEntry"
+          }
+        },
+        {
+          "$id" : "//Library/borrowedBooks",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "eAnnotations" : [
+            {
+              "$id" : "//Library/borrowedBooks/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Library/borrowedBooks/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "group",
+                  "value" : "#books"
+                }
+              ]
+            }
+          ],
+          "name" : "borrowedBooks",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Book"
+          },
+          "volatile" : true,
+          "transient" : true,
+          "derived" : true,
+          "containment" : true
+        },
+        {
+          "$id" : "//Library/returnedBooks",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "eAnnotations" : [
+            {
+              "$id" : "//Library/returnedBooks/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Library/returnedBooks/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "group",
+                  "value" : "#books"
+                }
+              ]
+            }
+          ],
+          "name" : "returnedBooks",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Book"
+          },
+          "volatile" : true,
+          "transient" : true,
+          "derived" : true,
+          "containment" : true
+        },
+        {
+          "$id" : "//Library/patrons",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "patrons",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.humanfactor.com/Person/1.1.1#//Person"
+          },
+          "containment" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//Writer",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Writer",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Writer/firstName",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "firstName",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Writer/lastName",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "lastName",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Writer/books",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "books",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Book"
+          },
+          "eOpposite" : {
+            "$ref" : "//Book/author"
+          }
+        },
+        {
+          "$id" : "//Writer/birthYear",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "birthYear",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          }
+        },
+        {
+          "$id" : "//Writer/deathYear",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "deathYear",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//BookCategory",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+      "name" : "BookCategory",
+      "eLiterals" : [
+        {
+          "$id" : "//BookCategory/Mystery",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Mystery"
+        },
+        {
+          "$id" : "//BookCategory/ScienceFiction",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "ScienceFiction",
+          "value" : 1
+        },
+        {
+          "$id" : "//BookCategory/Biography",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "Biography",
+          "value" : 2
+        }
+      ]
+    }
+  ]
+}
