@@ -15,7 +15,7 @@ The specification is `docs/spec/sapwood-spec.md`. When code and spec disagree, t
 
 1. **Conformance first.** For any core behavior, add or extend a scenario in `conformance/scenarios/`, then make it pass. A feature without a scenario is not done.
 2. **Small, reviewable steps.** One behavior per commit where practical. Run `npm test` and `npm run typecheck` before committing.
-3. **Follow the roadmap.** Current phase: **3 (editing and the reference server)**. Its scope: the editing domain (commands, command stack, validation), the Java reference server with the Sapwood Protocol's messages and Cambium upgrades, and the sync add-on (pending queue, rebase); status is in `docs/roadmap/phase-3.md`. Its gate is that end-to-end and rebase scenarios pass against the server. Phases 0, 1 and 2 are complete. Don't start later-phase packages (UI bindings, browser storage, Model Hub adapter) until phase 3's gate passes.
+3. **Follow the roadmap.** Current phase: **4 (add-ons and release)**. Its scope: storage handlers and the browser cache, UI bindings, the Model Hub adapter, partitioning with Tessera, and the npm release; status is in `docs/roadmap/phase-4.md`. Its gate is version 1.0 published and adopted by a first project (Bindery first, per the spec). Phases 0 to 3 are complete.
 4. **Record decisions.** Non-obvious design decisions go in `docs/decisions/NNNN-title.md` (short ADRs: context, decision, consequences).
 
 ## TypeScript conventions
