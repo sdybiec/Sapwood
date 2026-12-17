@@ -185,7 +185,7 @@ Resources and resource sets follow Java EMF, with one deliberate change: all inp
 - `Resource` holds root objects in `contents`, tracks `isModified`, and offers `load(options)` and `save(options)` returning promises.
 - `ResourceSet` holds resources, a package registry (falling back to the global one), a resource format registry keyed by content type and file extension (falling back to a default one that holds emfjson for `application/json` and `json`), and a `URIConverter`. A format is looked up by the content type the storage reports, then by the URI's file extension, then by the `*` entry.
 - A `ResourceFormat` turns stored bytes into a resource's contents and back, and does no input or output itself. One `Resource` class serves every format; this replaces Java EMF's resource factories, which create a resource subclass per format.
-- A `URIHandler` interface abstracts storage: asynchronous `read`, `write`, `exists` and `delete` over bytes. `read` returns the bytes with the content type the storage reports, when it reports one, and `write` is given the format's content type. The `URIConverter` holds the handlers a resource set tries, in order. Version 1 ships handlers for `http(s)`, the browser's Origin Private File System, IndexedDB and in-memory; Bindery engines plug in through the same interface.
+- A `URIHandler` interface abstracts storage: asynchronous `read`, `write`, `exists` and `delete` over bytes. `read` returns the bytes with the content type the storage reports, when it reports one, and `write` is given the format's content type. The `URIConverter` holds the handlers a resource set tries, in order. Version 1 ships handlers for `http(s)`, the browser's Origin Private File System, IndexedDB and in-memory (the in-memory handler in the core, the others in `@sapwood/storage`, ADR 0050); Bindery engines plug in through the same interface.
 
 ### URIs and fragments
 
@@ -434,6 +434,7 @@ The runtime ships as small, dependency-free ES modules under EPL-2.0, with perfo
 | `change` | Change recorder, change model, transactions | Browser, Node.js |
 | `edit` | Editing domain, commands, command stack | Browser, Node.js |
 | `validation` | Validation: built-in checks, constraints, `Diagnostic` trees | Browser, Node.js, workers |
+| `storage` | Storage handlers for `http(s)`, the Origin Private File System and IndexedDB; later File System Access, Bindery's document model and partitioning | Browser, Node.js |
 | `sync` | Sync client, local cache, pending queue | Browser |
 | `react`, `signals` | UI bindings | Browser |
 | `codegen` | Generator CLI and build plugins | Node.js |
