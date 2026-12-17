@@ -38,6 +38,6 @@ This table tracks what phase 2 adds. An item is done when its scenarios are reco
 From the specification's open questions; they did not block the gate and carry over to phase 3:
 
 - **Time zone of `EDate` literals**: Sapwood writes UTC; Java EMF writes the JVM's zone. This decides whether a file Java wrote outside UTC round-trips byte for byte.
-- **First consuming project**: decided. Bindery first, then Vellum with the sync add-on in phase 3. Whether Bindery's TypeScript interface lives here or in Bindery is still open (specification, Open questions).
+- **First consuming project**: decided. Bindery first. Vellum uses the core and syncs through Vellum, not the sync add-on (ADR 0049). Whether Bindery's TypeScript interface lives here or in Bindery is still open (specification, Open questions).
 - **Metamodel export**: decided. Cambium's build exports a plain evolution manifest (versions in order, each `.ecore`, nsURI and hash) and the generator reads it. The manifest's format is to be agreed with Cambium; the generator's manifest input comes after it.
 - **EMF baseline**: how behavior changes in later Java EMF releases are tracked.
