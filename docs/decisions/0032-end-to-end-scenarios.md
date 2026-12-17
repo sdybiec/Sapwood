@@ -15,4 +15,4 @@ Phase 3's gate is that end-to-end and rebase scenarios pass against the referenc
 
 - Six scenarios cover changes to different features at once, a conflict and its rebase, two adds to one list, a command queued behind another client's change, a command dropped because it can no longer execute, and new objects with nested contents keeping their IDs. CI runs them in the `end-to-end` job.
 - A scenario runs on the TypeScript client only. Recording what a Java client would do is not meaningful: rebase is Sapwood's design, not EMF behavior.
-- Not covered yet: upgrades through Cambium, reopening with a known version (`delta`), more than two clients.
+- Not covered at first: upgrades through Cambium, reopening with a known version (`delta`), more than two clients. All three are covered now (December 2026): upgrades by `upgrade-reaches-others` and `upgrade-handshake` (ADR 0036), `delta` by the offline replay scenarios (ADR 0045), and three clients by `three-clients`, where the third client is rejected twice and rebases on each of the others' renames.
