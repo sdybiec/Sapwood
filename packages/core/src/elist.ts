@@ -131,10 +131,17 @@ export class EListImpl<T> implements InternalList<T> {
       checkNoCycle(this.#owner, value as BasicEObject);
     }
     const wasSet = this.#items.length > 0;
-    if (hasInverse(this.#feature)) {
+    if (this.#isContainment()) {
+      // As recorded on Java EMF (`notifications/observed-index`): the object is in this list before
+      // its old container reports the removal, so a listener there can read where it went.
+      this.#items.splice(index, 0, value);
       inverseAdd(this.#owner, this.#feature as EReference, value as BasicEObject);
+    } else {
+      if (hasInverse(this.#feature)) {
+        inverseAdd(this.#owner, this.#feature as EReference, value as BasicEObject);
+      }
+      this.#items.splice(index, 0, value);
     }
-    this.#items.splice(index, 0, value);
     notify(this.#owner, EventType.ADD, this.#feature, null, value, index, wasSet);
   }
 

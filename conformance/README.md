@@ -87,7 +87,7 @@ A scenario is recorded in UTC unless it names a Java time zone ID in `"timeZone"
 | `clear` | `target`, `feature` | none |
 | `container` | `target` | `{ "container", "feature" }` |
 | `contents`, `allContents`, `crossReferences` | `target` | the objects, without resolving proxies |
-| `addAdapter`, `addContentAdapter` | `target` or `resource`, `as`, optional `observe` (names) | none. Adds a recording adapter under that name, or the same adapter again if the name is in use; `observe` counts only when the adapter is created. Notifications it receives carry `"adapter": name`, and with `observe` also `"observed"`: for each observed object, what `container` answers for it while that notification is delivered |
+| `addAdapter`, `addContentAdapter` | `target` or `resource`, `as`, optional `observe` (names), optional `observeIndex` | none. Adds a recording adapter under that name, or the same adapter again if the name is in use; `observe` counts only when the adapter is created. Notifications it receives carry `"adapter": name`, and with `observe` also `"observed"`: for each observed object, what `container` answers for it while that notification is delivered; with `observeIndex: true` as well, each entry adds `"index"`, the object's position in its containing list at that moment (-1 if the list does not hold it yet, null for a single-valued or no container) |
 | `removeAdapter` | `target` or `resource`, `adapter` | boolean |
 | `adapterTargets` | `adapter` | the named objects, then resources, that have the adapter |
 | `setDeliver`, `deliver` | `target` or `resource`, `value` (for `setDeliver`) | none; a boolean |

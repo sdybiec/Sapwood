@@ -753,7 +753,11 @@ final class ScenarioRunner {
           if (step.has("observe")) {
             step.get("observe").forEach(o -> observe.add(o.asText()));
           }
-          adapter = op.equals("addAdapter") ? new Recorder(name, observe) : new ContentRecorder(name, observe);
+          boolean withIndex = step.has("observeIndex") && step.get("observeIndex").asBoolean();
+          adapter =
+              op.equals("addAdapter")
+                  ? new Recorder(name, observe, withIndex)
+                  : new ContentRecorder(name, observe, withIndex);
           adapters.put(name, adapter);
           adapterNames.put(adapter, name);
         }
@@ -1712,8 +1716,8 @@ final class ScenarioRunner {
   private final class ContentRecorder extends EContentAdapter {
     private final Recorder recorder;
 
-    ContentRecorder(String name, List<String> observe) {
-      recorder = new Recorder(name, observe);
+    ContentRecorder(String name, List<String> observe, boolean withIndex) {
+      recorder = new Recorder(name, observe, withIndex);
     }
 
     @Override
@@ -1824,13 +1828,17 @@ final class ScenarioRunner {
     /** Named objects whose container this adapter reads while each notification is delivered. */
     private final List<String> observe;
 
+    /** Whether each observed entry also carries the object's index in its containing list. */
+    private final boolean withIndex;
+
     Recorder() {
-      this(null, List.of());
+      this(null, List.of(), false);
     }
 
-    Recorder(String name, List<String> observe) {
+    Recorder(String name, List<String> observe, boolean withIndex) {
       this.name = name;
       this.observe = observe;
+      this.withIndex = withIndex;
     }
 
     @Override
@@ -1860,11 +1868,28 @@ final class ScenarioRunner {
         // What a listener sees during delivery: each observed object's container, as the container step reports it.
         ObjectNode observed = node.putObject("observed");
         for (String o : observe) {
-          observed.set(o, containerOf(object(o)));
+          ObjectNode entry = containerOf(object(o));
+          if (withIndex) {
+            entry.set("index", indexInContainer(object(o)));
+          }
+          observed.set(o, entry);
         }
       }
       notifications.add(node);
     }
+  }
+
+  /**
+   * Where {@code target} is in its containing feature's list: its index, -1 if the list does not hold it, or null if
+   * it has no container or the feature holds one value.
+   */
+  private JsonNode indexInContainer(EObject target) {
+    EObject container = target.eContainer();
+    EStructuralFeature feature = target.eContainingFeature();
+    if (container == null || feature == null || !feature.isMany()) {
+      return mapper.nullNode();
+    }
+    return mapper.getNodeFactory().numberNode(((List<?>) container.eGet(feature)).indexOf(target));
   }
 
   /** An object's container and containing feature, as {@code { "container", "feature" }}. */

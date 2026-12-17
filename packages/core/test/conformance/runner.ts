@@ -226,11 +226,12 @@ export class ScenarioRunner {
         if (adapter === undefined) {
           // Objects whose container this adapter reads while each notification is delivered.
           const observe = (step["observe"] as string[] | undefined) ?? [];
+          // With observeIndex, also where each observed object is in its containing list at that moment.
+          const withIndex = step["observeIndex"] === true;
+          const look = (o: string): unknown =>
+            withIndex ? { ...(this.#containerOf(this.#object(o)) as object), index: this.#indexInContainer(this.#object(o)) } : this.#containerOf(this.#object(o));
           const record = (n: Notification): void => {
-            const observed =
-              observe.length === 0
-                ? {}
-                : { observed: Object.fromEntries(observe.map((o) => [o, this.#containerOf(this.#object(o))])) };
+            const observed = observe.length === 0 ? {} : { observed: Object.fromEntries(observe.map((o) => [o, look(o)])) };
             this.#notifications.push({ adapter: name, ...(this.#notification(n) as object), ...observed });
           };
           adapter =
@@ -623,6 +624,19 @@ export class ScenarioRunner {
 
   #target(step: Step): EObject {
     return this.#object(step["target"] as string);
+  }
+
+  /**
+   * Where `target` is in its containing feature's list: its index, -1 if the list does not hold it, or null if it has
+   * no container or the feature holds one value.
+   */
+  #indexInContainer(target: EObject): number | null {
+    const container = target.eContainer();
+    const feature = target.eContainingFeature();
+    if (container === null || feature === null || !feature.many) {
+      return null;
+    }
+    return (container.eGet(feature) as EList<EObject>).indexOf(target);
   }
 
   /** An object's container and containing feature, as `{ container, feature }`. */

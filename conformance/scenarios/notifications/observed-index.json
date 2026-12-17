@@ -1,0 +1,24 @@
+{
+  "id": "notifications/observed-index",
+  "level": 1,
+  "description": "Where a moved object is in its new container's list while the old container's REMOVE is delivered: a move to the end of another container's list, a move to its front, and a move into a list of another feature. A listener that reads the new index there, as a recorder of moves does, needs the object already in the new list.",
+  "metamodel": "metamodels/library.ecore",
+  "steps": [
+    { "op": "create", "class": "Library", "as": "lib" },
+    { "op": "create", "class": "Shelf", "as": "s1" },
+    { "op": "create", "class": "Shelf", "as": "s2" },
+    { "op": "create", "class": "Book", "as": "b1" },
+    { "op": "create", "class": "Book", "as": "b2" },
+    { "op": "create", "class": "Book", "as": "b3" },
+    { "op": "add", "target": "lib", "feature": "shelves", "value": { "ref": "s1" } },
+    { "op": "add", "target": "lib", "feature": "shelves", "value": { "ref": "s2" } },
+    { "op": "add", "target": "s1", "feature": "books", "value": { "ref": "b1" } },
+    { "op": "add", "target": "s1", "feature": "books", "value": { "ref": "b2" } },
+    { "op": "add", "target": "s2", "feature": "books", "value": { "ref": "b3" } },
+    { "op": "addAdapter", "target": "s1", "as": "old", "observe": ["b1", "b2"], "observeIndex": true },
+    { "op": "addAdapter", "target": "s2", "as": "new", "observe": ["b1", "b2"], "observeIndex": true },
+    { "op": "add", "target": "s2", "feature": "books", "value": { "ref": "b1" } },
+    { "op": "add", "target": "s2", "feature": "books", "value": { "ref": "b2" }, "index": 0 },
+    { "op": "add", "target": "s1", "feature": "books", "value": { "ref": "b1" } }
+  ]
+}
