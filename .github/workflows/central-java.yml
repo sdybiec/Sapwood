@@ -1,0 +1,125 @@
+name: Publish Sapwood for Java to Maven Central
+
+# Publishes com.humanfactor.sapwood:sapwood-java and its parent POM to Maven Central through the
+# Central Portal (central.sonatype.com), signed, with sources and javadoc jars. The reference server
+# and the conformance harness are test infrastructure and are not published. See java/RELEASING.md for
+# the one-time setup (namespace, Portal token, GPG key) and the four secrets this needs.
+#
+# Run it on a release tag named sapwood-java-vX.Y.Z: the version comes from the tag. By default the
+# validated deployment waits in the Portal until you click "Publish" there; tick auto_publish to
+# publish as soon as it validates. Central versions are permanent: they can never be changed or deleted.
+
+on:
+  workflow_dispatch:
+    inputs:
+      auto_publish:
+        description: "Publish as soon as Central validates it (otherwise click Publish in the Central Portal)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: central-java-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  central:
+    name: Publish to Maven Central
+    runs-on: ubuntu-latest
+    steps:
+      # Fail with the names of what is missing, before anything is built or signed.
+      - name: Check the publishing secrets
+        env:
+          CENTRAL_TOKEN_USERNAME: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
+          CENTRAL_TOKEN_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          MISSING=()
+          for NAME in CENTRAL_TOKEN_USERNAME CENTRAL_TOKEN_PASSWORD GPG_PRIVATE_KEY GPG_PASSPHRASE; do
+            [ -n "${!NAME}" ] || MISSING+=("$NAME")
+          done
+          if [ ${#MISSING[@]} -gt 0 ]; then
+            echo "::error::Missing repository secrets: ${MISSING[*]}. See java/RELEASING.md."
+            exit 1
+          fi
+
+      # The version is the tag's, so a run that is not on a sapwood-java-vX.Y.Z tag publishes nothing.
+      - name: Take the version from the tag
+        id: version
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ "$REF_TYPE" != "tag" ] || ! [[ "$REF_NAME" =~ ^sapwood-java-v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "::error::Run this on a tag named sapwood-java-vX.Y.Z (this run is on ${REF_TYPE} '${REF_NAME}'). Not publishing."
+            exit 1
+          fi
+          echo "version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v5
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          # A settings.xml <server id="central"> from the Portal user token, matching the central
+          # profile's publishingServerId, and the signing key imported into the runner's keyring. The
+          # three server/passphrase inputs take the NAMES of environment variables (setup-java v5);
+          # the Publish step sets them. Left out, they default to GITHUB_ACTOR and GITHUB_TOKEN, which
+          # Central answers with 401.
+          server-id: central
+          server-username: CENTRAL_TOKEN_USERNAME
+          server-password: CENTRAL_TOKEN_PASSWORD
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+
+      - name: Publish
+        working-directory: java
+        env:
+          CENTRAL_TOKEN_USERNAME: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
+          CENTRAL_TOKEN_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          VERSION: ${{ steps.version.outputs.version }}
+          AUTO_PUBLISH: ${{ inputs.auto_publish }}
+        run: |
+          # Skip, rather than fail, when this version is already on Central. 200 means published; 404
+          # means not (yet) synced to repo1, which can lag a publish by up to 30 minutes, so the
+          # publisher is also told to leave out components Central reports as published.
+          CENTRAL="https://repo1.maven.org/maven2/com/humanfactor/sapwood"
+          TOTAL=0
+          PUBLISHED=0
+          for ARTIFACT in sapwood-java-parent sapwood-java; do
+            TOTAL=$((TOTAL+1))
+            CODE=$(curl -sS --retry 6 --retry-all-errors --retry-max-time 180 -o /dev/null -w '%{http_code}' "${CENTRAL}/${ARTIFACT}/${VERSION}/${ARTIFACT}-${VERSION}.pom" || echo "000")
+            case "$CODE" in
+              200) echo "${ARTIFACT}:${VERSION} is already on Maven Central."; PUBLISHED=$((PUBLISHED+1)) ;;
+              404) echo "${ARTIFACT}:${VERSION} is not on Maven Central." ;;
+              *)   echo "::error::Could not tell whether ${ARTIFACT}:${VERSION} is on Maven Central (HTTP ${CODE}); not publishing."; exit 1 ;;
+            esac
+          done
+          if [ "$PUBLISHED" -eq "$TOTAL" ]; then
+            echo "Sapwood for Java ${VERSION} is already on Maven Central; nothing to publish."
+            exit 0
+          fi
+
+          WAIT_UNTIL=VALIDATED
+          if [ "$AUTO_PUBLISH" = "true" ]; then
+            WAIT_UNTIL=PUBLISHED
+          fi
+          echo "Publishing ${VERSION} to Maven Central (autoPublish=${AUTO_PUBLISH}, waiting until ${WAIT_UNTIL})."
+
+          # Tests run in ci.yml on every push; the release build skips them.
+          mvn -B -ntp -Dstyle.color=never -Pcentral -pl sapwood-java -am -DskipTests -Drevision="$VERSION" \
+              -Dcentral.autoPublish="$AUTO_PUBLISH" -Dcentral.waitUntil="$WAIT_UNTIL" \
+              -DignorePublishedComponents=true \
+              deploy
+
+          if [ "$AUTO_PUBLISH" != "true" ]; then
+            echo "::notice::Validated. Open https://central.sonatype.com/publishing/deployments and click Publish on 'Sapwood for Java ${VERSION}'."
+          fi
