@@ -1,14 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
+<project child.project.url.inherit.append.path="false" xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>dev.sapwood</groupId>
+  <groupId>com.humanfactor.sapwood</groupId>
   <artifactId>sapwood-java-parent</artifactId>
-  <version>0.0.0-SNAPSHOT</version>
+  <version>${revision}</version>
   <packaging>pom</packaging>
   <name>Sapwood for Java (parent)</name>
+  <description>Sapwood for Java: the Sapwood Protocol over Java EMF.</description>
+  <url>https://github.com/sdybiec/Sapwood</url>
+
+  <organization>
+    <name>Human Factor</name>
+  </organization>
+
+  <licenses>
+    <license>
+      <name>Eclipse Public License - v 2.0</name>
+      <url>https://www.eclipse.org/legal/epl-2.0/</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
+  <!-- Maven Central requires developer information. -->
+  <developers>
+    <developer>
+      <id>sdybiec</id>
+      <name>Human Factor</name>
+      <organization>Human Factor</organization>
+      <url>https://github.com/sdybiec</url>
+    </developer>
+  </developers>
+
+  <scm child.scm.connection.inherit.append.path="false"
+       child.scm.developerConnection.inherit.append.path="false"
+       child.scm.url.inherit.append.path="false">
+    <url>https://github.com/sdybiec/Sapwood</url>
+    <connection>scm:git:https://github.com/sdybiec/Sapwood.git</connection>
+    <developerConnection>scm:git:https://github.com/sdybiec/Sapwood.git</developerConnection>
+  </scm>
 
   <modules>
     <module>sapwood-java</module>
@@ -17,6 +49,10 @@
   </modules>
 
   <properties>
+    <!-- The version, one value for every module (CI-friendly ${revision}; flatten-maven-plugin
+         writes it into installed and deployed POMs). Releases set it from the tag: the Central
+         workflow runs with -Drevision=X.Y.Z (java/RELEASING.md). -->
+    <revision>0.1.0-SNAPSHOT</revision>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <!-- The Java EMF release used as the conformance oracle (ADR 0046). The weekly canary,
@@ -35,6 +71,118 @@
     <cambium.version>2.1.1</cambium.version>
     <slf4j.version>2.0.13</slf4j.version>
   </properties>
+
+  <build>
+    <plugins>
+      <!-- Writes ${revision} as the actual version into the POMs that are installed and deployed. -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>flatten-maven-plugin</artifactId>
+        <version>1.6.0</version>
+        <configuration>
+          <updatePomFile>true</updatePomFile>
+          <flattenMode>resolveCiFriendliesOnly</flattenMode>
+        </configuration>
+        <executions>
+          <execution>
+            <id>flatten</id>
+            <phase>process-resources</phase>
+            <goals>
+              <goal>flatten</goal>
+            </goals>
+          </execution>
+          <execution>
+            <id>flatten-clean</id>
+            <phase>clean</phase>
+            <goals>
+              <goal>clean</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <!-- Maven Central, through the Central Portal (central.sonatype.com): attach sources and javadoc
+         jars, GPG-sign every artifact, and upload the reactor as one deployment. Only sapwood-java and
+         this parent are published; limit the reactor as .github/workflows/central-java.yml does:
+           mvn -Pcentral -pl sapwood-java -am -DskipTests -Drevision=X.Y.Z deploy
+         The Portal user token is the settings.xml <server id="central">; the signing passphrase comes
+         from MAVEN_GPG_PASSPHRASE. See java/RELEASING.md. -->
+    <profile>
+      <id>central</id>
+      <properties>
+        <!-- false: a validated deployment waits in the Central Portal until "Publish" is clicked there. -->
+        <central.autoPublish>false</central.autoPublish>
+        <central.waitUntil>VALIDATED</central.waitUntil>
+      </properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-source-plugin</artifactId>
+            <version>3.3.1</version>
+            <executions>
+              <execution>
+                <id>attach-sources</id>
+                <goals>
+                  <goal>jar-no-fork</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <version>3.12.0</version>
+            <configuration>
+              <doclint>none</doclint>
+              <quiet>true</quiet>
+            </configuration>
+            <executions>
+              <execution>
+                <id>attach-javadocs</id>
+                <goals>
+                  <goal>jar</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>3.2.8</version>
+            <executions>
+              <execution>
+                <id>sign-artifacts</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>sign</goal>
+                </goals>
+                <configuration>
+                  <!-- The passphrase from MAVEN_GPG_PASSPHRASE, handed to gpg directly (no pinentry). -->
+                  <bestPractices>true</bestPractices>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>0.12.0</version>
+            <extensions>true</extensions>
+            <configuration>
+              <publishingServerId>central</publishingServerId>
+              <autoPublish>${central.autoPublish}</autoPublish>
+              <waitUntil>${central.waitUntil}</waitUntil>
+              <deploymentName>Sapwood for Java ${project.version}</deploymentName>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 
   <dependencyManagement>
     <dependencies>

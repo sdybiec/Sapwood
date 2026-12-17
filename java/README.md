@@ -10,6 +10,16 @@ The Java side of Sapwood. It uses Java EMF as a library rather than replacing it
 
 Requirements: Java 17 and Maven 3.9.
 
+`sapwood-java` is published to Maven Central as `com.humanfactor.sapwood:sapwood-java`, starting at 0.1.0; the reference server and the conformance harness are test infrastructure and are not published. Cambium's `emodel:write-manifest` goal uses it from a model project's classpath. `java/RELEASING.md` describes a release.
+
+```xml
+<dependency>
+  <groupId>com.humanfactor.sapwood</groupId>
+  <artifactId>sapwood-java</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
+
 The Java EMF release the conformance traces are recorded on, the baseline, is pinned in `pom.xml`. `emf-canary.sh` re-records the traces on the newest releases without changing the pins and lists the traces whose behavior changed; the `EMF canary` workflow runs it weekly (ADR 0046).
 
 ```java
