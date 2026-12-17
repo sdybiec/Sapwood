@@ -1,6 +1,6 @@
 # 0049. An app synced by Vellum uses the core, not the sync add-on
 
-Status: proposed (December 2026). Raised in #42; this record is the proposal to accept or reject.
+Status: accepted (December 2026). Raised in #42, proposed and accepted there.
 
 ## Context
 
@@ -36,7 +36,7 @@ Vellum's re-records operations under metamodel-aware rules; its pending queue, p
 each be a second copy of something Vellum keeps. Adopting it would mean either replacing Vellum's merge, which its
 desktop shares, or running two.
 
-## Decision (proposed)
+## Decision
 
 - **An app synced by Vellum uses Sapwood's core** (with `@sapwood/xmi` to load metamodels) **and not the sync
   add-on.** Vellum owns the pending queue, the merge, the conflict decisions and the server for such an app. Its
@@ -58,7 +58,7 @@ desktop shares, or running two.
 
 ## Alternatives
 
-- **Vellum adopts the sync add-on.** Rejected in the proposal: it means a second merge beside the one Vellum's desktop
+- **Vellum adopts the sync add-on.** Rejected: it means a second merge beside the one Vellum's desktop
   shares, or replacing that merge with command re-execution, and a second server. Vellum would lose the rules its merge
   enforces (whole pairs, no loops) or have to add them to the add-on.
 - **A bridge**: Vellum's server speaks the Sapwood Protocol to `@sapwood/sync` clients. Not now: Vellum's merge and
