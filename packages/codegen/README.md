@@ -2,7 +2,7 @@
 
 Typed TypeScript classes from Ecore models, for **Sapwood for TypeScript**. One model. Every platform.
 
-Status: phase 3. Reads `.ecore` files, `.genmodel` files (ADR 0043) and a draft of Cambium's evolution manifest (ADR 0042), one npm package per model evolution.
+Status: phase 3. Reads `.ecore` files, `.genmodel` files (ADR 0043) and Cambium's evolution manifest (ADR 0042), which Cambium's `emodel:write-manifest` goal writes, one npm package per model evolution.
 
 ```bash
 npx sapwood-codegen model/library.ecore src/generated
@@ -41,7 +41,7 @@ A nested package's files go in a folder of its name, and the root's index export
 
 ## A model evolution from its manifest
 
-`generateEvolution(manifest, outDir)`, or `sapwood-codegen <name>.evolution.json <output folder>`, builds the one npm package of a Cambium model evolution from its evolution manifest (ADR 0042, a draft format still to be agreed with Cambium). Each package's `.ecore` file, or for a generated package its `.genmodel`, is read and checked against the manifest's nsURI and hash; a `.genmodel` gives its package's prefix, feature settings and copyright text. The output is the newest model version's classes: its root package's at the top, as for a single `.ecore` file, and each dependent package's in a folder of its name, which the root's index exports as a namespace, with features typed by its classes. `versions.ts` has every package of every model version, with its nsURI, hash and metamodel, the model versions with their packages, `registerOlderVersions(registry)` to register the older versions for version detection, and `registerDocuments(format, registry)` to register a format, such as `xmiFormat` from `@sapwood/xmi`, for every model version's file extension and content type.
+`generateEvolution(manifest, outDir)`, or `sapwood-codegen <name>.evolution.json <output folder>`, builds the one npm package of a Cambium model evolution from its evolution manifest (ADR 0042), which a model project's build writes with Cambium's `emodel:write-manifest` goal. Each package's `.ecore` file, or for a generated package its `.genmodel`, is read and checked against the manifest's nsURI and hash; a `.genmodel` gives its package's prefix, feature settings and copyright text. The output is the newest model version's classes: its root package's at the top, as for a single `.ecore` file, and each dependent package's in a folder of its name, which the root's index exports as a namespace, with features typed by its classes. `versions.ts` has every package of every model version, with its nsURI, hash and metamodel, the model versions with their packages, `registerOlderVersions(registry)` to register the older versions for version detection, and `registerDocuments(format, registry)` to register a format, such as `xmiFormat` from `@sapwood/xmi`, for every model version's file extension and content type.
 
 `generateModel(packages)` generates the packages of one model version, root first, without a manifest; `generateFromEcoreFiles(paths, outDir)` reads them from `.ecore` files that refer to each other.
 

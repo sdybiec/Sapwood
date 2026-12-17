@@ -7,7 +7,7 @@ import { linkPackages, writeGenerated } from "./ecore-file.js";
 import { generateModel, type FeatureProperty, type GeneratedFile, type GenerateOptions } from "./generator.js";
 import { readGenModel, type GenModelInput } from "./genmodel.js";
 
-/** The format of evolution manifest that this generator reads (ADR 0042, proposed). */
+/** The format of evolution manifest that this generator reads (ADR 0042). */
 export const MANIFEST_FORMAT = "cambium-evolution-manifest/1";
 
 /** One package of a model version, as an evolution manifest lists it. */
