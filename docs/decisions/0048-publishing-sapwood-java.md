@@ -32,3 +32,4 @@ ModelForge publish under, is verified already.
   these coordinates.
 - Released versions are permanent. A wrong release is fixed by a new version, never by replacing one.
 - `java/RELEASING.md` holds the one-time setup (four repository secrets) and the steps of a release.
+- 0.1.0 was published on December 17, 2026, from the tag `sapwood-java-v0.1.0`. Checked from Central: both POMs at 0.1.0 with no `${revision}` left, the jar, sources, javadoc and signatures; Cambium's `emodel:write-manifest` goal on its generated Library example, with the published jar on the project's classpath, wrote the manifest for all ten model versions and their package files; and `sapwood-codegen` generated the npm package from that manifest, every hash checked.

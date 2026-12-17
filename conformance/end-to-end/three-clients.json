@@ -1,0 +1,231 @@
+{
+  "id": "end-to-end/three-clients",
+  "description": "Three clients rename the library at once, and the third also queues a new book. The server applies the first rename and rejects the other two as conflicts. The second client rebases and wins its resend; the third is rejected again by the second's rename, rebases twice, and its rename and queued book land last.",
+  "metamodel": "metamodels/library.ecore",
+  "initial": [
+    {
+      "new": "Library",
+      "values": {
+        "name": "City",
+        "shelves": [
+          {
+            "new": "Shelf",
+            "values": {
+              "label": "Fiction",
+              "books": [
+                {
+                  "new": "Book",
+                  "values": {
+                    "title": "Dune"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "clients": [
+    "a",
+    "b",
+    "c"
+  ],
+  "steps": [
+    {
+      "client": "a",
+      "execute": {
+        "kind": "set",
+        "target": "/",
+        "feature": "name",
+        "value": "Town"
+      }
+    },
+    {
+      "client": "b",
+      "execute": {
+        "kind": "set",
+        "target": "/",
+        "feature": "name",
+        "value": "Village"
+      }
+    },
+    {
+      "client": "c",
+      "execute": {
+        "kind": "set",
+        "target": "/",
+        "feature": "name",
+        "value": "Hamlet"
+      }
+    },
+    {
+      "client": "c",
+      "execute": {
+        "kind": "add",
+        "target": "//@shelves.0",
+        "feature": "books",
+        "values": [
+          {
+            "new": "Book",
+            "values": {
+              "title": "Walden"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "client": "a",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "b",
+      "send": true,
+      "replies": [
+        "reject"
+      ]
+    },
+    {
+      "client": "c",
+      "send": true,
+      "replies": [
+        "reject"
+      ]
+    },
+    {
+      "client": "b",
+      "receive": [
+        "remote",
+        "reject"
+      ]
+    },
+    {
+      "client": "b",
+      "expect": [
+        {
+          "object": "/",
+          "feature": "name",
+          "value": "Village"
+        }
+      ]
+    },
+    {
+      "client": "b",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "c",
+      "receive": [
+        "remote",
+        "reject"
+      ]
+    },
+    {
+      "client": "c",
+      "pending": 2
+    },
+    {
+      "client": "c",
+      "send": true,
+      "replies": [
+        "reject"
+      ]
+    },
+    {
+      "client": "c",
+      "receive": [
+        "remote",
+        "reject"
+      ]
+    },
+    {
+      "client": "c",
+      "pending": 2
+    },
+    {
+      "client": "c",
+      "expect": [
+        {
+          "object": "/",
+          "feature": "name",
+          "value": "Hamlet"
+        },
+        {
+          "object": "//@shelves.0/@books.1",
+          "feature": "title",
+          "value": "Walden"
+        }
+      ]
+    },
+    {
+      "client": "c",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "c",
+      "receive": [
+        "ack"
+      ]
+    },
+    {
+      "client": "c",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "a",
+      "receive": [
+        "ack",
+        "remote",
+        "remote",
+        "remote"
+      ]
+    },
+    {
+      "client": "b",
+      "receive": [
+        "ack",
+        "remote",
+        "remote"
+      ]
+    },
+    {
+      "client": "c",
+      "receive": [
+        "ack"
+      ]
+    },
+    {
+      "client": "c",
+      "dropped": []
+    },
+    {
+      "client": "b",
+      "dropped": []
+    }
+  ],
+  "final": [
+    {
+      "object": "/",
+      "feature": "name",
+      "value": "Hamlet"
+    },
+    {
+      "object": "//@shelves.0/@books.1",
+      "feature": "title",
+      "value": "Walden"
+    }
+  ]
+}
