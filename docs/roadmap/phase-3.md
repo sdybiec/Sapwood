@@ -4,7 +4,9 @@ Scope (specification, Roadmap): the editing domain with commands, the command st
 
 Gate: end-to-end and rebase scenarios pass against the server.
 
-Phase 2 is complete; see [phase-2.md](phase-2.md). This table tracks what phase 3 adds. An item is done when its scenarios are recorded on Java EMF, or run against the reference server, and pass.
+**Gate passed on 2026-12-17**, declared by the user. Twelve end-to-end scenarios run the sync client against the Java reference server in CI: concurrent edits, conflicts and rebase (with three clients, one rebasing twice), commands queued behind remote changes and dropped, new objects with IDs, a change rejected by validation, upgrades through Cambium and the version and hash handshake, and offline replay. 591 TypeScript tests and the Java suite pass; the conformance suite holds 234 scenarios recorded on Java EMF 2.44.0. Sapwood for Java 0.1.0 is on Maven Central, and Cambium writes the evolution manifest. Still open, carried to phase 4: the reference server's intermittent stall (a client's first message now and then gets no answer; diagnostics in place, cause unknown).
+
+Phase 2 is complete; see [phase-2.md](phase-2.md). Phase 4 is next; see [phase-4.md](phase-4.md). This table tracks what phase 3 adds. An item is done when its scenarios are recorded on Java EMF, or run against the reference server, and pass.
 
 | Item | Package | Status | Evidence |
 | --- | --- | --- | --- |
