@@ -30,6 +30,7 @@ Sapwood for TypeScript is a clean-room implementation of Ecore: a small core wit
 | [`@sapwood/change`](packages/change) | Change recorder, undo and redo, Sapwood Protocol change format, transactions | Browser, Node.js | Phase 2 complete |
 | [`@sapwood/edit`](packages/edit) | Editing domain, commands, command stack | Browser, Node.js | Phase 3 complete |
 | [`@sapwood/validation`](packages/validation) | Validation: Java EMF's built-in checks and TypeScript constraints | Browser, Node.js, workers | Phase 3 complete |
+| [`@sapwood/storage`](packages/storage) | Storage handlers: `http(s)`, the Origin Private File System, IndexedDB | Browser, Node.js | Phase 4 |
 | [`@sapwood/sync`](packages/sync) | Sync client, local cache, pending queue | Browser, Node.js | Phase 3 complete; local cache in phase 4 |
 | `@sapwood/react`, `@sapwood/signals` | UI bindings | Browser | Phase 4 |
 | [`@sapwood/codegen`](packages/codegen) | Generator CLI: typed TypeScript classes from `.ecore` | Node.js | Phase 2 complete |
