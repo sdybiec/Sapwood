@@ -14,7 +14,7 @@ Phase 3 is complete; see [phase-3.md](phase-3.md). This table tracks what phase 
 | Persisted pending queue: offline edits survive a closed tab and replay on reconnect | `sync` | Done | Pending commands are kept as their changes and restored as commands that apply them; a change sent before the tab closed is recognized by its transaction ID. End-to-end: `reload-offline`, `reload-unconfirmed`; every scenario runs with a cache (ADR 0052) |
 | Reactive bindings: notifications turned into one signal per object and feature; batching at transaction commit | `signals` | Done | `ModelObserver`: versions and listeners per object and feature, `batch`, `batchTransactions` on the change package's new `Transactions.observe`, and `featureSignal` for any signals library (ADR 0053) |
 | React bindings: `useEObject`, `useFeature`, `useEList` on `useSyncExternalStore` | `react` | Done | Plus `ModelObserverProvider`; React 18 or later as a peer dependency (ADR 0053) |
-| Snapshots on demand: an immutable, structurally shared snapshot of a subtree | `signals` | Open | Specification, UI framework integration; placed in `signals` (ADR 0053) |
+| Snapshots on demand: an immutable, structurally shared snapshot of a subtree | `signals` | Done | `ModelObserver.snapshot(object)`: contained objects as snapshots, other references live; parts in which nothing changed are given back as they were (ADR 0054) |
 | Model Hub adapter: the runtime registered as a Model Hub model service (get, edit by command, subscribe, validate, undo, redo, save) | `modelhub` | Open | Specification, Editing domain and UI framework integration |
 | Partitioning with Tessera: partition metadata tells the runtime which resource to fetch; cross-partition proxies resolved on demand | storage add-on | Open | Specification, Partitioning; the benchmark target is to confirm |
 | npm release: package metadata, build output, provenance, a release workflow, the public API reviewed for semver | all | Partly | 0.1.0 published on 2026-12-18 under `@emf-sapwood`: one version for all eight packages, `scripts/release/check-packages.mjs` in CI, and `npm-publish.yml` with trusted publishing and provenance (ADR 0051, `RELEASING.md`). A new project installs all eight; `npm audit signatures` verifies their registry signatures and provenance attestations. The API review for semver comes before 1.0 |
@@ -31,7 +31,7 @@ Carried over from phase 3:
 1. Storage handlers, because Bindery, the first adopter, plugs its engines in through the same interface.
 2. The npm release setup, on a pre-1.0 version, so Bindery and Vellum can depend on published packages. Done: 0.1.0 is on npm.
 3. The local cache and the persisted pending queue. Done (ADR 0052).
-4. Reactive and React bindings. Done, except snapshots (ADR 0053).
+4. Reactive and React bindings. Done, with snapshots (ADRs 0053 and 0054).
 5. The Model Hub adapter.
 6. Partitioning with Tessera, with its benchmark.
 7. The 1.0 release, once the first project has adopted it.

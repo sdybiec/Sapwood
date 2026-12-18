@@ -5,3 +5,4 @@
  */
 export { ModelObserver, type FeatureKey, type TransactionSource, type Unsubscribe } from "./observer.js";
 export { featureSignal, type FeatureSignal, type SignalFactory } from "./signal.js";
+export type { EObjectSnapshot } from "./snapshot.js";
