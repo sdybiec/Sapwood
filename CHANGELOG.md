@@ -1,0 +1,25 @@
+# Changelog
+
+Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one version. Sapwood for Java is versioned on its own; see [`java/RELEASING.md`](java/RELEASING.md). Before 1.0, a minor release may change the API.
+
+## 0.2.0
+
+Three new packages, and additions to four others. No export was removed or changed in a breaking way.
+
+### New packages
+
+- **`@emf-sapwood/signals`**: change signals for objects, features and resource contents, stable list values for UI frameworks, batching (per transaction too), `featureSignal` for any signals library, and immutable snapshots on demand. ADRs 0053 and 0054.
+- **`@emf-sapwood/react`**: `useFeature`, `useEList`, `useEObject` and `ModelObserverProvider`, on `useSyncExternalStore`. React 18 or later is a peer dependency. ADR 0053.
+- **`@emf-sapwood/modelhub`**: `SapwoodModelServiceContribution`, which serves Sapwood resources to EMF Cloud Model Hub 1.0.x, with edits on EObjects, validation and save. ADR 0055.
+
+### Additions
+
+- **`@emf-sapwood/storage`**:
+  - `TesseraStore` reads models partitioned by Tessera, loading partitions only as they are reached (a 1-million-object model opens by loading 0.1% of it). ADR 0056.
+  - `LocalFileHandler` opens and saves files on the user's computer, with File System Access where the browser has it and upload and download elsewhere. ADR 0057.
+- **`@emf-sapwood/sync`**: a local cache (`IndexedDBSyncCache`, `MemorySyncCache`) keeps open resources and their pending commands across reloads, and a client can start offline. ADR 0052.
+- **`@emf-sapwood/change`**: `Transactions.observe()` reports when transactions begin and end; its listener type is exported.
+
+## 0.1.0
+
+The first release on npm: `core`, `xmi`, `change`, `storage` (`http(s)`, Origin Private File System and IndexedDB handlers), `validation`, `edit`, `codegen` and `sync`. ADR 0051.

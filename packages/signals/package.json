@@ -1,6 +1,6 @@
 {
   "name": "@emf-sapwood/signals",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Sapwood for TypeScript: reactive bindings, one signal per object and feature driven by notifications, with batching at transaction commit. One model. Every platform.",
   "license": "EPL-2.0",
   "type": "module",
@@ -37,7 +37,7 @@
     "provenance": true
   },
   "dependencies": {
-    "@emf-sapwood/core": "^0.1.0"
+    "@emf-sapwood/core": "^0.2.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -46,6 +46,6 @@
     "prepack": "node -e \"require('node:fs').copyFileSync('../../LICENSE', 'LICENSE')\""
   },
   "devDependencies": {
-    "@emf-sapwood/change": "^0.1.0"
+    "@emf-sapwood/change": "^0.2.0"
   }
 }
