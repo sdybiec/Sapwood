@@ -23,8 +23,8 @@ The eleven packages are published to npm under the organization `emf-sapwood` (`
    node scripts/release/set-version.mjs 0.2.0
    npm install
    ```
-   Commit the change and merge it into `main`. CI runs `scripts/release/check-packages.mjs` on every pull request.
-2. **Create a GitHub release** on that commit, tagged `typescript-v0.2.0`.
+   Add the version's section to [`CHANGELOG.md`](CHANGELOG.md). Commit the change and merge it into `main`. CI runs `scripts/release/check-packages.mjs` on every pull request.
+2. **Create a GitHub release** on that commit, tagged `typescript-v0.2.0`, with the version's section of [`CHANGELOG.md`](CHANGELOG.md) as its notes.
 3. **Run the workflow** from the repository's Actions tab, choosing the tag (not `main`). Tick `dry_run` first to see what would be published. The workflow typechecks, tests, builds and checks the packages, then publishes them in dependency order, skipping any already on npm.
 
 Versions before 1.0 may break the API in any minor release (0.2.0 after 0.1.x); fixes go out as patches (0.1.1).
