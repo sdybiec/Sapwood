@@ -19,5 +19,5 @@ The specification's UI framework integration section keeps the model mutable, as
 
 - The UI hears a transaction once, at its end; outside transactions or batches, it hears each change, and React's own batching groups the renders of one task.
 - The sync client's rebase, which undoes and redoes pending commands, is not batched by these packages; an application can wrap its calls into the client in `observer.batch`.
-- Which other frameworks get bindings in 1.0 (and JSON Forms and GLSP) is still the specification's open question; `featureSignal` covers signals-based frameworks meanwhile.
+- 1.0 adds JSON Forms (ADR 0061); other frameworks use `featureSignal`, and GLSP comes after 1.0.
 - The two packages are new on npm: their first publish cannot use a trusted publisher, which npm sets up on a package that exists (see `RELEASING.md`).

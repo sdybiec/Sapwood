@@ -4,6 +4,10 @@ Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one 
 
 ## Unreleased
 
+### New packages
+
+- **`@emf-sapwood/jsonforms`**: `jsonSchema`, `uiSchema`, `formData` and `applyFormData` render JSON Forms property editors for Sapwood objects and apply their edits as one undoable command. ADR 0061.
+
 ### Changed
 
 - **`@emf-sapwood/core`**: `ResourceSet.internalResolveLoaded(object, feature)` is renamed `resolveLoaded`, and takes a feature or its name.

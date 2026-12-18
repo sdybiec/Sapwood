@@ -385,8 +385,8 @@ UI integration ships as optional add-ons: the model stays mutable, as EMF requir
 - **Snapshots on demand**: an immutable, structurally shared snapshot of a subtree is available for frameworks or tools that need one. It is derived from the live model, never the other way round.
 - **Batching**: notifications within a transaction are delivered to the UI once, at commit, to avoid re-rendering per change.
 - **EMF.cloud Model Hub**: an adapter registers the runtime as a Model Hub model service, so Theia and VS Code extensions built on Model Hub use it without changes.
-- **Diagrams (GLSP)**: GLSP's graphical model is built from the runtime through a mapping layer; edits from the diagram run as commands on the editing domain.
-- **Forms (JSON Forms)**: a generator derives JSON Schema and UI Schema from an `EClass`, so JSON Forms renders property editors. Writes go through commands.
+- **Diagrams (GLSP)**: GLSP's graphical model is built from the runtime through a mapping layer; edits from the diagram run as commands on the editing domain. This is after 1.0.
+- **Forms (JSON Forms)**: a generator derives JSON Schema and UI Schema from an `EClass`, so JSON Forms renders property editors. Writes go through commands. `@emf-sapwood/jsonforms` ships it in 1.0 (ADR 0061).
 - **Text (Langium)**: a bridge maps between a Langium AST and runtime objects for DSLs that need a textual view. This is a later phase.
 
 ## Conformance testing
@@ -438,6 +438,7 @@ The runtime ships as small, dependency-free ES modules under EPL-2.0, with perfo
 | `storage` | Storage handlers for `http(s)`, the Origin Private File System, IndexedDB and local files (File System Access), and reading Tessera stores; Bindery's document model stays in Bindery (ADR 0060) | Browser, Node.js |
 | `sync` | Sync client, local cache, pending queue | Browser |
 | `react`, `signals` | UI bindings | Browser |
+| `jsonforms` | JSON Schema, UI schema and form data for JSON Forms; form changes applied as commands | Browser |
 | `codegen` | Generator CLI and build plugins | Node.js |
 | `modelhub` | EMF.cloud Model Hub adapter | Node.js, Theia |
 | `server` (Java) | Reference server and conformance harness (test only, not published) | JVM |
