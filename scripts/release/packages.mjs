@@ -11,9 +11,11 @@ export const publishOrder = [
   "change",
   "storage",
   "validation",
+  "signals",
   "edit",
   "codegen",
   "sync",
+  "react",
 ];
 
 export const scope = "@emf-sapwood";

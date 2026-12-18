@@ -5,7 +5,7 @@
  */
 export { ChangeRecorder } from "./recorder.js";
 export { ChangeDescription, FeatureChange, ListChange, ResourceChange, type ChangeKind } from "./model.js";
-export { Transactions } from "./transactions.js";
+export { Transactions, type TransactionListener } from "./transactions.js";
 export {
   CHANGE_NS_URI,
   changePackage,

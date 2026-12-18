@@ -1,11 +1,11 @@
 # Releasing Sapwood for TypeScript
 
-The eight packages are published to npm under the organization `emf-sapwood` (`@emf-sapwood/core` and so on), all at one version, by the workflow **Publish Sapwood for TypeScript to npm** (`.github/workflows/npm-publish.yml`). Sapwood for Java has its own steps in [`java/RELEASING.md`](java/RELEASING.md). See [ADR 0051](docs/decisions/0051-publishing-to-npm.md).
+The ten packages are published to npm under the organization `emf-sapwood` (`@emf-sapwood/core` and so on), all at one version, by the workflow **Publish Sapwood for TypeScript to npm** (`.github/workflows/npm-publish.yml`). Sapwood for Java has its own steps in [`java/RELEASING.md`](java/RELEASING.md). See [ADR 0051](docs/decisions/0051-publishing-to-npm.md).
 
 ## One-time setup
 
 1. **The organization.** `emf-sapwood` on npmjs.com, on the free plan for public packages.
-2. **The first publish.** npm sets a trusted publisher up on a package's settings page, so the packages need to exist first. For the first release only:
+2. **The first publish.** npm sets a trusted publisher up on a package's settings page, so the packages need to exist first. For the first release, and for any release that brings a new package (`signals` and `react` are new after 0.1.0):
    - On npmjs.com, create a granular access token with read and write access to the `emf-sapwood` organization's packages, with **Bypass two-factor authentication (2FA)** ticked and a short expiry, such as 1 day. Without the bypass, npm refuses the upload with `EOTP` (a one-time password is required), since a workflow can't type one. If the option is missing, the organization's settings may disallow tokens; allow them for the first release.
    - Save it in the repository as an Actions secret named `NPM_TOKEN`.
 3. **Trusted publishers.** Once the packages are on npm, open each one's **Settings → Trusted Publisher** and add GitHub Actions with:
@@ -14,7 +14,7 @@ The eight packages are published to npm under the organization `emf-sapwood` (`@
    - Workflow filename: `npm-publish.yml`
    - Environment: leave empty
 
-   Do this for all eight: `core`, `xmi`, `change`, `storage`, `validation`, `edit`, `codegen`, `sync`. Then delete the `NPM_TOKEN` secret and revoke the token. A trusted publisher must be used for a publish within 2 days of being added, or it expires; the next release does that.
+   Do this for every package: `core`, `xmi`, `change`, `storage`, `validation`, `signals`, `edit`, `codegen`, `sync`, `react`. Then delete the `NPM_TOKEN` secret and revoke the token. A trusted publisher must be used for a publish within 2 days of being added, or it expires; the next release does that.
 
 ## A release
 

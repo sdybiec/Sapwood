@@ -243,6 +243,27 @@ describe("transactions", () => {
     expect(transactions.inTransaction).toBe(false);
   });
 
+  it("tells its listeners when each transaction begins and ends, after a rollback's changes are taken back", () => {
+    const { root, transactions } = setup();
+    const heard: string[] = [];
+    const stop = transactions.observe({
+      begin: () => heard.push("begin"),
+      end: (committed) => heard.push(`end ${committed ? "commit" : "rollback"} ${String(root.eGet("name"))}`),
+    });
+    transactions.run(() => root.eSet("name", "a"));
+    transactions.beginTransaction();
+    root.eSet("name", "b");
+    transactions.rollback();
+    expect(() => transactions.run(() => {
+      root.eSet("name", "c");
+      throw new Error("stop");
+    })).toThrow("stop");
+    expect(heard).toEqual(["begin", "end commit a", "begin", "end rollback a", "begin", "end rollback a"]);
+    stop();
+    transactions.run(() => root.eSet("name", "d"));
+    expect(heard).toHaveLength(6);
+  });
+
   it("refuses to nest, and to commit or roll back with none open", () => {
     const { transactions } = setup();
     expect(() => transactions.commit()).toThrow(SapwoodError);
