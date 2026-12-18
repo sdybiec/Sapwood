@@ -137,6 +137,25 @@ export function setConversion(dataType: EDataType, conversion: DataTypeConversio
   }
 }
 
+/**
+ * A conversion that keeps a value as its literal text, for apps that only carry values of a type the
+ * runtime does not know (ADR 0059). Registered only when an app asks; refusal stays the default (D7).
+ */
+export const textConversion: DataTypeConversion = Object.freeze({
+  createFromString: (literal: string): unknown => literal,
+  convertToString: (value: unknown): string => String(value),
+});
+
+/** True for a data type the runtime refuses to read or write until a conversion is registered. */
+export function lacksConversion(dataType: EDataType): boolean {
+  if (conversions.has(dataType) || isEnum(dataType) || isEcore(dataType)) {
+    return false;
+  }
+  const name = dataType.instanceClassName;
+  // A data type without an instance class reads as null, as on Java EMF; byte[] is known only on Ecore's own type.
+  return name !== null && (valueKind(dataType) === "other" || name === "byte[]");
+}
+
 /** Reads a literal as a value of the data type. Throws `IllegalArgument` for a literal that is not one. */
 export function createFromString(dataType: EDataType, literal: string | null, options: ConversionOptions = {}): unknown {
   const custom = conversions.get(dataType);

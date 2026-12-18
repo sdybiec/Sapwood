@@ -16,7 +16,7 @@ Phase 2 starts with `EFactory.createFromString` and `convertToString`, because t
 - **`EDate`**: Java EMF tries five patterns, fullest first, each allowed to leave text unread: with milliseconds and an offset (`+0000`), with milliseconds, to the second, to the minute, the day alone. Fields roll over (month 13, hour 25), and dates before 15 October 1582 are on the Julian calendar. Sapwood reproduces all of that.
 - **Enums** read by literal only, not by name.
 - **A data type without an instance class** reads every literal as null, as on Java EMF.
-- **Custom data types**: `EFactory.setConversion(dataType, { createFromString, convertToString })` registers a conversion for a type the runtime does not know. Without one, a literal of such a type is refused.
+- **Custom data types**: `EFactory.setConversion(dataType, { createFromString, convertToString })` registers a conversion for a type the runtime does not know. Without one, a literal of such a type is refused. `keepUnknownDataTypesAsText(ePackage)` registers the ready-made `textConversion`, which keeps values as their text, on every such type of a package (ADR 0059).
 
 ### Confirmed by the user on 2026-12-11
 

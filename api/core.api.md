@@ -561,6 +561,9 @@ export type JsonValue = null | boolean | number | bigint | Decimal | string | Js
 };
 
 // @public
+export function keepUnknownDataTypesAsText(ePackage: EPackage): EDataType[];
+
+// @public
 export function loadEmfJson(resource: Resource, document: JsonValue, options?: EmfJsonLoadOptions): void;
 
 // @public
@@ -758,6 +761,9 @@ export interface StoredContents {
 
 // @public
 export function stringifyEmfJson(document: JsonValue): string;
+
+// @public
+export const textConversion: DataTypeConversion;
 
 // @public
 export class URI {

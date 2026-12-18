@@ -6,6 +6,7 @@ import {
   Decimal,
   EcorePackage,
   globalRegistry,
+  keepUnknownDataTypesAsText,
   PackageRegistry,
   SapwoodError,
   type EClass,
@@ -115,6 +116,31 @@ describe("data type conversion", () => {
 
     factory.setConversion(point, null);
     expect(() => factory.createFromString(point, "1,2")).toThrow(SapwoodError);
+  });
+});
+
+describe("keeping unknown data types as text (ADR 0059)", () => {
+  it("gives only the types without a conversion the text conversion, and is undone like any other", () => {
+    const factory = types.eGet("eFactoryInstance") as EFactory;
+    const own = types.getEClassifier("TUuid") as EDataType;
+    const custom = { createFromString: (l: string): unknown => l.toUpperCase(), convertToString: String };
+    factory.setConversion(own, custom);
+    const changed = keepUnknownDataTypesAsText(types);
+    try {
+      expect(changed.map((t) => t.name).sort()).toEqual(["TBytes", "TMissing", "TObject"]);
+      const missing = types.getEClassifier("TMissing") as EDataType;
+      expect(factory.createFromString(missing, "1,2")).toBe("1,2");
+      expect(factory.convertToString(missing, "1,2")).toBe("1,2");
+      expect(factory.createFromString(missing, null)).toBeNull();
+      expect(factory.createFromString(own, "ab")).toBe("AB");
+      expect(factory.createFromString(types.getEClassifier("TNone") as EDataType, "x")).toBeNull();
+      expect(keepUnknownDataTypesAsText(types)).toEqual([]);
+    } finally {
+      for (const dataType of [...changed, own]) {
+        factory.setConversion(dataType, null);
+      }
+    }
+    expect(() => factory.createFromString(types.getEClassifier("TMissing") as EDataType, "1,2")).toThrow(SapwoodError);
   });
 });
 
