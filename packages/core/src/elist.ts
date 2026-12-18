@@ -73,6 +73,18 @@ export class EListImpl<T> implements InternalList<T> {
   }
 
   contains(value: T): boolean {
+    const feature = this.#feature;
+    if (
+      feature.isReference &&
+      (feature as EReference).containment &&
+      value instanceof BasicEObject &&
+      value.eContainer() === null &&
+      !value.eIsProxy()
+    ) {
+      // An object with no container is in no containment list: answering at once keeps adding n
+      // new objects, as loading does, linear instead of quadratic.
+      return false;
+    }
     return this.indexOf(value) >= 0;
   }
 
@@ -276,6 +288,17 @@ export class EListImpl<T> implements InternalList<T> {
     this.#items.splice(newPosition, 0, value);
     notify(this.#owner, EventType.MOVE, this.#feature, oldPosition, value, newPosition, true, oldPosition === newPosition);
     return value;
+  }
+
+  /**
+   * Fills a new, empty list of a new object that nothing observes, as loading does: no checks, no
+   * notifications. Each value must be new to the list, and a contained one new to any container.
+   * @internal
+   */
+  internalFill(values: readonly T[]): void {
+    for (const value of values) {
+      this.#items.push(value);
+    }
   }
 
   // ---------------------------------------------------------------------------------------------

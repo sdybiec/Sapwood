@@ -131,7 +131,17 @@ function referencedNamespaces(node: unknown, into = new Set<string>()): Set<stri
   return into;
 }
 
-function metamodel(path: string): EPackage {
+/** The metamodels read so far, with the ones they refer to. */
+export function loadedMetamodels(): EPackage[] {
+  return [...metamodels.values()];
+}
+
+/** The scenario files, for tests that read every scenario. */
+export function scenarioFiles(): string[] {
+  return files(join(ROOT, "scenarios"));
+}
+
+export function metamodel(path: string): EPackage {
   let pkg = metamodels.get(path);
   if (pkg === undefined) {
     const tree = readJson<TreeNode>(join(ROOT, path.replace(/\.ecore$/, ".json")));

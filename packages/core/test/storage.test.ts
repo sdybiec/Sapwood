@@ -284,6 +284,15 @@ describe("parseEmfJson", () => {
     expect(stringifyEmfJson(read)).toBe("[1.10,1E+3,1E+400,0.1000000000000000055511151231257827,1.0E+10,0.0]");
   });
 
+  it("finds a number that needs exactness wherever JSON puts one, and is not misled by strings", () => {
+    expect(parseEmfJson("1.10")).toBeInstanceOf(Decimal);
+    expect(parseEmfJson('{"a" :\n\t 1.10}')).toEqual({ a: Decimal.parse("1.10") });
+    expect(parseEmfJson("[1,\r\n 2, 9007199254740993]")).toEqual([1, 2, 9007199254740993n]);
+    // Digits in strings, even after a colon or a comma, change nothing.
+    expect(parseEmfJson('{"t":"a:1.10, 9007199254740993","n":[1, 0.5]}')).toEqual({ t: "a:1.10, 9007199254740993", n: [1, 0.5] });
+    expect(parseEmfJson('{"t":"x:1.10","n":1.10}')).toEqual({ t: "x:1.10", n: Decimal.parse("1.10") });
+  });
+
   for (const bad of ["", "{", "[1,]", "{'a':1}", "01", "1 2", '"a\nb"', "nul", '{"a" 1}', "NaN"]) {
     it(`refuses ${JSON.stringify(bad)}`, () => {
       expect(() => parseEmfJson(bad)).toThrow(SapwoodError);

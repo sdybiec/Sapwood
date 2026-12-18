@@ -1,5 +1,5 @@
 import { namedSegment, positionalSegment } from "./ecore/fragments.js";
-import { createFromString, isSinglePrecision, singleLiteral, valueKind } from "./ecore/data-types.js";
+import { createFromString, isSinglePrecision, singleLiteral, storedValue, valueKind } from "./ecore/data-types.js";
 import { Decimal } from "./decimal.js";
 import { type Zone, zoneOf } from "./time-zone.js";
 import {
@@ -11,8 +11,17 @@ import {
   type EReference,
   type EStructuralFeature,
 } from "./ecore/metaobjects.js";
-import type { EList } from "./elist.js";
-import { BasicEObject, internalDirectResourceOf, type EObject } from "./eobject.js";
+import { EListImpl, type EList } from "./elist.js";
+import {
+  BasicEObject,
+  checkReferenceValue,
+  internalDirectResourceOf,
+  internalListOf,
+  internalSetContainer,
+  internalSlotsOf,
+  sameValue,
+  type EObject,
+} from "./eobject.js";
 import { illegalArgument, unsupported } from "./errors.js";
 import { create, createProxy } from "./factory.js";
 import { globalRegistry, type PackageRegistry } from "./registry.js";
@@ -127,7 +136,88 @@ export function stringifyEmfJson(document: JsonValue): string {
  * `Decimal`, so an `EBigDecimal` keeps every digit; everything else is as `JSON.parse` returns it. Throws `IllegalArgument` for text that is not JSON.
  */
 export function parseEmfJson(text: string): JsonValue {
+  if (exactAsNumbers(text)) {
+    try {
+      return JSON.parse(text) as JsonValue;
+    } catch {
+      // Not JSON: the parser below says where.
+    }
+  }
   return new Parser(text).document();
+}
+
+/**
+ * Whether every number in the text is one `JSON.parse` reads exactly, so its result is the
+ * parser's: a safe integer, or a number whose text a JavaScript number gives back. Strings are
+ * skipped whole; text that is not JSON is left to `JSON.parse` to refuse.
+ */
+function exactAsNumbers(text: string): boolean {
+  const length = text.length;
+  let i = 0;
+  while (i < length) {
+    const c = text.charCodeAt(i);
+    if (c === 0x22) {
+      // A string: jump to the quote that ends it, past escaped ones.
+      let end = text.indexOf('"', i + 1);
+      while (end > 0 && escaped(text, end)) {
+        end = text.indexOf('"', end + 1);
+      }
+      if (end < 0) {
+        return true;
+      }
+      i = end + 1;
+    } else if (c === 0x2d || (c >= 0x30 && c <= 0x39)) {
+      // Most numbers are plain: at most 15 significant digits, no exponent, no trailing zero after
+      // a point, and not below 1e-6. Those read back as written; only others are converted.
+      let j = i;
+      let significant = 0;
+      let zerosAfterPoint = 0;
+      let point = false;
+      let plain = true;
+      let last = 0;
+      for (; j < length; j++) {
+        const d = text.charCodeAt(j);
+        if (d >= 0x30 && d <= 0x39) {
+          if (significant > 0 || d !== 0x30) {
+            significant++;
+          } else if (point) {
+            zerosAfterPoint++;
+          }
+          last = d;
+        } else if (d === 0x2e) {
+          point = true;
+        } else if (d === 0x65 || d === 0x45 || d === 0x2b) {
+          plain = false;
+        } else if (d !== 0x2d || j !== i) {
+          if (d === 0x2d) {
+            plain = false;
+            continue;
+          }
+          break;
+        }
+      }
+      if (!plain || significant > 15 || (point && last === 0x30) || zerosAfterPoint > 5) {
+        const token = text.slice(i, j);
+        const value = Number(token);
+        if (point || !plain ? String(value) !== token : !Number.isSafeInteger(value)) {
+          return false;
+        }
+      }
+      i = j;
+    } else {
+      i++;
+    }
+  }
+  return true;
+}
+
+/** Whether the quote at `at` is escaped: an odd number of backslashes before it. */
+function escaped(text: string, at: number): boolean {
+  let count = 0;
+  for (let k = at - 1; k >= 0 && text.charCodeAt(k) === 0x5c; k--) {
+    count++;
+  }
+  return count % 2 === 1;
 }
 
 /** Options for {@link createEmfJsonFormat}: those of saving and loading that make sense for both. */
@@ -464,58 +554,147 @@ class Reader {
       throw illegalArgument("a root object needs an 'eClass'");
     }
     const object = create(eClass);
-    for (const [key, property] of Object.entries(value)) {
-      if (key === CLASS_KEY) {
-        continue;
-      }
-      if (key === ID_KEY && this.#ids) {
-        if (typeof property === "string") {
-          this.#resource.setID(object, property);
-        } else if (property !== null) {
-          throw illegalArgument("'@id' is a string");
-        }
-        continue;
-      }
-      const feature = eClass.getEStructuralFeature(key);
-      if (feature === null || !persisted(feature) || feature.isFeatureMap) {
-        this.#resource.errors.push({ message: `unknown feature '${key}' for class '${eClass.name}'` });
-        continue;
-      }
-      if (property === null) {
-        continue;
-      }
-      const map = feature.isReference ? mapFeatures(feature as EReference) : null;
-      if (map !== null) {
-        if (!isObject(property)) {
-          throw illegalArgument(`feature '${feature.name}' is a map and needs a JSON object`);
-        }
-        for (const [name, held] of Object.entries(property)) {
-          const entry = create(map.entry);
-          entry.eSet(map.key, this.#value(map.key.eAttributeType as EDataType, name, map.key));
-          if (held !== null) {
-            entry.eSet(map.value, this.#value(map.value.eAttributeType as EDataType, held, map.value));
-          }
-          put(object, feature, entry);
-        }
-        continue;
-      }
-      const entries = this.#entries(feature, property);
-      if (!feature.isReference) {
-        const type = (feature as EAttribute).eAttributeType;
-        for (const entry of entries) {
-          put(object, feature, type === null ? entry : this.#value(type, entry, feature));
-        }
-      } else if ((feature as EReference).containment) {
-        const reference = feature as EReference;
-        for (const entry of entries) {
-          const child = isObject(entry) && REF_KEY in entry ? this.#proxy(entry, reference) : this.#object(entry, reference.eReferenceType);
-          put(object, reference, child);
-        }
-      } else {
-        this.#pending.push({ holder: object, reference: feature as EReference, entries });
+    // A new plain object that nothing observes yet: its values can go straight into its slots.
+    const plan = directLoading && object.constructor === BasicEObject ? planOf(eClass) : null;
+    for (const key in value) {
+      const property = value[key] as JsonValue;
+      const step = plan === null || key === CLASS_KEY || key === ID_KEY ? undefined : plan.get(key);
+      if (step === undefined) {
+        this.#property(object, eClass, key, property);
+      } else if (property !== null) {
+        this.#fill(object as BasicEObject, step, property);
       }
     }
     return object;
+  }
+
+  /** Reads one property of an object the way any object's is read: through its features. */
+  #property(object: EObject, eClass: EClass, key: string, property: JsonValue): void {
+    if (key === CLASS_KEY) {
+      return;
+    }
+    if (key === ID_KEY && this.#ids) {
+      if (typeof property === "string") {
+        this.#resource.setID(object, property);
+      } else if (property !== null) {
+        throw illegalArgument("'@id' is a string");
+      }
+      return;
+    }
+    const feature = eClass.getEStructuralFeature(key);
+    if (feature === null || !persisted(feature) || feature.isFeatureMap) {
+      this.#resource.errors.push({ message: `unknown feature '${key}' for class '${eClass.name}'` });
+      return;
+    }
+    if (property === null) {
+      return;
+    }
+    const map = feature.isReference ? mapFeatures(feature as EReference) : null;
+    if (map !== null) {
+      if (!isObject(property)) {
+        throw illegalArgument(`feature '${feature.name}' is a map and needs a JSON object`);
+      }
+      for (const [name, held] of Object.entries(property)) {
+        const entry = create(map.entry);
+        entry.eSet(map.key, this.#value(map.key.eAttributeType as EDataType, name, map.key));
+        if (held !== null) {
+          entry.eSet(map.value, this.#value(map.value.eAttributeType as EDataType, held, map.value));
+        }
+        put(object, feature, entry);
+      }
+      return;
+    }
+    const entries = this.#entries(feature, property);
+    if (!feature.isReference) {
+      const type = (feature as EAttribute).eAttributeType;
+      for (const entry of entries) {
+        put(object, feature, type === null ? entry : this.#value(type, entry, feature));
+      }
+    } else if ((feature as EReference).containment) {
+      const reference = feature as EReference;
+      for (const entry of entries) {
+        const child = isObject(entry) && REF_KEY in entry ? this.#proxy(entry, reference) : this.#object(entry, reference.eReferenceType);
+        put(object, reference, child);
+      }
+    } else {
+      this.#pending.push({ holder: object, reference: feature as EReference, entries });
+    }
+  }
+
+  /**
+   * Puts a feature's values straight into a new object's slots, as `put` would leave them but
+   * without its checks and notifications: nothing observes the object yet, no containment child
+   * read here has a container, and the object's class computes none of its features.
+   */
+  #fill(object: BasicEObject, step: Step, property: JsonValue): void {
+    const { feature, id } = step;
+    if (feature.many && !Array.isArray(property)) {
+      throw illegalArgument(`feature '${feature.name}' is a list and needs a JSON array`);
+    }
+    if (step.kind === "reference") {
+      this.#pending.push({ holder: object, reference: feature as EReference, entries: this.#entries(feature, property) });
+      return;
+    }
+    if (step.kind === "attribute") {
+      if (!feature.many) {
+        internalSlotsOf(object)[id] = this.#attribute(step, property);
+        return;
+      }
+      const values: unknown[] = [];
+      for (const entry of property as JsonValue[]) {
+        const value = this.#attribute(step, entry);
+        if (!feature.unique || !values.some((kept) => sameValue(kept, value))) {
+          values.push(value);
+        }
+      }
+      (internalListOf(object, id, feature) as EListImpl<unknown>).internalFill(values);
+      return;
+    }
+    const reference = feature as EReference;
+    if (!feature.many) {
+      const child = this.#child(property, reference);
+      internalSetContainer(child, object, reference);
+      internalSlotsOf(object)[id] = child;
+      return;
+    }
+    const children: BasicEObject[] = [];
+    for (const entry of property as JsonValue[]) {
+      const child = this.#child(entry, reference);
+      internalSetContainer(child, object, reference);
+      children.push(child);
+    }
+    (internalListOf(object, id, feature) as EListImpl<unknown>).internalFill(children);
+  }
+
+  #child(entry: JsonValue, reference: EReference): BasicEObject {
+    const child = isObject(entry) && REF_KEY in entry ? this.#proxy(entry, reference) : this.#object(entry, reference.eReferenceType);
+    checkReferenceValue(reference, child);
+    return child;
+  }
+
+  /** An attribute value as it is stored, read without the general decoder where its type allows. */
+  #attribute(step: Step, entry: JsonValue): unknown {
+    switch (step.value) {
+      case "plain":
+        return entry;
+      case "integer":
+        if (typeof entry === "number" && Number.isInteger(entry)) {
+          return entry;
+        }
+        break;
+      case "double":
+        if (typeof entry === "number") {
+          return entry;
+        }
+        break;
+      case "boolean":
+        if (typeof entry === "boolean") {
+          return entry;
+        }
+        break;
+    }
+    const type = (step.feature as EAttribute).eAttributeType;
+    return storedValue(step.feature, type === null ? entry : this.#value(type, entry, step.feature));
   }
 
   /** The values a property holds: the elements of an array for a list, the value itself otherwise. */
@@ -659,6 +838,85 @@ function mapFeatures(reference: EReference): MapFeatures | null {
     throw unsupported(`map '${reference.name}' needs a 'key' and a 'value' attribute; maps of objects are not supported`);
   }
   return { entry, key: key as EAttribute, value: value as EAttribute };
+}
+
+/** How loading puts one feature's values straight into a new object. */
+interface Step {
+  readonly feature: EStructuralFeature;
+  readonly id: number;
+  readonly kind: "attribute" | "containment" | "reference";
+  /** For an attribute: how a JSON value becomes the stored one without the general decoder. */
+  readonly value: "plain" | "integer" | "double" | "boolean" | "decoded";
+}
+
+const PLANS = new WeakMap<EClass, Map<string, Step> | null>();
+let directLoading = true;
+
+/**
+ * Turns direct loading off, or back on, so tests can compare its result with loading through the
+ * features' own `eSet` and `add`.
+ * @internal
+ */
+export function internalSetDirectLoading(on: boolean): void {
+  directLoading = on;
+}
+
+/**
+ * The steps that fill a class's objects directly, by property name, or null when the class has a
+ * feature map, whose members live in the map. A feature loading reads otherwise (one not held in
+ * documents, not changeable, or a map) has no step.
+ */
+function planOf(eClass: EClass): Map<string, Step> | null {
+  let plan = PLANS.get(eClass);
+  if (plan !== undefined) {
+    return plan;
+  }
+  const features = eClass.eAllStructuralFeatures;
+  if (features.some((f) => f.isFeatureMap)) {
+    plan = null;
+  } else {
+    plan = new Map();
+    for (const feature of features) {
+      if (feature.name === null || !persisted(feature) || !feature.changeable || plan.has(feature.name)) {
+        continue;
+      }
+      if (feature.isReference) {
+        const reference = feature as EReference;
+        if (mapFeatures(reference) !== null) {
+          continue;
+        }
+        const kind = reference.containment ? "containment" : "reference";
+        plan.set(feature.name, { feature, id: eClass.getFeatureID(feature), kind, value: "decoded" });
+      } else {
+        const type = (feature as EAttribute).eAttributeType;
+        plan.set(feature.name, { feature, id: eClass.getFeatureID(feature), kind: "attribute", value: plainValue(type) });
+      }
+    }
+  }
+  PLANS.set(eClass, plan);
+  return plan;
+}
+
+/** How a value of this type is read when JSON gives it in its plain form. */
+function plainValue(type: EDataType | null): Step["value"] {
+  if (type === null) {
+    return "plain";
+  }
+  // As the general decoder reads them: an integer or a double as JSON gives it, a boolean, and a
+  // string or a value of another type as it stands.
+  switch (valueKind(type)) {
+    case "integer":
+      return "integer";
+    case "float":
+      return isSinglePrecision(type) ? "decoded" : "double";
+    case "boolean":
+      return "boolean";
+    case "string":
+    case "other":
+      return "plain";
+    default:
+      return "decoded";
+  }
 }
 
 /**

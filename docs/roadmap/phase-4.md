@@ -14,6 +14,7 @@ Phase 3 is complete; see [phase-3.md](phase-3.md). This table tracks what phase 
 | Persisted pending queue: offline edits survive a closed tab and replay on reconnect | `sync` | Done | Pending commands are kept as their changes and restored as commands that apply them; a change sent before the tab closed is recognized by its transaction ID. End-to-end: `reload-offline`, `reload-unconfirmed`; every scenario runs with a cache (ADR 0052) |
 | Reactive bindings: notifications turned into one signal per object and feature; batching at transaction commit | `signals` | Done | `ModelObserver`: versions and listeners per object and feature, `batch`, `batchTransactions` on the change package's new `Transactions.observe`, and `featureSignal` for any signals library (ADR 0053) |
 | React bindings: `useEObject`, `useFeature`, `useEList` on `useSyncExternalStore` | `react` | Done | Plus `ModelObserverProvider`; React 18 or later as a peer dependency (ADR 0053) |
+| JSON Forms: JSON Schema and UI schema from an `EClass`, form data from an object, form edits applied as commands | `jsonforms` | Done | `jsonSchema`, `uiSchema`, `formData`, `applyFormData`; checked with JSON Forms' own validator and a form rendered with its React renderers, edited and undone (ADR 0061) |
 | Snapshots on demand: an immutable, structurally shared snapshot of a subtree | `signals` | Done | `ModelObserver.snapshot(object)`: contained objects as snapshots, other references live; parts in which nothing changed are given back as they were (ADR 0054) |
 | Model Hub adapter: the runtime registered as a Model Hub model service (get, edit by command, subscribe, validate, undo, redo, save) | `modelhub` | Done | `SapwoodModelServiceContribution` against Model Hub 1.0.4: models held as emfjson, loaded and saved through Sapwood storage and formats, edits on EObjects recorded by Model Hub as JSON Patch, validation with JSON Pointer paths; tested on `ModelHubImpl` (ADR 0055) |
 | Partitioning with Tessera: partition metadata tells the runtime which resource to fetch; cross-partition proxies resolved on demand | `storage` | Done | `TesseraStore`: reads a Tessera store, loading partitions as they are reached and reading through committed journals; read only. Stores written by Tessera 2.5.0 in the Java harness (`basic`, `moved`, `journal`) read as Tessera and plain Java EMF read them. Benchmark in CI: 1,002,101 objects, 0.10% loaded to reach a deep object (ADR 0056) |
@@ -24,6 +25,7 @@ Carried over from phase 3:
 
 | Item | Package | Status | Evidence |
 | --- | --- | --- | --- |
+| Performance budgets: the core's size, and emfjson loading against `JSON.parse` | `core` | Done | Size checked in CI: 36.1 KB of 40 KB. emfjson loading went from 6.6–7.5× to 1.3–2.1× the baseline, under 2× in most runs: a `JSON.parse` fast path (ADR 0062), and direct loading of new dynamic objects, checked against loading through features (ADR 0063). The benchmark is not run in CI |
 | The reference server's intermittent stall: a client's first message now and then gets no answer | Java | Open | Diagnostics in place: thread dumps, the `sapwood.trace` log, and socket queues on a stall (Sapwood PRs 71 and 73) |
 | CI's Java jobs failing when Maven Central answers 429 (Too Many Requests) | CI | Done | Each job keeps its own Maven cache, so the `java` job no longer downloads its test plugins on every run, and `java/.mvn/maven.config` retries a refused download up to six times, waiting up to two minutes. Seen on 2026-12-15, 2026-12-17 and 2026-12-18; the stall was not seen in CI since 2026-12-15 |
 
@@ -43,6 +45,6 @@ From the specification's open questions:
 
 - **npm scope**: decided (December 2026). The packages are published under the npm organization `emf-sapwood`, as `@emf-sapwood/core` and so on.
 - **Where storage handlers live**: decided (December 2026). In a storage add-on, `@emf-sapwood/storage`; the core keeps the interface and the in-memory handler (ADR 0050).
-- **Bindery engines in the browser**: the specification's engine split is "a proposal to confirm against the Bindery specification".
+- **Bindery engines in the browser**: decided (December 2026). Sapwood follows Bindery's browser specification: an XMI engine on the core, `@emf-sapwood/xmi` and the storage handlers, and a Vellum engine through `@vellum/sapwood`; no EMFStore or CDO engine in 1.0. Bindery may serve picked files with `LocalFileHandler` (ADR 0060).
 - **Partitioning target**: decided (December 2026). Confirmed as written: open a 1-million-object model by loading under 5% of it, checked by a benchmark in CI (ADR 0056).
-- **Beyond React**: whether 1.0 ships bindings for other frameworks, and whether JSON Forms and GLSP integrations are in 1.0 or later (Langium is later).
+- **Beyond React**: decided (December 2026). 1.0 adds JSON Forms, in `@emf-sapwood/jsonforms` (ADR 0061); other frameworks use `featureSignal`; GLSP and Langium come after 1.0.

@@ -2,12 +2,22 @@
 
 Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one version. Sapwood for Java is versioned on its own; see [`java/RELEASING.md`](java/RELEASING.md). Before 1.0, a minor release may change the API.
 
-## Unreleased
+## 0.3.0
+
+One new package, two additions to the core, and members that were public by accident now internal. Code that used the core's `internalResolveLoaded`, or any other member listed under Changed, needs a change; nothing else does.
+
+### New packages
+
+- **`@emf-sapwood/jsonforms`**: `jsonSchema`, `uiSchema`, `formData` and `applyFormData` render JSON Forms property editors for Sapwood objects and apply their edits as one undoable command. ADR 0061.
 
 ### Changed
 
 - **`@emf-sapwood/core`**: `ResourceSet.internalResolveLoaded(object, feature)` is renamed `resolveLoaded`, and takes a feature or its name.
 - Members meant only for a package's own use are no longer in the published types: the core's metaobject hooks and slot accessors, the sync client's `internal…` members, and `settle()` and `ListChange.of` in `@emf-sapwood/change`. ADR 0058.
+
+### Faster
+
+- **`@emf-sapwood/core`**: loading emfjson into dynamic classes takes about a quarter of the time it did: `parseEmfJson` uses `JSON.parse` when that reads every number exactly, filling a containment list with new objects is no longer quadratic, and new objects get their values straight into their slots. ADRs 0062 and 0063.
 
 ### Added
 

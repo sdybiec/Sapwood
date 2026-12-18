@@ -21,6 +21,8 @@ jobs:
       - run: node scripts/release/check-packages.mjs
       # Each package's public API matches its report in api/, so API changes show in review.
       - run: node scripts/api/report.mjs --check
+      # The core stays within its size budget, minified and gzipped (ADR 0062).
+      - run: node scripts/size/check.mjs
 
   java:
     runs-on: ubuntu-latest
