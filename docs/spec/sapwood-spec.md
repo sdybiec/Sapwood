@@ -357,7 +357,7 @@ The optional storage add-on adopts Bindery's document model (New, Open, Save, Sa
 
 - Open resources are cached in IndexedDB as emfjson with their server version. A reload reopens them without a network round trip, then asks the server for a `delta`.
 - The pending change queue is persisted too, so offline edits survive a closed tab. On reconnect the queue replays through the normal editing sequence.
-- Files the user opens or saves locally use the File System Access API where the browser supports it, and download/upload elsewhere.
+- Files the user opens or saves locally use the File System Access API where the browser supports it, and download/upload elsewhere. `LocalFileHandler` in the storage add-on serves them as `local:` URIs (ADR 0057).
 
 ### Bindery engines in the browser
 
@@ -435,7 +435,7 @@ The runtime ships as small, dependency-free ES modules under EPL-2.0, with perfo
 | `change` | Change recorder, change model, transactions | Browser, Node.js |
 | `edit` | Editing domain, commands, command stack | Browser, Node.js |
 | `validation` | Validation: built-in checks, constraints, `Diagnostic` trees | Browser, Node.js, workers |
-| `storage` | Storage handlers for `http(s)`, the Origin Private File System and IndexedDB; later File System Access, Bindery's document model and partitioning | Browser, Node.js |
+| `storage` | Storage handlers for `http(s)`, the Origin Private File System, IndexedDB and local files (File System Access), and reading Tessera stores; later Bindery's document model | Browser, Node.js |
 | `sync` | Sync client, local cache, pending queue | Browser |
 | `react`, `signals` | UI bindings | Browser |
 | `codegen` | Generator CLI and build plugins | Node.js |
