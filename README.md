@@ -35,7 +35,7 @@ Sapwood for TypeScript is a clean-room implementation of Ecore: a small core wit
 | [`@emf-sapwood/signals`](packages/signals) | Reactive bindings: change signals per object and feature, batching at transaction commit | Browser, Node.js, workers | Phase 4 |
 | [`@emf-sapwood/react`](packages/react) | React hooks: `useFeature`, `useEList`, `useEObject` | Browser | Phase 4 |
 | [`@emf-sapwood/codegen`](packages/codegen) | Generator CLI: typed TypeScript classes from `.ecore` | Node.js | Phase 2 complete |
-| `@emf-sapwood/modelhub` | EMF.cloud Model Hub adapter | Node.js, Theia | Phase 4 |
+| [`@emf-sapwood/modelhub`](packages/modelhub) | EMF Cloud Model Hub adapter: Sapwood models as a Model Hub model service | Node.js, Theia | Phase 4 |
 
 The Java side lives in [`java/`](java): Sapwood for Java (the protocol adapter over Java EMF) and the reference server that the conformance suite runs against. Sapwood for Java is on Maven Central (`com.humanfactor.sapwood:sapwood-java`); the reference server and the conformance harness are test infrastructure and are not published.
 

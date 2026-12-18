@@ -249,7 +249,7 @@ All user edits go through an editing domain that runs commands as transactions, 
 - **Recording, not hand-written undo**: each command runs inside a change recorder, and undo applies the reversed change description. Custom commands therefore get correct undo without writing it.
 - **Command stack**: linear undo and redo, a save point for `isModified`, and listeners for UI state. One stack per editing domain.
 - **Read-only rules**: resources can be marked read-only (for example, a metamodel or a library loaded from the server). Commands that touch them fail `canExecute`.
-- **Model Hub fit**: the editing domain exposes the operations EMF.cloud's Model Hub expects from a model service (get, edit by command, subscribe, validate, undo, redo, save), so the runtime can serve as a Model Hub language contribution.
+- **Model Hub fit**: the `modelhub` add-on serves the operations EMF Cloud's Model Hub expects from a model service (get, edit by command, subscribe, validate, undo, redo, save), so the runtime can serve as a Model Hub language contribution. Model Hub keeps the model as JSON with its own command stack, so there the undo, redo and dirty state are Model Hub's, and Sapwood edits by reading the model into a resource (ADR 0055).
 - **Validation**: an `EValidator` registry with multiplicity, type, containment and unique-ID checks built in, and TypeScript constraint functions per class. Results are `Diagnostic` trees with severity, message and the objects concerned.
 
 ## Java reference server (test infrastructure)

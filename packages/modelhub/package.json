@@ -1,0 +1,60 @@
+{
+  "name": "@emf-sapwood/modelhub",
+  "version": "0.1.0",
+  "description": "Sapwood for TypeScript: the runtime as an EMF Cloud Model Hub model service. One model. Every platform.",
+  "license": "EPL-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "emf",
+    "ecore",
+    "emfcloud",
+    "model-hub",
+    "theia",
+    "modeling",
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sdybiec/Sapwood.git",
+    "directory": "packages/modelhub"
+  },
+  "homepage": "https://github.com/sdybiec/Sapwood/tree/main/packages/modelhub#readme",
+  "bugs": {
+    "url": "https://github.com/sdybiec/Sapwood/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@emf-sapwood/core": "^0.1.0",
+    "@emf-sapwood/validation": "^0.1.0"
+  },
+  "peerDependencies": {
+    "@eclipse-emfcloud/model-manager": "^1.0.4",
+    "@eclipse-emfcloud/model-service": "^1.0.4",
+    "@eclipse-emfcloud/model-validation": "^1.0.3"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "prepack": "node -e \"require('node:fs').copyFileSync('../../LICENSE', 'LICENSE')\""
+  },
+  "devDependencies": {
+    "@eclipse-emfcloud/model-accessor-bus": "^1.0.3",
+    "@eclipse-emfcloud/model-manager": "^1.0.4",
+    "@eclipse-emfcloud/model-service": "^1.0.4",
+    "@eclipse-emfcloud/model-validation": "^1.0.3"
+  }
+}

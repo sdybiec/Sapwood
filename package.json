@@ -11,7 +11,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "npm run build -w @emf-sapwood/core && npm run build -w @emf-sapwood/xmi && npm run build -w @emf-sapwood/signals && npm run build --workspaces --if-present",
+    "build": "npm run build -w @emf-sapwood/core && npm run build -w @emf-sapwood/xmi && npm run build -w @emf-sapwood/signals && npm run build -w @emf-sapwood/validation && npm run build --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present"
   },
