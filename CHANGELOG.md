@@ -17,7 +17,7 @@ One new package, two additions to the core, and members that were public by acci
 
 ### Faster
 
-- **`@emf-sapwood/core`**: loading emfjson takes about half the time it did: `parseEmfJson` uses `JSON.parse` when that reads every number exactly, and filling a containment list with new objects is no longer quadratic. ADR 0062.
+- **`@emf-sapwood/core`**: loading emfjson into dynamic classes takes about a quarter of the time it did: `parseEmfJson` uses `JSON.parse` when that reads every number exactly, filling a containment list with new objects is no longer quadratic, and new objects get their values straight into their slots. ADRs 0062 and 0063.
 
 ### Added
 

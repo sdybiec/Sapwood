@@ -1,6 +1,6 @@
 # 0063. Direct loading of emfjson
 
-Status: proposed (December 2026).
+Status: accepted (December 2026).
 
 ## Context
 

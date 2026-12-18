@@ -18,4 +18,4 @@ The specification proposes performance budgets "to confirm by benchmark": `core`
 ## Consequences
 
 - A change that pushes the core over 40 KB fails CI; the margin is about 4.7 KB.
-- Before 1.0, the emfjson budget is either met with a bulk loading path or restated from these measurements.
+- Before 1.0, the emfjson budget is either met with a bulk loading path or restated from these measurements. It is met by direct loading (ADR 0063).

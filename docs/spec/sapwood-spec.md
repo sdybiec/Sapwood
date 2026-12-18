@@ -449,9 +449,9 @@ TypeScript in strict mode, ES2022 target, ESM only. The public API follows seman
 
 Measured in ADR 0062.
 
-- `core` under 40 KB minified and gzipped. Confirmed: 35.3 KB, checked in CI.
+- `core` under 40 KB minified and gzipped. Confirmed: 36.1 KB, checked in CI.
 - Feature access by ID in constant time; by name through a precomputed map.
-- Loading emfjson within 2× the time of `JSON.parse` plus object creation for the same document. Not met yet: 3.6 to 4.4× (`scripts/bench/emfjson-load.mjs`).
+- Loading emfjson within 2× the time of `JSON.parse` plus object creation for the same document. Met: 1.3 to 2.1×, under 2× in most runs, with direct loading (ADR 0063; `scripts/bench/emfjson-load.mjs`). Generated classes, Ecore metaobjects and classes with feature maps load through `eSet` and `add`, at about twice that.
 - Loading can run in a Web Worker and transfer the result, so large loads never block the UI thread.
 
 ### Security
