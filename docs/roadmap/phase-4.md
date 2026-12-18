@@ -25,6 +25,7 @@ Carried over from phase 3:
 | Item | Package | Status | Evidence |
 | --- | --- | --- | --- |
 | The reference server's intermittent stall: a client's first message now and then gets no answer | Java | Open | Diagnostics in place: thread dumps, the `sapwood.trace` log, and socket queues on a stall (Sapwood PRs 71 and 73) |
+| CI's Java jobs failing when Maven Central answers 429 (Too Many Requests) | CI | Done | Each job keeps its own Maven cache, so the `java` job no longer downloads its test plugins on every run, and `java/.mvn/maven.config` retries a refused download up to six times, waiting up to two minutes. Seen on 2026-12-15, 2026-12-17 and 2026-12-18; the stall was not seen in CI since 2026-12-15 |
 
 ## Order of work
 

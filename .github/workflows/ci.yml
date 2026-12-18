@@ -30,7 +30,16 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-          cache: maven
+      # Each job keeps its own Maven cache: they need different plugins (only some run Surefire's
+      # JUnit provider), and one shared cache, saved by whichever job finished first, left the
+      # others downloading from Maven Central on every run, where a 429 failed the build.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            !~/.m2/repository/com/humanfactor/sapwood
+          key: maven-${{ runner.os }}-${{ github.job }}-${{ hashFiles('java/**/pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-${{ github.job }}-
       - name: Build and test Sapwood for Java and the reference server
         working-directory: java
         run: mvn -B install
@@ -45,7 +54,16 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-          cache: maven
+      # Each job keeps its own Maven cache: they need different plugins (only some run Surefire's
+      # JUnit provider), and one shared cache, saved by whichever job finished first, left the
+      # others downloading from Maven Central on every run, where a 429 failed the build.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            !~/.m2/repository/com/humanfactor/sapwood
+          key: maven-${{ runner.os }}-${{ github.job }}-${{ hashFiles('java/**/pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-${{ github.job }}-
       - name: Build the conformance harness
         working-directory: java
         run: mvn -B -q install -DskipTests
@@ -82,7 +100,16 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-          cache: maven
+      # Each job keeps its own Maven cache: they need different plugins (only some run Surefire's
+      # JUnit provider), and one shared cache, saved by whichever job finished first, left the
+      # others downloading from Maven Central on every run, where a 429 failed the build.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            !~/.m2/repository/com/humanfactor/sapwood
+          key: maven-${{ runner.os }}-${{ github.job }}-${{ hashFiles('java/**/pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-${{ github.job }}-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
