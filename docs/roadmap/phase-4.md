@@ -16,7 +16,7 @@ Phase 3 is complete; see [phase-3.md](phase-3.md). This table tracks what phase 
 | React bindings: `useEObject`, `useFeature`, `useEList` on `useSyncExternalStore` | `react` | Done | Plus `ModelObserverProvider`; React 18 or later as a peer dependency (ADR 0053) |
 | Snapshots on demand: an immutable, structurally shared snapshot of a subtree | `signals` | Done | `ModelObserver.snapshot(object)`: contained objects as snapshots, other references live; parts in which nothing changed are given back as they were (ADR 0054) |
 | Model Hub adapter: the runtime registered as a Model Hub model service (get, edit by command, subscribe, validate, undo, redo, save) | `modelhub` | Done | `SapwoodModelServiceContribution` against Model Hub 1.0.4: models held as emfjson, loaded and saved through Sapwood storage and formats, edits on EObjects recorded by Model Hub as JSON Patch, validation with JSON Pointer paths; tested on `ModelHubImpl` (ADR 0055) |
-| Partitioning with Tessera: partition metadata tells the runtime which resource to fetch; cross-partition proxies resolved on demand | storage add-on | Open | Specification, Partitioning; the benchmark target is to confirm |
+| Partitioning with Tessera: partition metadata tells the runtime which resource to fetch; cross-partition proxies resolved on demand | `storage` | Done | `TesseraStore`: reads a Tessera store, loading partitions as they are reached and reading through committed journals; read only. Stores written by Tessera 2.5.0 in the Java harness (`basic`, `moved`, `journal`) read as Tessera and plain Java EMF read them. Benchmark in CI: 1,002,101 objects, 0.10% loaded to reach a deep object (ADR 0056) |
 | npm release: package metadata, build output, provenance, a release workflow, the public API reviewed for semver | all | Partly | 0.1.0 published on 2026-12-18 under `@emf-sapwood`: one version for all eight packages, `scripts/release/check-packages.mjs` in CI, and `npm-publish.yml` with trusted publishing and provenance (ADR 0051, `RELEASING.md`). A new project installs all eight; `npm audit signatures` verifies their registry signatures and provenance attestations. The API review for semver comes before 1.0 |
 | Adoption by a first project | — | Open | Bindery adopts the runtime first, then Vellum (decided); Vellum uses the core, not the sync add-on (ADR 0049) |
 
@@ -33,7 +33,7 @@ Carried over from phase 3:
 3. The local cache and the persisted pending queue. Done (ADR 0052).
 4. Reactive and React bindings. Done, with snapshots (ADRs 0053 and 0054).
 5. The Model Hub adapter. Done (ADR 0055).
-6. Partitioning with Tessera, with its benchmark.
+6. Partitioning with Tessera, with its benchmark. Done (ADR 0056).
 7. The 1.0 release, once the first project has adopted it.
 
 ## Decisions waiting
@@ -43,5 +43,5 @@ From the specification's open questions:
 - **npm scope**: decided (December 2026). The packages are published under the npm organization `emf-sapwood`, as `@emf-sapwood/core` and so on.
 - **Where storage handlers live**: decided (December 2026). In a storage add-on, `@emf-sapwood/storage`; the core keeps the interface and the in-memory handler (ADR 0050).
 - **Bindery engines in the browser**: the specification's engine split is "a proposal to confirm against the Bindery specification".
-- **Partitioning target**: the specification proposes opening a 1-million-object model by loading under 5% of it, "to confirm with benchmarks".
+- **Partitioning target**: decided (December 2026). Confirmed as written: open a 1-million-object model by loading under 5% of it, checked by a benchmark in CI (ADR 0056).
 - **Beyond React**: whether 1.0 ships bindings for other frameworks, and whether JSON Forms and GLSP integrations are in 1.0 or later (Langium is later).

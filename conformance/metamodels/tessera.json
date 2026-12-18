@@ -1,0 +1,140 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "tessera",
+  "nsURI" : "http://sapwood.example/conformance/tessera/1.0.0",
+  "nsPrefix" : "tessera",
+  "eClassifiers" : [
+    {
+      "$id" : "//Identified",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Identified",
+      "abstract" : true,
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Identified/id",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "id",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          },
+          "iD" : true
+        },
+        {
+          "$id" : "//Identified/name",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "name",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Region",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Region",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Identified"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Region/branches",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "branches",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Branch"
+          },
+          "containment" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//Branch",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Branch",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Identified"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Branch/shelves",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "shelves",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Shelf"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//Branch/writers",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "writers",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Writer"
+          },
+          "containment" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//Shelf",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Shelf",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Identified"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Shelf/books",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "books",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Book"
+          },
+          "containment" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//Book",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Book",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Identified"
+        }
+      ],
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Book/author",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "author",
+          "eType" : {
+            "$ref" : "//Writer"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Writer",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Writer",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Identified"
+        }
+      ]
+    }
+  ]
+}

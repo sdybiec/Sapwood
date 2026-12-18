@@ -1,0 +1,285 @@
+{
+  "store" : "fixtures/tessera/journal",
+  "root" : "partitions/r.xmi",
+  "files" : [ "journal/save.0.s-0-0.xmi.staged", "journal/save.1.s-1-1.xmi.staged", "journal/save.2.location-index-3b.sxmi.staged", "journal/save.journal", "location-index-3a.sxmi", "location-index-3b.sxmi", "location-index-72.sxmi", "location-index-79.sxmi", "location-index-7a.sxmi", "location-index-85.sxmi", "location-index-86.sxmi", "location-index-87.sxmi", "location-index-fb.sxmi", "location-index-fc.sxmi", "partition-catalog-3a.sxmi", "partition-catalog-3b.sxmi", "partition-catalog-72.sxmi", "partition-catalog-79.sxmi", "partition-catalog-7a.sxmi", "partition-catalog-85.sxmi", "partition-catalog-86.sxmi", "partition-catalog-87.sxmi", "partition-catalog-fb.sxmi", "partition-catalog-fc.sxmi", "partitions/b-0.xmi", "partitions/b-1.xmi", "partitions/b-2.xmi", "partitions/r.xmi", "partitions/s-0-0.xmi", "partitions/s-0-1.xmi", "partitions/s-1-0.xmi", "partitions/s-1-1.xmi", "partitions/s-2-0.xmi", "partitions/s-2-1.xmi", "sidecar-format.properties", "xref-index-3a.sxmi", "xref-index-3b.sxmi", "xref-index-79.sxmi", "xref-index-7a.sxmi", "xref-index-fb.sxmi", "xref-index-fc.sxmi" ],
+  "tessera" : {
+    "eClass" : "Region",
+    "id" : "r",
+    "name" : "Region",
+    "branches" : [ {
+      "eClass" : "Branch",
+      "id" : "b-0",
+      "name" : "Branch 0",
+      "shelves" : [ {
+        "eClass" : "Shelf",
+        "id" : "s-0-0",
+        "name" : "Shelf 0.0",
+        "books" : [ {
+          "eClass" : "Book",
+          "id" : "k-0-0-0",
+          "name" : "Renamed",
+          "author" : "w-1-0"
+        }, {
+          "eClass" : "Book",
+          "id" : "k-0-0-1",
+          "name" : "Book 0.0.1",
+          "author" : "w-0-0"
+        } ]
+      }, {
+        "eClass" : "Shelf",
+        "id" : "s-0-1",
+        "name" : "Shelf 0.1",
+        "books" : [ {
+          "eClass" : "Book",
+          "id" : "k-0-1-0",
+          "name" : "Book 0.1.0",
+          "author" : "w-1-1"
+        }, {
+          "eClass" : "Book",
+          "id" : "k-0-1-1",
+          "name" : "Book 0.1.1",
+          "author" : "w-0-1"
+        } ]
+      } ],
+      "writers" : [ {
+        "eClass" : "Writer",
+        "id" : "w-0-0",
+        "name" : "Writer 0.0"
+      }, {
+        "eClass" : "Writer",
+        "id" : "w-0-1",
+        "name" : "Writer 0.1"
+      } ]
+    }, {
+      "eClass" : "Branch",
+      "id" : "b-1",
+      "name" : "Branch 1",
+      "shelves" : [ {
+        "eClass" : "Shelf",
+        "id" : "s-1-0",
+        "name" : "Shelf 1.0",
+        "books" : [ {
+          "eClass" : "Book",
+          "id" : "k-1-0-0",
+          "name" : "Book 1.0.0",
+          "author" : "w-2-0"
+        }, {
+          "eClass" : "Book",
+          "id" : "k-1-0-1",
+          "name" : "Book 1.0.1",
+          "author" : "w-1-0"
+        } ]
+      }, {
+        "eClass" : "Shelf",
+        "id" : "s-1-1",
+        "name" : "Shelf 1.1",
+        "books" : [ {
+          "eClass" : "Book",
+          "id" : "k-1-1-0",
+          "name" : "Book 1.1.0",
+          "author" : "w-2-1"
+        }, {
+          "eClass" : "Book",
+          "id" : "k-1-1-1",
+          "name" : "Book 1.1.1",
+          "author" : "w-1-1"
+        }, {
+          "eClass" : "Book",
+          "id" : "k-1-1-new",
+          "name" : "Added"
+        } ]
+      } ],
+      "writers" : [ {
+        "eClass" : "Writer",
+        "id" : "w-1-0",
+        "name" : "Writer 1.0"
+      }, {
+        "eClass" : "Writer",
+        "id" : "w-1-1",
+        "name" : "Writer 1.1"
+      } ]
+    }, {
+      "eClass" : "Branch",
+      "id" : "b-2",
+      "name" : "Branch 2",
+      "shelves" : [ {
+        "eClass" : "Shelf",
+        "id" : "s-2-0",
+        "name" : "Shelf 2.0",
+        "books" : [ {
+          "eClass" : "Book",
+          "id" : "k-2-0-0",
+          "name" : "Book 2.0.0",
+          "author" : "w-0-0"
+        }, {
+          "eClass" : "Book",
+          "id" : "k-2-0-1",
+          "name" : "Book 2.0.1",
+          "author" : "w-2-0"
+        } ]
+      }, {
+        "eClass" : "Shelf",
+        "id" : "s-2-1",
+        "name" : "Shelf 2.1",
+        "books" : [ {
+          "eClass" : "Book",
+          "id" : "k-2-1-0",
+          "name" : "Book 2.1.0",
+          "author" : "w-0-1"
+        }, {
+          "eClass" : "Book",
+          "id" : "k-2-1-1",
+          "name" : "Book 2.1.1",
+          "author" : "w-2-1"
+        } ]
+      } ],
+      "writers" : [ {
+        "eClass" : "Writer",
+        "id" : "w-2-0",
+        "name" : "Writer 2.0"
+      }, {
+        "eClass" : "Writer",
+        "id" : "w-2-1",
+        "name" : "Writer 2.1"
+      } ]
+    } ]
+  },
+  "plain" : {
+    "eClass" : "Region",
+    "id" : "r",
+    "name" : "Region",
+    "branches" : [ {
+      "eClass" : "Branch",
+      "id" : "b-0",
+      "name" : "Branch 0",
+      "shelves" : [ {
+        "eClass" : "Shelf",
+        "id" : "s-0-0",
+        "name" : "Shelf 0.0",
+        "books" : [ {
+          "eClass" : "Book",
+          "id" : "k-0-0-0",
+          "name" : "Book 0.0.0",
+          "author" : "w-1-0"
+        }, {
+          "eClass" : "Book",
+          "id" : "k-0-0-1",
+          "name" : "Book 0.0.1",
+          "author" : "w-0-0"
+        } ]
+      }, {
+        "eClass" : "Shelf",
+        "id" : "s-0-1",
+        "name" : "Shelf 0.1",
+        "books" : [ {
+          "eClass" : "Book",
+          "id" : "k-0-1-0",
+          "name" : "Book 0.1.0",
+          "author" : "w-1-1"
+        }, {
+          "eClass" : "Book",
+          "id" : "k-0-1-1",
+          "name" : "Book 0.1.1",
+          "author" : "w-0-1"
+        } ]
+      } ],
+      "writers" : [ {
+        "eClass" : "Writer",
+        "id" : "w-0-0",
+        "name" : "Writer 0.0"
+      }, {
+        "eClass" : "Writer",
+        "id" : "w-0-1",
+        "name" : "Writer 0.1"
+      } ]
+    }, {
+      "eClass" : "Branch",
+      "id" : "b-1",
+      "name" : "Branch 1",
+      "shelves" : [ {
+        "eClass" : "Shelf",
+        "id" : "s-1-0",
+        "name" : "Shelf 1.0",
+        "books" : [ {
+          "eClass" : "Book",
+          "id" : "k-1-0-0",
+          "name" : "Book 1.0.0",
+          "author" : "w-2-0"
+        }, {
+          "eClass" : "Book",
+          "id" : "k-1-0-1",
+          "name" : "Book 1.0.1",
+          "author" : "w-1-0"
+        } ]
+      }, {
+        "eClass" : "Shelf",
+        "id" : "s-1-1",
+        "name" : "Shelf 1.1",
+        "books" : [ {
+          "eClass" : "Book",
+          "id" : "k-1-1-0",
+          "name" : "Book 1.1.0",
+          "author" : "w-2-1"
+        }, {
+          "eClass" : "Book",
+          "id" : "k-1-1-1",
+          "name" : "Book 1.1.1",
+          "author" : "w-1-1"
+        } ]
+      } ],
+      "writers" : [ {
+        "eClass" : "Writer",
+        "id" : "w-1-0",
+        "name" : "Writer 1.0"
+      }, {
+        "eClass" : "Writer",
+        "id" : "w-1-1",
+        "name" : "Writer 1.1"
+      } ]
+    }, {
+      "eClass" : "Branch",
+      "id" : "b-2",
+      "name" : "Branch 2",
+      "shelves" : [ {
+        "eClass" : "Shelf",
+        "id" : "s-2-0",
+        "name" : "Shelf 2.0",
+        "books" : [ {
+          "eClass" : "Book",
+          "id" : "k-2-0-0",
+          "name" : "Book 2.0.0",
+          "author" : "w-0-0"
+        }, {
+          "eClass" : "Book",
+          "id" : "k-2-0-1",
+          "name" : "Book 2.0.1",
+          "author" : "w-2-0"
+        } ]
+      }, {
+        "eClass" : "Shelf",
+        "id" : "s-2-1",
+        "name" : "Shelf 2.1",
+        "books" : [ {
+          "eClass" : "Book",
+          "id" : "k-2-1-0",
+          "name" : "Book 2.1.0",
+          "author" : "w-0-1"
+        }, {
+          "eClass" : "Book",
+          "id" : "k-2-1-1",
+          "name" : "Book 2.1.1",
+          "author" : "w-2-1"
+        } ]
+      } ],
+      "writers" : [ {
+        "eClass" : "Writer",
+        "id" : "w-2-0",
+        "name" : "Writer 2.0"
+      }, {
+        "eClass" : "Writer",
+        "id" : "w-2-1",
+        "name" : "Writer 2.1"
+      } ]
+    } ]
+  }
+}

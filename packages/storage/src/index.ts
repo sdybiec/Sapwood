@@ -6,3 +6,4 @@
 export { HttpURIHandler, type HttpURIHandlerOptions } from "./http.js";
 export { IndexedDBURIHandler, type IndexedDBURIHandlerOptions } from "./indexeddb.js";
 export { OPFSURIHandler, type OPFSURIHandlerOptions } from "./opfs.js";
+export { partitionFileName, partitionURI, TesseraStore, type TesseraStoreOptions } from "./tessera.js";

@@ -57,6 +57,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <!-- The Java EMF release used as the conformance oracle (ADR 0046). The weekly canary,
          emf-canary.sh, overrides these with the newest releases. -->
+    <tessera.version>2.5.0</tessera.version>
     <emf.ecore.version>2.44.0</emf.ecore.version>
     <emf.xmi.version>2.41.0</emf.xmi.version>
     <emf.change.version>2.18.0</emf.change.version>

@@ -8,6 +8,9 @@
     "paths": {
       "@emf-sapwood/core": [
         "../core/src/index.ts"
+      ],
+      "@emf-sapwood/xmi": [
+        "../xmi/src/index.ts"
       ]
     }
   },

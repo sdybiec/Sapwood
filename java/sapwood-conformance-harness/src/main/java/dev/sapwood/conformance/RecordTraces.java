@@ -65,6 +65,15 @@ public final class RecordTraces {
     for (String name : XmiFixtures.write(metamodels, list(root.resolve("metamodels"), ".ecore"))) {
       System.out.println("fixture fixtures/xmi/" + name);
     }
+    try {
+      for (String name : TesseraFixtures.write(metamodels)) {
+        System.out.println("fixture fixtures/tessera/" + name);
+      }
+    } catch (IOException e) {
+      throw e;
+    } catch (Exception e) {
+      throw new IllegalStateException("writing the Tessera stores failed", e);
+    }
 
     java.util.Set<String> zones = recordScenarios(root, scenarios, mapper, writer, metamodels, null);
     for (String zone : zones) {

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="ASCII"?>
+<tessera:Shelf xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:tessera="http://sapwood.example/conformance/tessera/1.0.0" xmi:id="s-0-0" id="s-0-0" name="Shelf 0.0">
+  <books xmi:id="k-0-0-0" id="k-0-0-0" name="Renamed">
+    <author href="b-1.xmi#w-1-0"/>
+  </books>
+  <books xmi:id="k-0-0-1" id="k-0-0-1" name="Book 0.0.1">
+    <author href="b-0.xmi#w-0-0"/>
+  </books>
+</tessera:Shelf>

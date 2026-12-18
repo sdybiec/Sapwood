@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="ASCII"?>
+<tessera:Branch xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:tessera="http://sapwood.example/conformance/tessera/1.0.0" xmi:id="b-0" id="b-0" name="Branch 0">
+  <shelves href="s-0-0.xmi#s-0-0"/>
+  <shelves href="s-0-1.xmi#s-0-1"/>
+  <writers xmi:id="w-0-1" id="w-0-1" name="Writer 0.1"/>
+</tessera:Branch>
