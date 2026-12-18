@@ -13,6 +13,7 @@ export const publishOrder = [
   "validation",
   "signals",
   "edit",
+  "modelhub",
   "codegen",
   "sync",
   "react",
