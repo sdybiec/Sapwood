@@ -8,6 +8,7 @@ export default defineConfig({
     alias: {
       "@emf-sapwood/core": fileURLToPath(new URL("../core/src/index.ts", import.meta.url)),
       "@emf-sapwood/edit": fileURLToPath(new URL("../edit/src/index.ts", import.meta.url)),
+      "@emf-sapwood/change": fileURLToPath(new URL("../change/src/index.ts", import.meta.url)),
     },
   },
   test: {

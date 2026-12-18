@@ -11,6 +11,9 @@
       ],
       "@emf-sapwood/edit": [
         "../edit/src/index.ts"
+      ],
+      "@emf-sapwood/change": [
+        "../change/src/index.ts"
       ]
     }
   },
