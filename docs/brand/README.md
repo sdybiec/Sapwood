@@ -36,6 +36,6 @@ These are the Bindery family colors, shared with Bindery, Vellum, Tessera and Ca
 
 ## Naming
 
-- Write **Sapwood** with a capital S. Use lowercase `sapwood` only in identifiers, such as the npm scope `@sapwood/core`.
+- Write **Sapwood** with a capital S. Use lowercase `sapwood` only in identifiers, such as the npm scope `@emf-sapwood/core`.
 - The parts are **the Sapwood Protocol**, **Sapwood for TypeScript** and **Sapwood for Java**.
 - The tagline is always **One model. Every platform.**, with both periods.

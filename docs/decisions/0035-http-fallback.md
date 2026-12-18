@@ -16,5 +16,5 @@ The specification's transport line says the Sapwood Protocol runs over a WebSock
 ## Consequences
 
 - HTTP clients don't hear of other clients' changes; they poll with `GET /resource?version=n`. Workspace history carries no author, so a polling client gets its own changes back in a delta, and has to skip them by version.
-- There's no TypeScript HTTP transport yet. `@sapwood/sync` speaks WebSocket only.
+- There's no TypeScript HTTP transport yet. `@emf-sapwood/sync` speaks WebSocket only.
 - No authentication, as for the WebSocket: the reference server is a test oracle, not a production server.

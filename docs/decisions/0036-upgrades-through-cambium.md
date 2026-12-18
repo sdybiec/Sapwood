@@ -20,7 +20,7 @@ The specification has the server upgrade documents made with an older metamodel 
 
 ## Consequences
 
-- **The sync client** (`@sapwood/sync`):
+- **The sync client** (`@emf-sapwood/sync`):
   - `open` rejects with `UpgradeRequired` (kind `VersionMismatch`, with the newer nsURI) when the server answers `upgrade-required`, and with the server's message when it answers an `error`. Error replies to `open` and `upgrade` carry the resource's `uri` for this.
   - When another client upgrades an open resource, `onUpgradeRequired` hears it. A change on its way is lost with the subscription and stays first in the queue. If the resource set has the new version's package, the client opens the resource again at it and re-executes the pending commands on the new model, as in a rebase; otherwise it stops following the resource.
   - `upgrade(uri)` upgrades the server's document and follows it; `upgradeDocument(document)` gives an upgraded copy. Both give the report.

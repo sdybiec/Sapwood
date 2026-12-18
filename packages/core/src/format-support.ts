@@ -13,7 +13,7 @@ import {
 } from "./resource.js";
 
 /**
- * What a format package, such as `@sapwood/xmi`, needs from a resource beyond its public contract:
+ * What a format package, such as `@emf-sapwood/xmi`, needs from a resource beyond its public contract:
  * the bookkeeping Java EMF does around a load or a save. Application code has no use for it.
  */
 export const formatSupport = {

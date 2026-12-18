@@ -8,7 +8,7 @@ import {
   type EObject,
   type EReference,
   type EStructuralFeature,
-} from "@sapwood/core";
+} from "@emf-sapwood/core";
 import { equalize, type EditableList, type ListEdit } from "./list-diff.js";
 
 /** The kinds of list change, named as Java EMF's `ChangeKind` literals. */

@@ -6,10 +6,10 @@
       "node"
     ],
     "paths": {
-      "@sapwood/core": [
+      "@emf-sapwood/core": [
         "../core/src/index.ts"
       ],
-      "@sapwood/change": [
+      "@emf-sapwood/change": [
         "../change/src/index.ts"
       ]
     }

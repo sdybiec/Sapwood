@@ -1,8 +1,8 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { ResourceSet, type EList, type EObject, type EPackage, type Resource } from "@sapwood/core";
-import { loadXmi } from "@sapwood/xmi";
+import { ResourceSet, type EList, type EObject, type EPackage, type Resource } from "@emf-sapwood/core";
+import { loadXmi } from "@emf-sapwood/xmi";
 import { generate, generateModel, type GeneratedFile, type GenerateOptions } from "./generator.js";
 
 /** Reads the one package of an `.ecore` file. */

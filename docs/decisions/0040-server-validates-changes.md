@@ -12,7 +12,7 @@ Rejecting every change that leaves the document with any error would make a mode
 - **What counts:** after a change is applied, the server runs Java EMF's `Diagnostician` on each root of the document and keeps the leaf diagnostics with severity `ERROR`. Two errors are the same when they have the same source, code and data, with each object in the data named by its class and ID and each feature by name. Errors are counted, so a second error of the same kind on the same object counts as new.
 - **When to reject:** a change is rejected with reason `validation` when the document has an error after it that it did not have before. The change is undone first: it is applied and turned into its own reverse with `applyAndReverse`, which is applied again to undo it. The rejection's diagnostics are the new errors' messages, which name objects by class and ID.
 - **What passes:** a change that leaves the errors as they were, or removes some, is applied. An error the document already had never blocks another change.
-- **Client side:** `@sapwood/sync` already drops a command rejected for a reason other than conflict and reports it to `onDropped` with the reason and diagnostics, rebasing what came after it. No change was needed there.
+- **Client side:** `@emf-sapwood/sync` already drops a command rejected for a reason other than conflict and reports it to `onDropped` with the reason and diagnostics, rebasing what came after it. No change was needed there.
 
 ## Consequences
 

@@ -18,7 +18,7 @@ import {
   type Resource,
   type ResourceFormat,
   type URI,
-} from "@sapwood/core";
+} from "@emf-sapwood/core";
 
 import { documentStateOf, XMI_2_1_NS_URI, XMI_NS_URI, XSI_NS_URI } from "./document-state.js";
 import { derivedPrefix, type ExtensionElement, type ExtensionNode, extensionsOf } from "./extensions.js";

@@ -8,7 +8,7 @@ The specification batches changes into transactions: "everything between `beginT
 
 ## Decision
 
-`@sapwood/change` gains a small class, `Transactions`, over a `ChangeRecorder`:
+`@emf-sapwood/change` gains a small class, `Transactions`, over a `ChangeRecorder`:
 
 - `new Transactions(roots)` takes what a recorder takes: resource sets, resources or objects.
 - `beginTransaction()` starts recording; `commit()` stops and returns the `ChangeDescription`; `rollback()` stops and applies it.

@@ -1,7 +1,7 @@
 // Generated from conformance/metamodels/genmodel.ecore, the GenModel metamodel, by
 // test/genmodel.test.ts (run it with SAPWOOD_REGENERATE=1 to write it again). Do not edit.
 
-import type { JsonValue } from "@sapwood/core";
+import type { JsonValue } from "@emf-sapwood/core";
 
 /** The GenModel metamodel as emfjson (read from a 62049-character .ecore file). */
 export const GENMODEL_METAMODEL: JsonValue = {

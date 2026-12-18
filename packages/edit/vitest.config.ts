@@ -6,8 +6,8 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   resolve: {
     alias: {
-      "@sapwood/core": fileURLToPath(new URL("../core/src/index.ts", import.meta.url)),
-      "@sapwood/change": fileURLToPath(new URL("../change/src/index.ts", import.meta.url)),
+      "@emf-sapwood/core": fileURLToPath(new URL("../core/src/index.ts", import.meta.url)),
+      "@emf-sapwood/change": fileURLToPath(new URL("../change/src/index.ts", import.meta.url)),
     },
   },
 });

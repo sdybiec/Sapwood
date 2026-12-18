@@ -40,7 +40,7 @@ describe("a genmodel", () => {
     expect(input.packages.map((p) => p.nsURI)).toEqual(["http://sapwood.example/conformance/library/1.0.0"]);
     const pkg = input.packages[0]!;
     expect(input.options.prefixes?.get(pkg)).toBe("Lib");
-    const book = pkg.getEClassifier("Book") as import("@sapwood/core").EClass;
+    const book = pkg.getEClassifier("Book") as import("@emf-sapwood/core").EClass;
     expect(input.options.featureProperties?.get(book.getEStructuralFeature("title")!)).toBe("Readonly");
     expect(input.options.featureProperties?.get(book.getEStructuralFeature("notes")!)).toBe("None");
     expect(input.options.featureProperties?.get(book.getEStructuralFeature("pages")!)).toBeUndefined();

@@ -4,7 +4,7 @@ import {
   type EList,
   type EObject,
   type EStructuralFeature,
-} from "@sapwood/core";
+} from "@emf-sapwood/core";
 import { RecordingCommand } from "./command.js";
 import type { EditingDomain } from "./domain.js";
 

@@ -15,7 +15,7 @@ import {
   type EReference,
   type EStructuralFeature,
   type Resource,
-} from "@sapwood/core";
+} from "@emf-sapwood/core";
 import { keepDocumentState, XMI_2_1_NS_URI, XMI_NS_URI } from "./document-state.js";
 import { type ExtensionAttribute, type ExtensionElement, forgetExtensions, xmiExtensions } from "./extensions.js";
 import { readXmlDeclaration, XmlError, xmlEvents } from "./xml.js";

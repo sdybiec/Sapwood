@@ -1,11 +1,11 @@
-# @sapwood/validation
+# @emf-sapwood/validation
 
-Validation for **Sapwood for TypeScript**: Java EMF's built-in checks, with its diagnostic codes, and constraints of your own. It needs only `@sapwood/core`. One model. Every platform.
+Validation for **Sapwood for TypeScript**: Java EMF's built-in checks, with its diagnostic codes, and constraints of your own. It needs only `@emf-sapwood/core`. One model. Every platform.
 
 Status: phase 3. The built-in checks are checked against traces recorded on Java EMF (`conformance/scenarios/validation`).
 
 ```ts
-import { globalValidators, validate } from "@sapwood/validation";
+import { globalValidators, validate } from "@emf-sapwood/validation";
 
 globalValidators.addConstraint(bookClass, (book, context) => {
   if (book.eGet("pages") === 0) {
@@ -22,4 +22,4 @@ The built-in checks are Java EMF's, with its codes (`EObjectDiagnosticCode`): mu
 
 A constraint for a class also covers its subclasses. It reports through `context.error`, `context.warning` and `context.info`.
 
-See [ADR 0033](../../docs/decisions/0033-validation.md) and [ADR 0047](../../docs/decisions/0047-validation-package.md).
+See [ADR 0033](https://github.com/sdybiec/Sapwood/blob/main/docs/decisions/0033-validation.md) and [ADR 0047](https://github.com/sdybiec/Sapwood/blob/main/docs/decisions/0047-validation-package.md).

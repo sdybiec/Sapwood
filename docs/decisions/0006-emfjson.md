@@ -4,7 +4,7 @@ Date: 2026-12-10 · Status: accepted
 
 ## Context
 
-The specification makes emfjson the default format for sync and local persistence, and defines it as what emfjson-jackson writes. Phase 1 needs a reader and a writer in `@sapwood/core`, implemented to recorded behavior like the rest of the core.
+The specification makes emfjson the default format for sync and local persistence, and defines it as what emfjson-jackson writes. Phase 1 needs a reader and a writer in `@emf-sapwood/core`, implemented to recorded behavior like the rest of the core.
 
 ## Decision
 

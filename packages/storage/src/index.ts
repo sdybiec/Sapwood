@@ -1,7 +1,7 @@
 /**
  * Sapwood for TypeScript: storage for resources. Handlers for `http(s)`, the browser's Origin
  * Private File System and IndexedDB, added to a resource set's `URIConverter`. The in-memory
- * handler and the `URIHandler` interface are in `@sapwood/core`. See docs/decisions/0050.
+ * handler and the `URIHandler` interface are in `@emf-sapwood/core`. See docs/decisions/0050.
  */
 export { HttpURIHandler, type HttpURIHandlerOptions } from "./http.js";
 export { IndexedDBURIHandler, type IndexedDBURIHandlerOptions } from "./indexeddb.js";

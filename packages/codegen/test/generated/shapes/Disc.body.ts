@@ -1,5 +1,5 @@
 // The behavior of the class 'Disc' of the package 'shapes' (http://sapwood.example/conformance/shapes/1.0.0).
-// Written once by @sapwood/codegen and never overwritten: replace the stubs with the bodies.
+// Written once by @emf-sapwood/codegen and never overwritten: replace the stubs with the bodies.
 //
 // Hand-written for the tests, which check that bodies run through eInvoke and the methods.
 

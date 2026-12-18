@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { create, globalRegistry, PackageRegistry, ResourceSet, type EClass, type EObject, type EPackage, type JsonValue } from "@sapwood/core";
+import { create, globalRegistry, PackageRegistry, ResourceSet, type EClass, type EObject, type EPackage, type JsonValue } from "@emf-sapwood/core";
 import { loadTree, type TreeNode } from "../../core/test/conformance/tree.js";
 import { loadXmi } from "../../xmi/src/index.js";
 import type { ServerMessage, Transport } from "../src/index.js";

@@ -1,6 +1,6 @@
 {
-  "name": "@sapwood/codegen",
-  "version": "0.0.0",
+  "name": "@emf-sapwood/codegen",
+  "version": "0.1.0",
   "description": "Sapwood for TypeScript: generates typed TypeScript classes from Ecore models. One model. Every platform.",
   "license": "EPL-2.0",
   "type": "module",
@@ -29,13 +29,25 @@
     "url": "git+https://github.com/sdybiec/Sapwood.git",
     "directory": "packages/codegen"
   },
+  "homepage": "https://github.com/sdybiec/Sapwood/tree/main/packages/codegen#readme",
+  "bugs": {
+    "url": "https://github.com/sdybiec/Sapwood/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
-    "@sapwood/core": "0.0.0",
-    "@sapwood/xmi": "0.0.0"
+    "@emf-sapwood/core": "^0.1.0",
+    "@emf-sapwood/xmi": "^0.1.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.test.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepack": "node -e \"require('node:fs').copyFileSync('../../LICENSE', 'LICENSE')\""
   }
 }

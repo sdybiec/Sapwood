@@ -4,7 +4,7 @@
     "noEmit": true,
     "types": ["node"],
     "paths": {
-      "@sapwood/core": ["../core/src/index.ts"]
+      "@emf-sapwood/core": ["../core/src/index.ts"]
     }
   },
   "include": ["src", "test"]

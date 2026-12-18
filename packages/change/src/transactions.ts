@@ -1,4 +1,4 @@
-import { SapwoodError, type EObject, type Resource, type ResourceSet } from "@sapwood/core";
+import { SapwoodError, type EObject, type Resource, type ResourceSet } from "@emf-sapwood/core";
 import type { ChangeDescription } from "./model.js";
 import { ChangeRecorder } from "./recorder.js";
 

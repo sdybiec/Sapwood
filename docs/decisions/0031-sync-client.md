@@ -6,8 +6,8 @@ The specification's editing sequence (Java reference server, step 1–6) has the
 
 ## Decision
 
-- **`@sapwood/sync`** holds `SyncClient`, one per connection, and `SyncedResource`, one per open resource. The connection is a small `Transport` interface; `webSocketTransport` adapts the standard `WebSocket`.
-- **Commands are given as functions that build them.** Commands in `@sapwood/edit` run once, and rebase needs to run them again, so `execute(make)` calls `make` each time. A command that changes objects it holds (as an `AddCommand` holds the objects to add) adds the same objects again; they keep their IDs.
+- **`@emf-sapwood/sync`** holds `SyncClient`, one per connection, and `SyncedResource`, one per open resource. The connection is a small `Transport` interface; `webSocketTransport` adapts the standard `WebSocket`.
+- **Commands are given as functions that build them.** Commands in `@emf-sapwood/edit` run once, and rebase needs to run them again, so `execute(make)` calls `make` each time. A command that changes objects it holds (as an `AddCommand` holds the objects to add) adds the same objects again; they keep their IDs.
 - **One change in flight.** Each pending command is recorded with a `ChangeRecorder`. The first is sent as a forward description from the server's version; the next goes once the server answers. A command's description is turned forward to be written and back again, with any later pending commands undone around it.
 - **Answers from the server:**
   - `ack` with no other change in between: the local model already matches the server.

@@ -8,7 +8,7 @@ import {
   type EList,
   type EObject,
   type EPackage,
-} from "@sapwood/core";
+} from "@emf-sapwood/core";
 import {
   AddCommand,
   CommandStack,

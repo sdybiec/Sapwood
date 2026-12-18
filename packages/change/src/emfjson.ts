@@ -16,7 +16,7 @@ import {
   type JsonValue,
   type ResourceSet,
   type URI,
-} from "@sapwood/core";
+} from "@emf-sapwood/core";
 import { ChangeDescription, conversion, FeatureChange, ListChange, played, ResourceChange, type ChangeKind } from "./model.js";
 
 /** The namespace of Java EMF's change model, which the serialized form follows. */

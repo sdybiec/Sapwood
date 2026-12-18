@@ -1,6 +1,6 @@
 import type { StepExtensions } from "../../core/test/conformance/runner.js";
 import { readFileSync } from "node:fs";
-import { defaultResourceFormats } from "@sapwood/core";
+import { defaultResourceFormats } from "@emf-sapwood/core";
 import { fileURLToPath } from "node:url";
 import { createXmiFormat, ecoreFormat, loadXmi, saveXmi, xmiFormat, type XmiSaveOptions } from "../src/index.js";
 

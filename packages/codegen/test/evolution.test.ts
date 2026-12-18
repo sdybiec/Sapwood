@@ -2,7 +2,7 @@ import { mkdtemp, readdir, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { PackageRegistry, ResourceFormatRegistry, globalRegistry, ResourceSet, type ResourceFormat } from "@sapwood/core";
+import { PackageRegistry, ResourceFormatRegistry, globalRegistry, ResourceSet, type ResourceFormat } from "@emf-sapwood/core";
 import { describe, expect, it } from "vitest";
 import { generateEvolution, generateModel, readEvolution } from "../src/index.js";
 import { EVOLUTION, PACKAGES, registerDocuments, registerOlderVersions, VERSIONS } from "./generated/shelf/versions.js";

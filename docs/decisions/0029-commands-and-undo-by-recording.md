@@ -8,7 +8,7 @@ Java EMF.Edit undoes its commands by hand-written inverse operations. Its undo s
 
 ## Decision
 
-- **A separate package**, `@sapwood/edit`, depending on the core and on `@sapwood/change`, as the specification drafts it.
+- **A separate package**, `@emf-sapwood/edit`, depending on the core and on `@emf-sapwood/change`, as the specification drafts it.
 - **`RecordingCommand`** is the base of every command: a command says in `prepare` whether it can run and in `doExecute` what it changes; `execute` runs `doExecute` inside a `ChangeRecorder`, and `undo` and `redo` call `applyAndReverse` on what was recorded. A command of an application's own gets undo for free. The recorder watches the domain's resource set and the root of any object the command names that is outside it.
 - **The oracle is split** in the conformance harness. Each EMF.Edit command runs inside EMF.Edit's own `ChangeCommand`, which records it with Java EMF's change model and undoes and redoes by applying what it recorded, on the same roots as Sapwood. So what a command does is EMF.Edit's, and how it is undone is Java EMF's change model, both recorded on Java EMF.
 - **What EMF.Edit does on execute**, as recorded, and followed:

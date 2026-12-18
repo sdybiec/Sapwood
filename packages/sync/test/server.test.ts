@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { EList, EObject, EStructuralFeature } from "@sapwood/core";
-import { AddCommand, RecordingCommand, SetCommand, type Command } from "@sapwood/edit";
+import type { EList, EObject, EStructuralFeature } from "@emf-sapwood/core";
+import { AddCommand, RecordingCommand, SetCommand, type Command } from "@emf-sapwood/edit";
 import { SyncClient, webSocketTransport, type DroppedCommand, type SyncedResource } from "../src/index.js";
 import { openSocket, serverAvailable, startServer, type RunningServer } from "./reference-server.js";
 import { librarySet, make } from "./support.js";

@@ -1,6 +1,6 @@
 <img src="https://raw.githubusercontent.com/sdybiec/Sapwood/main/docs/brand/svg/sapwood-lockup.svg" alt="Sapwood" height="56">
 
-# @sapwood/core
+# @emf-sapwood/core
 
 **One model. Every platform.**
 
@@ -16,12 +16,12 @@ Sapwood for TypeScript: a clean-room implementation of Ecore for browsers, Node.
 - Resources, resource sets, URIs and asynchronous proxy resolution
 - emfjson reading and writing
 
-No runtime dependencies. XMI, change recording, editing, sync and UI bindings come as separate `@sapwood/*` add-ons.
+No runtime dependencies. XMI, change recording, editing, sync and UI bindings come as separate `@emf-sapwood/*` add-ons.
 
 ## Install
 
 ```bash
-npm install @sapwood/core
+npm install @emf-sapwood/core
 ```
 
 ## Compatibility

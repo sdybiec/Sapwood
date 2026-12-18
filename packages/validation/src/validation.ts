@@ -8,7 +8,7 @@ import {
   type EList,
   type EObject,
   type EStructuralFeature,
-} from "@sapwood/core";
+} from "@emf-sapwood/core";
 
 /** How serious a diagnostic is, from least to most. */
 export type Severity = "ok" | "info" | "warning" | "error" | "cancel";

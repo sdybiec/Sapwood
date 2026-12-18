@@ -8,7 +8,7 @@ The specification asks for optional generated TypeScript classes built on the re
 
 ## Decision
 
-- **Package** `@sapwood/codegen`, with `generate(pkg)` (files in memory), `generateFromEcore(path, outDir)` and a `sapwood-codegen` CLI. It reads `.ecore` through `@sapwood/xmi`.
+- **Package** `@emf-sapwood/codegen`, with `generate(pkg)` (files in memory), `generateFromEcore(path, outDir)` and a `sapwood-codegen` CLI. It reads `.ecore` through `@emf-sapwood/xmi`.
 - **Package module**: the metamodel is embedded as an emfjson object literal and loaded with `loadEmfJson` on import. References to other packages, such as Ecore's data types, arrive as proxies; the module looks them up in the global registry before registering the package, so defaults and conversions are those of the real types.
 - **Constants**: `<Prefix>Package` holds the classes and enums and one `CLASS__FEATURE` number per feature, in `eAllStructuralFeatures` order, as the specification requires. `<Prefix>Features` holds the feature objects.
 - **Classes**: one interface and one `XImpl` per `EClass`. The first supertype in the package is the base class, else `BasicEObject`. Features from other supertypes get their own accessors, so a class has accessors for every feature it inherits. Accessors delegate to `eGet` and `eSet`, so they send the same notifications. Many-valued features are read-only `EList`s.

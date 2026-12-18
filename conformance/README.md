@@ -191,7 +191,7 @@ Bootstrap, Containment, Opposites, Lists, Feature maps, Unsettable and defaults,
 
 ## Scenarios for add-on packages
 
-A scenario with `"requires": "<name>"` in its header uses steps the core does not have. Java EMF records it like any other. On the TypeScript side the core's conformance test skips it, and the add-on's test runs it on the core's runner with its own steps: `@sapwood/xmi` runs those that require `xmi`, `@sapwood/change` those that require `change`, `@sapwood/edit` those that require `edit`, and `@sapwood/validation` those that require `validation`.
+A scenario with `"requires": "<name>"` in its header uses steps the core does not have. Java EMF records it like any other. On the TypeScript side the core's conformance test skips it, and the add-on's test runs it on the core's runner with its own steps: `@emf-sapwood/xmi` runs those that require `xmi`, `@emf-sapwood/change` those that require `change`, `@emf-sapwood/edit` those that require `edit`, and `@emf-sapwood/validation` those that require `validation`.
 
 An object that an editing command took out of the model is held by that command's change description, which Java EMF's change model contains and Sapwood's only refers to (ADR 0021). Java's final state counts such an object as having no container.
 

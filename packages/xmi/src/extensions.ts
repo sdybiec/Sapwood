@@ -1,4 +1,4 @@
-import type { EObject, Resource } from "@sapwood/core";
+import type { EObject, Resource } from "@emf-sapwood/core";
 
 /**
  * `xmi:Extension` elements, kept as Java EMF's XMI resource keeps them: per resource, for the

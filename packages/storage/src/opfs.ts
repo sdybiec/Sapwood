@@ -1,4 +1,4 @@
-import { URI, type StoredContents, type URIHandler } from "@sapwood/core";
+import { URI, type StoredContents, type URIHandler } from "@emf-sapwood/core";
 
 /** Options for {@link OPFSURIHandler}. */
 export interface OPFSURIHandlerOptions {

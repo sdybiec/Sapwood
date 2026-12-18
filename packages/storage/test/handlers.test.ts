@@ -2,7 +2,7 @@ import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { IDBFactory } from "fake-indexeddb";
-import { create, EcorePackage, ResourceSet, URI, type EClass, type EObject, type URIHandler } from "@sapwood/core";
+import { create, EcorePackage, ResourceSet, URI, type EClass, type EObject, type URIHandler } from "@emf-sapwood/core";
 import { HttpURIHandler, IndexedDBURIHandler, OPFSURIHandler } from "../src/index.js";
 import { FakeDirectory } from "./fake-opfs.js";
 

@@ -1,4 +1,4 @@
-import type { EObject, Resource, ResourceSet } from "@sapwood/core";
+import type { EObject, Resource, ResourceSet } from "@emf-sapwood/core";
 import type { Command } from "./command.js";
 import { CommandStack } from "./command-stack.js";
 

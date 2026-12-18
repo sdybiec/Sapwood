@@ -6,10 +6,10 @@
       "node"
     ],
     "paths": {
-      "@sapwood/core": [
+      "@emf-sapwood/core": [
         "../core/src/index.ts"
       ],
-      "@sapwood/xmi": [
+      "@emf-sapwood/xmi": [
         "../xmi/src/index.ts"
       ]
     }

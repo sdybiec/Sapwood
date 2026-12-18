@@ -38,7 +38,7 @@ desktop shares, or running two.
 
 ## Decision
 
-- **An app synced by Vellum uses Sapwood's core** (with `@sapwood/xmi` to load metamodels) **and not the sync
+- **An app synced by Vellum uses Sapwood's core** (with `@emf-sapwood/xmi` to load metamodels) **and not the sync
   add-on.** Vellum owns the pending queue, the merge, the conflict decisions and the server for such an app. Its
   adapter, the recorder and write-back, lives in Vellum's repository, which also keeps it clear of rule 0001.
 - **Vellum is not the sync add-on's first adopter.** The specification's open question is reworded to say so; who adopts
@@ -52,7 +52,7 @@ desktop shares, or running two.
   each is delivered, during a move between containers in particular. The scenarios `notifications/observed-container`
   and `notifications/observed-index` record it. A change that alters those traces breaks Vellum's recorder, so it
   should come with a note to Vellum, as a change to the protocol comes with one to its clients.
-- **No work for the sync add-on.** Nothing in `@sapwood/sync`, the protocol or the reference server changes.
+- **No work for the sync add-on.** Nothing in `@emf-sapwood/sync`, the protocol or the reference server changes.
 - **The specification** changes one line if this is accepted: the "First consuming project" entry, which keeps Bindery
   first and says that Vellum uses the core and syncs through Vellum. The phase 2 roadmap's matching line changes with it.
 
@@ -61,6 +61,6 @@ desktop shares, or running two.
 - **Vellum adopts the sync add-on.** Rejected: it means a second merge beside the one Vellum's desktop
   shares, or replacing that merge with command re-execution, and a second server. Vellum would lose the rules its merge
   enforces (whole pairs, no loops) or have to add them to the add-on.
-- **A bridge**: Vellum's server speaks the Sapwood Protocol to `@sapwood/sync` clients. Not now: Vellum's merge and
+- **A bridge**: Vellum's server speaks the Sapwood Protocol to `@emf-sapwood/sync` clients. Not now: Vellum's merge and
   conflict decisions would have to be expressed in the protocol's terms, and no app needs it yet. Vellum's ADR 0022
   records it as its option C and keeps it open.

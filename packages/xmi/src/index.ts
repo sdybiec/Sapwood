@@ -1,5 +1,5 @@
 /**
- * @sapwood/xmi — XMI for Sapwood for TypeScript, interchangeable with Java EMF.
+ * @emf-sapwood/xmi — XMI for Sapwood for TypeScript, interchangeable with Java EMF.
  *
  * Phase 2 of the roadmap: the writer and the reader. What Java EMF reads and writes is recorded
  * in the conformance suite's `xmi` scenarios, and this package is implemented to those recordings.
