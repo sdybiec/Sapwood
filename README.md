@@ -32,7 +32,8 @@ Sapwood for TypeScript is a clean-room implementation of Ecore: a small core wit
 | [`@emf-sapwood/validation`](packages/validation) | Validation: Java EMF's built-in checks and TypeScript constraints | Browser, Node.js, workers | Phase 3 complete |
 | [`@emf-sapwood/storage`](packages/storage) | Storage handlers: `http(s)`, the Origin Private File System, IndexedDB | Browser, Node.js | Phase 4 |
 | [`@emf-sapwood/sync`](packages/sync) | Sync client, local cache, pending queue | Browser, Node.js | Phase 3 complete; local cache in phase 4 |
-| `@emf-sapwood/react`, `@emf-sapwood/signals` | UI bindings | Browser | Phase 4 |
+| [`@emf-sapwood/signals`](packages/signals) | Reactive bindings: change signals per object and feature, batching at transaction commit | Browser, Node.js, workers | Phase 4 |
+| [`@emf-sapwood/react`](packages/react) | React hooks: `useFeature`, `useEList`, `useEObject` | Browser | Phase 4 |
 | [`@emf-sapwood/codegen`](packages/codegen) | Generator CLI: typed TypeScript classes from `.ecore` | Node.js | Phase 2 complete |
 | `@emf-sapwood/modelhub` | EMF.cloud Model Hub adapter | Node.js, Theia | Phase 4 |
 
