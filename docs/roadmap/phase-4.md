@@ -37,7 +37,7 @@ Carried over from phase 3:
 4. Reactive and React bindings. Done, with snapshots (ADRs 0053 and 0054).
 5. The Model Hub adapter. Done (ADR 0055).
 6. Partitioning with Tessera, with its benchmark. Done (ADR 0056).
-7. The 1.0 release, once the first project has adopted it.
+7. The 1.0 release, once the first project has adopted it. Held (December 2026) until Bindery runs on 0.3.0 in real use, so what that turns up can still change the API before semver applies.
 
 ## Decisions waiting
 
@@ -48,3 +48,4 @@ From the specification's open questions:
 - **Bindery engines in the browser**: decided (December 2026). Sapwood follows Bindery's browser specification: an XMI engine on the core, `@emf-sapwood/xmi` and the storage handlers, and a Vellum engine through `@vellum/sapwood`; no EMFStore or CDO engine in 1.0. Bindery may serve picked files with `LocalFileHandler` (ADR 0060).
 - **Partitioning target**: decided (December 2026). Confirmed as written: open a 1-million-object model by loading under 5% of it, checked by a benchmark in CI (ADR 0056).
 - **Beyond React**: decided (December 2026). 1.0 adds JSON Forms, in `@emf-sapwood/jsonforms` (ADR 0061); other frameworks use `featureSignal`; GLSP and Langium come after 1.0.
+- **When to release 1.0**: decided (December 2026). Not yet: 0.x releases continue until Bindery runs on 0.3.0 in real use. The reference server's intermittent stall stays open meanwhile.
