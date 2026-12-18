@@ -1,6 +1,6 @@
 import { create, EcorePackage, type EClass, type EList, type EObject, type EPackage } from "@emf-sapwood/core";
 
-/** A package with one class: a node with a name, a list of labels and child nodes. */
+/** A package with one class: a node with a name, a list of labels, child nodes and a friend. */
 export function nodeClass(): EClass {
   const ecore = EcorePackage;
   const make = (name: string): EObject => create(ecore.getEClassifier(name) as EClass);
@@ -20,6 +20,7 @@ export function nodeClass(): EClass {
   feature("EAttribute", "name", ecore.getEClassifier("EString") as EObject, false);
   feature("EAttribute", "labels", ecore.getEClassifier("EString") as EObject, true, { unique: false });
   feature("EReference", "children", node, true, { containment: true });
+  feature("EReference", "friend", node, false);
   (pkg.eGet("eClassifiers") as EList<EObject>).add(node);
   return node;
 }

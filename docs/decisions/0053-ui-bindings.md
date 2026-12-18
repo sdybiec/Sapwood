@@ -13,7 +13,7 @@ The specification's UI framework integration section keeps the model mutable, as
 - **Batching.** `batch(body)`, or `beginBatch` and `endBatch`, nest; versions move at once, and each listener with a change due is called once when the outermost batch ends. Transactions of the change package now tell listeners when each begins and ends (`Transactions.observe`), and `observer.batchTransactions(transactions)` turns each transaction into a batch, delivered at commit or after a rollback. The signals package does not depend on the change package: it takes anything with that `observe` method.
 - **Any signals library.** `featureSignal(observer, object, feature, { create, set })` keeps a signal of the application's library in step with a feature. Sapwood ships no binding to a particular signals library.
 - **`@emf-sapwood/react`** has `useFeature`, `useEList` and `useEObject` on `useSyncExternalStore`, with React as a peer dependency (18 or later). `useEObject` re-renders for any feature of the object, not for its contents' features: each component follows what it shows. `ModelObserverProvider` gives components an observer of the application's, such as one that batches its transactions; without one, the hooks share an observer.
-- **Snapshots** go in the signals package, not the core: they are a UI concern derived from the live model. They are a step of their own.
+- **Snapshots** go in the signals package, not the core: they are a UI concern derived from the live model. They are a step of their own (ADR 0054).
 
 ## Consequences
 

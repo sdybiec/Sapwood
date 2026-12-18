@@ -10,6 +10,7 @@ import {
   type Notifier,
   type Resource,
 } from "@emf-sapwood/core";
+import { Snapshots, type EObjectSnapshot } from "./snapshot.js";
 
 /** A feature of an object, by the feature or its name; for a resource, `"contents"`. */
 export type FeatureKey = EStructuralFeature | string;
@@ -53,6 +54,7 @@ export class ModelObserver {
   #depth = 0;
   readonly #due = new Set<() => void>();
   #disposed = false;
+  readonly #snapshots = new Snapshots();
 
   /**
    * Calls `listener` whenever the feature of `notifier` changes, or with a null feature, whenever
@@ -101,6 +103,19 @@ export class ModelObserver {
     const resolved = object.eClass().getEStructuralFeature(id) as EStructuralFeature;
     const value = object.eGet(resolved);
     return resolved.many ? this.#list(notifier, id, value as EList<unknown>) : value;
+  }
+
+  /**
+   * An immutable snapshot of the object and everything it contains (ADR 0054). Taking one again
+   * gives back, as they were, the parts in which nothing changed, so frameworks that compare by
+   * identity see what changed. Contained objects are snapshots; other references are the live
+   * objects. The observer keeps an adapter on the object's tree from then on, until `dispose`.
+   */
+  snapshot(object: EObject): EObjectSnapshot {
+    if (this.#disposed) {
+      throw new SapwoodError("IllegalState", "the observer is disposed");
+    }
+    return this.#snapshots.take(object);
   }
 
   /** Runs `body`, delivering the changes it makes to listeners once, when it is done. */
@@ -167,6 +182,7 @@ export class ModelObserver {
       }
     }
     this.#due.clear();
+    this.#snapshots.dispose();
   }
 
   #entry(notifier: Notifier): Entry {
