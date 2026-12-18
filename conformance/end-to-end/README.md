@@ -26,7 +26,7 @@ Each client's messages are held both ways, so a scenario decides when a change r
 | --- | --- |
 | `{ "client": "a", "execute": { "kind": "set", "target": "/", "feature": "name", "value": "Town" } }` | Executes a command locally. Kinds: `set` (`value`), `add` (`values`, optional `index`), `remove` (`values`), `move` (`value`, `index`), and `addRoots` (`values`, no `target`), which adds root objects to the resource. `canExecute: false` expects `execute` to refuse it. |
 | `{ "client": "a", "send": true, "replies": ["ack"] }` | Lets the client's held messages reach the server and waits for the answers to its changes, which stay held. |
-| `{ "client": "a", "receive": ["ack", "remote"] }` | Waits until these messages, in this order, have arrived, and hands them to the client. |
+| `{ "client": "a", "receive": ["ack", "remote"] }` | Waits until these messages, in this order, have arrived first, and hands them to the client; any that arrived after them stay held for a later step. |
 | `{ "settle": true }` | Lets every message through until no client has anything pending. |
 | `{ "client": "a", "expect": [{ "object": "/", "feature": "name", "value": "Town" }] }` | Checks values; without `client`, on every client. References are `{ "ref": path }`. |
 | `{ "client": "b", "dropped": ["cannot-execute"] }` | The reasons of the commands the client has dropped so far. |
@@ -37,5 +37,6 @@ Each client's messages are held both ways, so a scenario decides when a change r
 | `{ "client": "a", "nsURI": nsURI }` | The metamodel version of the client's resource; without `client`, of every client's. |
 | `{ "client": "b", "disconnect": true, "flush": true }` | The client loses its connection and works offline (ADR 0045). With `flush`, what it sent so far reaches the server and is answered first, but the answers are lost. |
 | `{ "client": "b", "reconnect": true, "answer": "delta" }` | A new connection: the client opens the resource again from its last version and hears the answer, `delta` or `snapshot`. |
+| `{ "client": "b", "reload": true }` | The client's page is closed and opened again without a network: what it wrote to its local cache is flushed, its connection is closed, and a new client starts from the cache, offline, with the pending commands (ADR 0052). Every client keeps a cache. |
 
 After the last step every message is let through, and each client, and a client that opens the resource afresh, must hold the same document at the same version; then `final` is checked on every client.

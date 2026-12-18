@@ -1,0 +1,166 @@
+{
+  "id": "end-to-end/reload-offline",
+  "description": "A client edits offline, then its page is closed and opened again, still offline. The new page starts from the local cache (ADR 0052): the document at the version the server confirmed, with the two pending commands re-applied from their recorded changes. Meanwhile another client renames the library. On reconnect the cached commands are rebased on the rename and sent.",
+  "metamodel": "metamodels/library.ecore",
+  "initial": [
+    {
+      "new": "Library",
+      "values": {
+        "name": "City",
+        "shelves": [
+          {
+            "new": "Shelf",
+            "values": {
+              "label": "Fiction",
+              "books": [
+                {
+                  "new": "Book",
+                  "values": {
+                    "title": "Dune"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "clients": [
+    "a",
+    "b"
+  ],
+  "steps": [
+    {
+      "client": "b",
+      "disconnect": true
+    },
+    {
+      "client": "b",
+      "execute": {
+        "kind": "add",
+        "target": "//@shelves.0",
+        "feature": "books",
+        "values": [
+          {
+            "new": "Book",
+            "values": {
+              "title": "Emma"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "client": "b",
+      "execute": {
+        "kind": "set",
+        "target": "//@shelves.0",
+        "feature": "label",
+        "value": "Novels"
+      }
+    },
+    {
+      "client": "b",
+      "pending": 2
+    },
+    {
+      "client": "b",
+      "reload": true
+    },
+    {
+      "client": "b",
+      "pending": 2
+    },
+    {
+      "client": "b",
+      "expect": [
+        {
+          "object": "//@shelves.0/@books.1",
+          "feature": "title",
+          "value": "Emma"
+        },
+        {
+          "object": "//@shelves.0",
+          "feature": "label",
+          "value": "Novels"
+        }
+      ]
+    },
+    {
+      "client": "a",
+      "execute": {
+        "kind": "set",
+        "target": "/",
+        "feature": "name",
+        "value": "Town"
+      }
+    },
+    {
+      "client": "a",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "a",
+      "receive": [
+        "ack"
+      ]
+    },
+    {
+      "client": "b",
+      "reconnect": true,
+      "answer": "delta"
+    },
+    {
+      "client": "b",
+      "expect": [
+        {
+          "object": "/",
+          "feature": "name",
+          "value": "Town"
+        },
+        {
+          "object": "//@shelves.0/@books.1",
+          "feature": "title",
+          "value": "Emma"
+        },
+        {
+          "object": "//@shelves.0",
+          "feature": "label",
+          "value": "Novels"
+        }
+      ]
+    },
+    {
+      "client": "b",
+      "pending": 2
+    },
+    {
+      "settle": true
+    },
+    {
+      "client": "b",
+      "dropped": []
+    }
+  ],
+  "final": [
+    {
+      "object": "/",
+      "feature": "name",
+      "value": "Town"
+    },
+    {
+      "object": "//@shelves.0/@books.1",
+      "feature": "title",
+      "value": "Emma"
+    },
+    {
+      "object": "//@shelves.0",
+      "feature": "label",
+      "value": "Novels"
+    }
+  ]
+}

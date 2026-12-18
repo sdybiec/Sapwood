@@ -17,6 +17,14 @@ export {
   type UpgradeOptions,
 } from "./client.js";
 export {
+  IndexedDBSyncCache,
+  MemorySyncCache,
+  type CachedCommand,
+  type CachedResource,
+  type IndexedDBSyncCacheOptions,
+  type SyncCache,
+} from "./cache.js";
+export {
   webSocketTransport,
   type ClientMessage,
   type RejectReason,

@@ -1,0 +1,170 @@
+{
+  "id": "end-to-end/reload-unconfirmed",
+  "description": "A client's change reaches the server, which applies it, but the page is closed before the acknowledgment arrives; the client had also made a change offline. The new page starts from the local cache, which marks the first command as sent and unanswered (ADR 0052). On reconnect the client finds its change in the server's history by its transaction ID, so the book is added once, and only the offline command is sent.",
+  "metamodel": "metamodels/library.ecore",
+  "initial": [
+    {
+      "new": "Library",
+      "values": {
+        "name": "City",
+        "shelves": [
+          {
+            "new": "Shelf",
+            "values": {
+              "label": "Fiction",
+              "books": [
+                {
+                  "new": "Book",
+                  "values": {
+                    "title": "Dune"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "clients": [
+    "a",
+    "b"
+  ],
+  "steps": [
+    {
+      "client": "b",
+      "execute": {
+        "kind": "add",
+        "target": "//@shelves.0",
+        "feature": "books",
+        "values": [
+          {
+            "new": "Book",
+            "values": {
+              "title": "Emma"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "client": "b",
+      "disconnect": true,
+      "flush": true
+    },
+    {
+      "client": "b",
+      "pending": 1
+    },
+    {
+      "client": "b",
+      "execute": {
+        "kind": "set",
+        "target": "//@shelves.0",
+        "feature": "label",
+        "value": "Novels"
+      }
+    },
+    {
+      "client": "b",
+      "reload": true
+    },
+    {
+      "client": "b",
+      "pending": 2
+    },
+    {
+      "client": "b",
+      "expect": [
+        {
+          "object": "//@shelves.0",
+          "feature": "label",
+          "value": "Novels"
+        }
+      ]
+    },
+    {
+      "client": "a",
+      "receive": [
+        "remote"
+      ]
+    },
+    {
+      "client": "a",
+      "execute": {
+        "kind": "add",
+        "target": "//@shelves.0",
+        "feature": "books",
+        "values": [
+          {
+            "new": "Book",
+            "values": {
+              "title": "Walden"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "client": "a",
+      "send": true,
+      "replies": [
+        "ack"
+      ]
+    },
+    {
+      "client": "a",
+      "receive": [
+        "ack"
+      ]
+    },
+    {
+      "client": "b",
+      "reconnect": true,
+      "answer": "delta"
+    },
+    {
+      "client": "b",
+      "pending": 1
+    },
+    {
+      "client": "b",
+      "expect": [
+        {
+          "object": "//@shelves.0/@books.1",
+          "feature": "title",
+          "value": "Emma"
+        },
+        {
+          "object": "//@shelves.0/@books.2",
+          "feature": "title",
+          "value": "Walden"
+        }
+      ]
+    },
+    {
+      "settle": true
+    },
+    {
+      "client": "b",
+      "dropped": []
+    }
+  ],
+  "final": [
+    {
+      "object": "//@shelves.0/@books.1",
+      "feature": "title",
+      "value": "Emma"
+    },
+    {
+      "object": "//@shelves.0/@books.2",
+      "feature": "title",
+      "value": "Walden"
+    },
+    {
+      "object": "//@shelves.0",
+      "feature": "label",
+      "value": "Novels"
+    }
+  ]
+}

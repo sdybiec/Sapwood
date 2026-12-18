@@ -21,4 +21,4 @@ A change on its way is the hard case. The server may have applied it before the 
 
 - Two end-to-end scenarios run against the reference server: `offline-replay` (commands made offline are sent on top of another client's change) and `offline-change-taken` (a change applied before the connection was lost is recognized and not applied twice).
 - An `unconfirmed` command is the application's to redo or not. Keeping the transaction IDs in the server's store too would let a restarted server answer with a `delta`; the reference server does not.
-- The pending queue lives in memory: a closed tab loses it. Persisting it is the local cache's work (the specification's browser storage), a later phase.
+- The pending queue lives in memory: a closed tab loses it. Persisting it is the local cache's work (the specification's browser storage), a later phase. Done in phase 4: ADR 0052.
