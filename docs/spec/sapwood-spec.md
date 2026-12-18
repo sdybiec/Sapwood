@@ -373,8 +373,9 @@ The browser exposes Bindery's operations through a TypeScript interface with the
 ### Partitioning
 
 - Large models are split into several resources using Tessera's partitioning rules, so the browser loads only the partitions an editor needs.
-- Cross-partition references are proxies resolved on demand (see Proxies). Tessera's partition metadata tells the runtime which resource to fetch for a given URI.
-- Proposed target for version 1, to confirm with benchmarks: open a 1-million-object model by loading under 5% of it for a typical editor view.
+- Cross-partition references are proxies resolved on demand (see Proxies). Tessera names each partition's file after its root's ID and rewrites references to an object that moves, so the `href`s in the files tell the runtime which resource to fetch; the sidecars are Tessera's own.
+- Version 1 reads Tessera stores and does not write them: edits are saved by Tessera on the server. A save Tessera committed but did not finish is read through its journal (ADR 0056).
+- Target for version 1, confirmed by a benchmark run in CI: open a 1-million-object model by loading under 5% of it for a typical editor view (ADR 0056).
 
 ## UI framework integration
 

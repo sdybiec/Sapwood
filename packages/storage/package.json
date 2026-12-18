@@ -46,6 +46,7 @@
     "prepack": "node -e \"require('node:fs').copyFileSync('../../LICENSE', 'LICENSE')\""
   },
   "devDependencies": {
-    "fake-indexeddb": "^6.2.9"
+    "fake-indexeddb": "^6.2.9",
+    "@emf-sapwood/xmi": "^0.1.0"
   }
 }

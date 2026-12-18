@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="ASCII"?>
+<tessera:Region xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:tessera="http://sapwood.example/conformance/tessera/1.0.0" xmi:id="r" id="r" name="Region">
+  <branches href="b-0.xmi#b-0"/>
+  <branches href="b-1.xmi#b-1"/>
+  <branches href="b-2.xmi#b-2"/>
+</tessera:Region>
