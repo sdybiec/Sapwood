@@ -95,10 +95,7 @@ export class TesseraStore {
       return element;
     }
     await this.#resourceSet.resolve(element);
-    const featureObject = typeof feature === "string" ? object.eClass().getEStructuralFeature(feature) : feature;
-    if (featureObject !== null) {
-      this.#resourceSet.internalResolveLoaded(object as never, featureObject);
-    }
+    this.#resourceSet.resolveLoaded(object, feature);
     return list.get(index);
   }
 

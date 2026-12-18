@@ -18,4 +18,11 @@ export {
   type ManifestPackage,
   type ManifestResource,
 } from "./evolution.js";
-export { sapwoodCodegen, type CodegenModel, type CodegenPlugin, type CodegenPluginOptions } from "./plugin.js";
+export {
+  sapwoodCodegen,
+  type CodegenDevServer,
+  type CodegenModel,
+  type CodegenPlugin,
+  type CodegenPluginContext,
+  type CodegenPluginOptions,
+} from "./plugin.js";

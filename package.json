@@ -16,6 +16,7 @@
     "test": "npm run test --workspaces --if-present"
   },
   "devDependencies": {
+    "@microsoft/api-extractor": "^7.61.1",
     "@types/node": "^22.20.8",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"

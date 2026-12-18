@@ -42,4 +42,5 @@ npm deprecate @emf-sapwood/core@0.2.0 "Broken: use 0.2.1"
 ```bash
 npm run build
 node scripts/release/check-packages.mjs
+node scripts/api/report.mjs --check
 ```
