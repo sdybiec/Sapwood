@@ -73,6 +73,18 @@ export class EListImpl<T> implements InternalList<T> {
   }
 
   contains(value: T): boolean {
+    const feature = this.#feature;
+    if (
+      feature.isReference &&
+      (feature as EReference).containment &&
+      value instanceof BasicEObject &&
+      value.eContainer() === null &&
+      !value.eIsProxy()
+    ) {
+      // An object with no container is in no containment list: answering at once keeps adding n
+      // new objects, as loading does, linear instead of quadratic.
+      return false;
+    }
     return this.indexOf(value) >= 0;
   }
 

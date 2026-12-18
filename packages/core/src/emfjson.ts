@@ -127,7 +127,37 @@ export function stringifyEmfJson(document: JsonValue): string {
  * `Decimal`, so an `EBigDecimal` keeps every digit; everything else is as `JSON.parse` returns it. Throws `IllegalArgument` for text that is not JSON.
  */
 export function parseEmfJson(text: string): JsonValue {
+  if (exactAsNumbers(text)) {
+    try {
+      return JSON.parse(text) as JsonValue;
+    } catch {
+      // Not JSON: the parser below says where.
+    }
+  }
   return new Parser(text).document();
+}
+
+// A JSON number follows the start of the text, a colon, a bracket or a comma, after white space.
+const NUMBER = /(?:^|[:[,])[ \t\n\r]*(-?(?:0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?)/g;
+
+/**
+ * Whether every number in the text is one `JSON.parse` reads exactly, so its result is the
+ * parser's: a safe integer, or a number whose text a JavaScript number gives back. Text inside a
+ * string that looks like a number in that place is looked at too; one that fails only sends the
+ * text the slower way.
+ */
+function exactAsNumbers(text: string): boolean {
+  NUMBER.lastIndex = 0;
+  for (let found = NUMBER.exec(text); found !== null; found = NUMBER.exec(text)) {
+    const token = found[1] as string;
+    const value = Number(token);
+    const exact =
+      found[2] === undefined && found[3] === undefined ? Number.isSafeInteger(value) : String(value) === token;
+    if (!exact) {
+      return false;
+    }
+  }
+  return true;
 }
 
 /** Options for {@link createEmfJsonFormat}: those of saving and loading that make sense for both. */

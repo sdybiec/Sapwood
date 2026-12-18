@@ -15,6 +15,10 @@ One new package, two additions to the core, and members that were public by acci
 - **`@emf-sapwood/core`**: `ResourceSet.internalResolveLoaded(object, feature)` is renamed `resolveLoaded`, and takes a feature or its name.
 - Members meant only for a package's own use are no longer in the published types: the core's metaobject hooks and slot accessors, the sync client's `internal…` members, and `settle()` and `ListChange.of` in `@emf-sapwood/change`. ADR 0058.
 
+### Faster
+
+- **`@emf-sapwood/core`**: loading emfjson takes about half the time it did: `parseEmfJson` uses `JSON.parse` when that reads every number exactly, and filling a containment list with new objects is no longer quadratic. ADR 0062.
+
 ### Added
 
 - **`@emf-sapwood/edit`**: `FeatureCommand`, the base class of the feature commands, is exported.

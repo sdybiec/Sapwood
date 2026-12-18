@@ -447,9 +447,11 @@ TypeScript in strict mode, ES2022 target, ESM only. The public API follows seman
 
 ### Performance budgets (proposed, to confirm by benchmark)
 
-- `core` under 40 KB minified and gzipped.
+Measured in ADR 0062.
+
+- `core` under 40 KB minified and gzipped. Confirmed: 35.3 KB, checked in CI.
 - Feature access by ID in constant time; by name through a precomputed map.
-- Loading emfjson within 2× the time of `JSON.parse` plus object creation for the same document.
+- Loading emfjson within 2× the time of `JSON.parse` plus object creation for the same document. Not met yet: 3.6 to 4.4× (`scripts/bench/emfjson-load.mjs`).
 - Loading can run in a Web Worker and transfer the result, so large loads never block the UI thread.
 
 ### Security
