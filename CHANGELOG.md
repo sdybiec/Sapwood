@@ -13,6 +13,7 @@ Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one 
 
 - **`@emf-sapwood/edit`**: `FeatureCommand`, the base class of the feature commands, is exported.
 - **`@emf-sapwood/codegen`**: the types `CodegenPluginContext` and `CodegenDevServer` are exported.
+- **`@emf-sapwood/core`**: `textConversion` and `keepUnknownDataTypesAsText(ePackage)` let an app keep values of data types the runtime has no conversion for as their literal text, instead of having them refused (opt-in; deviation D7 stays the default). ADR 0059.
 
 ## 0.2.0 (2026-12-18)
 

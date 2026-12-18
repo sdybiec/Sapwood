@@ -94,6 +94,7 @@ export {
 export { URI } from "./uri.js";
 export { Decimal } from "./decimal.js";
 export { formatSupport } from "./format-support.js";
-export type { DataTypeConversion } from "./ecore/data-types.js";
+export { textConversion, type DataTypeConversion } from "./ecore/data-types.js";
+export { keepUnknownDataTypesAsText } from "./ecore/text-conversion.js";
 export type { ConversionOptions } from "./time-zone.js";
 export { canonicalMetamodel, metamodelHash } from "./metamodel-hash.js";

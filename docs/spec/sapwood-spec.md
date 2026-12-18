@@ -214,7 +214,7 @@ The runtime reads and writes XMI 2.x and emfjson so that Java EMF loads its outp
 - Built-in mappings: `EString` → string; `EBoolean` → boolean; `EInt`, `EShort`, `EByte`, `EFloat`, `EDouble` → number; `ELong` and `EBigInteger` → bigint; `EBigDecimal` → `Decimal`, a minimal immutable value built into the core (an unscaled `bigint` and a scale, no arithmetic) whose literals match Java's `BigDecimal.toString()`; `EDate` → `Date` using EMF's date literal format; `EChar` → one-character string; `EByteArray` → `Uint8Array`; enums → frozen `EEnumLiteral` instances.
 - Literal formats are tested against Java EMF on edge values: `NaN`, infinities, `-0`, long and short limits, dates near time-zone boundaries.
 - Dates are written and read in UTC unless a `timeZone` option names another zone: a fixed offset or an IANA name. Java EMF uses the zone of the machine it runs on; with that zone, Sapwood writes the same literals, daylight saving and historical offsets included (ADR 0028).
-- Custom data types register conversion functions; generated code emits them from the genmodel's instance type names.
+- Custom data types register conversion functions; generated code emits them from the genmodel's instance type names. An app that only carries such values can opt a package in to keeping them as their literal text (ADR 0059); without a conversion, a value is refused (deviation D7).
 
 ### XMI
 
