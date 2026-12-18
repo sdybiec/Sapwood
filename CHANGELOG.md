@@ -2,7 +2,7 @@
 
 Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one version. Sapwood for Java is versioned on its own; see [`java/RELEASING.md`](java/RELEASING.md). Before 1.0, a minor release may change the API.
 
-## 0.2.0
+## 0.2.0 (2026-12-18)
 
 Three new packages, and additions to four others. No export was removed or changed in a breaking way.
 
@@ -20,6 +20,6 @@ Three new packages, and additions to four others. No export was removed or chang
 - **`@emf-sapwood/sync`**: a local cache (`IndexedDBSyncCache`, `MemorySyncCache`) keeps open resources and their pending commands across reloads, and a client can start offline. ADR 0052.
 - **`@emf-sapwood/change`**: `Transactions.observe()` reports when transactions begin and end; its listener type is exported.
 
-## 0.1.0
+## 0.1.0 (2026-12-18)
 
 The first release on npm: `core`, `xmi`, `change`, `storage` (`http(s)`, Origin Private File System and IndexedDB handlers), `validation`, `edit`, `codegen` and `sync`. ADR 0051.
