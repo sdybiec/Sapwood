@@ -10,7 +10,7 @@ import {
   type EStructuralFeature,
   type Notification,
   type Notifier,
-} from "@sapwood/core";
+} from "@emf-sapwood/core";
 import { listEdits } from "./list-diff.js";
 import { ChangeDescription, FeatureChange, ListChange, ResourceChange } from "./model.js";
 

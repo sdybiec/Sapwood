@@ -89,4 +89,4 @@ jobs:
       - name: Run the sync client against the reference server
         env:
           SAPWOOD_REQUIRE_SERVER: "1"
-        run: npm test -w @sapwood/sync
+        run: npm test -w @emf-sapwood/sync

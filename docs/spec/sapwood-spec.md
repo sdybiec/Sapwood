@@ -185,7 +185,7 @@ Resources and resource sets follow Java EMF, with one deliberate change: all inp
 - `Resource` holds root objects in `contents`, tracks `isModified`, and offers `load(options)` and `save(options)` returning promises.
 - `ResourceSet` holds resources, a package registry (falling back to the global one), a resource format registry keyed by content type and file extension (falling back to a default one that holds emfjson for `application/json` and `json`), and a `URIConverter`. A format is looked up by the content type the storage reports, then by the URI's file extension, then by the `*` entry.
 - A `ResourceFormat` turns stored bytes into a resource's contents and back, and does no input or output itself. One `Resource` class serves every format; this replaces Java EMF's resource factories, which create a resource subclass per format.
-- A `URIHandler` interface abstracts storage: asynchronous `read`, `write`, `exists` and `delete` over bytes. `read` returns the bytes with the content type the storage reports, when it reports one, and `write` is given the format's content type. The `URIConverter` holds the handlers a resource set tries, in order. Version 1 ships handlers for `http(s)`, the browser's Origin Private File System, IndexedDB and in-memory (the in-memory handler in the core, the others in `@sapwood/storage`, ADR 0050); Bindery engines plug in through the same interface.
+- A `URIHandler` interface abstracts storage: asynchronous `read`, `write`, `exists` and `delete` over bytes. `read` returns the bytes with the content type the storage reports, when it reports one, and `write` is given the format's content type. The `URIConverter` holds the handlers a resource set tries, in order. Version 1 ships handlers for `http(s)`, the browser's Origin Private File System, IndexedDB and in-memory (the in-memory handler in the core, the others in `@emf-sapwood/storage`, ADR 0050); Bindery engines plug in through the same interface.
 
 ### URIs and fragments
 
@@ -481,9 +481,9 @@ The first two decisions shape phase 1 and should be settled before work starts.
 - [ ] **Newer documents in older apps**: when an app built on generated classes meets a document newer than its metamodel, does it open it read-only as a dynamic model, or refuse it?
 - [x] **Metamodel export**: decided (December 2026). Cambium's build exports a plain evolution manifest (model versions in order, each with its packages' `.ecore`, nsURI and hash), and the TypeScript generator reads it to build one npm package per model evolution. Neither side depends on the other's internal format (see Sharing metamodels).
 - [x] **Reference server scope**: decided (December 2026). A minimal standalone server for the conformance suite; EMF.cloud is met by the later Model Hub adapter, not by running the suite against its Java Model Server (ADR 0034).
-- [x] **Package boundaries**: decided (December 2026). The editing domain is a separate package, `@sapwood/edit`, as drafted here (ADR 0029, ADR 0034).
-- [x] **Validation's package**: decided (December 2026). Validation is a package of its own, `@sapwood/validation`, which depends only on the core (ADR 0047).
-- [x] **Bindery interface**: decided (December 2026). It lives in Bindery, on top of `@sapwood/core`; Sapwood ships the storage handlers Bindery's browser engines use (ADR 0034).
+- [x] **Package boundaries**: decided (December 2026). The editing domain is a separate package, `@emf-sapwood/edit`, as drafted here (ADR 0029, ADR 0034).
+- [x] **Validation's package**: decided (December 2026). Validation is a package of its own, `@emf-sapwood/validation`, which depends only on the core (ADR 0047).
+- [x] **Bindery interface**: decided (December 2026). It lives in Bindery, on top of `@emf-sapwood/core`; Sapwood ships the storage handlers Bindery's browser engines use (ADR 0034).
 - [x] **EMF baseline**: decided (December 2026). The oracle is pinned (Ecore 2.44.0, XMI 2.41.0, Change 2.18.0, Edit 2.25.0, Common 2.47.0); a weekly canary re-records the traces on the newest releases and fails on any behavior change, and a newer behavior becomes the baseline through a pull request that bumps the pins (ADR 0046).
 - [x] **Decimal type** for `EBigDecimal`: a minimal built-in `Decimal` in the core (ADR 0014).
 - [ ] **OCL**: leave out, or evaluate a TypeScript OCL engine as a later add-on?

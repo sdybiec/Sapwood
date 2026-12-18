@@ -1,4 +1,4 @@
-# 0021 · Change recording: `@sapwood/change`
+# 0021 · Change recording: `@emf-sapwood/change`
 
 Date: 2026-12-11 · Status: accepted
 
@@ -8,7 +8,7 @@ The specification asks for a `ChangeRecorder` that records notifications into a 
 
 ## Decision
 
-A new package, `@sapwood/change`, depends only on the core. `ChangeDescription`, `FeatureChange`, `ListChange` and `ResourceChange` are plain TypeScript classes with the fields of their Java EMF counterparts. The serialized form is the Sapwood Protocol's change format, a later roadmap row, so the classes are not model objects.
+A new package, `@emf-sapwood/change`, depends only on the core. `ChangeDescription`, `FeatureChange`, `ListChange` and `ResourceChange` are plain TypeScript classes with the fields of their Java EMF counterparts. The serialized form is the Sapwood Protocol's change format, a later roadmap row, so the classes are not model objects.
 
 What the recordings show, and Sapwood follows:
 

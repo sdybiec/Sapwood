@@ -1,5 +1,5 @@
 {
-  "name": "@sapwood/validation",
+  "name": "@emf-sapwood/validation",
   "version": "0.0.0",
   "description": "Sapwood for TypeScript: validation with Java EMF's built-in checks and constraints of your own. One model. Every platform.",
   "license": "EPL-2.0",
@@ -28,7 +28,7 @@
     "directory": "packages/validation"
   },
   "dependencies": {
-    "@sapwood/core": "0.0.0"
+    "@emf-sapwood/core": "0.0.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -36,6 +36,6 @@
     "test": "vitest run"
   },
   "devDependencies": {
-    "@sapwood/xmi": "0.0.0"
+    "@emf-sapwood/xmi": "0.0.0"
   }
 }

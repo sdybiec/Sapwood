@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { saveEmfJson, URI, type EPackage } from "@sapwood/core";
+import { saveEmfJson, URI, type EPackage } from "@emf-sapwood/core";
 import { readEcoreFile } from "../src/index.js";
 
 /** The contents of `src/genmodel-metamodel.ts`: the conformance suite's GenModel.ecore as emfjson. */
@@ -16,7 +16,7 @@ export async function genModelMetamodelModule(ecorePath: string): Promise<string
     "// Generated from conformance/metamodels/genmodel.ecore, the GenModel metamodel, by",
     "// test/genmodel.test.ts (run it with SAPWOOD_REGENERATE=1 to write it again). Do not edit.",
     "",
-    'import type { JsonValue } from "@sapwood/core";',
+    'import type { JsonValue } from "@emf-sapwood/core";',
     "",
     `/** The GenModel metamodel as emfjson (read from a ${source}-character .ecore file). */`,
     `export const GENMODEL_METAMODEL: JsonValue = ${json};`,

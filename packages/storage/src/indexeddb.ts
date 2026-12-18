@@ -1,4 +1,4 @@
-import type { StoredContents, URI, URIHandler } from "@sapwood/core";
+import type { StoredContents, URI, URIHandler } from "@emf-sapwood/core";
 
 /** Options for {@link IndexedDBURIHandler}. */
 export interface IndexedDBURIHandlerOptions {

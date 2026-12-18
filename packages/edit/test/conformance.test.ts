@@ -1,6 +1,6 @@
 import { defineConformanceTests } from "../../core/test/conformance/harness.js";
 import type { Step, StepContext } from "../../core/test/conformance/runner.js";
-import type { EObject, EStructuralFeature } from "@sapwood/core";
+import type { EObject, EStructuralFeature } from "@emf-sapwood/core";
 import {
   AddCommand,
   CompoundCommand,

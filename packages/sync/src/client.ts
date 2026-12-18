@@ -3,8 +3,8 @@ import {
   loadChangeDescriptionWithIds,
   saveChangeDescription,
   type ChangeDescription,
-} from "@sapwood/change";
-import type { Command } from "@sapwood/edit";
+} from "@emf-sapwood/change";
+import type { Command } from "@emf-sapwood/edit";
 import {
   loadEmfJson,
   metamodelHash,
@@ -15,7 +15,7 @@ import {
   type JsonValue,
   type Resource,
   type ResourceSet,
-} from "@sapwood/core";
+} from "@emf-sapwood/core";
 import type { ClientMessage, RejectReason, ServerMessage, Transport, UpgradeReport } from "./protocol.js";
 
 /**

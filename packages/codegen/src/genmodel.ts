@@ -12,8 +12,8 @@ import {
   type EObject,
   type EPackage,
   type EStructuralFeature,
-} from "@sapwood/core";
-import { loadXmi } from "@sapwood/xmi";
+} from "@emf-sapwood/core";
+import { loadXmi } from "@emf-sapwood/xmi";
 import { writeGenerated } from "./ecore-file.js";
 import { generate, type FeatureProperty, type GeneratedFile, type GenerateOptions } from "./generator.js";
 import { GENMODEL_METAMODEL } from "./genmodel-metamodel.js";

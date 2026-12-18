@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { create, createProxy, EcorePackage, ResourceSet, type EClass, type EList, type EObject, type EPackage } from "@sapwood/core";
-import { SapwoodError } from "@sapwood/core";
+import { create, createProxy, EcorePackage, ResourceSet, type EClass, type EList, type EObject, type EPackage } from "@emf-sapwood/core";
+import { SapwoodError } from "@emf-sapwood/core";
 import { ChangeRecorder, loadChangeDescription, saveChangeDescription, Transactions, type ChangeDescription } from "../src/index.js";
 import { equalize, listEdits, type ListEdit } from "../src/list-diff.js";
 

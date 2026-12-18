@@ -6,7 +6,7 @@ The specification lets the generator take an optional `.genmodel` beside the `.e
 
 ## Decision
 
-- **The metamodel:** `conformance/metamodels/genmodel.ecore` is `model/GenModel.ecore` from EMF's `org.eclipse.emf.codegen.ecore` 2.43.0 jar (EPL-2.0), with its references to Ecore written by Ecore's namespace URI instead of the relative path `../../org.eclipse.emf.ecore/model/Ecore.ecore` (which names a file of the Eclipse workspace), then saved again by Java EMF. `@sapwood/codegen` embeds it as emfjson (`src/genmodel-metamodel.ts`); a test checks that the embedded copy is still the conformance file.
+- **The metamodel:** `conformance/metamodels/genmodel.ecore` is `model/GenModel.ecore` from EMF's `org.eclipse.emf.codegen.ecore` 2.43.0 jar (EPL-2.0), with its references to Ecore written by Ecore's namespace URI instead of the relative path `../../org.eclipse.emf.ecore/model/Ecore.ecore` (which names a file of the Eclipse workspace), then saved again by Java EMF. `@emf-sapwood/codegen` embeds it as emfjson (`src/genmodel-metamodel.ts`); a test checks that the embedded copy is still the conformance file.
 - **Conformance:** `xmi/round-trip-genmodel` reads a `.genmodel` file in the form EMF's tools write it (references into the `.ecore` as attributes) with that metamodel on Java EMF, and records the tree and the document Java EMF's XMI resource writes for it. Sapwood's XMI reader and writer match it.
 - **Input:** `readGenModel(path)` reads the genmodel, then the `.ecore` files its packages name, relative to it, and resolves every reference into them. `generateFromGenModel(path, outDir)`, or `sapwood-codegen <file>.genmodel <out>`, generates each top-level package with the settings below. Options given to it win over the genmodel's.
 - **Settings used:**

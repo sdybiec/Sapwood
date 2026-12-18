@@ -1,5 +1,5 @@
 {
-  "name": "@sapwood/sync",
+  "name": "@emf-sapwood/sync",
   "version": "0.0.0",
   "description": "Sapwood for TypeScript: the sync client for the Sapwood Protocol, with a pending queue and rebase by re-executing commands. One model. Every platform.",
   "license": "EPL-2.0",
@@ -28,9 +28,9 @@
     "directory": "packages/sync"
   },
   "dependencies": {
-    "@sapwood/core": "0.0.0",
-    "@sapwood/change": "0.0.0",
-    "@sapwood/edit": "0.0.0"
+    "@emf-sapwood/core": "0.0.0",
+    "@emf-sapwood/change": "0.0.0",
+    "@emf-sapwood/edit": "0.0.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

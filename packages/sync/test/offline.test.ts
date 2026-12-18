@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { EList, EObject, EStructuralFeature, JsonValue } from "@sapwood/core";
-import { AddCommand, SetCommand, type Command } from "@sapwood/edit";
+import type { EList, EObject, EStructuralFeature, JsonValue } from "@emf-sapwood/core";
+import { AddCommand, SetCommand, type Command } from "@emf-sapwood/edit";
 import { SyncClient, type DroppedCommand, type SyncedResource } from "../src/index.js";
 import { librarySet, make, ScriptedTransport } from "./support.js";
 

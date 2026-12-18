@@ -16,7 +16,7 @@ import {
   type FeatureMap,
   type FeatureMapEntry,
   type Resource,
-} from "@sapwood/core";
+} from "@emf-sapwood/core";
 import { loadTree, type TreeNode } from "../../core/test/conformance/tree.js";
 import { createXmiFormat, saveXmi, xmiFormat } from "../src/index.js";
 

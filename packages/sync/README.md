@@ -1,12 +1,12 @@
-# @sapwood/sync
+# @emf-sapwood/sync
 
 The sync client for **Sapwood for TypeScript**: keeps resources in step with a server that speaks the Sapwood Protocol, such as the Java reference server. One model. Every platform.
 
 Status: phase 3. The client opens resources, sends local commands, applies other clients' changes and rebases, keeps working offline and replays on reconnect, follows upgrades through Cambium, and is run end to end against the Java reference server. A local cache comes later.
 
 ```ts
-import { SyncClient, webSocketTransport } from "@sapwood/sync";
-import { SetCommand } from "@sapwood/edit";
+import { SyncClient, webSocketTransport } from "@emf-sapwood/sync";
+import { SetCommand } from "@emf-sapwood/edit";
 
 const socket = new WebSocket("ws://localhost:8080/");
 await new Promise((resolve) => socket.addEventListener("open", resolve));

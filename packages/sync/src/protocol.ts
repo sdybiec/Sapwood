@@ -1,4 +1,4 @@
-import type { JsonValue } from "@sapwood/core";
+import type { JsonValue } from "@emf-sapwood/core";
 
 /**
  * The Sapwood Protocol's messages, as the reference server sends and reads them (ADR 0030). Each

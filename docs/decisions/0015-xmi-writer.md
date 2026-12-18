@@ -4,7 +4,7 @@ Date: 2026-12-11 · Status: accepted · A loaded resource saves with its documen
 
 ## Context
 
-Phase 2 needs an XMI writer whose output equals Java EMF's byte for byte. The specification puts XMI in an add-on, `@sapwood/xmi`, so the core stays small. A format outside the core still has to do what the core's own emfjson does around a save: clear the resource's diagnostics, report errors with their notifications, and end with the modified-state notification.
+Phase 2 needs an XMI writer whose output equals Java EMF's byte for byte. The specification puts XMI in an add-on, `@emf-sapwood/xmi`, so the core stays small. A format outside the core still has to do what the core's own emfjson does around a save: clear the resource's diagnostics, report errors with their notifications, and end with the modified-state notification.
 
 ## Decision
 

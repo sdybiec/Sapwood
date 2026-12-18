@@ -20,7 +20,7 @@ import org.eclipse.emf.ecore.util.EcoreUtil;
 /**
  * A metamodel's content hash, as the Sapwood Protocol's {@code open} carries it (ADR 0038). Sapwood for
  * TypeScript computes the same hash from the same package ({@code metamodelHash} in {@code
- * @sapwood/core}), and the conformance suite checks that both agree ({@code protocol/metamodel-hash}).
+ * @emf-sapwood/core}), and the conformance suite checks that both agree ({@code protocol/metamodel-hash}).
  *
  * <p>The hash is {@code sha256:} and the hex SHA-256 of the package's canonical form in UTF-8: the
  * conformance suite's canonical tree, written as compact JSON.

@@ -8,7 +8,7 @@ Phase 3 is complete; see [phase-3.md](phase-3.md). This table tracks what phase 
 
 | Item | Package | Status | Evidence |
 | --- | --- | --- | --- |
-| Storage handlers: `http(s)`, the Origin Private File System, IndexedDB (in-memory is in the core) | `storage` | Done | `@sapwood/storage`: `HttpURIHandler`, `IndexedDBURIHandler`, `OPFSURIHandler`, held to one contract by 28 tests and run in headless Chromium (ADR 0050) |
+| Storage handlers: `http(s)`, the Origin Private File System, IndexedDB (in-memory is in the core) | `storage` | Done | `@emf-sapwood/storage`: `HttpURIHandler`, `IndexedDBURIHandler`, `OPFSURIHandler`, held to one contract by 28 tests and run in headless Chromium (ADR 0050) |
 | Local files through the File System Access API, with download and upload elsewhere | storage add-on | Open | Specification, Local persistence |
 | Local cache: open resources kept in IndexedDB as emfjson with their server version; reopened without a round trip, then a `delta` | `sync` | Open | Specification, Local persistence |
 | Persisted pending queue: offline edits survive a closed tab and replay on reconnect | `sync` | Open | Specification, Local persistence; replay itself is done (ADR 0045) |
@@ -40,8 +40,8 @@ Carried over from phase 3:
 
 From the specification's open questions:
 
-- **npm scope**: who owns `@sapwood` on npm, or which scope the packages are published under.
-- **Where storage handlers live**: decided (December 2026). In a storage add-on, `@sapwood/storage`; the core keeps the interface and the in-memory handler (ADR 0050).
+- **npm scope**: decided (December 2026). The packages are published under the npm organization `emf-sapwood`, as `@emf-sapwood/core` and so on.
+- **Where storage handlers live**: decided (December 2026). In a storage add-on, `@emf-sapwood/storage`; the core keeps the interface and the in-memory handler (ADR 0050).
 - **Bindery engines in the browser**: the specification's engine split is "a proposal to confirm against the Bindery specification".
 - **Partitioning target**: the specification proposes opening a 1-million-object model by loading under 5% of it, "to confirm with benchmarks".
 - **Beyond React**: whether 1.0 ships bindings for other frameworks, and whether JSON Forms and GLSP integrations are in 1.0 or later (Langium is later).

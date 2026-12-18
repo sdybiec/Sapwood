@@ -1,6 +1,6 @@
 # End-to-end scenarios
 
-Scripted clients of `@sapwood/sync` against the Java reference server. These scenarios are run, not recorded: the server, which applies every change with Java EMF's change model, is the oracle. They live outside `scenarios/` because the trace recorder runs every file there. The runner is `packages/sync/test/end-to-end.test.ts`; it starts the server and is skipped without a Java build (see `packages/sync/README.md`).
+Scripted clients of `@emf-sapwood/sync` against the Java reference server. These scenarios are run, not recorded: the server, which applies every change with Java EMF's change model, is the oracle. They live outside `scenarios/` because the trace recorder runs every file there. The runner is `packages/sync/test/end-to-end.test.ts`; it starts the server and is skipped without a Java build (see `packages/sync/README.md`).
 
 Each client's messages are held both ways, so a scenario decides when a change reaches the server and when a client hears the answer, and every run takes the same course.
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { create } from "@sapwood/core";
+import { create } from "@emf-sapwood/core";
 import { defineConformanceTests } from "../../core/test/conformance/harness.js";
 import { xmiSteps } from "../../xmi/test/xmi-steps.js";
 import { BookImpl, LibraryFactory, LibraryPackage, libraryPackage, NamedImpl } from "./generated/library/index.js";

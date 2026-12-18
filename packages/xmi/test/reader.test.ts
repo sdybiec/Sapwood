@@ -13,7 +13,7 @@ import {
   type EClass,
   type EList,
   type Resource,
-} from "@sapwood/core";
+} from "@emf-sapwood/core";
 import { loadTree, type TreeNode } from "../../core/test/conformance/tree.js";
 import { createXmiFormat, ecoreFormat, loadXmi, rootNsURI, saveXmi, xmiFormat } from "../src/index.js";
 

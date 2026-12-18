@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { create, createProxy, EcorePackage, ResourceSet, type EClass, type EList, type EObject, type EPackage } from "@sapwood/core";
+import { create, createProxy, EcorePackage, ResourceSet, type EClass, type EList, type EObject, type EPackage } from "@emf-sapwood/core";
 import {
   Diagnostician,
   ECORE_DIAGNOSTIC_SOURCE,

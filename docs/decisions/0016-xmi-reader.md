@@ -4,7 +4,7 @@ Date: 2026-12-11 · Status: accepted
 
 ## Context
 
-Phase 2's gate is a byte-for-byte XMI round trip with Java EMF, so `@sapwood/xmi` needs a reader that builds what Java EMF's XMI resource builds from the same document, and a writer that then gives the document back. The specification asks for a streaming reader with no DTD and no external entities. What Java EMF does with a document is not written down anywhere the clean-room rules allow, so every rule here comes from a recording.
+Phase 2's gate is a byte-for-byte XMI round trip with Java EMF, so `@emf-sapwood/xmi` needs a reader that builds what Java EMF's XMI resource builds from the same document, and a writer that then gives the document back. The specification asks for a streaming reader with no DTD and no external entities. What Java EMF does with a document is not written down anywhere the clean-room rules allow, so every rule here comes from a recording.
 
 ## Decision
 
@@ -43,6 +43,6 @@ Phase 2's gate is a byte-for-byte XMI round trip with Java EMF, so `@sapwood/xmi
 
 ## Consequences
 
-- `@sapwood/xmi` exports `loadXmi` and `XmlError`, and `xmiFormat` reads as well as writes.
+- `@emf-sapwood/xmi` exports `loadXmi` and `XmlError`, and `xmiFormat` reads as well as writes.
 - The core gains `EList` support for unchecked insertion behind `formatSupport`, and clears a list of one diagnostic with a `REMOVE`, as Java EMF does.
 - The round-trip gate now needs Java-written fixture files and the features listed under "Not done".

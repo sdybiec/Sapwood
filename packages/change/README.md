@@ -1,11 +1,11 @@
-# @sapwood/change
+# @emf-sapwood/change
 
 Change recording for **Sapwood for TypeScript**, shaped like Java EMF's change model. One model. Every platform.
 
 Status: phase 2 complete. Recording, undo, redo and the serialized form are here and checked against traces recorded on Java EMF (`conformance/scenarios/change`). Transactions are Sapwood's own design, covered by unit tests.
 
 ```ts
-import { ChangeRecorder } from "@sapwood/change";
+import { ChangeRecorder } from "@emf-sapwood/change";
 
 const recorder = new ChangeRecorder();
 recorder.beginRecording([resourceSet]); // or resources, or objects
@@ -33,7 +33,7 @@ A `ChangeDescription` holds, as in Java EMF:
 Everything between `beginTransaction()` and `commit()` becomes one description: one undo step and one message to send.
 
 ```ts
-import { Transactions } from "@sapwood/change";
+import { Transactions } from "@emf-sapwood/change";
 
 const transactions = new Transactions([resourceSet]);
 
@@ -52,7 +52,7 @@ Transactions do not nest, and one without changes commits a description whose `i
 A description is written as the emfjson document Java EMF's own change model gives, so a Java server reads it and applies it with `ChangeDescription.apply()`:
 
 ```ts
-import { loadChangeDescription, saveChangeDescription } from "@sapwood/change";
+import { loadChangeDescription, saveChangeDescription } from "@emf-sapwood/change";
 
 const document = saveChangeDescription(change, "mem:/models/change.json");
 // ... on the other side, with the same resources loaded:

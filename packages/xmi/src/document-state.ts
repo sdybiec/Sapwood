@@ -1,4 +1,4 @@
-import type { Resource } from "@sapwood/core";
+import type { Resource } from "@emf-sapwood/core";
 
 export const XMI_NS_URI = "http://www.omg.org/XMI";
 export const XMI_2_1_NS_URI = "http://schema.omg.org/spec/XMI/2.1";

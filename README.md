@@ -25,16 +25,16 @@ Sapwood for TypeScript is a clean-room implementation of Ecore: a small core wit
 
 | Package | Contents | Runs on | Status |
 | --- | --- | --- | --- |
-| [`@sapwood/core`](packages/core) | Ecore bootstrap, EObject, EList, notifications, resources, URIs, emfjson | Browser, Node.js, workers | Phase 1 complete |
-| [`@sapwood/xmi`](packages/xmi) | XMI reader and writer | Browser, Node.js | Phase 2 complete |
-| [`@sapwood/change`](packages/change) | Change recorder, undo and redo, Sapwood Protocol change format, transactions | Browser, Node.js | Phase 2 complete |
-| [`@sapwood/edit`](packages/edit) | Editing domain, commands, command stack | Browser, Node.js | Phase 3 complete |
-| [`@sapwood/validation`](packages/validation) | Validation: Java EMF's built-in checks and TypeScript constraints | Browser, Node.js, workers | Phase 3 complete |
-| [`@sapwood/storage`](packages/storage) | Storage handlers: `http(s)`, the Origin Private File System, IndexedDB | Browser, Node.js | Phase 4 |
-| [`@sapwood/sync`](packages/sync) | Sync client, local cache, pending queue | Browser, Node.js | Phase 3 complete; local cache in phase 4 |
-| `@sapwood/react`, `@sapwood/signals` | UI bindings | Browser | Phase 4 |
-| [`@sapwood/codegen`](packages/codegen) | Generator CLI: typed TypeScript classes from `.ecore` | Node.js | Phase 2 complete |
-| `@sapwood/modelhub` | EMF.cloud Model Hub adapter | Node.js, Theia | Phase 4 |
+| [`@emf-sapwood/core`](packages/core) | Ecore bootstrap, EObject, EList, notifications, resources, URIs, emfjson | Browser, Node.js, workers | Phase 1 complete |
+| [`@emf-sapwood/xmi`](packages/xmi) | XMI reader and writer | Browser, Node.js | Phase 2 complete |
+| [`@emf-sapwood/change`](packages/change) | Change recorder, undo and redo, Sapwood Protocol change format, transactions | Browser, Node.js | Phase 2 complete |
+| [`@emf-sapwood/edit`](packages/edit) | Editing domain, commands, command stack | Browser, Node.js | Phase 3 complete |
+| [`@emf-sapwood/validation`](packages/validation) | Validation: Java EMF's built-in checks and TypeScript constraints | Browser, Node.js, workers | Phase 3 complete |
+| [`@emf-sapwood/storage`](packages/storage) | Storage handlers: `http(s)`, the Origin Private File System, IndexedDB | Browser, Node.js | Phase 4 |
+| [`@emf-sapwood/sync`](packages/sync) | Sync client, local cache, pending queue | Browser, Node.js | Phase 3 complete; local cache in phase 4 |
+| `@emf-sapwood/react`, `@emf-sapwood/signals` | UI bindings | Browser | Phase 4 |
+| [`@emf-sapwood/codegen`](packages/codegen) | Generator CLI: typed TypeScript classes from `.ecore` | Node.js | Phase 2 complete |
+| `@emf-sapwood/modelhub` | EMF.cloud Model Hub adapter | Node.js, Theia | Phase 4 |
 
 The Java side lives in [`java/`](java): Sapwood for Java (the protocol adapter over Java EMF) and the reference server that the conformance suite runs against. Sapwood for Java is on Maven Central (`com.humanfactor.sapwood:sapwood-java`); the reference server and the conformance harness are test infrastructure and are not published.
 

@@ -1,5 +1,5 @@
-import { ChangeRecorder, type ChangeDescription } from "@sapwood/change";
-import { SapwoodError, type EObject, type Resource, type ResourceSet } from "@sapwood/core";
+import { ChangeRecorder, type ChangeDescription } from "@emf-sapwood/change";
+import { SapwoodError, type EObject, type Resource, type ResourceSet } from "@emf-sapwood/core";
 
 /**
  * A change to a model that can be checked, done, undone and redone, as Java EMF's `Command`.

@@ -1,6 +1,6 @@
 import { defineConformanceTests } from "../../core/test/conformance/harness.js";
 import type { StepContext } from "../../core/test/conformance/runner.js";
-import type { EObject, Resource, ResourceSet } from "@sapwood/core";
+import type { EObject, Resource, ResourceSet } from "@emf-sapwood/core";
 import {
   ChangeDescription,
   ChangeRecorder,

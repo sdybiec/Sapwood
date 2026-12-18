@@ -39,7 +39,7 @@ export interface CodegenPlugin {
  *
  * ```ts
  * // vite.config.ts
- * import { sapwoodCodegen } from "@sapwood/codegen";
+ * import { sapwoodCodegen } from "@emf-sapwood/codegen";
  * export default { plugins: [sapwoodCodegen({ models: [{ ecore: "model/library.ecore", out: "src/generated" }] })] };
  * ```
  */
