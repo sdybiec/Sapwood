@@ -63,7 +63,7 @@ function setWithOpposite(owner: EObject, feature: EReference, opposite: EReferen
 }
 
 /** The checks every feature command makes: the feature is the owner's, it can change, and the owner may. */
-abstract class FeatureCommand extends RecordingCommand {
+export abstract class FeatureCommand extends RecordingCommand {
   readonly domain: EditingDomain | null;
   readonly owner: EObject;
   readonly feature: EStructuralFeature;

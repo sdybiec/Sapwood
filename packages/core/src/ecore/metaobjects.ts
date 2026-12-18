@@ -202,7 +202,10 @@ export class EClass extends EClassifier {
     return this.eGet(this.#ecoreFeature(F.ECLASS__ESUPER_TYPES)) as EList<EClass>;
   }
 
-  /** The two lists `eSuperTypes` and `eGenericSuperTypes`, which stay in step. Internal. */
+  /**
+   * The two lists `eSuperTypes` and `eGenericSuperTypes`, which stay in step. Internal.
+   * @internal
+   */
   eTypeLists(): TypeLists {
     return typeLists(this, F.ECLASS__ESUPER_TYPES, F.ECLASS__EGENERIC_SUPER_TYPES, (generic) => {
       // A super type is a class; anything else (a wildcard, an unbounded type parameter, a data
@@ -212,6 +215,7 @@ export class EClass extends EClassifier {
     });
   }
 
+  /** @internal */
   protected override eListView(id: number, feature: EStructuralFeature, list: InternalList<unknown>): EList<unknown> {
     if (id === F.ECLASS__ESUPER_TYPES) {
       return this.eTypeLists().plainView;
@@ -219,12 +223,14 @@ export class EClass extends EClassifier {
     return id === F.ECLASS__EGENERIC_SUPER_TYPES ? this.eTypeLists().genericView : super.eListView(id, feature, list);
   }
 
+  /** @internal */
   override eResolving(id: number, index: number, proxy: BasicEObject, target: BasicEObject): void {
     if (id === F.ECLASS__ESUPER_TYPES) {
       this.eTypeLists().resolving(index, proxy, target);
     }
   }
 
+  /** @internal */
   override eReleaseContained(feature: EReference, child: BasicEObject): boolean {
     return this.eClass().getFeatureID(feature) === F.ECLASS__EGENERIC_SUPER_TYPES
       ? this.eTypeLists().release(child as EGenericType)
@@ -298,6 +304,7 @@ export class EClass extends EClassifier {
   /**
    * The feature map a feature of this class belongs to, or null. A feature belongs to a map when
    * its extended metadata names the map as its `group`: its values are then entries of the map.
+   * @internal
    */
   eGroupOf(feature: EStructuralFeature): EStructuralFeature | null {
     const groups = this.#computed().groups;
@@ -647,7 +654,10 @@ export class EAnnotation extends EModelElement {
     return (this.eSlot(F.EANNOTATION__SOURCE) ?? null) as string | null;
   }
 
-  /** The details, read without creating the list. Internal. */
+  /**
+   * The details, read without creating the list. Internal.
+   * @internal
+   */
   eDetailItems(): readonly BasicEObject[] {
     return this.eSlotItems<BasicEObject>(F.EANNOTATION__DETAILS);
   }
@@ -663,16 +673,23 @@ export class ETypeParameter extends ENamedElement {
   #users: WeakRef<EGenericType>[] = [];
   #boundsView: BoundsList | null = null;
 
-  /** The bounds, read without creating the list. Internal. */
+  /**
+   * The bounds, read without creating the list. Internal.
+   * @internal
+   */
   eBoundItems(): readonly EGenericType[] {
     return this.eSlotItems<EGenericType>(F.ETYPE_PARAMETER__EBOUNDS);
   }
 
-  /** Records that a generic type has this as its type parameter. Internal. */
+  /**
+   * Records that a generic type has this as its type parameter. Internal.
+   * @internal
+   */
   eAddUser(user: EGenericType): void {
     this.#users.push(new WeakRef(user));
   }
 
+  /** @internal */
   eRemoveUser(user: EGenericType): void {
     this.#users = this.#users.filter((ref) => ref.deref() !== undefined && ref.deref() !== user);
   }
@@ -699,6 +716,7 @@ export class ETypeParameter extends ENamedElement {
     return result;
   }
 
+  /** @internal */
   protected override eListView(id: number, feature: EStructuralFeature, list: InternalList<unknown>): EList<unknown> {
     if (id !== F.ETYPE_PARAMETER__EBOUNDS) {
       return super.eListView(id, feature, list);
@@ -707,6 +725,7 @@ export class ETypeParameter extends ENamedElement {
     return this.#boundsView;
   }
 
+  /** @internal */
   override eReleaseContained(feature: EReference, child: BasicEObject): boolean {
     const id = this.eClass().getFeatureID(feature);
     if (id !== F.ETYPE_PARAMETER__EBOUNDS) {
@@ -838,7 +857,10 @@ export class EGenericType extends BasicEObject {
     return (this.#raw ??= this.#erasure());
   }
 
-  /** Works the raw type out again and returns it. Internal. */
+  /**
+   * Works the raw type out again and returns it. Internal.
+   * @internal
+   */
   eRefreshRawType(): EClassifier {
     return (this.#raw = this.#erasure());
   }
@@ -878,6 +900,7 @@ export class EGenericType extends BasicEObject {
   /**
    * The raw type may have changed from `oldRaw`: reports it (a touch when it did not), and when
    * it did, whatever holds this type follows. Internal.
+   * @internal
    */
   eReportRawType(oldRaw: EClassifier): void {
     const newRaw = this.eRefreshRawType();
@@ -901,6 +924,7 @@ export class EGenericType extends BasicEObject {
    * others holding the proxy (`generics/proxy-types`); this is deviation D4.
    *
    * The holder resolved the proxy and is about to report it: this type follows first. Internal.
+   * @internal
    */
   eResolveClassifier(proxy: EClassifier, target: EClassifier): void {
     if (this.eClassifier !== proxy) {
@@ -921,14 +945,20 @@ export class EGenericType extends BasicEObject {
     }
   }
 
-  /** `eClassifier` is about to be resolved: the raw type is worked out while it is still the proxy. */
+  /**
+   * `eClassifier` is about to be resolved: the raw type is worked out while it is still the proxy.
+   * @internal
+   */
   override eResolving(id: number): void {
     if (id === F.EGENERIC_TYPE__ECLASSIFIER) {
       void this.eRawType;
     }
   }
 
-  /** `eClassifier` was resolved: the raw type follows, then whatever holds this type. */
+  /**
+   * `eClassifier` was resolved: the raw type follows, then whatever holds this type.
+   * @internal
+   */
   override eResolved(id: number, _index: number, proxy: BasicEObject, target: BasicEObject): void {
     if (id !== F.EGENERIC_TYPE__ECLASSIFIER) {
       return;
@@ -952,6 +982,7 @@ export class EGenericType extends BasicEObject {
   /**
    * Changing the classifier or type parameter also reports the raw type, and when that changed,
    * whatever holds this type follows.
+   * @internal
    */
   protected override eCustomSet(id: number, feature: EStructuralFeature, value: unknown): boolean {
     if (id !== F.EGENERIC_TYPE__ECLASSIFIER && id !== F.EGENERIC_TYPE__ETYPE_PARAMETER) {
@@ -1071,6 +1102,7 @@ export class ETypedElement extends ENamedElement {
   /**
    * Keeps `eType` and `eGenericType` in step, with the notifications and their order as recorded
    * on Java EMF (`generics/*`). Both always report `wasSet` as true.
+   * @internal
    */
   protected override eCustomSet(id: number, feature: EStructuralFeature, value: unknown): boolean {
     if (id !== F.ETYPED_ELEMENT__ETYPE && id !== F.ETYPED_ELEMENT__EGENERIC_TYPE) {
@@ -1125,14 +1157,20 @@ export class ETypedElement extends ENamedElement {
     return true;
   }
 
-  /** `eType` is about to be resolved: the generic type follows first (deviation D4). */
+  /**
+   * `eType` is about to be resolved: the generic type follows first (deviation D4).
+   * @internal
+   */
   override eResolving(id: number, _index: number, proxy: BasicEObject, target: BasicEObject): void {
     if (id === F.ETYPED_ELEMENT__ETYPE) {
       this.eGenericType?.eResolveClassifier(proxy as EClassifier, target as EClassifier);
     }
   }
 
-  /** The generic type's classifier was resolved: `eType` follows (deviation D4). Internal. */
+  /**
+   * The generic type's classifier was resolved: `eType` follows (deviation D4). Internal.
+   * @internal
+   */
   eTypeResolved(proxy: EClassifier, target: EClassifier): void {
     if (this.eType === proxy) {
       internalSlotsOf(this)[F.ETYPED_ELEMENT__ETYPE] = target;
@@ -1140,7 +1178,10 @@ export class ETypedElement extends ENamedElement {
     }
   }
 
-  /** Sets `eType` to follow the generic type, notifying only when it changes. Internal. */
+  /**
+   * Sets `eType` to follow the generic type, notifying only when it changes. Internal.
+   * @internal
+   */
   eSyncType(type: EClassifier | null): void {
     const oldType = this.eType;
     if (oldType !== type) {
@@ -1149,6 +1190,7 @@ export class ETypedElement extends ENamedElement {
     }
   }
 
+  /** @internal */
   override eReleaseContained(feature: EReference, child: BasicEObject): boolean {
     if (this.eClass().getFeatureID(feature) === F.ETYPED_ELEMENT__EGENERIC_TYPE && this.eGenericType === child) {
       this.eReleaseGenericType();
@@ -1157,7 +1199,10 @@ export class ETypedElement extends ENamedElement {
     return super.eReleaseContained(feature, child);
   }
 
-  /** Gives up the generic type because another element takes it: type first, then generic type. Internal. */
+  /**
+   * Gives up the generic type because another element takes it: type first, then generic type. Internal.
+   * @internal
+   */
   eReleaseGenericType(): void {
     const generic = this.eGenericType;
     this.eSyncType(null);
@@ -1331,7 +1376,10 @@ export class EOperation extends ETypedElement {
     return this.eGet("eParameters") as EList<EParameter>;
   }
 
-  /** The parameters, read without creating the list. Internal. */
+  /**
+   * The parameters, read without creating the list. Internal.
+   * @internal
+   */
   eParameterItems(): readonly EParameter[] {
     return this.eSlotItems<EParameter>(F.EOPERATION__EPARAMETERS);
   }
@@ -1356,11 +1404,15 @@ export class EOperation extends ETypedElement {
     return a.length === b.length && a.every((parameter, i) => parameter.eType === (b[i] as EParameter).eType);
   }
 
-  /** The two lists `eExceptions` and `eGenericExceptions`, which stay in step. Internal. */
+  /**
+   * The two lists `eExceptions` and `eGenericExceptions`, which stay in step. Internal.
+   * @internal
+   */
   eTypeLists(): TypeLists {
     return typeLists(this, F.EOPERATION__EEXCEPTIONS, F.EOPERATION__EGENERIC_EXCEPTIONS, (generic) => generic.eRawType);
   }
 
+  /** @internal */
   protected override eListView(id: number, feature: EStructuralFeature, list: InternalList<unknown>): EList<unknown> {
     if (id === F.EOPERATION__EEXCEPTIONS) {
       return this.eTypeLists().plainView;
@@ -1368,6 +1420,7 @@ export class EOperation extends ETypedElement {
     return id === F.EOPERATION__EGENERIC_EXCEPTIONS ? this.eTypeLists().genericView : super.eListView(id, feature, list);
   }
 
+  /** @internal */
   override eResolving(id: number, index: number, proxy: BasicEObject, target: BasicEObject): void {
     if (id === F.EOPERATION__EEXCEPTIONS) {
       this.eTypeLists().resolving(index, proxy, target);
@@ -1376,6 +1429,7 @@ export class EOperation extends ETypedElement {
     }
   }
 
+  /** @internal */
   override eReleaseContained(feature: EReference, child: BasicEObject): boolean {
     return this.eClass().getFeatureID(feature) === F.EOPERATION__EGENERIC_EXCEPTIONS
       ? this.eTypeLists().release(child as EGenericType)

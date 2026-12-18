@@ -1105,11 +1105,18 @@ export class ResourceSet {
   }
 
   /**
-   * Replaces the proxies one reference of one object holds with targets found without loading.
-   * Internal: Java EMF resolves a feature's type wherever it needs one (`eResolvedType`).
+   * Replaces the proxies one reference of one object holds with their targets, as
+   * {@link ResourceSet.resolveFeature} does, but only those whose resources are already loaded:
+   * nothing is loaded, so it returns at once. Each replacement sends a `RESOLVE` notification.
    */
-  internalResolveLoaded(object: BasicEObject, feature: EStructuralFeature): void {
-    this.#replace(object, feature);
+  resolveLoaded(object: EObject, featureOrName: FeatureRef): void {
+    const feature = featureOf(object, featureOrName);
+    if (feature === null) {
+      throw illegalArgument(`class '${object.eClass().name}' has no feature '${String(featureOrName)}'`);
+    }
+    if (resolvable(feature)) {
+      this.#replace(object as BasicEObject, feature);
+    }
   }
 
   /**
@@ -1316,6 +1323,6 @@ internalSetTypeResolver((element) => {
   const set = element.eResource()?.resourceSet ?? null;
   const feature = element.eClass().getEStructuralFeature("eType");
   if (set !== null && feature !== null) {
-    set.internalResolveLoaded(element, feature);
+    set.resolveLoaded(element, feature);
   }
 });

@@ -10,6 +10,7 @@ export { CommandStack, type CommandStackListener } from "./command-stack.js";
 export {
   AddCommand,
   DeleteCommand,
+  FeatureCommand,
   MoveCommand,
   NO_INDEX,
   RemoveCommand,

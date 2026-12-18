@@ -442,7 +442,7 @@ The runtime ships as small, dependency-free ES modules under EPL-2.0, with perfo
 | `modelhub` | EMF.cloud Model Hub adapter | Node.js, Theia |
 | `server` (Java) | Reference server and conformance harness (test only, not published) | JVM |
 
-TypeScript in strict mode, ES2022 target, ESM only. The public API follows semantic versioning from 1.0; anything not exported from a package's index is internal. `core` has no runtime dependencies.
+TypeScript in strict mode, ES2022 target, ESM only. The public API follows semantic versioning from 1.0; anything not exported from a package's index, or tagged `@internal`, is internal, and each package's API is kept in a report that CI checks (ADR 0058). `core` has no runtime dependencies.
 
 ### Performance budgets (proposed, to confirm by benchmark)
 

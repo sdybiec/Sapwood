@@ -299,7 +299,10 @@ export class SyncClient {
     });
   }
 
-  /** Sends a message; offline, it is not sent, and reconnecting brings the resources back in step. */
+  /**
+   * Sends a message; offline, it is not sent, and reconnecting brings the resources back in step.
+   * @internal
+   */
   internalSend(message: ClientMessage): void {
     this.#transport?.send(JSON.stringify(message));
   }

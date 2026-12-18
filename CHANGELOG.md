@@ -2,6 +2,18 @@
 
 Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one version. Sapwood for Java is versioned on its own; see [`java/RELEASING.md`](java/RELEASING.md). Before 1.0, a minor release may change the API.
 
+## Unreleased
+
+### Changed
+
+- **`@emf-sapwood/core`**: `ResourceSet.internalResolveLoaded(object, feature)` is renamed `resolveLoaded`, and takes a feature or its name.
+- Members meant only for a package's own use are no longer in the published types: the core's metaobject hooks and slot accessors, the sync client's `internal…` members, and `settle()` and `ListChange.of` in `@emf-sapwood/change`. ADR 0058.
+
+### Added
+
+- **`@emf-sapwood/edit`**: `FeatureCommand`, the base class of the feature commands, is exported.
+- **`@emf-sapwood/codegen`**: the types `CodegenPluginContext` and `CodegenDevServer` are exported.
+
 ## 0.2.0 (2026-12-18)
 
 Three new packages, and additions to four others. No export was removed or changed in a breaking way.

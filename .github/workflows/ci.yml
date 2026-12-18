@@ -19,6 +19,8 @@ jobs:
       - run: npm run build
       # What each package would publish: versions, metadata, and nothing but dist in the tarball.
       - run: node scripts/release/check-packages.mjs
+      # Each package's public API matches its report in api/, so API changes show in review.
+      - run: node scripts/api/report.mjs --check
 
   java:
     runs-on: ubuntu-latest

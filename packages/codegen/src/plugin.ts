@@ -13,12 +13,12 @@ export interface CodegenPluginOptions extends GenerateOptions {
 }
 
 /** What the plugin uses of a build's plugin context: Rollup's and Vite's both have it. */
-interface PluginContext {
+export interface CodegenPluginContext {
   addWatchFile?(id: string): void;
 }
 
 /** What the plugin uses of Vite's dev server. */
-interface DevServer {
+export interface CodegenDevServer {
   readonly watcher: {
     add(paths: string | readonly string[]): unknown;
     on(event: "change", listener: (path: string) => void): unknown;
@@ -28,8 +28,8 @@ interface DevServer {
 /** A build plugin for Vite and Rollup, which share this shape. */
 export interface CodegenPlugin {
   readonly name: string;
-  buildStart(this: PluginContext): Promise<void>;
-  configureServer(server: DevServer): void;
+  buildStart(this: CodegenPluginContext): Promise<void>;
+  configureServer(server: CodegenDevServer): void;
 }
 
 /**

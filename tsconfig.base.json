@@ -10,6 +10,7 @@
     "noImplicitOverride": true,
     "declaration": true,
     "declarationMap": true,
+    "stripInternal": true,
     "sourceMap": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,

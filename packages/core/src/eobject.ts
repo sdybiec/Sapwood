@@ -308,6 +308,7 @@ export class BasicEObject implements EObject {
   /**
    * Every object this one contains, whether or not the feature counts as set. For work that must
    * reach the whole tree, such as freezing a package. Internal.
+   * @internal
    */
   eAllContained(): BasicEObject[] {
     const result: BasicEObject[] = [];
@@ -406,6 +407,7 @@ export class BasicEObject implements EObject {
   /**
    * Lets a class take over setting (and unsetting, as a set to the default) one of its features,
    * when a change has to keep other features in step. Returns whether it handled the change.
+   * @internal
    */
   protected eCustomSet(_id: number, _feature: EStructuralFeature, _value: unknown): boolean {
     return false;
@@ -414,6 +416,7 @@ export class BasicEObject implements EObject {
   /**
    * The list callers see for a many-valued feature. A class overrides this when changes to the
    * list have to keep another feature in step; `list` is the stored one.
+   * @internal
    */
   protected eListView(_id: number, _feature: EStructuralFeature, list: InternalList<unknown>): EList<unknown> {
     return list;
@@ -423,6 +426,7 @@ export class BasicEObject implements EObject {
    * Called when `child` leaves this container's containment `feature` for another place. A class
    * that keeps other features in step with it returns true after doing the removal itself.
    * Internal.
+   * @internal
    */
   eReleaseContained(_feature: EReference, _child: BasicEObject): boolean {
     return false;
@@ -432,29 +436,45 @@ export class BasicEObject implements EObject {
    * Called before a proxy this object holds in the reference with the given feature ID is
    * replaced by its target (`index` is `NO_INDEX` for a single-valued reference), for a class
    * that keeps something else in step. Internal.
+   * @internal
    */
   eResolving(_id: number, _index: number, _proxy: BasicEObject, _target: BasicEObject): void {}
 
-  /** Called after that replacement and its notification. Internal. */
+  /**
+   * Called after that replacement and its notification. Internal.
+   * @internal
+   */
   eResolved(_id: number, _index: number, _proxy: BasicEObject, _target: BasicEObject): void {}
 
-  /** The raw slot value, `undefined` when unset. For accessors in subclasses. */
+  /**
+   * The raw slot value, `undefined` when unset. For accessors in subclasses.
+   * @internal
+   */
   protected eSlot(id: number): unknown {
     return this.#slots[id];
   }
 
-  /** The live list in a many-valued slot. For accessors in subclasses. */
+  /**
+   * The live list in a many-valued slot. For accessors in subclasses.
+   * @internal
+   */
   protected eSlotList<T>(id: number, feature: EStructuralFeature): EList<T> {
     return listOf(this, id, feature) as EList<T>;
   }
 
-  /** The elements of a many-valued slot, without creating its list. For computed features. */
+  /**
+   * The elements of a many-valued slot, without creating its list. For computed features.
+   * @internal
+   */
   protected eSlotItems<T>(id: number): readonly T[] {
     const list = this.#slots[id] as EListImpl<T> | undefined;
     return list === undefined ? [] : list.toArray();
   }
 
-  /** Whether this object belongs to a frozen (registered) package. */
+  /**
+   * Whether this object belongs to a frozen (registered) package.
+   * @internal
+   */
   protected get eFrozen(): boolean {
     return this.#frozen;
   }

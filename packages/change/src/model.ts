@@ -23,6 +23,7 @@ export class ListChange {
     readonly values: readonly unknown[] = [],
   ) {}
 
+  /** @internal */
   static of(edit: ListEdit<unknown>): ListChange {
     return new ListChange(
       edit.kind,
@@ -125,6 +126,7 @@ export class FeatureChange {
   /**
    * Fixes a value that only list changes describe, from the list as it is now. Done for every
    * change before the first is applied, because applying one can change another's list.
+   * @internal
    */
   settle(): void {
     if (this.#later !== null) {
@@ -215,6 +217,7 @@ export class ResourceChange {
     return this.resource.uri.toString();
   }
 
+  /** @internal */
   settle(): void {
     this.#value = this.value;
   }
