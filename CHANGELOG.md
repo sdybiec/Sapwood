@@ -2,7 +2,9 @@
 
 Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one version. Sapwood for Java is versioned on its own; see [`java/RELEASING.md`](java/RELEASING.md). Before 1.0, a minor release may change the API.
 
-## Unreleased
+## 0.3.0
+
+One new package, two additions to the core, and members that were public by accident now internal. Code that used the core's `internalResolveLoaded`, or any other member listed under Changed, needs a change; nothing else does.
 
 ### New packages
 
