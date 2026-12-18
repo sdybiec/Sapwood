@@ -6,7 +6,7 @@ The eight packages are published to npm under the organization `emf-sapwood` (`@
 
 1. **The organization.** `emf-sapwood` on npmjs.com, on the free plan for public packages.
 2. **The first publish.** npm sets a trusted publisher up on a package's settings page, so the packages need to exist first. For the first release only:
-   - On npmjs.com, create a granular access token with read and write access to the `emf-sapwood` organization's packages, with a short expiry.
+   - On npmjs.com, create a granular access token with read and write access to the `emf-sapwood` organization's packages, with **Bypass two-factor authentication (2FA)** ticked and a short expiry, such as 1 day. Without the bypass, npm refuses the upload with `EOTP` (a one-time password is required), since a workflow can't type one. If the option is missing, the organization's settings may disallow tokens; allow them for the first release.
    - Save it in the repository as an Actions secret named `NPM_TOKEN`.
 3. **Trusted publishers.** Once the packages are on npm, open each one's **Settings → Trusted Publisher** and add GitHub Actions with:
    - Organization or user: `sdybiec`
