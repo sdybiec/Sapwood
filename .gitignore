@@ -13,3 +13,4 @@ java/**/target/
 .project
 .settings/
 .flattened-pom.xml
+packages/*/LICENSE

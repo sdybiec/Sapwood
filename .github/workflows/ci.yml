@@ -17,6 +17,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # What each package would publish: versions, metadata, and nothing but dist in the tarball.
+      - run: node scripts/release/check-packages.mjs
 
   java:
     runs-on: ubuntu-latest

@@ -22,4 +22,4 @@ The built-in checks are Java EMF's, with its codes (`EObjectDiagnosticCode`): mu
 
 A constraint for a class also covers its subclasses. It reports through `context.error`, `context.warning` and `context.info`.
 
-See [ADR 0033](../../docs/decisions/0033-validation.md) and [ADR 0047](../../docs/decisions/0047-validation-package.md).
+See [ADR 0033](https://github.com/sdybiec/Sapwood/blob/main/docs/decisions/0033-validation.md) and [ADR 0047](https://github.com/sdybiec/Sapwood/blob/main/docs/decisions/0047-validation-package.md).

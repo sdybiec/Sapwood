@@ -25,4 +25,4 @@ await resource.load();
 | `IndexedDBURIHandler` | `idb:` (any URI of the scheme) | Kept with the bytes | Browsers |
 | `OPFSURIHandler` | `opfs:` with an absolute path | Not kept; the format is found by the file's extension | Browsers |
 
-See [ADR 0050](../../docs/decisions/0050-storage-handlers.md).
+See [ADR 0050](https://github.com/sdybiec/Sapwood/blob/main/docs/decisions/0050-storage-handlers.md).

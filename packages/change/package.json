@@ -1,6 +1,6 @@
 {
   "name": "@emf-sapwood/change",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Sapwood for TypeScript: change recording, undo and redo, shaped like the change model of Java EMF. One model. Every platform.",
   "license": "EPL-2.0",
   "type": "module",
@@ -26,12 +26,21 @@
     "url": "git+https://github.com/sdybiec/Sapwood.git",
     "directory": "packages/change"
   },
+  "homepage": "https://github.com/sdybiec/Sapwood/tree/main/packages/change#readme",
+  "bugs": {
+    "url": "https://github.com/sdybiec/Sapwood/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "dependencies": {
-    "@emf-sapwood/core": "0.0.0"
+    "@emf-sapwood/core": "^0.1.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.test.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepack": "node -e \"require('node:fs').copyFileSync('../../LICENSE', 'LICENSE')\""
   }
 }

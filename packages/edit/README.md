@@ -37,4 +37,4 @@ class RenameAll extends RecordingCommand {
 
 Validation is in [`@emf-sapwood/validation`](../validation/README.md).
 
-See [ADR 0029](../../docs/decisions/0029-commands-and-undo-by-recording.md).
+See [ADR 0029](https://github.com/sdybiec/Sapwood/blob/main/docs/decisions/0029-commands-and-undo-by-recording.md).

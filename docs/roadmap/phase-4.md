@@ -17,7 +17,7 @@ Phase 3 is complete; see [phase-3.md](phase-3.md). This table tracks what phase 
 | Snapshots on demand: an immutable, structurally shared snapshot of a subtree | `signals` or `core` | Open | Specification, UI framework integration |
 | Model Hub adapter: the runtime registered as a Model Hub model service (get, edit by command, subscribe, validate, undo, redo, save) | `modelhub` | Open | Specification, Editing domain and UI framework integration |
 | Partitioning with Tessera: partition metadata tells the runtime which resource to fetch; cross-partition proxies resolved on demand | storage add-on | Open | Specification, Partitioning; the benchmark target is to confirm |
-| npm release: package metadata, build output, provenance, a release workflow, the public API reviewed for semver | all | Open | Specification, Packages: "The public API follows semantic versioning from 1.0" |
+| npm release: package metadata, build output, provenance, a release workflow, the public API reviewed for semver | all | Partly | Ready to publish 0.1.0 under `@emf-sapwood`: one version for all eight packages, `scripts/release/check-packages.mjs` in CI, and `npm-publish.yml` with trusted publishing and provenance (ADR 0051, `RELEASING.md`). Not yet published; the API review for semver comes before 1.0 |
 | Adoption by a first project | — | Open | Bindery adopts the runtime first, then Vellum (decided); Vellum uses the core, not the sync add-on (ADR 0049) |
 
 Carried over from phase 3:
