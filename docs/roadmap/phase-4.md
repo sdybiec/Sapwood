@@ -10,8 +10,8 @@ Phase 3 is complete; see [phase-3.md](phase-3.md). This table tracks what phase 
 | --- | --- | --- | --- |
 | Storage handlers: `http(s)`, the Origin Private File System, IndexedDB (in-memory is in the core) | `storage` | Done | `@emf-sapwood/storage`: `HttpURIHandler`, `IndexedDBURIHandler`, `OPFSURIHandler`, held to one contract by 28 tests and run in headless Chromium (ADR 0050) |
 | Local files through the File System Access API, with download and upload elsewhere | storage add-on | Open | Specification, Local persistence |
-| Local cache: open resources kept in IndexedDB as emfjson with their server version; reopened without a round trip, then a `delta` | `sync` | Open | Specification, Local persistence |
-| Persisted pending queue: offline edits survive a closed tab and replay on reconnect | `sync` | Open | Specification, Local persistence; replay itself is done (ADR 0045) |
+| Local cache: open resources kept in IndexedDB as emfjson with their server version; reopened without a round trip, then a `delta` | `sync` | Done | `SyncClientOptions.cache` with `IndexedDBSyncCache` or `MemorySyncCache`; `open` settles at once from the cached copy, offline too, then asks for a `delta` (ADR 0052) |
+| Persisted pending queue: offline edits survive a closed tab and replay on reconnect | `sync` | Done | Pending commands are kept as their changes and restored as commands that apply them; a change sent before the tab closed is recognized by its transaction ID. End-to-end: `reload-offline`, `reload-unconfirmed`; every scenario runs with a cache (ADR 0052) |
 | Reactive bindings: notifications turned into one signal per object and feature; batching at transaction commit | `signals` | Open | Specification, UI framework integration |
 | React bindings: `useEObject`, `useFeature`, `useEList` on `useSyncExternalStore` | `react` | Open | Specification, UI framework integration |
 | Snapshots on demand: an immutable, structurally shared snapshot of a subtree | `signals` or `core` | Open | Specification, UI framework integration |
@@ -30,7 +30,7 @@ Carried over from phase 3:
 
 1. Storage handlers, because Bindery, the first adopter, plugs its engines in through the same interface.
 2. The npm release setup, on a pre-1.0 version, so Bindery and Vellum can depend on published packages. Done: 0.1.0 is on npm.
-3. The local cache and the persisted pending queue.
+3. The local cache and the persisted pending queue. Done (ADR 0052).
 4. Reactive and React bindings.
 5. The Model Hub adapter.
 6. Partitioning with Tessera, with its benchmark.

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { create, ResourceSet, type EClass, type EList, type EObject, type EPackage, type EStructuralFeature, type JsonValue } from "@emf-sapwood/core";
 import { AddCommand, MoveCommand, RecordingCommand, RemoveCommand, SetCommand, type Command } from "@emf-sapwood/edit";
-import { SyncClient, type DroppedCommand, type SyncedResource, type Transport } from "../src/index.js";
+import { MemorySyncCache, SyncClient, type DroppedCommand, type SyncedResource, type Transport } from "../src/index.js";
 import { openSocket, serverAvailable, startServer, type RunningServer } from "./reference-server.js";
 import { conformanceEcore, conformanceMetamodel, SHELF_MODELS, shelfVersion } from "./support.js";
 
@@ -54,7 +54,8 @@ type Step =
   | { open: string; knows?: string[]; nsURI?: string; hash?: string; error?: string }
   | { client?: string; nsURI: string }
   | { client: string; disconnect: true; flush?: boolean }
-  | { client: string; reconnect: true; answer?: "delta" | "snapshot" };
+  | { client: string; reconnect: true; answer?: "delta" | "snapshot" }
+  | { client: string; reload: true };
 
 /** A client, and the metamodel versions its resource set knows (by nsURI) besides the library. */
 interface ClientSpec {
@@ -127,9 +128,9 @@ class HeldTransport implements Transport {
     return sent.map((text) => JSON.parse(text) as { type: string; transaction?: string }).flatMap((m) => (m.type === "change" ? [m.transaction as string] : []));
   }
 
-  /** Hands the client what has arrived, in order. */
-  deliver(): void {
-    for (const message of this.inbox.splice(0)) {
+  /** Hands the client what has arrived, in order; with `count`, only that many of the first. */
+  deliver(count?: number): void {
+    for (const message of this.inbox.splice(0, count ?? this.inbox.length)) {
       this.#listener?.(JSON.stringify(message));
     }
   }
@@ -150,9 +151,14 @@ interface Client {
   readonly name: string;
   /** Replaced by a reconnect. */
   transport: HeldTransport;
-  readonly client: SyncClient;
-  readonly synced: SyncedResource;
+  /** Replaced, with the resource, by a reload. */
+  client: SyncClient;
+  synced: SyncedResource;
   readonly dropped: DroppedCommand[];
+  /** The page's local cache (ADR 0052), which outlives a reload. */
+  readonly cache: MemorySyncCache;
+  readonly knows: readonly string[];
+  readonly nsURI: string | undefined;
 }
 
 /** A command that adds root objects to a resource. */
@@ -322,9 +328,9 @@ describe.skipIf(!serverAvailable)("conformance: end-to-end against the Java refe
       const everything = [...new Set(specs.flatMap((each) => each.knows ?? []))];
 
       /** Opens the resource on a client of its own; the promise settles as the open does. */
-      const connect = async (knows: readonly string[], nsURI: string | undefined, hash?: string) => {
+      const connect = async (knows: readonly string[], nsURI: string | undefined, hash?: string, cache?: MemorySyncCache) => {
         const transport = new HeldTransport(await openSocket(port));
-        const client = new SyncClient(transport, resourceSetFor(base, knows));
+        const client = new SyncClient(transport, resourceSetFor(base, knows), cache === undefined ? {} : { cache });
         const opening = client.open(uri, { ...(nsURI === undefined ? {} : { nsURI }), ...(hash === undefined ? {} : { hash }) });
         // An open that names a metamodel waits for its hash before it goes.
         await transport.until(() => transport.outbox.length > 0, "the open");
@@ -345,11 +351,13 @@ describe.skipIf(!serverAvailable)("conformance: end-to-end against the Java refe
 
       const clients = new Map<string, Client>();
       const join = async (name: string, knows: readonly string[], nsURI: string | undefined, hash?: string): Promise<void> => {
-        const { transport, client, opening } = await connect(knows, nsURI, hash);
+        // Every client keeps a local cache, so every scenario also runs with cache writes.
+        const cache = new MemorySyncCache();
+        const { transport, client, opening } = await connect(knows, nsURI, hash, cache);
         const synced = await opening;
         const dropped: DroppedCommand[] = [];
         synced.onDropped((each) => dropped.push(each));
-        clients.set(name, { name, transport, client, synced, dropped });
+        clients.set(name, { name, transport, client, synced, dropped, cache, knows, nsURI });
       };
       for (const spec of specs) {
         await join(spec.name, spec.knows ?? [], scenario.nsURI);
@@ -432,6 +440,18 @@ describe.skipIf(!serverAvailable)("conformance: end-to-end against the Java refe
             expect(transport.inbox[0]?.type, at).toBe(step.answer);
           }
           transport.deliver();
+        } else if ("reload" in step) {
+          // The page is closed and opened again without a network: the new client starts from
+          // the cache, with the pending commands, and works offline until a reconnect.
+          const c = client(step.client);
+          await c.client.flush();
+          c.transport.outbox.splice(0);
+          c.transport.inbox.splice(0);
+          c.transport.close();
+          c.client = new SyncClient(null, resourceSetFor(base, c.knows), { cache: c.cache });
+          c.synced = await c.client.open(uri, c.nsURI === undefined ? {} : { nsURI: c.nsURI });
+          c.synced.onDropped((each) => c.dropped.push(each));
+          expect(c.client.connected, at).toBe(false);
         } else if ("nsURI" in step) {
           for (const each of step.client === undefined ? [...clients.values()] : [client(step.client)]) {
             expect(packageOf(each.synced, start).nsURI, `${at}: ${each.name}`).toBe(step.nsURI);
@@ -446,8 +466,9 @@ describe.skipIf(!serverAvailable)("conformance: end-to-end against the Java refe
         } else if ("receive" in step) {
           const c = client(step.client);
           await c.transport.until(() => c.transport.inbox.length >= step.receive.length, `${c.name}'s messages`);
-          expect(c.transport.inbox.map((m) => m.type), at).toEqual(step.receive);
-          c.transport.deliver();
+          // A message for a later step may already be here too: it stays held for that step.
+          expect(c.transport.inbox.slice(0, step.receive.length).map((m) => m.type), at).toEqual(step.receive);
+          c.transport.deliver(step.receive.length);
         } else if ("settle" in step) {
           await settle([...clients.values()]);
         } else if ("expect" in step) {

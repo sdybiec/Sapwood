@@ -36,8 +36,8 @@
     "provenance": true
   },
   "dependencies": {
-    "@emf-sapwood/core": "^0.1.0",
     "@emf-sapwood/change": "^0.1.0",
+    "@emf-sapwood/core": "^0.1.0",
     "@emf-sapwood/edit": "^0.1.0"
   },
   "scripts": {
@@ -45,5 +45,8 @@
     "typecheck": "tsc -p tsconfig.test.json",
     "test": "vitest run",
     "prepack": "node -e \"require('node:fs').copyFileSync('../../LICENSE', 'LICENSE')\""
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.9"
   }
 }

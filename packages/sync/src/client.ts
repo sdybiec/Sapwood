@@ -4,7 +4,7 @@ import {
   saveChangeDescription,
   type ChangeDescription,
 } from "@emf-sapwood/change";
-import type { Command } from "@emf-sapwood/edit";
+import { CompoundCommand, type Command } from "@emf-sapwood/edit";
 import {
   loadEmfJson,
   metamodelHash,
@@ -16,6 +16,7 @@ import {
   type Resource,
   type ResourceSet,
 } from "@emf-sapwood/core";
+import type { CachedCommand, CachedResource, SyncCache } from "./cache.js";
 import type { ClientMessage, RejectReason, ServerMessage, Transport, UpgradeReport } from "./protocol.js";
 
 /**
@@ -43,6 +44,12 @@ export interface SyncClientOptions {
    * client's changes from others'. Default: a random UUID.
    */
   clientId?: string;
+  /**
+   * Keeps every open resource, with its pending commands, between sessions (specification, Local
+   * persistence; ADR 0052): a later `open` of it starts from the cached copy at once, offline too,
+   * then asks the server for the changes since. Default: no cache.
+   */
+  cache?: SyncCache;
 }
 
 /** Options for {@link SyncClient.open}. */
@@ -108,11 +115,14 @@ export class SyncClient {
   #transactions = 0;
   #documents = 0;
 
-  constructor(transport: Transport, resourceSet: ResourceSet, options: SyncClientOptions = {}) {
+  /** With a null transport the client starts offline, as a page opened without a network does. */
+  constructor(transport: Transport | null, resourceSet: ResourceSet, options: SyncClientOptions = {}) {
     this.#resourceSet = resourceSet;
     this.#options = options;
     this.#clientId = options.clientId ?? randomId();
-    this.#attach(transport);
+    if (transport !== null) {
+      this.#attach(transport);
+    }
   }
 
   get resourceSet(): ResourceSet {
@@ -181,7 +191,9 @@ export class SyncClient {
 
   /**
    * Opens the resource at `uri`: the resource set gets a resource there whose objects have
-   * generated IDs, and the promise settles once the server has sent its contents.
+   * generated IDs, and the promise settles once the server has sent its contents. With a cache
+   * that holds the resource, it settles at once with the cached copy and its pending commands, and
+   * the server is asked for the changes since (offline, once the client reconnects).
    */
   open(uri: string, options: OpenOptions = {}): Promise<SyncedResource> {
     if (this.#resources.has(uri)) {
@@ -190,8 +202,24 @@ export class SyncClient {
     const synced = this.#follow(uri);
     synced.internalOpenedWith(options.nsURI, options.hash);
     const opened = synced.internalWhenOpen();
-    this.internalOpen(uri, options.nsURI, options.hash);
+    const cache = this.#options.cache;
+    if (cache === undefined) {
+      this.internalOpen(uri, options.nsURI, options.hash);
+    } else {
+      cache.get(uri).then(
+        (entry) => (entry === null ? this.internalOpen(uri, options.nsURI, options.hash) : synced.internalRestore(entry, options)),
+        (error: unknown) => {
+          this.internalError(`cannot read ${uri} from the cache: ${String(error)}`);
+          this.internalOpen(uri, options.nsURI, options.hash);
+        },
+      );
+    }
     return opened;
+  }
+
+  /** Settles once every open resource's state so far is written to the cache. */
+  async flush(): Promise<void> {
+    await Promise.all([...this.#resources.values()].map((synced) => synced.internalFlush()));
   }
 
   /**
@@ -288,6 +316,16 @@ export class SyncClient {
   }
 
   /** @internal */
+  get internalCache(): SyncCache | undefined {
+    return this.#options.cache;
+  }
+
+  /** @internal */
+  internalError(message: string): void {
+    this.#options.onError?.(message);
+  }
+
+  /** @internal */
   get internalMaxRetries(): number {
     return this.#options.maxRetries ?? 3;
   }
@@ -365,6 +403,10 @@ export class SyncedResource {
   #resuming = false;
   /** The command that was on its way when the connection was lost: the server may have it. */
   #unconfirmed: Pending | null = null;
+  /** A write to the cache is due at the end of the current task. */
+  #dirty = false;
+  /** The cache writes, in order. */
+  #writes: Promise<void> = Promise.resolve();
   readonly #upgradeRequired: ((nsURI: string) => void)[] = [];
 
   /** @internal */
@@ -398,6 +440,7 @@ export class SyncedResource {
     }
     this.#pending.push(pending);
     this.#sendNext();
+    this.#persist();
     return true;
   }
 
@@ -429,7 +472,11 @@ export class SyncedResource {
     this.#upgradeRequired.push(listener);
   }
 
-  /** Stops following the resource. Pending commands stay applied locally and are not sent. */
+  /**
+   * Stops following the resource. Pending commands stay applied locally and are not sent, and the
+   * cache, if there is one, forgets the resource. A page that is only being closed or reloaded
+   * should not call this: its cached copy is what the next session starts from.
+   */
   close(): void {
     const client = this.#client;
     if (client === null) {
@@ -438,6 +485,13 @@ export class SyncedResource {
     client.internalSend({ type: "close", uri: this.uri });
     client.internalForget(this.uri);
     this.#client = null;
+    this.#dirty = false;
+    const cache = client.internalCache;
+    if (cache !== undefined) {
+      this.#writes = this.#writes
+        .then(() => cache.delete(this.uri))
+        .catch((error: unknown) => client.internalError(`cannot remove ${this.uri} from the cache: ${String(error)}`));
+    }
   }
 
   /** @internal */
@@ -509,8 +563,92 @@ export class SyncedResource {
     return true;
   }
 
+  /**
+   * Starts from a cached copy: the document at the version the server confirmed, then the pending
+   * commands, re-applied from their recorded changes. The open settles at once; connected, the
+   * server is asked for the changes since that version, as after a reconnect. @internal
+   */
+  internalRestore(entry: CachedResource, options: OpenOptions): void {
+    const client = this.#client;
+    if (client === null) {
+      return;
+    }
+    this.#nsURI = options.nsURI ?? entry.nsURI;
+    this.#hash = options.hash ?? (options.nsURI === undefined || options.nsURI === entry.nsURI ? entry.hash : undefined);
+    try {
+      this.#snapshot(entry.document, entry.version);
+    } catch (error) {
+      // An unreadable copy, as one written for another metamodel version: open from the server.
+      client.internalError(`cannot restore ${this.uri} from the cache: ${String(error)}`);
+      this.resource.unload();
+      this.#version = -1;
+      client.internalOpen(this.uri, this.#nsURI, this.#hash);
+      return;
+    }
+    for (const cached of entry.pending) {
+      const pending = this.#run(() => new CachedChangeCommand(this, cached), client);
+      if (pending === null) {
+        this.#report({ label: cached.label, reason: "cannot-execute", diagnostics: [] });
+        continue;
+      }
+      pending.transaction = cached.transaction;
+      pending.retries = cached.retries;
+      this.#pending.push(pending);
+    }
+    const head = this.#pending[0];
+    this.#unconfirmed = entry.unconfirmed !== null && head !== undefined && head.transaction === entry.unconfirmed ? head : null;
+    const opened = this.#opened;
+    this.#opened = null;
+    opened?.resolve(this);
+    if (client.connected) {
+      this.internalReconnect();
+    }
+    this.#persist();
+  }
+
+  /** Writes what is due to the cache now; settles once every write so far is done. @internal */
+  internalFlush(): Promise<void> {
+    this.#write();
+    return this.#writes;
+  }
+
+  /** Applies a change in the protocol's change format, with the IDs of the objects it brings in. @internal */
+  internalApply(change: JsonValue): void {
+    const client = this.#client;
+    if (client === null) {
+      return;
+    }
+    const read = loadChangeDescriptionWithIds(change, changeURI(this.uri), client.resourceSet);
+    this.#applyRead(read);
+  }
+
+  /** @internal */
+  internalRead(change: JsonValue): ReturnType<typeof loadChangeDescriptionWithIds> | null {
+    const client = this.#client;
+    return client === null ? null : loadChangeDescriptionWithIds(change, changeURI(this.uri), client.resourceSet);
+  }
+
+  /** @internal */
+  internalApplyRead(read: ReturnType<typeof loadChangeDescriptionWithIds>): void {
+    this.#applyRead(read);
+  }
+
+  #applyRead(read: ReturnType<typeof loadChangeDescriptionWithIds>): void {
+    read.description.apply();
+    for (const [object, id] of read.ids) {
+      if (object.eResource() === this.resource) {
+        this.resource.setID(object, id);
+      }
+    }
+  }
+
   /** @internal */
   internalReceive(message: Exclude<ServerMessage, { type: "error" }>): void {
+    this.#handle(message);
+    this.#persist();
+  }
+
+  #handle(message: Exclude<ServerMessage, { type: "error" }>): void {
     if (this.#resuming && (message.type === "snapshot" || message.type === "delta")) {
       this.#resume(message);
       return;
@@ -726,17 +864,71 @@ export class SyncedResource {
   }
 
   #applyServerChange(change: JsonValue): void {
-    const client = this.#client;
-    if (client === null) {
+    this.internalApply(change);
+  }
+
+  /** Asks for a cache write at the end of the current task, so a burst of changes writes once. */
+  #persist(): void {
+    if (this.#client?.internalCache === undefined || this.#dirty) {
       return;
     }
-    const read = loadChangeDescriptionWithIds(change, changeURI(this.uri), client.resourceSet);
-    read.description.apply();
-    for (const [object, id] of read.ids) {
-      if (object.eResource() === this.resource) {
-        this.resource.setID(object, id);
-      }
+    this.#dirty = true;
+    queueMicrotask(() => this.#write());
+  }
+
+  #write(): void {
+    if (!this.#dirty) {
+      return;
     }
+    this.#dirty = false;
+    const client = this.#client;
+    const cache = client?.internalCache;
+    // Before the open settles, or while the resource is opened again at an upgraded version,
+    // the cached copy stays as it was.
+    if (client === null || cache === undefined || this.#version < 0 || this.#reopening !== null) {
+      return;
+    }
+    let entry: CachedResource;
+    try {
+      entry = this.#entry();
+    } catch (error) {
+      client.internalError(`cannot write ${this.uri} to the cache: ${String(error)}`);
+      return;
+    }
+    this.#writes = this.#writes
+      .then(() => cache.put(entry))
+      .catch((error: unknown) => client.internalError(`cannot write ${this.uri} to the cache: ${String(error)}`));
+  }
+
+  /**
+   * The cached copy: the pending commands are undone to write the confirmed document, then redone
+   * one by one, each written as the change it makes, as {@link #forward} writes the one it sends.
+   */
+  #entry(): CachedResource {
+    const ids = this.#ids();
+    const pending = this.#pending;
+    for (let i = pending.length - 1; i >= 0; i--) {
+      (pending[i] as Pending).change.applyAndReverse();
+    }
+    this.#restoreIds(ids);
+    const document = saveEmfJson(this.resource, { useIds: true });
+    const commands: CachedCommand[] = [];
+    for (const each of pending) {
+      const change = saveChangeDescription(each.change, changeURI(this.uri), { ids: (object) => ids.get(object) ?? null });
+      commands.push({ label: each.label, transaction: each.transaction, change, retries: each.retries });
+      each.change.applyAndReverse();
+    }
+    this.#restoreIds(ids);
+    const sent = this.#inFlight ?? this.#unconfirmed;
+    return {
+      uri: this.uri,
+      ...(this.#nsURI === undefined ? {} : { nsURI: this.#nsURI }),
+      ...(this.#hash === undefined ? {} : { hash: this.#hash }),
+      version: this.#version,
+      document,
+      pending: commands,
+      unconfirmed: sent !== null && sent === pending[0] ? sent.transaction : null,
+    };
   }
 
   /** Runs a new command under a change recorder; null if it cannot execute. */
@@ -834,6 +1026,75 @@ export class SyncedResource {
   /** The resource as the server writes it, for tests and diagnostics. */
   document(): JsonValue {
     return saveEmfJson(this.resource, { useIds: true });
+  }
+}
+
+/**
+ * A pending command restored from the cache. Its own code did not survive the session, so it is
+ * its recorded change, applied again on top of whatever the model is now, as the server applies a
+ * change; it cannot execute once an object it changes is gone.
+ */
+class CachedChangeCommand implements Command {
+  readonly label: string;
+  readonly description = "";
+  readonly result: readonly unknown[] = [];
+  readonly affectedObjects: readonly unknown[] = [];
+  readonly #synced: SyncedResource;
+  readonly #change: JsonValue;
+  #read: ReturnType<typeof loadChangeDescriptionWithIds> | null = null;
+
+  constructor(synced: SyncedResource, cached: CachedCommand) {
+    this.#synced = synced;
+    this.#change = cached.change;
+    this.label = cached.label;
+  }
+
+  canExecute(): boolean {
+    if (this.#read === null) {
+      try {
+        this.#read = this.#synced.internalRead(this.#change);
+      } catch {
+        return false;
+      }
+    }
+    const read = this.#read;
+    if (read === null) {
+      return false;
+    }
+    const attached = new Set(read.description.objectsToAttach);
+    for (const object of read.description.objectChanges.keys()) {
+      if (object.eIsProxy() || (object.eResource() !== this.#synced.resource && !attached.has(object))) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  execute(): void {
+    if (!this.canExecute()) {
+      throw new SapwoodError("IllegalState", `cannot execute ${this.label}`);
+    }
+    this.#synced.internalApplyRead(this.#read as ReturnType<typeof loadChangeDescriptionWithIds>);
+  }
+
+  canUndo(): boolean {
+    return false;
+  }
+
+  undo(): void {
+    throw new SapwoodError("Unsupported", "a restored command is undone by the sync client");
+  }
+
+  redo(): void {
+    throw new SapwoodError("Unsupported", "a restored command is redone by the sync client");
+  }
+
+  dispose(): void {
+    this.#read = null;
+  }
+
+  chain(command: Command): Command {
+    return new CompoundCommand([this, command], this.label);
   }
 }
 

@@ -2,7 +2,7 @@
 
 The sync client for **Sapwood for TypeScript**: keeps resources in step with a server that speaks the Sapwood Protocol, such as the Java reference server. One model. Every platform.
 
-Status: phase 3. The client opens resources, sends local commands, applies other clients' changes and rebases, keeps working offline and replays on reconnect, follows upgrades through Cambium, and is run end to end against the Java reference server. A local cache comes later.
+Status: phase 4. The client opens resources, sends local commands, applies other clients' changes and rebases, keeps working offline and replays on reconnect, keeps resources and their pending commands in a local cache across reloads, follows upgrades through Cambium, and is run end to end against the Java reference server.
 
 ```ts
 import { SyncClient, webSocketTransport } from "@emf-sapwood/sync";
@@ -27,6 +27,7 @@ await synced.whenSynced();
 - **IDs.** Objects in a synchronized resource get generated IDs, and changes name them by resource URI and ID, so a new object has the same ID on every client and on the server.
 - **Upgrades** (ADR 0036). `open` with an older version than the server's document rejects with `UpgradeRequired`, naming the newer nsURI: open it again with that one. When another client upgrades an open resource, the client hears it through `onUpgradeRequired`; if the resource set has the new version's package, it opens the resource again at that version and re-executes the pending commands on it, dropping those that no longer can. `client.upgrade(uri)` upgrades the server's document and follows it; `client.upgradeDocument(document)` upgrades a document without the server keeping it. Both give Cambium's report.
 - **Offline replay** (ADR 0045). When the connection is lost (`disconnect()`, or the transport's `close`), commands still execute and queue. `reconnect(transport)` opens each resource again from the last version the server confirmed, applies the server's changes since then and sends the queue on top. A change that was on its way is recognized in the server's history by its transaction ID (`clientId:n`) and not applied twice; if the server answers with its whole document instead, that change is dropped as `unconfirmed`.
+- **Local cache** (ADR 0052). With `new SyncClient(transport, resourceSet, { cache: new IndexedDBSyncCache() })`, every open resource is kept in IndexedDB with the version the server confirmed and its pending commands. A later `open` settles at once from the cached copy, offline too (pass `null` as the transport to start offline), then asks the server for the changes since. A restored command is its recorded change, applied again on top of the server's changes; it is dropped with `cannot-execute` once an object it changes is gone. `flush()` settles once everything is written. `close()` forgets the cached copy, so a page that is only being closed should not call it. `MemorySyncCache` serves tests and runtimes without IndexedDB.
 - **Metamodel hash** (ADR 0038). An `open` that names an `nsURI` also carries the metamodel's hash: `OpenOptions.hash`, or else the hash of the package registered at that nsURI. A server whose metamodel differs refuses the open.
 
 The design is in `docs/decisions/0031-sync-client.md`; the messages are in ADR 0030.
