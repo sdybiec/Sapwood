@@ -351,7 +351,7 @@ The runtime detects which metamodel version a document uses and never migrates a
 
 ## Browser persistence, Bindery and Tessera
 
-The optional storage add-on adopts Bindery's document model (New, Open, Save, Save As, Close over pluggable engines) and Tessera's partitioning, so the same model can live on a server, in browser storage or in a file without the application changing.
+Bindery's document model (New, Open, Save, Save As, Close over pluggable engines) lives in Bindery, on top of the core (ADR 0034); the optional storage add-on ships the storage handlers its browser engines use and reads Tessera's partitions, so the same model can live on a server, in browser storage or in a file without the application changing.
 
 ### Local persistence
 
@@ -363,12 +363,12 @@ The optional storage add-on adopts Bindery's document model (New, Open, Save, Sa
 
 | Bindery engine | Browser counterpart |
 | --- | --- |
-| Filesystem XMI | Local files via the File System Access API; XMI read and write |
-| Vellum (offline, sharable) | IndexedDB cache plus pending queue, reconciled through the server |
-| EMFStore (offline, sharable) | Server-side engine behind the bridge |
-| CDO (online, sharable) | Server-side engine behind the bridge |
+| Filesystem XMI | Bindery's XMI engine: XMI read and written by `@emf-sapwood/xmi`, stored in the Origin Private File System, in files the user picks, in memory, or over http(s) |
+| Vellum (offline, sharable) | Bindery's Vellum engine: a Vellum workspace in the browser through Vellum's Sapwood binding, `@vellum/sapwood`, not Sapwood's sync add-on (ADR 0049) |
+| EMFStore (offline, sharable) | None in 1.0 |
+| CDO (online, sharable) | None in 1.0 |
 
-The browser exposes Bindery's operations through a TypeScript interface with the same names, so applications written against Bindery move between desktop and browser with little change. The engine split above is a proposal to confirm against the Bindery specification.
+The browser exposes Bindery's operations through a TypeScript interface with the same names, so applications written against Bindery move between desktop and browser with little change. The split follows Bindery's browser specification (ADR 0060). Bindery serves files the user picks with its own handler; `LocalFileHandler` (ADR 0057) can serve them as `local:` URIs, if Bindery chooses to move to it.
 
 ### Partitioning
 
@@ -435,7 +435,7 @@ The runtime ships as small, dependency-free ES modules under EPL-2.0, with perfo
 | `change` | Change recorder, change model, transactions | Browser, Node.js |
 | `edit` | Editing domain, commands, command stack | Browser, Node.js |
 | `validation` | Validation: built-in checks, constraints, `Diagnostic` trees | Browser, Node.js, workers |
-| `storage` | Storage handlers for `http(s)`, the Origin Private File System, IndexedDB and local files (File System Access), and reading Tessera stores; later Bindery's document model | Browser, Node.js |
+| `storage` | Storage handlers for `http(s)`, the Origin Private File System, IndexedDB and local files (File System Access), and reading Tessera stores; Bindery's document model stays in Bindery (ADR 0060) | Browser, Node.js |
 | `sync` | Sync client, local cache, pending queue | Browser |
 | `react`, `signals` | UI bindings | Browser |
 | `codegen` | Generator CLI and build plugins | Node.js |

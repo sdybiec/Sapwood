@@ -43,6 +43,6 @@ From the specification's open questions:
 
 - **npm scope**: decided (December 2026). The packages are published under the npm organization `emf-sapwood`, as `@emf-sapwood/core` and so on.
 - **Where storage handlers live**: decided (December 2026). In a storage add-on, `@emf-sapwood/storage`; the core keeps the interface and the in-memory handler (ADR 0050).
-- **Bindery engines in the browser**: the specification's engine split is "a proposal to confirm against the Bindery specification".
+- **Bindery engines in the browser**: decided (December 2026). Sapwood follows Bindery's browser specification: an XMI engine on the core, `@emf-sapwood/xmi` and the storage handlers, and a Vellum engine through `@vellum/sapwood`; no EMFStore or CDO engine in 1.0. Bindery may serve picked files with `LocalFileHandler` (ADR 0060).
 - **Partitioning target**: decided (December 2026). Confirmed as written: open a 1-million-object model by loading under 5% of it, checked by a benchmark in CI (ADR 0056).
 - **Beyond React**: whether 1.0 ships bindings for other frameworks, and whether JSON Forms and GLSP integrations are in 1.0 or later (Langium is later).
