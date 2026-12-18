@@ -1,0 +1,164 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "transientopposites",
+  "nsURI" : "http://sapwood.example/conformance/transient-opposites/1.0.0",
+  "nsPrefix" : "transientopposites",
+  "eClassifiers" : [
+    {
+      "$id" : "//Catalog",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Catalog",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Catalog/books",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "books",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Book"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//Catalog/writers",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "writers",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Writer"
+          },
+          "containment" : true
+        },
+        {
+          "$id" : "//Catalog/tags",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "tags",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Tag"
+          },
+          "containment" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//Writer",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Writer",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Writer/name",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "name",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Writer/books",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "books",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Book"
+          },
+          "changeable" : false,
+          "transient" : true,
+          "eOpposite" : {
+            "$ref" : "//Book/author"
+          }
+        },
+        {
+          "$id" : "//Writer/edited",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "edited",
+          "eType" : {
+            "$ref" : "//Book"
+          },
+          "transient" : true,
+          "eOpposite" : {
+            "$ref" : "//Book/editor"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Book",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Book",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Book/title",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "title",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Book/author",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "author",
+          "eType" : {
+            "$ref" : "//Writer"
+          },
+          "eOpposite" : {
+            "$ref" : "//Writer/books"
+          }
+        },
+        {
+          "$id" : "//Book/editor",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "editor",
+          "eType" : {
+            "$ref" : "//Writer"
+          },
+          "eOpposite" : {
+            "$ref" : "//Writer/edited"
+          }
+        },
+        {
+          "$id" : "//Book/tags",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "tags",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Tag"
+          },
+          "eOpposite" : {
+            "$ref" : "//Tag/books"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Tag",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Tag",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Tag/label",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "label",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Tag/books",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "books",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Book"
+          },
+          "transient" : true,
+          "eOpposite" : {
+            "$ref" : "//Book/tags"
+          }
+        }
+      ]
+    }
+  ]
+}

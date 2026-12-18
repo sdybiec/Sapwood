@@ -1,0 +1,595 @@
+{
+  "scenario" : "xmi/load-transient-opposites",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Catalog"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "w1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "w1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "w2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b1"
+        },
+        {
+          "ref" : "b2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b3"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "w2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "b1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "t2"
+        },
+        {
+          "ref" : "t1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b1"
+        },
+        {
+          "ref" : "b2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "b1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<transientopposites:Catalog xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:transientopposites=\"http://sapwood.example/conformance/transient-opposites/1.0.0\">",
+          "  <books title=\"b1\" author=\"//@writers.0\" editor=\"//@writers.1\" tags=\"//@tags.1 //@tags.0\"/>",
+          "  <books title=\"b2\" author=\"//@writers.0\" tags=\"//@tags.0\"/>",
+          "  <books title=\"b3\" author=\"//@writers.1\"/>",
+          "  <writers name=\"w1\"/>",
+          "  <writers name=\"w2\"/>",
+          "  <tags label=\"t1\"/>",
+          "  <tags label=\"t2\"/>",
+          "</transientopposites:Catalog>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Catalog"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "errors" : [ ],
+        "warnings" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "xw2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "xw2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "xb1"
+        },
+        {
+          "ref" : "xb2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "xw1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "xb1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "xb1"
+        },
+        {
+          "ref" : "xb2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "<transientopposites:Catalog xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:transientopposites=\"http://sapwood.example/conformance/transient-opposites/1.0.0\">",
+          "  <books title=\"b1\" author=\"//@writers.1\" editor=\"//@writers.0\" tags=\"//@tags.0\"/>",
+          "  <books title=\"b2\" author=\"//@writers.1\" tags=\"//@tags.0\"/>",
+          "  <writers name=\"w1\"/>",
+          "  <writers name=\"w2\"/>",
+          "  <tags label=\"t1\"/>",
+          "</transientopposites:Catalog>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 6,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : null,
+          "featureID" : 7,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "b1" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : null,
+        "feature" : "books"
+      },
+      "features" : {
+        "title" : "b1",
+        "author" : {
+          "ref" : "w1"
+        },
+        "editor" : {
+          "ref" : "w2"
+        },
+        "tags" : [
+          {
+            "ref" : "t2"
+          },
+          {
+            "ref" : "t1"
+          }
+        ]
+      }
+    },
+    "b2" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : null,
+        "feature" : "books"
+      },
+      "features" : {
+        "title" : "b2",
+        "author" : {
+          "ref" : "w1"
+        },
+        "tags" : [
+          {
+            "ref" : "t1"
+          }
+        ]
+      }
+    },
+    "b3" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : null,
+        "feature" : "books"
+      },
+      "features" : {
+        "title" : "b3",
+        "author" : {
+          "ref" : "w2"
+        }
+      }
+    },
+    "w1" : {
+      "eClass" : "Writer",
+      "container" : {
+        "ref" : null,
+        "feature" : "writers"
+      },
+      "features" : {
+        "name" : "w1",
+        "books" : [
+          {
+            "ref" : "b1"
+          },
+          {
+            "ref" : "b2"
+          }
+        ]
+      }
+    },
+    "w2" : {
+      "eClass" : "Writer",
+      "container" : {
+        "ref" : null,
+        "feature" : "writers"
+      },
+      "features" : {
+        "name" : "w2",
+        "books" : [
+          {
+            "ref" : "b3"
+          }
+        ],
+        "edited" : {
+          "ref" : "b1"
+        }
+      }
+    },
+    "t1" : {
+      "eClass" : "Tag",
+      "container" : {
+        "ref" : null,
+        "feature" : "tags"
+      },
+      "features" : {
+        "label" : "t1",
+        "books" : [
+          {
+            "ref" : "b1"
+          },
+          {
+            "ref" : "b2"
+          }
+        ]
+      }
+    },
+    "t2" : {
+      "eClass" : "Tag",
+      "container" : {
+        "ref" : null,
+        "feature" : "tags"
+      },
+      "features" : {
+        "label" : "t2",
+        "books" : [
+          {
+            "ref" : "b1"
+          }
+        ]
+      }
+    },
+    "xw1" : {
+      "eClass" : "Writer",
+      "container" : {
+        "ref" : null,
+        "feature" : "writers"
+      },
+      "features" : {
+        "name" : "w1",
+        "edited" : {
+          "ref" : "xb1"
+        }
+      }
+    },
+    "xw2" : {
+      "eClass" : "Writer",
+      "container" : {
+        "ref" : null,
+        "feature" : "writers"
+      },
+      "features" : {
+        "name" : "w2",
+        "books" : [
+          {
+            "ref" : "xb1"
+          },
+          {
+            "ref" : "xb2"
+          }
+        ]
+      }
+    },
+    "xt1" : {
+      "eClass" : "Tag",
+      "container" : {
+        "ref" : null,
+        "feature" : "tags"
+      },
+      "features" : {
+        "label" : "t1",
+        "books" : [
+          {
+            "ref" : "xb1"
+          },
+          {
+            "ref" : "xb2"
+          }
+        ]
+      }
+    },
+    "xb1" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : null,
+        "feature" : "books"
+      },
+      "features" : {
+        "title" : "b1",
+        "author" : {
+          "ref" : "xw2"
+        },
+        "editor" : {
+          "ref" : "xw1"
+        },
+        "tags" : [
+          {
+            "ref" : "xt1"
+          }
+        ]
+      }
+    },
+    "xb2" : {
+      "eClass" : "Book",
+      "container" : {
+        "ref" : null,
+        "feature" : "books"
+      },
+      "features" : {
+        "title" : "b2",
+        "author" : {
+          "ref" : "xw2"
+        },
+        "tags" : [
+          {
+            "ref" : "xt1"
+          }
+        ]
+      }
+    }
+  },
+  "resources" : {
+    "r1" : {
+      "uri" : "mem:/docs/forward.xmi",
+      "contents" : [
+        {
+          "unnamed" : "Catalog"
+        }
+      ]
+    },
+    "r2" : {
+      "uri" : "mem:/docs/backward.xmi",
+      "contents" : [
+        {
+          "unnamed" : "Catalog"
+        }
+      ]
+    }
+  }
+}

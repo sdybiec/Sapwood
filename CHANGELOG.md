@@ -2,6 +2,12 @@
 
 Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one version. Sapwood for Java is versioned on its own; see [`java/RELEASING.md`](java/RELEASING.md). Before 1.0, a minor release may change the API.
 
+## Unreleased
+
+### Fixed
+
+- **`@emf-sapwood/xmi`**: a reference whose opposite is transient is read again. The reader left such a reference to its opposite end, which is never written, so a single-valued end with a many-valued transient opposite (a book's `author`, with a writer's derived `books`) came back empty, and a many-valued pair refused the reference. Scenario `xmi/load-transient-opposites`.
+
 ## 0.3.0 (2026-12-18)
 
 One new package, two additions to the core, and members that were public by accident now internal. Code that used the core's `internalResolveLoaded`, or any other member listed under Changed, needs a change; nothing else does.
