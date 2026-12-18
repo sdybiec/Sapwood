@@ -290,6 +290,17 @@ export class EListImpl<T> implements InternalList<T> {
     return value;
   }
 
+  /**
+   * Fills a new, empty list of a new object that nothing observes, as loading does: no checks, no
+   * notifications. Each value must be new to the list, and a contained one new to any container.
+   * @internal
+   */
+  internalFill(values: readonly T[]): void {
+    for (const value of values) {
+      this.#items.push(value);
+    }
+  }
+
   // ---------------------------------------------------------------------------------------------
   // Basic changes: no inverse updates. Used for the other end of a bidirectional reference.
 
