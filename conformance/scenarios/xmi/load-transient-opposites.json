@@ -1,0 +1,171 @@
+{
+  "id": "xmi/load-transient-opposites",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Reading references whose opposite is transient, so only one end is ever written: a single-valued end with a many-valued opposite, a single-valued pair, and a many-valued pair, each referring forward and back.",
+  "metamodel": "metamodels/transient-opposites.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/docs/forward.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r1",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<transientopposites:Catalog xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:transientopposites=\"http://sapwood.example/conformance/transient-opposites/1.0.0\">",
+        "  <books title=\"b1\" author=\"//@writers.0\" editor=\"//@writers.1\" tags=\"//@tags.1 //@tags.0\"/>",
+        "  <books title=\"b2\" author=\"//@writers.0\" tags=\"//@tags.0\"/>",
+        "  <books title=\"b3\" author=\"//@writers.1\"/>",
+        "  <writers name=\"w1\"/>",
+        "  <writers name=\"w2\"/>",
+        "  <tags label=\"t1\"/>",
+        "  <tags label=\"t2\"/>",
+        "</transientopposites:Catalog>"
+      ],
+      "names": {
+        "b1": "//@books.0",
+        "b2": "//@books.1",
+        "b3": "//@books.2",
+        "w1": "//@writers.0",
+        "w2": "//@writers.1",
+        "t1": "//@tags.0",
+        "t2": "//@tags.1"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r1"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "b3",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "editor"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "edited"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "edited"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "tags"
+    },
+    {
+      "op": "get",
+      "target": "t1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "t2",
+      "feature": "books"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r1"
+    },
+    {
+      "op": "createResource",
+      "as": "r2",
+      "uri": "mem:/docs/backward.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r2",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<transientopposites:Catalog xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:transientopposites=\"http://sapwood.example/conformance/transient-opposites/1.0.0\">",
+        "  <writers name=\"w1\"/>",
+        "  <writers name=\"w2\"/>",
+        "  <tags label=\"t1\"/>",
+        "  <books title=\"b1\" author=\"//@writers.1\" editor=\"//@writers.0\" tags=\"//@tags.0\"/>",
+        "  <books title=\"b2\" author=\"//@writers.1\" tags=\"//@tags.0\"/>",
+        "</transientopposites:Catalog>"
+      ],
+      "names": {
+        "xw1": "//@writers.0",
+        "xw2": "//@writers.1",
+        "xt1": "//@tags.0",
+        "xb1": "//@books.0",
+        "xb2": "//@books.1"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r2"
+    },
+    {
+      "op": "get",
+      "target": "xb1",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "xb2",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "xw2",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "xw1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "xb1",
+      "feature": "editor"
+    },
+    {
+      "op": "get",
+      "target": "xw1",
+      "feature": "edited"
+    },
+    {
+      "op": "get",
+      "target": "xt1",
+      "feature": "books"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r2"
+    }
+  ]
+}
