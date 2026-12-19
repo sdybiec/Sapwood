@@ -2,7 +2,7 @@
 
 Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one version. Sapwood for Java is versioned on its own; see [`java/RELEASING.md`](java/RELEASING.md). Before 1.0, a minor release may change the API.
 
-## 0.4.0
+## 0.4.0 (2026-12-19)
 
 Newer documents are checked as older ones are, handlers can list a folder, and the XMI reader reads references whose opposite is transient again. No package is new, and no code needs a change: a document newer than every registered version of its family now fails with a `VersionMismatch` instead of an unknown-package error.
 
