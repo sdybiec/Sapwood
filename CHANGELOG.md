@@ -4,7 +4,7 @@ Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one 
 
 ## Unreleased
 
-## 0.5.0
+## 0.5.0 (2026-12-19)
 
 No package is new. The Sapwood Protocol has its own specification, `docs/spec/sapwood-protocol.md`, with a JSON Schema and a version of its own, 0.1.0 (ADR 0067). One change needs attention: a sync client from 0.4.0 or earlier cannot open resources on a reference server from this release, so update clients with the server. No other code needs a change.
 
