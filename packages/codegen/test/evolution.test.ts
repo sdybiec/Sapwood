@@ -2,10 +2,10 @@ import { mkdtemp, readdir, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { PackageRegistry, ResourceFormatRegistry, globalRegistry, ResourceSet, type ResourceFormat } from "@emf-sapwood/core";
+import { MemoryURIHandler, PackageRegistry, ResourceFormatRegistry, globalRegistry, ResourceSet, VersionMismatch, type ResourceFormat } from "@emf-sapwood/core";
 import { describe, expect, it } from "vitest";
 import { generateEvolution, generateModel, readEvolution } from "../src/index.js";
-import { EVOLUTION, PACKAGES, registerDocuments, registerOlderVersions, VERSIONS } from "./generated/shelf/versions.js";
+import { allowUpToNewestVersion, EVOLUTION, PACKAGES, registerDocuments, registerOlderVersions, VERSIONS } from "./generated/shelf/versions.js";
 import { ShelfFeatures, shelfPackage } from "./generated/shelf/shelf-package.js";
 import { library240Package } from "./generated/cambium-library/library240-package.js";
 import { Library240Factory } from "./generated/cambium-library/library240-factory.js";
@@ -98,6 +98,34 @@ describe("an evolution generated from its manifest", () => {
     resourceSet.createResource("l.json").contents.add(library);
     expect(person.eContainer()).toBe(library);
     expect(await readFile(at("./generated/cambium-library/index.ts"), "utf8")).toContain('export * as person110 from "./person110/index.js";');
+  });
+
+  it("declares the newest model version as the newest allowed, and on request as required", () => {
+    const registry = new PackageRegistry(globalRegistry);
+    allowUpToNewestVersion(registry);
+    expect(registry.newestAllowed("http://sapwood.dev/Shelf/1.0.0")).toBe("http://sapwood.dev/Shelf/2.0.0");
+    expect(registry.requiredVersion("http://sapwood.dev/Shelf/1.0.0")).toBeNull();
+    const strict = new PackageRegistry(globalRegistry);
+    allowUpToNewestVersion(strict, { requireNewest: true });
+    expect(strict.newestAllowed("http://sapwood.dev/Shelf/3.0.0")).toBe("http://sapwood.dev/Shelf/2.0.0");
+    expect(strict.requiredVersion("http://sapwood.dev/Shelf/1.0.0")).toBe("http://sapwood.dev/Shelf/2.0.0");
+  });
+
+  it("refuses a newer document once the newest version is declared", async () => {
+    const set = new ResourceSet();
+    registerOlderVersions(set.packageRegistry);
+    allowUpToNewestVersion(set.packageRegistry);
+    const newer = "http://sapwood.dev/Shelf/3.0.0";
+    const store = new MemoryURIHandler();
+    await store.write("mem:/newer.json", new TextEncoder().encode(JSON.stringify({ eClass: `${newer}#//Shelf` })));
+    set.uriConverter.handlers.push(store);
+    const error = await set.createResource("mem:/newer.json").load().then(
+      () => null,
+      (e: unknown) => e as VersionMismatch,
+    );
+    expect(error).toBeInstanceOf(VersionMismatch);
+    expect(error?.direction).toBe("newer");
+    expect(error?.found).toBe(newer);
   });
 
   it("registers a format for every model version's documents", () => {

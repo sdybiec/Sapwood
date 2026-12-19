@@ -6,11 +6,12 @@ Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one 
 
 ### Added
 
+- **`@emf-sapwood/codegen`**: the generated evolution module (`versions.ts`) gains `allowUpToNewestVersion(registry, { requireNewest })`, which declares the newest model version as the newest an application works with, and on request as the version it requires, so an application built on generated classes refuses newer documents with one call. ADR 0066.
 - **`@emf-sapwood/core`**: `EClass.eGroupOf(feature)`, the feature map a feature of the class belongs to, is public. It was internal from 0.3.0, but code outside Sapwood that records or syncs changes, such as Vellum's binding, needs it to tell a feature-map member, which the map stores, from a feature stored on the object.
 
-## 0.4.0
+## 0.4.0 (2026-12-19)
 
-Newer documents are checked as older ones are, handlers can list a folder, and the XMI reader reads references whose opposite is transient again. No package is new, and no code needs a change: a document newer than every registered version of its family now fails with a `VersionMismatch` instead of an unknown-package error.
+Newer documents are checked as older ones are, handlers can list a folder, and the XMI reader reads references whose opposite is transient again. No package is new. Two behaviors differ: a document newer than every registered version of its family now fails with a `VersionMismatch` instead of an unknown-package error, and `MemoryURIHandler` now lists a folder, so code that checks whether a handler has `list` finds it there (a test that used it as a handler that can't list needs another one).
 
 ### Added
 

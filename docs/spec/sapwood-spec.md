@@ -322,7 +322,7 @@ The runtime detects which metamodel version a document uses and never migrates a
 
 ### Detecting a newer document
 
-- An application declares the newest version of a family it works with (`allowUpTo`), as one built on generated classes works only with the version it was generated from. A newer document is refused with a typed `VersionMismatch` before it is read, as is one newer than every version the application has registered.
+- An application declares the newest version of a family it works with (`allowUpTo`), as one built on generated classes works only with the version it was generated from. The generated evolution module declares it in one call, `allowUpToNewestVersion`. A newer document is refused with a typed `VersionMismatch` before it is read, as is one newer than every version the application has registered.
 - With the `readOnlyNewerVersions` option, a document newer than the version allowed is loaded against its own metamodel version as a dynamic model, read-only, when that version is registered; the application fetches it from the server by nsURI first. The core fetches nothing (ADR 0066).
 
 ### Upgrading through Cambium
