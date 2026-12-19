@@ -95,7 +95,7 @@ class UpgradeTest {
     JsonNode next() throws InterruptedException {
       JsonNode message = received.poll(10, TimeUnit.SECONDS);
       if (message == null) {
-        fail("no message from the server on port " + port + " (hex " + Integer.toHexString(port).toUpperCase() + ")" + (closed == null ? "" : " (the socket " + closed + ")") + "\n" + Diagnostics.threadDump());
+        fail("no message from the server on port " + port + " (hex " + Integer.toHexString(port).toUpperCase() + ")" + (closed == null ? "" : " (the socket " + closed + ")") + "\n" + Diagnostics.connections(server) + Diagnostics.threadDump());
       }
       return message;
     }

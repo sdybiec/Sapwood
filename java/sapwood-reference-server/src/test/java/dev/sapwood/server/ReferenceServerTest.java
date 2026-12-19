@@ -131,7 +131,7 @@ class ReferenceServerTest {
     JsonNode next() throws InterruptedException {
       JsonNode message = received.poll(10, TimeUnit.SECONDS);
       if (message == null) {
-        fail("no message from the server on port " + port + " (hex " + Integer.toHexString(port).toUpperCase() + ")" + (closed == null ? "" : " (the socket " + closed + ")") + "\n" + Diagnostics.threadDump());
+        fail("no message from the server on port " + port + " (hex " + Integer.toHexString(port).toUpperCase() + ")" + (closed == null ? "" : " (the socket " + closed + ")") + "\n" + Diagnostics.connections(server) + Diagnostics.threadDump());
       }
       return message;
     }
@@ -245,6 +245,20 @@ class ReferenceServerTest {
     assertEquals("ack", ack.get("type").asText(), ack.toString());
     assertEquals(1, ack.get("version").asInt());
     a.version = 1;
+  }
+
+  @Test
+  void sendsAFrameWhoseRequestToWriteWasLost() throws Exception {
+    // The state Java-WebSocket 1.6.0's race leaves (ADR 0064): a frame waits in a connection's
+    // outgoing queue while its selection key waits only to read. The server's watchdog sends it.
+    Client a = new Client();
+    a.open(null);
+    org.java_websocket.WebSocketImpl connection = (org.java_websocket.WebSocketImpl) server.getConnections().iterator().next();
+    java.nio.ByteBuffer frame = connection.getDraft().createBinaryFrame(
+        connection.getDraft().createFrames("{\"type\":\"lost\"}", false).get(0));
+    connection.getSelectionKey().interestOps(java.nio.channels.SelectionKey.OP_READ);
+    connection.outQueue.add(frame);
+    assertEquals("lost", a.next().get("type").asText());
   }
 
   @Test

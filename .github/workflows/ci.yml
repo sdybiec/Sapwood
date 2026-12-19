@@ -35,16 +35,23 @@ jobs:
       # Each job keeps its own Maven cache: they need different plugins (only some run Surefire's
       # JUnit provider), and one shared cache, saved by whichever job finished first, left the
       # others downloading from Maven Central on every run, where a 429 failed the build.
+      # An exact cache hit holds everything the job resolved when it last passed, so Maven then runs
+      # offline (MAVEN_OFFLINE): online, it rechecks version-range metadata daily, and Central's
+      # 429s on those checks cost minutes each.
       - uses: actions/cache@v4
+        id: maven-cache
         with:
           path: |
             ~/.m2/repository
             !~/.m2/repository/com/humanfactor/sapwood
           key: maven-${{ runner.os }}-${{ github.job }}-${{ hashFiles('java/**/pom.xml') }}
           restore-keys: maven-${{ runner.os }}-${{ github.job }}-
+      - name: Run Maven offline after an exact cache hit
+        if: steps.maven-cache.outputs.cache-hit == 'true'
+        run: echo "MAVEN_OFFLINE=-o" >> "$GITHUB_ENV"
       - name: Build and test Sapwood for Java and the reference server
         working-directory: java
-        run: mvn -B install
+        run: mvn -B $MAVEN_OFFLINE install
 
   traces:
     # The traces were recorded on Java 21: dates in named time zones depend on the JDK's zone data,
@@ -59,19 +66,26 @@ jobs:
       # Each job keeps its own Maven cache: they need different plugins (only some run Surefire's
       # JUnit provider), and one shared cache, saved by whichever job finished first, left the
       # others downloading from Maven Central on every run, where a 429 failed the build.
+      # An exact cache hit holds everything the job resolved when it last passed, so Maven then runs
+      # offline (MAVEN_OFFLINE): online, it rechecks version-range metadata daily, and Central's
+      # 429s on those checks cost minutes each.
       - uses: actions/cache@v4
+        id: maven-cache
         with:
           path: |
             ~/.m2/repository
             !~/.m2/repository/com/humanfactor/sapwood
           key: maven-${{ runner.os }}-${{ github.job }}-${{ hashFiles('java/**/pom.xml') }}
           restore-keys: maven-${{ runner.os }}-${{ github.job }}-
+      - name: Run Maven offline after an exact cache hit
+        if: steps.maven-cache.outputs.cache-hit == 'true'
+        run: echo "MAVEN_OFFLINE=-o" >> "$GITHUB_ENV"
       - name: Build the conformance harness
         working-directory: java
-        run: mvn -B -q install -DskipTests
+        run: mvn -B $MAVEN_OFFLINE -q install -DskipTests
       - name: Re-record the conformance traces on Java EMF
         working-directory: java
-        run: mvn -B -q -pl sapwood-conformance-harness org.codehaus.mojo:exec-maven-plugin:java
+        run: mvn -B $MAVEN_OFFLINE -q -pl sapwood-conformance-harness org.codehaus.mojo:exec-maven-plugin:java
       - name: Check that no recorded trace or fixture changed
         run: |
           git status --porcelain conformance
@@ -79,7 +93,7 @@ jobs:
           test -z "$(git status --porcelain conformance)"
       - name: Check that the live oracle answers every scenario with its recorded trace
         working-directory: java
-        run: mvn -B -q -pl sapwood-reference-server test -Dtest=OracleTest
+        run: mvn -B $MAVEN_OFFLINE -q -pl sapwood-reference-server test -Dtest=OracleTest
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -105,19 +119,26 @@ jobs:
       # Each job keeps its own Maven cache: they need different plugins (only some run Surefire's
       # JUnit provider), and one shared cache, saved by whichever job finished first, left the
       # others downloading from Maven Central on every run, where a 429 failed the build.
+      # An exact cache hit holds everything the job resolved when it last passed, so Maven then runs
+      # offline (MAVEN_OFFLINE): online, it rechecks version-range metadata daily, and Central's
+      # 429s on those checks cost minutes each.
       - uses: actions/cache@v4
+        id: maven-cache
         with:
           path: |
             ~/.m2/repository
             !~/.m2/repository/com/humanfactor/sapwood
           key: maven-${{ runner.os }}-${{ github.job }}-${{ hashFiles('java/**/pom.xml') }}
           restore-keys: maven-${{ runner.os }}-${{ github.job }}-
+      - name: Run Maven offline after an exact cache hit
+        if: steps.maven-cache.outputs.cache-hit == 'true'
+        run: echo "MAVEN_OFFLINE=-o" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Build the reference server
         working-directory: java
-        run: mvn -B -q install -DskipTests
+        run: mvn -B $MAVEN_OFFLINE -q install -DskipTests
       - run: npm install
       - name: Run the sync client against the reference server
         env:

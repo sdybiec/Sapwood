@@ -11,6 +11,30 @@ import java.lang.management.ThreadInfo;
 final class Diagnostics {
   private Diagnostics() {}
 
+  /**
+   * Each of the server's connections: whether it is open, the frames waiting in its outgoing
+   * queue, and the operations its selection key waits for. An answer waiting while the key waits
+   * only to read is one the server will never send.
+   */
+  static String connections(org.java_websocket.server.WebSocketServer server) {
+    StringBuilder out = new StringBuilder("server connections:\n");
+    for (org.java_websocket.WebSocket each : server.getConnections()) {
+      org.java_websocket.WebSocketImpl connection = (org.java_websocket.WebSocketImpl) each;
+      java.nio.channels.SelectionKey key = connection.getSelectionKey();
+      String interest;
+      try {
+        interest = key == null ? "none" : (key.interestOps() & java.nio.channels.SelectionKey.OP_WRITE) != 0 ? "read and write" : "read";
+      } catch (java.nio.channels.CancelledKeyException e) {
+        interest = "cancelled";
+      }
+      out.append("  ").append(connection.getRemoteSocketAddress()).append(' ').append(connection.getReadyState())
+          .append(", outgoing frames waiting: ").append(connection.outQueue.size())
+          .append(", incoming buffers waiting: ").append(connection.inQueue.size())
+          .append(", key waits to ").append(interest).append('\n');
+    }
+    return out.toString();
+  }
+
   static String threadDump() {
     StringBuilder dump = new StringBuilder("thread dump:\n");
     for (ThreadInfo thread : ManagementFactory.getThreadMXBean().dumpAllThreads(true, true)) {
