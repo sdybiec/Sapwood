@@ -25,6 +25,7 @@ export {
   type SyncCache,
 } from "./cache.js";
 export {
+  PROTOCOL_VERSION,
   webSocketTransport,
   type ClientMessage,
   type RejectReason,

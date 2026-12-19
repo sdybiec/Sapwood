@@ -1,12 +1,17 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { create, ResourceSet, type EClass, type EList, type EObject, type EPackage, type EStructuralFeature, type JsonValue } from "@emf-sapwood/core";
 import { AddCommand, MoveCommand, RecordingCommand, RemoveCommand, SetCommand, type Command } from "@emf-sapwood/edit";
 import { MemorySyncCache, SyncClient, type DroppedCommand, type SyncedResource, type Transport } from "../src/index.js";
-import { openSocket, serverAvailable, startServer, type RunningServer } from "./reference-server.js";
+import { openSocket, serverAvailable, serverViolations, startServer, type RunningServer } from "./reference-server.js";
 import { conformanceEcore, conformanceMetamodel, SHELF_MODELS, shelfVersion } from "./support.js";
+
+afterEach(() => {
+  // Everything the server sent fits the protocol's schema (ADR 0067).
+  expect(serverViolations.splice(0)).toEqual([]);
+});
 
 /*
  * The end-to-end scenarios in conformance/end-to-end: scripted clients against the Java reference

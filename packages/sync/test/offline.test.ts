@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { EList, EObject, EStructuralFeature, JsonValue } from "@emf-sapwood/core";
 import { AddCommand, SetCommand, type Command } from "@emf-sapwood/edit";
-import { SyncClient, type DroppedCommand, type SyncedResource } from "../src/index.js";
+import { PROTOCOL_VERSION, SyncClient, type DroppedCommand, type SyncedResource } from "../src/index.js";
 import { librarySet, make, ScriptedTransport } from "./support.js";
 
 const URI = "lib.json";
@@ -53,7 +53,7 @@ describe("offline replay", () => {
 
     const again = new ScriptedTransport();
     b.client.reconnect(again);
-    expect(again.sent[0]).toEqual({ type: "open", uri: URI, version: 1 });
+    expect(again.sent[0]).toEqual({ type: "open", uri: URI, protocol: PROTOCOL_VERSION, version: 1 });
     expect(changes(again)).toHaveLength(0);
     again.deliver({ type: "delta", uri: URI, version: 2, changes: [{ version: 2, change: fromA.change, transaction: fromA.transaction }] });
     expect(root(b.synced).eGet("name")).toBe("Town");
@@ -133,7 +133,7 @@ describe("offline replay", () => {
     client.disconnect();
     const again = new ScriptedTransport();
     client.reconnect(again);
-    expect(again.sent).toEqual([{ type: "open", uri: URI }]);
+    expect(again.sent).toEqual([{ type: "open", uri: URI, protocol: PROTOCOL_VERSION }]);
     again.deliver({ type: "snapshot", uri: URI, version: 1, document });
     expect(root(await opening).eGet("name")).toBe("City");
   });

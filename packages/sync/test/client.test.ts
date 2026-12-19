@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { EList, EObject, EStructuralFeature, JsonValue } from "@emf-sapwood/core";
 import { AddCommand, RemoveCommand, SetCommand, type Command } from "@emf-sapwood/edit";
-import { SyncClient, type DroppedCommand, type SyncedResource } from "../src/index.js";
+import { PROTOCOL_VERSION, SyncClient, type DroppedCommand, type SyncedResource } from "../src/index.js";
 import { librarySet, make, ScriptedTransport } from "./support.js";
 
 const URI = "lib.json";
@@ -43,7 +43,7 @@ const removeShelf = (synced: SyncedResource, theShelf: EObject) => (): Command =
 describe("SyncClient", () => {
   it("opens a resource from the server's snapshot, with the objects' IDs", async () => {
     const { transport, synced } = await opened(4);
-    expect(transport.sent[0]).toEqual({ type: "open", uri: URI });
+    expect(transport.sent[0]).toEqual({ type: "open", uri: URI, protocol: PROTOCOL_VERSION });
     expect(synced.version).toBe(4);
     expect(root(synced).eGet("name")).toBe("City");
     expect(synced.resource.getID(shelf(synced))).toMatch(/^_/);

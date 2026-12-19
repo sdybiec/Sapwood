@@ -2,7 +2,7 @@ import "fake-indexeddb/auto";
 import { describe, expect, it } from "vitest";
 import type { EList, EObject, EStructuralFeature, JsonValue } from "@emf-sapwood/core";
 import { AddCommand, RemoveCommand, SetCommand, type Command } from "@emf-sapwood/edit";
-import { IndexedDBSyncCache, MemorySyncCache, SyncClient, type CachedResource, type DroppedCommand, type SyncCache, type SyncedResource } from "../src/index.js";
+import { IndexedDBSyncCache, MemorySyncCache, PROTOCOL_VERSION, SyncClient, type CachedResource, type DroppedCommand, type SyncCache, type SyncedResource } from "../src/index.js";
 import { librarySet, make, ScriptedTransport } from "./support.js";
 
 const URI = "lib.json";
@@ -93,7 +93,7 @@ describe("the local cache", () => {
 
     const again = new ScriptedTransport();
     client.reconnect(again);
-    expect(again.sent[0]).toEqual({ type: "open", uri: URI, version: 1 });
+    expect(again.sent[0]).toEqual({ type: "open", uri: URI, protocol: PROTOCOL_VERSION, version: 1 });
     again.deliver({ type: "delta", uri: URI, version: 2, changes: [{ version: 2, change: fromA.change, transaction: fromA.transaction }] });
     expect(root(synced).eGet("name")).toBe("Town");
     expect(titles(synced)).toEqual(["Emma"]);
@@ -119,7 +119,7 @@ describe("the local cache", () => {
     const client = new SyncClient(transport, librarySet(), { cache });
     const synced = await client.open(URI);
     expect(root(synced).eGet("name")).toBe("City");
-    expect(transport.sent).toEqual([{ type: "open", uri: URI, version: 1 }]);
+    expect(transport.sent).toEqual([{ type: "open", uri: URI, protocol: PROTOCOL_VERSION, version: 1 }]);
     // Commands made before the answer wait for it.
     synced.execute(rename(synced, "Town"));
     expect(transport.sent.filter((m) => m.type === "change")).toHaveLength(0);
@@ -192,7 +192,7 @@ describe("the local cache", () => {
     const client = new SyncClient(transport, librarySet(), { cache });
     const opening = client.open(URI);
     await Promise.resolve();
-    expect(transport.sent).toEqual([{ type: "open", uri: URI }]);
+    expect(transport.sent).toEqual([{ type: "open", uri: URI, protocol: PROTOCOL_VERSION }]);
     transport.deliver({ type: "snapshot", uri: URI, version: 4, document });
     await opening;
     await client.flush();

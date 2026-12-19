@@ -4,6 +4,7 @@ import { create, globalRegistry, PackageRegistry, ResourceSet, type EClass, type
 import { loadTree, type TreeNode } from "../../core/test/conformance/tree.js";
 import { loadXmi } from "../../xmi/src/index.js";
 import type { ServerMessage, Transport } from "../src/index.js";
+import { checkMessage } from "./protocol-schema.js";
 
 const LIBRARY_JSON = fileURLToPath(new URL("../../../conformance/metamodels/library.json", import.meta.url));
 export const LIBRARY_ECORE = fileURLToPath(new URL("../../../conformance/metamodels/library.ecore", import.meta.url));
@@ -52,6 +53,7 @@ export class ScriptedTransport implements Transport {
   closed = false;
 
   send(text: string): void {
+    checkMessage(text);
     this.sent.push(JSON.parse(text) as Record<string, JsonValue>);
   }
 

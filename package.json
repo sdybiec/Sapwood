@@ -18,6 +18,7 @@
   "devDependencies": {
     "@microsoft/api-extractor": "^7.61.1",
     "@types/node": "^22.20.8",
+    "ajv": "^8.18.0",
     "esbuild": "^0.21.5",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"

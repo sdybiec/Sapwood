@@ -141,7 +141,7 @@ class ReferenceServerTest {
     }
 
     JsonNode open(Integer known) throws Exception {
-      ObjectNode open = MAPPER.createObjectNode().put("type", "open").put("uri", URI_).put("nsURI", LIBRARY.getNsURI());
+      ObjectNode open = MAPPER.createObjectNode().put("type", "open").put("uri", URI_).put("protocol", ReferenceServer.PROTOCOL_VERSION).put("nsURI", LIBRARY.getNsURI());
       if (known != null) {
         open.put("version", known);
       }
@@ -390,13 +390,32 @@ class ReferenceServerTest {
   }
 
   @Test
+  void openNeedsAProtocolVersionTheServerSpeaks() throws Exception {
+    Client a = new Client();
+    a.send(MAPPER.createObjectNode().put("type", "open").put("uri", URI_).put("nsURI", LIBRARY.getNsURI()));
+    JsonNode missing = a.next();
+    assertEquals("error", missing.get("type").asText());
+    assertEquals(URI_, missing.get("uri").asText());
+    assertTrue(missing.get("message").asText().contains("needs its protocol version"), missing.toString());
+    for (String unsupported : new String[] {"0.2.0", "1.0.0", "0.1", "x"}) {
+      a.send(MAPPER.createObjectNode().put("type", "open").put("uri", URI_).put("protocol", unsupported).put("nsURI", LIBRARY.getNsURI()));
+      JsonNode reply = a.next();
+      assertEquals("error", reply.get("type").asText(), unsupported);
+      assertTrue(reply.get("message").asText().contains("unsupported protocol version " + unsupported), reply.toString());
+    }
+    // A later patch of the same 0.x minor is served.
+    a.send(MAPPER.createObjectNode().put("type", "open").put("uri", URI_).put("protocol", "0.1.7").put("nsURI", LIBRARY.getNsURI()));
+    assertEquals("snapshot", a.next().get("type").asText());
+  }
+
+  @Test
   void unknownMessageIsAnError() throws Exception {
     Client a = new Client();
     a.send(MAPPER.createObjectNode().put("type", "subscribe").put("uri", URI_));
     JsonNode reply = a.next();
     assertEquals("error", reply.get("type").asText());
 
-    a.send(MAPPER.createObjectNode().put("type", "open").put("uri", URI_).put("nsURI", "urn:unknown"));
+    a.send(MAPPER.createObjectNode().put("type", "open").put("uri", URI_).put("protocol", ReferenceServer.PROTOCOL_VERSION).put("nsURI", "urn:unknown"));
     assertEquals("error", a.next().get("type").asText());
   }
 

@@ -42,7 +42,7 @@ Sapwood turns EMF from a Java runtime dependency into a cross-platform modeling 
 | Document | Covers | Status |
 | --- | --- | --- |
 | Sapwood architecture and TypeScript runtime (this document) | Vision, TypeScript implementation | Draft |
-| Sapwood Protocol | Change format, session messages, metamodel handshake | To be split out of the Java reference server section |
+| Sapwood Protocol (`sapwood-protocol.md`, with its JSON Schema in `protocol/`) | Change format, session messages, metamodel handshake | Draft, version 0.1.0 (ADR 0067) |
 | Sapwood for Java | Protocol adapter over Java EMF, reference server, Cambium integration | To write |
 | Conformance suite | Scenario format, levels, recorded traces | To be split out of the Conformance testing section |
 
@@ -271,38 +271,7 @@ The reference server is a minimal Java EMF process built on Sapwood for Java, th
 
 ### Protocol
 
-Transport is a WebSocket carrying JSON messages, with an HTTP fallback for load and save (`GET /resource`, `POST /change`; ADR 0035). Messages:
-
-| Message | Direction | Content |
-| --- | --- | --- |
-| `open` | client → server | resource URI, last known version (or none), metamodel nsURI and hash |
-| `snapshot` | server → client | resource in emfjson, current version |
-| `delta` | server → client | changes since the client's version, when the server still has them, each with the transaction ID its client gave it |
-| `upgrade-required` | server → client | resource URI, the document's newer metamodel nsURI |
-| `upgrade` | client → server | resource URI, the document (or none, for the one the server holds), target nsURI (default: newest) |
-| `upgraded` | server → client | upgraded document and its nsURI, new version if the server holds it, Cambium migration report (steps and problems) |
-| `change` | client → server | client transaction ID, base version, change description in emfjson |
-| `ack` | server → client | transaction ID, new version |
-| `reject` | server → client | transaction ID, reason (conflict, validation, permission), diagnostics |
-| `remote` | server → client | version, change description, author |
-| `close` | either | resource URI |
-| `error` | server → client | why a message could not be handled, and the resource URI when it is about one |
-
-Documents and change descriptions in these messages write dates in UTC, whatever zone either side runs in (ADR 0034).
-
-### Editing sequence
-
-1. The client runs a command locally; the UI updates at once, and the change description joins a pending queue.
-2. The client sends `change` with the version it started from.
-3. If the base version is current, the server applies the change, increments the version and replies `ack`. It sends `remote` to every other subscriber.
-4. If the base is stale, the server checks whether the change touches any object and feature changed since that base. If not, it applies the change as in step 3.
-5. If it does, the server replies `reject` with reason `conflict`.
-6. On `remote` or `reject`, the client undoes its pending changes, applies the server's changes and re-executes its pending commands (commands, not recorded deltas), then resends. A command that no longer passes `canExecute` is dropped and reported to the user.
-7. Offline, commands still run and queue. On reconnect the client opens each resource again from the last version the server confirmed and rebases its queue on the `delta`, finding a change of its own that the server applied before the connection was lost by its transaction ID (ADR 0045).
-
-### Identity rules
-
-Objects in synchronized resources must have IDs (UUIDs by default, generated on creation). Change descriptions refer to objects by resource URI plus ID, never by path fragment.
+The reference server speaks the Sapwood Protocol, which has its own specification, `sapwood-protocol.md`, and JSON Schema (ADR 0067): the change format, the session messages, the editing sequence, identity rules, the version handshake and the HTTP fallback. The protocol is versioned apart from the implementations; this server and `@emf-sapwood/sync` speak version 0.1.0.
 
 ## Metamodel versions and migration
 
@@ -349,10 +318,7 @@ The runtime detects which metamodel version a document uses and never migrates a
 
 ### Version handshake when syncing
 
-- `open` carries the client's nsURI and metamodel hash. If the server's document is newer, it replies `upgrade-required` with the target version; the client fetches that metamodel and the upgraded snapshot. If the client's is newer, the server answers with an error: a client upgrades the server's document with `upgrade`, never as a side effect of `open`.
-- When the server upgrades a document it holds, every other client with it open gets `upgrade-required` and has to open it again (ADR 0036).
-- A different hash for the same nsURI is an error: one side holds an unpublished or altered metamodel. The hash is `sha256:` and the SHA-256 of the metamodel's canonical form, the same in both runtimes and independent of file formatting and location (ADR 0038).
-- Pending offline changes recorded against the old version are not migrated. After the upgrade, the client re-executes its pending commands against the new version by feature name, and reports those that no longer apply, as in a rebase.
+A client's `open` carries its nsURI and metamodel hash, and the server answers an older client with `upgrade-required` and a newer one with an error; the rules are in the protocol specification (`sapwood-protocol.md`, Version handshake). The hash is `sha256:` and the SHA-256 of the metamodel's canonical form, the same in both runtimes (ADR 0038).
 
 ## Browser persistence, Bindery and Tessera
 
@@ -485,7 +451,7 @@ The first two decisions shape phase 1 and should be settled before work starts.
 
 - [x] **Clean-room rules**: which sources implementers may read (the Ecore metamodel, Java EMF Javadoc, the EMF book, test traces) and which they may not (Java EMF source, other TypeScript implementations). Settled in `docs/decisions/0001-clean-room-implementation.md`.
 - [x] **First consuming project**: decided (December 2026). Bindery adopts the runtime first, on the core, XMI, emfjson and generated classes. Vellum uses the core and syncs through Vellum, not through the sync add-on, which has no first adopter yet (ADR 0049).
-- [ ] **Protocol split**: when to move the Sapwood Protocol into its own specification, and whether its schema is versioned separately from the implementations.
+- [x] **Protocol split**: decided (December 2026). The Sapwood Protocol has its own specification, `sapwood-protocol.md`, split out before 1.0, with a JSON Schema checked in tests. It is versioned apart from the implementations: `open` carries the protocol version, and a server refuses one it does not speak (ADR 0067).
 - [ ] **Next platform**: after TypeScript, is the third implementation Swift, Kotlin, or Kotlin Multiplatform covering both mobile platforms?
 - [x] **Newer documents in older apps**: decided (December 2026). Refused by default with a typed `VersionMismatch`; with an opt-in, opened read-only as a dynamic model when the newer metamodel is registered (ADR 0066).
 - [x] **Metamodel export**: decided (December 2026). Cambium's build exports a plain evolution manifest (model versions in order, each with its packages' `.ecore`, nsURI and hash), and the TypeScript generator reads it to build one npm package per model evolution. Neither side depends on the other's internal format (see Sharing metamodels).

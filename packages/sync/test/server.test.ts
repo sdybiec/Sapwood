@@ -1,9 +1,14 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import type { EList, EObject, EStructuralFeature } from "@emf-sapwood/core";
 import { AddCommand, RecordingCommand, SetCommand, type Command } from "@emf-sapwood/edit";
 import { SyncClient, webSocketTransport, type DroppedCommand, type SyncedResource } from "../src/index.js";
-import { openSocket, serverAvailable, startServer, type RunningServer } from "./reference-server.js";
+import { openSocket, serverAvailable, serverViolations, startServer, type RunningServer } from "./reference-server.js";
 import { librarySet, make } from "./support.js";
+
+afterEach(() => {
+  // Everything the server sent fits the protocol's schema (ADR 0067).
+  expect(serverViolations.splice(0)).toEqual([]);
+});
 
 let server: RunningServer | null = null;
 let port = 0;

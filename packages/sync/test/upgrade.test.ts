@@ -1,12 +1,17 @@
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { metamodelHash, type EList, type EObject, type EStructuralFeature, type JsonValue } from "@emf-sapwood/core";
 import { SetCommand, type Command } from "@emf-sapwood/edit";
-import { SyncClient, UpgradeRequired, webSocketTransport, type SyncedResource } from "../src/index.js";
-import { openSocket, serverAvailable, startServer, type RunningServer } from "./reference-server.js";
+import { PROTOCOL_VERSION, SyncClient, UpgradeRequired, webSocketTransport, type SyncedResource } from "../src/index.js";
+import { openSocket, serverAvailable, serverViolations, startServer, type RunningServer } from "./reference-server.js";
 import { ScriptedTransport, SHELF_MODELS, SHELF_V1, SHELF_V1_1, SHELF_V2, shelfSet, shelfVersion } from "./support.js";
+
+afterEach(() => {
+  // Everything the server sent fits the protocol's schema (ADR 0067).
+  expect(serverViolations.splice(0)).toEqual([]);
+});
 
 const URI = "shelf.json";
 const OLD_DOCUMENT = {
@@ -47,7 +52,7 @@ describe("upgrades, scripted", () => {
     const again = client.open(URI, { nsURI: SHELF_V2 });
     // The open carries the hash of the package registered at that nsURI, once it is worked out.
     const hash = await metamodelHash(shelfVersion(SHELF_V2));
-    await vi.waitFor(() => expect(transport.sent.at(-1)).toEqual({ type: "open", uri: URI, nsURI: SHELF_V2, hash }));
+    await vi.waitFor(() => expect(transport.sent.at(-1)).toEqual({ type: "open", uri: URI, protocol: PROTOCOL_VERSION, nsURI: SHELF_V2, hash }));
     transport.deliver({ type: "snapshot", uri: URI, version: 1, document: NEW_DOCUMENT });
     expect((await again).version).toBe(1);
   });
@@ -56,7 +61,7 @@ describe("upgrades, scripted", () => {
     const transport = new ScriptedTransport();
     const client = new SyncClient(transport, shelfSet(SHELF_V1));
     void client.open(URI, { nsURI: SHELF_V1, hash: "sha256:given" });
-    expect(transport.sent.at(-1)).toEqual({ type: "open", uri: URI, nsURI: SHELF_V1, hash: "sha256:given" });
+    expect(transport.sent.at(-1)).toEqual({ type: "open", uri: URI, protocol: PROTOCOL_VERSION, nsURI: SHELF_V1, hash: "sha256:given" });
   });
 
   it("rejects an open the server answers with an error about it", async () => {
@@ -85,7 +90,7 @@ describe("upgrades, scripted", () => {
     transport.deliver({ type: "upgrade-required", uri: URI, nsURI: SHELF_V2 });
     expect(heard).toEqual([SHELF_V2]);
     const hash = await metamodelHash(shelfVersion(SHELF_V2));
-    await vi.waitFor(() => expect(transport.sent.at(-1)).toEqual({ type: "open", uri: URI, nsURI: SHELF_V2, hash }));
+    await vi.waitFor(() => expect(transport.sent.at(-1)).toEqual({ type: "open", uri: URI, protocol: PROTOCOL_VERSION, nsURI: SHELF_V2, hash }));
     expect(transport.sent.length).toBe(sentBefore + 1);
     // The server refuses the lost change; the client doesn't drop the command for it.
     transport.deliver({ type: "reject", uri: URI, transaction: "t1", reason: "permission", diagnostics: [] });
