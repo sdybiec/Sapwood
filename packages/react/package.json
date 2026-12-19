@@ -1,6 +1,6 @@
 {
   "name": "@emf-sapwood/react",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Sapwood for TypeScript: React hooks over the live model (useEObject, useFeature, useEList), built on useSyncExternalStore. One model. Every platform.",
   "license": "EPL-2.0",
   "type": "module",
@@ -37,8 +37,8 @@
     "provenance": true
   },
   "dependencies": {
-    "@emf-sapwood/core": "^0.4.0",
-    "@emf-sapwood/signals": "^0.4.0"
+    "@emf-sapwood/core": "^0.5.0",
+    "@emf-sapwood/signals": "^0.5.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
