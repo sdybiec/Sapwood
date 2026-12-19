@@ -19,7 +19,7 @@ Phase 3 is complete; see [phase-3.md](phase-3.md). This table tracks what phase 
 | Model Hub adapter: the runtime registered as a Model Hub model service (get, edit by command, subscribe, validate, undo, redo, save) | `modelhub` | Done | `SapwoodModelServiceContribution` against Model Hub 1.0.4: models held as emfjson, loaded and saved through Sapwood storage and formats, edits on EObjects recorded by Model Hub as JSON Patch, validation with JSON Pointer paths; tested on `ModelHubImpl` (ADR 0055) |
 | Partitioning with Tessera: partition metadata tells the runtime which resource to fetch; cross-partition proxies resolved on demand | `storage` | Done | `TesseraStore`: reads a Tessera store, loading partitions as they are reached and reading through committed journals; read only. Stores written by Tessera 2.5.0 in the Java harness (`basic`, `moved`, `journal`) read as Tessera and plain Java EMF read them. Benchmark in CI: 1,002,101 objects, 0.10% loaded to reach a deep object (ADR 0056) |
 | npm release: package metadata, build output, provenance, a release workflow, the public API reviewed for semver | all | Done | 0.1.0 (eight packages), 0.2.0 (eleven, adding `signals`, `react` and `modelhub`) and 0.3.0 (twelve, adding `jsonforms`; `CHANGELOG.md`) published on 2026-12-18, 0.4.0 (the same twelve) on 2026-12-19, and 0.5.0 (the same twelve) the same day, under `@emf-sapwood`: one version for all packages, `scripts/release/check-packages.mjs` in CI, and `npm-publish.yml` with trusted publishing and provenance (ADR 0051, `RELEASING.md`). A new project installs all twelve at 0.3.0, imports each, edits a model through a JSON Forms schema and undoes it, and runs `sapwood-codegen`; every one carries a provenance attestation, and `npm audit signatures` verifies their registry signatures. The public API was reviewed (ADR 0058): internal members are stripped from the published types, and each package's API is in a report under `api/` that CI checks, so every later change to it shows in review At 0.4.0, a new project installs all twelve, verifies their signatures and attestations, and uses the new `allowUpTo`, newer-document `VersionMismatch` and `MemoryURIHandler.list`. At 0.5.0, ten of them (all but `modelhub` and `react`, which need peer dependencies) install in a new project with verified signatures and attestations, and `PROTOCOL_VERSION`, `EClass.eGroupOf` and the generated `allowUpToNewestVersion` are there. |
-| Adoption by a first project | — | Partly | Bindery adopts the runtime first, then Vellum (decided); Vellum uses the core, not the sync add-on (ADR 0049). Bindery's browser engines run on the published packages: `web/` (the XMI engine) and `web-vellum/` (the Vellum engine) depend on `@emf-sapwood/core`, `edit`, `storage` and `xmi` at 0.2.0, and Bindery's CI runs their tests (Bindery main, 2026-12-18). What remains is moving to 1.0 once it is published |
+| Adoption by a first project | — | Partly | Bindery adopts the runtime first, then Vellum (decided); Vellum uses the core, not the sync add-on (ADR 0049). Bindery's browser engines run on the published packages: `web/` (the XMI engine) and `web-vellum/` (the Vellum engine) depend on `@emf-sapwood/core`, `edit`, `storage` and `xmi`, at 0.2.0 from 2026-12-18 and at 0.4.0 from 2026-12-19, with Vellum's binding, and Bindery's CI runs their tests. `web/`'s 61 tests also pass unchanged on 0.5.0 (checked against Bindery main on 2026-12-19; `web-vellum/` needs Vellum's packages built from Vellum's repository and was not run). What remains is moving to 1.0 once it is published |
 
 Carried over from phase 3:
 
@@ -32,12 +32,12 @@ Carried over from phase 3:
 ## Order of work
 
 1. Storage handlers, because Bindery, the first adopter, plugs its engines in through the same interface.
-2. The npm release setup, on a pre-1.0 version, so Bindery and Vellum can depend on published packages. Done: 0.1.0, 0.2.0 and 0.3.0 are on npm.
+2. The npm release setup, on a pre-1.0 version, so Bindery and Vellum can depend on published packages. Done: 0.1.0 to 0.5.0 are on npm.
 3. The local cache and the persisted pending queue. Done (ADR 0052).
 4. Reactive and React bindings. Done, with snapshots (ADRs 0053 and 0054).
 5. The Model Hub adapter. Done (ADR 0055).
 6. Partitioning with Tessera, with its benchmark. Done (ADR 0056).
-7. The 1.0 release, once the first project has adopted it. Held (December 2026) until Bindery runs on 0.3.0 in real use, so what that turns up can still change the API before semver applies.
+7. The 1.0 release, once the first project has adopted it. Held (December 2026) until Bindery runs on a 0.x release in real use (it is on 0.4.0), so what that turns up can still change the API before semver applies.
 
 ## Decisions waiting
 
@@ -48,4 +48,4 @@ From the specification's open questions:
 - **Bindery engines in the browser**: decided (December 2026). Sapwood follows Bindery's browser specification: an XMI engine on the core, `@emf-sapwood/xmi` and the storage handlers, and a Vellum engine through `@vellum/sapwood`; no EMFStore or CDO engine in 1.0. Bindery may serve picked files with `LocalFileHandler` (ADR 0060).
 - **Partitioning target**: decided (December 2026). Confirmed as written: open a 1-million-object model by loading under 5% of it, checked by a benchmark in CI (ADR 0056).
 - **Beyond React**: decided (December 2026). 1.0 adds JSON Forms, in `@emf-sapwood/jsonforms` (ADR 0061); other frameworks use `featureSignal`; GLSP and Langium come after 1.0.
-- **When to release 1.0**: decided (December 2026). Not yet: 0.x releases continue until Bindery runs on 0.3.0 in real use.
+- **When to release 1.0**: decided (December 2026). Not yet: 0.x releases continue until Bindery runs on a 0.x release in real use; it moved to 0.4.0 on 2026-12-19.
