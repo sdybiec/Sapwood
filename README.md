@@ -9,7 +9,7 @@
 
 Sapwood makes EMF a cross-platform modeling architecture rather than a Java-specific runtime dependency. Ecore defines the model, a portable protocol defines changes, and Java and TypeScript provide interoperable implementations of the required semantics. That keeps most of EMF's value while opening it to browser-based, mobile and offline-first applications.
 
-> **Status:** phase 4 (add-ons and release), in progress; the phase 3 gate (editing and the reference server) passed in December 2026. Sapwood for Java 0.1.0 is on Maven Central (`com.humanfactor.sapwood:sapwood-java`); Sapwood for TypeScript 0.4.0 is on npm (`@emf-sapwood/core` and eleven add-ons; see [`CHANGELOG.md`](CHANGELOG.md)). The specification is in [`docs/spec/sapwood-spec.md`](docs/spec/sapwood-spec.md).
+> **Status:** phase 4 (add-ons and release), in progress; the phase 3 gate (editing and the reference server) passed in December 2026. Sapwood for Java 0.1.0 is on Maven Central (`com.humanfactor.sapwood:sapwood-java`); Sapwood for TypeScript 0.5.0 is on npm (`@emf-sapwood/core` and eleven add-ons; see [`CHANGELOG.md`](CHANGELOG.md)). The specification is in [`docs/spec/sapwood-spec.md`](docs/spec/sapwood-spec.md).
 
 ## The three layers
 
