@@ -25,6 +25,8 @@ export class PackageRegistry {
   readonly #packages = new Map<string, EPackage>();
   /** The namespace URI of the version required, per family. */
   readonly #required = new Map<string, string>();
+  /** The namespace URI of the newest version allowed, per family. */
+  readonly #allowed = new Map<string, string>();
   readonly #parent: PackageRegistry | null;
 
   constructor(parent: PackageRegistry | null = null) {
@@ -82,6 +84,30 @@ export class PackageRegistry {
       return null;
     }
     return this.#required.get(family) ?? this.#parent?.requiredVersion(nsURI) ?? null;
+  }
+
+  /**
+   * Declares that the application works with documents of a package's family up to the version
+   * of `nsURI`, as an application built on generated classes works only with the version it was
+   * generated from. `Resource.load` then refuses a newer document with a `VersionMismatch`, even
+   * when the newer version is registered, unless it is loaded with `readOnlyNewerVersions`. A
+   * registry's own limit wins over its parent's.
+   */
+  allowUpTo(nsURI: string): void {
+    const versioned = versionOf(nsURI);
+    if (versioned === null) {
+      throw illegalArgument(`'${nsURI}' names no version`);
+    }
+    this.#allowed.set(versioned.family, nsURI);
+  }
+
+  /** The namespace URI of the newest version allowed for the family of `nsURI`, if any. */
+  newestAllowed(nsURI: string): string | null {
+    const family = versionOf(nsURI)?.family ?? null;
+    if (family === null) {
+      return null;
+    }
+    return this.#allowed.get(family) ?? this.#parent?.newestAllowed(nsURI) ?? null;
   }
 
   /**

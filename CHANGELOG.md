@@ -8,6 +8,7 @@ Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one 
 
 - **`@emf-sapwood/core`**: `URIHandler` gains an optional `list(folder)`, the URIs of the files stored directly in a folder, sorted. `MemoryURIHandler` lists. ADR 0064.
 - **`@emf-sapwood/storage`**: `OPFSURIHandler` and `IndexedDBURIHandler` list a folder. `HttpURIHandler` doesn't: a web server has no standard way to list one.
+- **`@emf-sapwood/core`**: newer documents are checked as older ones are. `PackageRegistry.allowUpTo(nsURI)` declares the newest version of a family an application works with; `Resource.load` refuses a newer document, or one newer than every registered version, with a `VersionMismatch` whose new `direction` is `"newer"`, and the `readOnlyNewerVersions` option reads it read-only when its version is registered. ADR 0066.
 
 ### Fixed
 

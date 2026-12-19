@@ -34,8 +34,11 @@ function catalogAt(nsURI: string): EPackage {
   return loadTree(JSON.parse(source.replaceAll(V1, nsURI)) as TreeNode, new PackageRegistry(globalRegistry));
 }
 
+const V3 = "http://sapwood.example/conformance/catalog/3.0.0";
 const v1 = catalogAt(V1);
 const v2 = catalogAt(V2);
+/** Written by a newer application only; the reading resource sets never register it. */
+const v3 = catalogAt(V3);
 
 /** A resource set that knows both versions and requires the given one, with a stored document at `nsURI`'s version. */
 async function setUp(required: string, documentAt: EPackage) {
@@ -176,5 +179,88 @@ describe("emfJsonFormat.rootNsURI", () => {
     expect(read(`{"text":"\\"eClass\\": \\"x#y\\"","eClass":"${V1}#//Note"}`)).toBe(V1);
     expect(read(`{"size": 3}`)).toBeNull();
     expect(read(`{"eClass":"Box"}`)).toBeNull();
+  });
+});
+
+describe("newer documents", () => {
+  /** The mismatch a load rejects with, or null when it loads. */
+  async function refusal(load: Promise<void>): Promise<VersionMismatch | null> {
+    return load.then(
+      () => null,
+      (e: unknown) => e as VersionMismatch,
+    );
+  }
+
+  it("records the newest version allowed per family, a registry's own winning over its parent's", () => {
+    const parent = new PackageRegistry();
+    parent.allowUpTo(V1);
+    const registry = new PackageRegistry(parent);
+    expect(registry.newestAllowed(V2)).toBe(V1);
+    registry.allowUpTo(V2);
+    expect(registry.newestAllowed(V1)).toBe(V2);
+    expect(parent.newestAllowed(V2)).toBe(V1);
+    expect(registry.newestAllowed("http://www.eclipse.org/emf/2002/Ecore")).toBeNull();
+    expect(() => registry.allowUpTo("http://www.eclipse.org/emf/2002/Ecore")).toThrow(SapwoodError);
+  });
+
+  it("refuses a document newer than the newest version allowed, before reading it", async () => {
+    const { set, resource } = await setUp(V1, v2);
+    set.packageRegistry.allowUpTo(V1);
+    const error = await refusal(resource.load());
+    expect(error).toBeInstanceOf(VersionMismatch);
+    expect(error?.kind).toBe("VersionMismatch");
+    expect(error?.direction).toBe("newer");
+    expect(error?.found).toBe(V2);
+    expect(error?.required).toBe(V1);
+    expect(error?.message).toContain("newer than");
+    expect(resource.isLoaded).toBe(false);
+    expect(resource.contents.size).toBe(0);
+  });
+
+  it("reads a newer document read-only against its own version with readOnlyNewerVersions", async () => {
+    const { set, resource } = await setUp(V1, v2);
+    set.packageRegistry.allowUpTo(V1);
+    expect(await refusal(resource.load({ readOnlyOlderVersions: true }))).toBeInstanceOf(VersionMismatch);
+    await resource.load({ readOnlyNewerVersions: true });
+    expect(resource.isLoaded).toBe(true);
+    expect(resource.isReadOnly).toBe(true);
+    const box = resource.contents.get(0);
+    expect(box.eClass().ePackage).toBe(v2);
+    expect(box.eGet("size")).toBe(3);
+    expect(() => box.eSet("size", 4)).toThrow(SapwoodError);
+    const note = (box.eGet("items") as EList<EObject>).get(0);
+    expect(() => note.eSet("text", "x")).toThrow(SapwoodError);
+    expect(() => resource.contents.clear()).toThrow(SapwoodError);
+
+    resource.unload();
+    expect(resource.isReadOnly).toBe(false);
+  });
+
+  it("does not read an older document read-only with readOnlyNewerVersions", async () => {
+    const { set, resource } = await setUp(V2, v1);
+    set.packageRegistry.allowUpTo(V2);
+    const error = await refusal(resource.load({ readOnlyNewerVersions: true }));
+    expect(error?.direction).toBe("older");
+    expect(resource.isLoaded).toBe(false);
+  });
+
+  it("refuses a document newer than every registered version, whatever the options", async () => {
+    const { resource } = await setUp(V1, v3);
+    const error = await refusal(resource.load({ readOnlyNewerVersions: true, readOnlyOlderVersions: true }));
+    expect(error).toBeInstanceOf(VersionMismatch);
+    expect(error?.direction).toBe("newer");
+    expect(error?.found).toBe(V3);
+    expect(error?.required).toBe(V2);
+    expect(resource.isLoaded).toBe(false);
+  });
+
+  it("loads a document at the newest version allowed, or newer when no limit is declared", async () => {
+    const atLimit = await setUp(V1, v2);
+    atLimit.set.packageRegistry.allowUpTo(V2);
+    await atLimit.resource.load();
+    expect(atLimit.resource.isReadOnly).toBe(false);
+    const noLimit = await setUp(V1, v2);
+    await noLimit.resource.load();
+    expect(noLimit.resource.isReadOnly).toBe(false);
   });
 });

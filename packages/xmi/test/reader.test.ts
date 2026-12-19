@@ -10,6 +10,7 @@ import {
   ResourceSet,
   SapwoodError,
   URI,
+  VersionMismatch,
   type EClass,
   type EList,
   type Resource,
@@ -215,5 +216,25 @@ describe("rootNsURI", () => {
     await resource.load({ readOnlyOlderVersions: true });
     expect(resource.isReadOnly).toBe(true);
     expect(resource.contents.get(0).eClass()).toBe(eClass("Box"));
+  });
+
+  it("lets Resource.load refuse an XMI document newer than every registered version", async () => {
+    const store = new MemoryURIHandler();
+    const set = new ResourceSet();
+    set.packageRegistry.register(catalog);
+    set.uriConverter.handlers.push(store);
+    set.resourceFormats.register("xmi", xmiFormat);
+    const newer = "http://sapwood.example/conformance/catalog/2.0.0";
+    await store.write("mem:/new.xmi", bytes(`<?xml version="1.0" encoding="UTF-8"?>\n<catalog:Box xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:catalog="${newer}"/>`));
+    const resource = set.createResource("mem:/new.xmi");
+    const error = await resource.load({ readOnlyNewerVersions: true }).then(
+      () => null,
+      (e: unknown) => e as VersionMismatch,
+    );
+    expect(error).toBeInstanceOf(VersionMismatch);
+    expect(error?.direction).toBe("newer");
+    expect(error?.found).toBe(newer);
+    expect(error?.required).toBe(V1);
+    expect(resource.isLoaded).toBe(false);
   });
 });

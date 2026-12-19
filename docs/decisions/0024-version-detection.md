@@ -18,6 +18,6 @@ The specification follows Cambium's identity rule: a root nsURI of the form `htt
 
 - Only the first root is checked. A document whose roots come from several families is checked by the first one's.
 - A document loaded on demand while resolving a proxy is refused like any failed load: the resource counts as loaded, with the mismatch in its `errors` (ADR 0020).
-- A document newer than any registered version fails as an unknown package, as before. What an application built on generated classes does with a newer document is still an open question in the specification.
+- A document newer than any registered version fails as an unknown package, as before. What an application built on generated classes does with a newer document is still an open question in the specification. Superseded by ADR 0066: newer documents are refused with a typed `VersionMismatch`, or read read-only with `readOnlyNewerVersions`.
 - `ErrorKind` gains `"VersionMismatch"`, which no conformance trace uses.
 - The message for writing a frozen object now names both causes: a registered package or a read-only resource.

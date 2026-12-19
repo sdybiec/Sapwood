@@ -320,6 +320,11 @@ The runtime detects which metamodel version a document uses and never migrates a
 - If that version is older than the one the application requires, `load` fails with a typed `VersionMismatch` error carrying both versions. It never half-loads a document.
 - With the `readOnlyOlderVersions` option, the runtime instead loads the document against its own metamodel version as a dynamic model, read-only, so an offline client can still view it.
 
+### Detecting a newer document
+
+- An application declares the newest version of a family it works with (`allowUpTo`), as one built on generated classes works only with the version it was generated from. A newer document is refused with a typed `VersionMismatch` before it is read, as is one newer than every version the application has registered.
+- With the `readOnlyNewerVersions` option, a document newer than the version allowed is loaded against its own metamodel version as a dynamic model, read-only, when that version is registered; the application fetches it from the server by nsURI first. The core fetches nothing (ADR 0066).
+
 ### Upgrading through Cambium
 
 1. The client sends the document, or its URI if the server holds it, with a target version (default: latest).
@@ -340,7 +345,7 @@ The runtime detects which metamodel version a document uses and never migrates a
 - Published versions never change. A metamodel change means a new version, a new nsURI and a new Cambium migrator.
 - The manifest's format is in ADR 0042, agreed with Cambium, whose `emodel:write-manifest` goal writes it on every build of a model project.
 - The server also serves metamodels at runtime, by nsURI (metamodel and hash) and by model evolution (the evolution manifest), backed by Cambium's evolution registry. Generic tools working with dynamic models fetch them on demand and cache them.
-- Applications built on generated classes cannot adopt a new version at runtime; they need a release with the new npm package. Until then they open newer documents read-only or not at all (see Open questions).
+- Applications built on generated classes cannot adopt a new version at runtime; they need a release with the new npm package. Until then they open newer documents read-only or not at all (see Detecting a newer document).
 
 ### Version handshake when syncing
 
@@ -417,7 +422,7 @@ Recorded traces let the TypeScript suite run in CI without a JVM. The reference 
 | XMI and emfjson | Byte-for-byte round trip of Java-written files; multiple roots; `href`; annotations |
 | Proxies | Unloaded reference; resolve on demand; unresolvable reference survives save |
 | Change model | Record, reverse, apply on the other runtime, compare |
-| Versions and migration | Version detected from nsURI; older document refused or opened read-only; Cambium upgrade round trip keeps IDs and `href`s; hash mismatch rejected |
+| Versions and migration | Version detected from nsURI; older or newer document refused or opened read-only; Cambium upgrade round trip keeps IDs and `href`s; hash mismatch rejected |
 | Sync | Concurrent non-overlapping edits merge; overlapping edits reject and rebase; pending changes replayed after an upgrade |
 
 Sources for scenarios: Java EMF's own JUnit tests, the defects found in the ecore.js review, and bugs found in use.
@@ -445,7 +450,7 @@ The runtime ships as small, dependency-free ES modules under EPL-2.0, with perfo
 
 TypeScript in strict mode, ES2022 target, ESM only. The public API follows semantic versioning from 1.0; anything not exported from a package's index, or tagged `@internal`, is internal, and each package's API is kept in a report that CI checks (ADR 0058). `core` has no runtime dependencies.
 
-### Performance budgets (proposed, to confirm by benchmark)
+### Performance budgets
 
 Measured in ADR 0062.
 
@@ -482,7 +487,7 @@ The first two decisions shape phase 1 and should be settled before work starts.
 - [x] **First consuming project**: decided (December 2026). Bindery adopts the runtime first, on the core, XMI, emfjson and generated classes. Vellum uses the core and syncs through Vellum, not through the sync add-on, which has no first adopter yet (ADR 0049).
 - [ ] **Protocol split**: when to move the Sapwood Protocol into its own specification, and whether its schema is versioned separately from the implementations.
 - [ ] **Next platform**: after TypeScript, is the third implementation Swift, Kotlin, or Kotlin Multiplatform covering both mobile platforms?
-- [ ] **Newer documents in older apps**: when an app built on generated classes meets a document newer than its metamodel, does it open it read-only as a dynamic model, or refuse it?
+- [x] **Newer documents in older apps**: decided (December 2026). Refused by default with a typed `VersionMismatch`; with an opt-in, opened read-only as a dynamic model when the newer metamodel is registered (ADR 0066).
 - [x] **Metamodel export**: decided (December 2026). Cambium's build exports a plain evolution manifest (model versions in order, each with its packages' `.ecore`, nsURI and hash), and the TypeScript generator reads it to build one npm package per model evolution. Neither side depends on the other's internal format (see Sharing metamodels).
 - [x] **Reference server scope**: decided (December 2026). A minimal standalone server for the conformance suite; EMF.cloud is met by the later Model Hub adapter, not by running the suite against its Java Model Server (ADR 0034).
 - [x] **Package boundaries**: decided (December 2026). The editing domain is a separate package, `@emf-sapwood/edit`, as drafted here (ADR 0029, ADR 0034).
