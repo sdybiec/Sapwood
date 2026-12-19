@@ -303,8 +303,9 @@ export class EClass extends EClassifier {
 
   /**
    * The feature map a feature of this class belongs to, or null. A feature belongs to a map when
-   * its extended metadata names the map as its `group`: its values are then entries of the map.
-   * @internal
+   * its extended metadata names the map as its `group`, or when it is an element feature of a
+   * class of kind "mixed" ({@link eMixedFeature}): its values are then entries of the map, which
+   * stores them, and a change to it is also announced by the map (ADR 0018).
    */
   eGroupOf(feature: EStructuralFeature): EStructuralFeature | null {
     const groups = this.#computed().groups;

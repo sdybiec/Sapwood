@@ -167,6 +167,7 @@ export class EClass extends EClassifier {
     get eAttributes(): readonly EAttribute[];
     // (undocumented)
     protected eDerivedGet(id: number, feature: EStructuralFeature): unknown;
+    eGroupOf(feature: EStructuralFeature): EStructuralFeature | null;
     // (undocumented)
     get eIDAttribute(): EAttribute | null;
     // (undocumented)

@@ -7,6 +7,7 @@ Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one 
 ### Added
 
 - **`@emf-sapwood/codegen`**: the generated evolution module (`versions.ts`) gains `allowUpToNewestVersion(registry, { requireNewest })`, which declares the newest model version as the newest an application works with, and on request as the version it requires, so an application built on generated classes refuses newer documents with one call. ADR 0066.
+- **`@emf-sapwood/core`**: `EClass.eGroupOf(feature)`, the feature map a feature of the class belongs to, is public. It was internal from 0.3.0, but code outside Sapwood that records or syncs changes, such as Vellum's binding, needs it to tell a feature-map member, which the map stores, from a feature stored on the object.
 
 ## 0.4.0 (2026-12-19)
 
