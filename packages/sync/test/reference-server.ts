@@ -1,6 +1,7 @@
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { checkMessage, messageViolation } from "./protocol-schema.js";
 import { LIBRARY_ECORE } from "./support.js";
 
 /*
@@ -71,9 +72,27 @@ export async function startServer(metamodels: readonly string[] = [LIBRARY_ECORE
   return { port, output: () => log, threadDump, stop: () => child.kill() };
 }
 
-/** Opens a WebSocket to the server. */
+/**
+ * What the server sent over sockets from {@link openSocket} that breaks the protocol's schema.
+ * Tests that talk to the server check it is empty after each test; what a test sends is checked as
+ * it is sent.
+ */
+export const serverViolations: string[] = [];
+
+/** Opens a WebSocket to the server, checking every message both ways against the protocol's schema. */
 export async function openSocket(port: number): Promise<WebSocket> {
   const socket = new WebSocket(`ws://localhost:${port}/`);
+  const send = socket.send.bind(socket);
+  socket.send = (data) => {
+    checkMessage(String(data));
+    send(data);
+  };
+  socket.addEventListener("message", (event) => {
+    const violation = messageViolation(JSON.parse(String(event.data)));
+    if (violation !== null) {
+      serverViolations.push(violation);
+    }
+  });
   await new Promise<void>((resolve, reject) => {
     socket.addEventListener("open", () => resolve());
     socket.addEventListener("error", () => reject(new Error("cannot connect to the server")));

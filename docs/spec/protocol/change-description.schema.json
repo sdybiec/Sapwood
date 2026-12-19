@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sapwood.dev/protocol/0.1/change-description.schema.json",
+  "title": "The Sapwood Protocol 0.1: a change description as emfjson",
+  "description": "A Java EMF ChangeDescription (http://www.eclipse.org/emf/2003/Change) written as emfjson (ADR 0022). Objects in objectsToAttach are model objects of any metamodel and are not constrained here beyond carrying an eClass. With emfjson's ID option, as the protocol sends changes, every object carries \"@id\": its ID, or null when it has none.",
+  "type": "object",
+  "required": [
+    "eClass"
+  ],
+  "properties": {
+    "eClass": {
+      "const": "http://www.eclipse.org/emf/2003/Change#//ChangeDescription"
+    },
+    "@id": {
+      "$ref": "#/$defs/id"
+    },
+    "objectChanges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/objectChange"
+      }
+    },
+    "objectsToAttach": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/modelObject"
+      }
+    },
+    "resourceChanges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resourceChange"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "reference": {
+      "description": "An emfjson reference to an object, in a resource or among objectsToAttach.",
+      "type": "object",
+      "required": [
+        "$ref"
+      ],
+      "properties": {
+        "$ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "eClass": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "modelObject": {
+      "type": "object",
+      "properties": {
+        "eClass": {
+          "type": "string"
+        },
+        "@id": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "objectChange": {
+      "type": "object",
+      "required": [
+        "key"
+      ],
+      "properties": {
+        "@id": {
+          "$ref": "#/$defs/id"
+        },
+        "key": {
+          "$ref": "#/$defs/reference"
+        },
+        "value": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/featureChange"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "featureChange": {
+      "type": "object",
+      "required": [
+        "featureName"
+      ],
+      "properties": {
+        "@id": {
+          "$ref": "#/$defs/id"
+        },
+        "featureName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataValue": {
+          "type": "string"
+        },
+        "set": {
+          "const": false
+        },
+        "referenceValue": {
+          "$ref": "#/$defs/reference"
+        },
+        "listChanges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/listChange"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "listChange": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "REMOVE",
+            "MOVE"
+          ]
+        },
+        "index": {
+          "type": "integer",
+          "minimum": -1
+        },
+        "moveToIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dataValues": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "referenceValues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "resourceChange": {
+      "type": "object",
+      "required": [
+        "resourceURI"
+      ],
+      "properties": {
+        "@id": {
+          "$ref": "#/$defs/id"
+        },
+        "resourceURI": {
+          "type": "string"
+        },
+        "listChanges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/listChange"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "id": {
+      "description": "emfjson's ID option: the object's ID, or null when it has none.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

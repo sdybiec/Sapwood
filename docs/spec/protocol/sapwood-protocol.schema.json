@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sapwood.dev/protocol/0.1/sapwood-protocol.schema.json",
+  "title": "The Sapwood Protocol 0.1: session messages",
+  "description": "One JSON object per WebSocket frame. The prose is in docs/spec/sapwood-protocol.md; where the two disagree, the prose wins and this schema is fixed.",
+  "oneOf": [
+    { "$ref": "#/$defs/clientMessage" },
+    { "$ref": "#/$defs/serverMessage" }
+  ],
+  "$defs": {
+    "clientMessage": {
+      "oneOf": [
+        { "$ref": "#/$defs/open" },
+        { "$ref": "#/$defs/change" },
+        { "$ref": "#/$defs/close" },
+        { "$ref": "#/$defs/upgrade" }
+      ]
+    },
+    "serverMessage": {
+      "oneOf": [
+        { "$ref": "#/$defs/snapshot" },
+        { "$ref": "#/$defs/delta" },
+        { "$ref": "#/$defs/ack" },
+        { "$ref": "#/$defs/reject" },
+        { "$ref": "#/$defs/remote" },
+        { "$ref": "#/$defs/upgradeRequired" },
+        { "$ref": "#/$defs/upgraded" },
+        { "$ref": "#/$defs/error" }
+      ]
+    },
+    "uri": { "type": "string", "minLength": 1 },
+    "version": { "type": "integer", "minimum": 0 },
+    "protocolVersion": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+    "document": {
+      "description": "A resource's contents as emfjson: one root object, or an array of roots.",
+      "type": ["object", "array"]
+    },
+    "open": {
+      "type": "object",
+      "required": ["type", "uri", "protocol"],
+      "properties": {
+        "type": { "const": "open" },
+        "uri": { "$ref": "#/$defs/uri" },
+        "protocol": { "$ref": "#/$defs/protocolVersion" },
+        "version": { "$ref": "#/$defs/version" },
+        "nsURI": { "type": "string" },
+        "hash": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "change": {
+      "type": "object",
+      "required": ["type", "uri", "transaction", "base", "change"],
+      "properties": {
+        "type": { "const": "change" },
+        "uri": { "$ref": "#/$defs/uri" },
+        "transaction": { "type": "string", "minLength": 1 },
+        "base": { "$ref": "#/$defs/version" },
+        "change": { "$ref": "change-description.schema.json" }
+      },
+      "additionalProperties": false
+    },
+    "close": {
+      "type": "object",
+      "required": ["type", "uri"],
+      "properties": {
+        "type": { "const": "close" },
+        "uri": { "$ref": "#/$defs/uri" }
+      },
+      "additionalProperties": false
+    },
+    "upgrade": {
+      "type": "object",
+      "required": ["type", "uri"],
+      "properties": {
+        "type": { "const": "upgrade" },
+        "uri": { "$ref": "#/$defs/uri" },
+        "target": { "type": "string" },
+        "document": { "$ref": "#/$defs/document" }
+      },
+      "additionalProperties": false
+    },
+    "snapshot": {
+      "type": "object",
+      "required": ["type", "uri", "version", "document"],
+      "properties": {
+        "type": { "const": "snapshot" },
+        "uri": { "$ref": "#/$defs/uri" },
+        "version": { "$ref": "#/$defs/version" },
+        "document": { "$ref": "#/$defs/document" }
+      },
+      "additionalProperties": false
+    },
+    "delta": {
+      "type": "object",
+      "required": ["type", "uri", "version", "changes"],
+      "properties": {
+        "type": { "const": "delta" },
+        "uri": { "$ref": "#/$defs/uri" },
+        "version": { "$ref": "#/$defs/version" },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["version", "change"],
+            "properties": {
+              "version": { "$ref": "#/$defs/version" },
+              "change": { "$ref": "change-description.schema.json" },
+              "transaction": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ack": {
+      "type": "object",
+      "required": ["type", "uri", "transaction", "version"],
+      "properties": {
+        "type": { "const": "ack" },
+        "uri": { "$ref": "#/$defs/uri" },
+        "transaction": { "type": "string" },
+        "version": { "$ref": "#/$defs/version" }
+      },
+      "additionalProperties": false
+    },
+    "reject": {
+      "type": "object",
+      "required": ["type", "uri", "transaction", "reason", "diagnostics"],
+      "properties": {
+        "type": { "const": "reject" },
+        "uri": { "$ref": "#/$defs/uri" },
+        "transaction": { "type": "string" },
+        "reason": { "enum": ["conflict", "validation", "permission"] },
+        "diagnostics": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "remote": {
+      "type": "object",
+      "required": ["type", "uri", "version", "change", "author"],
+      "properties": {
+        "type": { "const": "remote" },
+        "uri": { "$ref": "#/$defs/uri" },
+        "version": { "$ref": "#/$defs/version" },
+        "change": { "$ref": "change-description.schema.json" },
+        "author": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "upgradeRequired": {
+      "type": "object",
+      "required": ["type", "uri", "nsURI"],
+      "properties": {
+        "type": { "const": "upgrade-required" },
+        "uri": { "$ref": "#/$defs/uri" },
+        "nsURI": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "upgraded": {
+      "type": "object",
+      "required": ["type", "uri", "nsURI", "document", "report"],
+      "properties": {
+        "type": { "const": "upgraded" },
+        "uri": { "$ref": "#/$defs/uri" },
+        "nsURI": { "type": "string" },
+        "version": { "$ref": "#/$defs/version" },
+        "document": { "$ref": "#/$defs/document" },
+        "report": {
+          "type": "object",
+          "required": ["steps", "problems"],
+          "properties": {
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["from", "to"],
+                "properties": { "from": { "type": "string" }, "to": { "type": "string" } },
+                "additionalProperties": false
+              }
+            },
+            "problems": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["severity", "message"],
+                "properties": { "severity": { "enum": ["error", "warning"] }, "message": { "type": "string" } },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "required": ["type", "message"],
+      "properties": {
+        "type": { "const": "error" },
+        "message": { "type": "string" },
+        "uri": { "$ref": "#/$defs/uri" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

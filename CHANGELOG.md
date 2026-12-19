@@ -4,6 +4,12 @@ Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one 
 
 ## Unreleased
 
+The Sapwood Protocol has its own specification, `docs/spec/sapwood-protocol.md`, with a JSON Schema and a version of its own, 0.1.0 (ADR 0067).
+
+### Changed
+
+- **`@emf-sapwood/sync`**: every `open` carries the protocol version the client speaks, exported as `PROTOCOL_VERSION`. The reference server now refuses an `open` without one, so a client from 0.4.0 or earlier cannot open resources on a server from this release. ADR 0067.
+
 ### Added
 
 - **`@emf-sapwood/codegen`**: the generated evolution module (`versions.ts`) gains `allowUpToNewestVersion(registry, { requireNewest })`, which declares the newest model version as the newest an application works with, and on request as the version it requires, so an application built on generated classes refuses newer documents with one call. ADR 0066.

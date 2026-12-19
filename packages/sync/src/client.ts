@@ -17,7 +17,7 @@ import {
   type ResourceSet,
 } from "@emf-sapwood/core";
 import type { CachedCommand, CachedResource, SyncCache } from "./cache.js";
-import type { ClientMessage, RejectReason, ServerMessage, Transport, UpgradeReport } from "./protocol.js";
+import { PROTOCOL_VERSION, type ClientMessage, type RejectReason, type ServerMessage, type Transport, type UpgradeReport } from "./protocol.js";
 
 /**
  * Why a command left the pending queue without reaching the server. `unconfirmed`: it was on its
@@ -276,13 +276,14 @@ export class SyncClient {
    */
   internalOpen(uri: string, nsURI: string | undefined, hash?: string, version?: number): void {
     const known = version === undefined ? {} : { version };
+    const protocol = PROTOCOL_VERSION;
     if (nsURI === undefined) {
-      this.internalSend({ type: "open", uri, ...known });
+      this.internalSend({ type: "open", uri, protocol, ...known });
       return;
     }
     const pkg = this.#resourceSet.packageRegistry.getEPackage(nsURI);
     if (hash !== undefined || pkg === null) {
-      this.internalSend({ type: "open", uri, ...known, nsURI, ...(hash === undefined ? {} : { hash }) });
+      this.internalSend({ type: "open", uri, protocol, ...known, nsURI, ...(hash === undefined ? {} : { hash }) });
       return;
     }
     let hashed = this.#hashes.get(pkg);
@@ -294,7 +295,7 @@ export class SyncClient {
     void hashed.then((ours) => {
       // Sent only over the connection it was meant for: a reconnect opens the resource again.
       if (this.#transport === transport) {
-        this.internalSend({ type: "open", uri, ...known, nsURI, hash: ours });
+        this.internalSend({ type: "open", uri, protocol, ...known, nsURI, hash: ours });
       }
     });
   }

@@ -1,12 +1,18 @@
 import type { JsonValue } from "@emf-sapwood/core";
 
 /**
- * The Sapwood Protocol's messages, as the reference server sends and reads them (ADR 0030). Each
- * is one JSON object per WebSocket frame, with a `type`; every message about a resource carries
- * its `uri`.
+ * The version of the Sapwood Protocol this client speaks, sent in every `open` (the protocol
+ * specification, ADR 0067). A server answers a version it does not speak with an `error`.
+ */
+export const PROTOCOL_VERSION = "0.1.0";
+
+/**
+ * The Sapwood Protocol's messages, as the reference server sends and reads them (ADR 0030;
+ * docs/spec/sapwood-protocol.md). Each is one JSON object per WebSocket frame, with a `type`;
+ * every message about a resource carries its `uri`.
  */
 export type ClientMessage =
-  | { type: "open"; uri: string; version?: number; nsURI?: string; hash?: string }
+  | { type: "open"; uri: string; protocol: string; version?: number; nsURI?: string; hash?: string }
   | { type: "change"; uri: string; transaction: string; base: number; change: JsonValue }
   | { type: "close"; uri: string }
   | { type: "upgrade"; uri: string; target?: string; document?: JsonValue };

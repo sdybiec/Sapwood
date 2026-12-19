@@ -106,7 +106,7 @@ class UpgradeTest {
   }
 
   static ObjectNode open(String nsURI) {
-    return MAPPER.createObjectNode().put("type", "open").put("uri", URI_).put("nsURI", nsURI);
+    return MAPPER.createObjectNode().put("type", "open").put("uri", URI_).put("protocol", ReferenceServer.PROTOCOL_VERSION).put("nsURI", nsURI);
   }
 
   static ObjectNode upgrade() {
@@ -138,7 +138,7 @@ class UpgradeTest {
     assertTrue(wrong.get("message").asText().contains("metamodel hash mismatch"), wrong.toString());
     assertEquals(URI_, wrong.get("uri").asText());
 
-    JsonNode bare = other.ask(MAPPER.createObjectNode().put("type", "open").put("uri", URI_).put("hash", hash));
+    JsonNode bare = other.ask(MAPPER.createObjectNode().put("type", "open").put("uri", URI_).put("protocol", ReferenceServer.PROTOCOL_VERSION).put("hash", hash));
     assertTrue(bare.get("message").asText().contains("needs its nsURI"), bare.toString());
   }
 

@@ -41,6 +41,7 @@ export function changeURI(uri: string): string;
 export type ClientMessage = {
     type: "open";
     uri: string;
+    protocol: string;
     version?: number;
     nsURI?: string;
     hash?: string;
@@ -111,6 +112,9 @@ export interface OpenOptions {
     hash?: string;
     nsURI?: string;
 }
+
+// @public
+export const PROTOCOL_VERSION = "0.1.0";
 
 // @public (undocumented)
 export type RejectReason = "conflict" | "validation" | "permission";

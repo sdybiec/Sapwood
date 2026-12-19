@@ -44,8 +44,8 @@ import org.java_websocket.server.WebSocketServer;
  * message the server cannot handle.
  *
  * <p>The HTTP fallback, for load and save where a WebSocket cannot be used, serves the same
- * messages on its own port ({@link #startHttp}): {@code GET /resource?uri=…[&version=n][&nsURI=…]}
- * answers as {@code open} does, without subscribing, and {@code POST /change} takes a {@code change}
+ * messages on its own port ({@link #startHttp}): {@code GET /resource?uri=…[&version=n][&nsURI=…][&protocol=…]}
+ * answers as {@code open} does, without subscribing, checking the protocol version only when it is given, and {@code POST /change} takes a {@code change}
  * message and answers with its {@code ack} or {@code reject}. A change made over HTTP is sent to
  * the WebSocket clients that have the resource open, as a {@code remote} by {@code http}.
  */
@@ -173,7 +173,32 @@ public final class ReferenceServer extends WebSocketServer {
     }
   }
 
+  /** The version of the Sapwood Protocol this server speaks (the protocol specification, ADR 0067). */
+  public static final String PROTOCOL_VERSION = "0.1.0";
+
+  /**
+   * Why a client's protocol version cannot be served, or null when it can: the same major version,
+   * and while that is 0, the same minor version, as semantic versioning makes 0.x minors breaking.
+   */
+  static String protocolMismatch(String version) {
+    if (version == null) {
+      return "an open message needs its protocol version; this server speaks " + PROTOCOL_VERSION;
+    }
+    String[] theirs = version.split("\\.");
+    String[] ours = PROTOCOL_VERSION.split("\\.");
+    boolean valid = version.matches("(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)");
+    if (!valid || !theirs[0].equals(ours[0]) || (ours[0].equals("0") && !theirs[1].equals(ours[1]))) {
+      return "unsupported protocol version " + version + "; this server speaks " + PROTOCOL_VERSION;
+    }
+    return null;
+  }
+
   private void open(WebSocket connection, String uri, JsonNode message) {
+    String mismatch = protocolMismatch(message.path("protocol").asText(null));
+    if (mismatch != null) {
+      send(connection, error(mismatch).put("uri", uri));
+      return;
+    }
     ObjectNode reply = load(uri, message);
     if (reply.path("type").asText().equals("snapshot") || reply.path("type").asText().equals("delta")) {
       subscriptions.get(connection).add(uri);
@@ -395,8 +420,11 @@ public final class ReferenceServer extends WebSocketServer {
             message.put("version", -1);
           }
         }
+        // The HTTP fallback names its protocol version when it chooses to; one it names is checked.
+        String mismatch = query.containsKey("protocol") ? protocolMismatch(query.get("protocol")) : null;
         synchronized (this) {
-          reply = uri == null ? error("a resource request needs a uri") : load(uri, message);
+          reply = uri == null ? error("a resource request needs a uri")
+              : mismatch != null ? error(mismatch).put("uri", uri) : load(uri, message);
         }
       } else if (path.equals("/change") && method.equals("POST")) {
         JsonNode message;
