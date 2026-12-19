@@ -47,18 +47,30 @@ export function versionOf(nsURI: string): VersionedNsURI | null {
 }
 
 /**
- * A document is at an older version of a metamodel than the application requires. Thrown by
- * `Resource.load` before anything is read.
+ * A document is at a version of a metamodel the application does not work with: older than the
+ * version it requires, or newer than the newest it allows or knows. Thrown by `Resource.load`
+ * before anything is read.
  */
 export class VersionMismatch extends SapwoodError {
   /** The namespace URI of the document's root. */
   readonly found: string;
-  /** The namespace URI of the version the application requires. */
+  /**
+   * The namespace URI of the version the document was checked against: the version required
+   * for an older document, the newest allowed or registered for a newer one.
+   */
   readonly required: string;
+  /** Whether the document is older or newer than `required`. */
+  readonly direction: "older" | "newer";
 
-  constructor(found: string, required: string) {
-    super("VersionMismatch", `the document is at '${found}', older than the required '${required}'`);
+  constructor(found: string, required: string, direction: "older" | "newer" = "older") {
+    super(
+      "VersionMismatch",
+      direction === "older"
+        ? `the document is at '${found}', older than the required '${required}'`
+        : `the document is at '${found}', newer than '${required}', the newest this application works with`,
+    );
     this.found = found;
     this.required = required;
+    this.direction = direction;
   }
 }

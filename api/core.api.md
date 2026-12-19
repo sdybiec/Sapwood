@@ -568,6 +568,7 @@ export function loadEmfJson(resource: Resource, document: JsonValue, options?: E
 
 // @public
 export interface LoadOptions {
+    readonly readOnlyNewerVersions?: boolean;
     readonly readOnlyOlderVersions?: boolean;
 }
 
@@ -628,9 +629,11 @@ export function packageFragment(pkg: EPackage, fragment: string): EObject | null
 // @public
 export class PackageRegistry {
     constructor(parent?: PackageRegistry | null);
+    allowUpTo(nsURI: string): void;
     getEObject(uri: string): EObject | null;
     // (undocumented)
     getEPackage(nsURI: string): EPackage | null;
+    newestAllowed(nsURI: string): string | null;
     register(pkg: EPackage): void;
     require(nsURI: string): void;
     requiredVersion(nsURI: string): string | null;
@@ -908,7 +911,8 @@ export interface VersionedNsURI {
 
 // @public
 export class VersionMismatch extends SapwoodError {
-    constructor(found: string, required: string);
+    constructor(found: string, required: string, direction?: "older" | "newer");
+    readonly direction: "older" | "newer";
     readonly found: string;
     readonly required: string;
 }

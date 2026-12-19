@@ -249,7 +249,7 @@ class ReferenceServerTest {
 
   @Test
   void sendsAFrameWhoseRequestToWriteWasLost() throws Exception {
-    // The state Java-WebSocket 1.6.0's race leaves (ADR 0064): a frame waits in a connection's
+    // The state Java-WebSocket 1.6.0's race leaves (ADR 0065): a frame waits in a connection's
     // outgoing queue while its selection key waits only to read. The server's watchdog sends it.
     Client a = new Client();
     a.open(null);

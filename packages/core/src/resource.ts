@@ -45,6 +45,13 @@ export interface LoadOptions {
    * which must be registered, instead of refusing it.
    */
   readonly readOnlyOlderVersions?: boolean;
+  /**
+   * Reads a document newer than the newest version allowed ({@link PackageRegistry.allowUpTo})
+   * as a read-only model of its own version, instead of refusing it. Its version must be
+   * registered, for example after fetching its metamodel from the server by namespace URI;
+   * a document at an unregistered newer version is refused all the same.
+   */
+  readonly readOnlyNewerVersions?: boolean;
 }
 
 /** Feature ID of a resource's URI in its notifications, as in Java EMF. */
@@ -540,10 +547,15 @@ export class Resource {
    * when nothing serves or holds the URI, leaving the resource as it was, or when the format
    * refuses the stored document, in which case the resource counts as loaded.
    *
-   * Before reading, the version of the document's root package is checked against the version
-   * the package registry requires for its family ({@link PackageRegistry.require}). An older
-   * document is refused with a `VersionMismatch` and the resource stays not loaded, or, with
-   * `readOnlyOlderVersions`, is read against its own version and made read-only.
+   * Before reading, the version of the document's root package is checked against the package
+   * registry, and a mismatch leaves the resource not loaded:
+   * - a document older than the version required for its family ({@link PackageRegistry.require})
+   *   is refused with a `VersionMismatch`, or, with `readOnlyOlderVersions`, read against its own
+   *   version and made read-only;
+   * - a document newer than the newest version allowed ({@link PackageRegistry.allowUpTo}) is
+   *   refused, or, with `readOnlyNewerVersions` and its version registered, read read-only;
+   * - a document newer than every registered version of its family is refused, as there is no
+   *   metamodel to read it with.
    */
   async load(options: LoadOptions = {}): Promise<void> {
     if (this.#loaded) {
@@ -569,13 +581,13 @@ export class Resource {
     }
     const contentType = stored.contentType ?? null;
     const format = this.#format(contentType);
-    const older = this.#olderVersion(format, stored.contents);
-    if (older !== null && options.readOnlyOlderVersions !== true) {
-      throw older;
+    const mismatch = this.#versionMismatch(format, stored.contents);
+    if (mismatch !== null && !mismatch.readOnly(options)) {
+      throw mismatch.error;
     }
     this.contentType = contentType;
     format.read(this, stored.contents);
-    if (older !== null) {
+    if (mismatch !== null) {
       this.#readOnly = true;
       for (const root of this.#contents) {
         internalSetFrozen(root as BasicEObject);
@@ -587,8 +599,9 @@ export class Resource {
   }
 
   /**
-   * A resource read from a document older than the version required, with the
-   * `readOnlyOlderVersions` load option. Its contents and objects cannot be changed.
+   * A resource read from a document at a version the application does not work with, with the
+   * `readOnlyOlderVersions` or `readOnlyNewerVersions` load option. Its contents and objects
+   * cannot be changed.
    */
   get isReadOnly(): boolean {
     return this.#readOnly;
@@ -596,17 +609,40 @@ export class Resource {
 
   #readOnly = false;
 
-  /** The mismatch when the stored document is older than the version its family requires. */
-  #olderVersion(format: ResourceFormat, contents: Uint8Array): VersionMismatch | null {
+  /**
+   * The mismatch, if any, between the stored document's version and the versions the package
+   * registry requires, allows and holds for its family, with whether a load option lets it be
+   * read read-only.
+   */
+  #versionMismatch(
+    format: ResourceFormat,
+    contents: Uint8Array,
+  ): { error: VersionMismatch; readOnly: (options: LoadOptions) => boolean } | null {
     const found = format.rootNsURI?.(contents) ?? null;
-    const registry = this.#resourceSet?.packageRegistry ?? globalRegistry;
-    const required = found === null ? null : registry.requiredVersion(found);
-    if (found === null || required === null) {
+    const at = found === null ? null : versionOf(found);
+    if (found === null || at === null) {
       return null;
     }
-    const a = versionOf(found);
-    const b = versionOf(required);
-    return a !== null && b !== null && compareVersions(a.version, b.version) < 0 ? new VersionMismatch(found, required) : null;
+    const registry = this.#resourceSet?.packageRegistry ?? globalRegistry;
+    const compare = (other: string): number | null => {
+      const version = versionOf(other)?.version;
+      return version === undefined ? null : compareVersions(at.version, version);
+    };
+    const required = registry.requiredVersion(found);
+    if (required !== null && (compare(required) ?? 0) < 0) {
+      return { error: new VersionMismatch(found, required), readOnly: (o) => o.readOnlyOlderVersions === true };
+    }
+    const known = registry.versions(found);
+    const newest = known.length === 0 ? null : (known[known.length - 1] as string);
+    if (newest !== null && registry.getEPackage(found) === null && (compare(newest) ?? 0) > 0) {
+      // No metamodel to read it with, whatever the options.
+      return { error: new VersionMismatch(found, newest, "newer"), readOnly: () => false };
+    }
+    const allowed = registry.newestAllowed(found);
+    if (allowed !== null && (compare(allowed) ?? 0) > 0) {
+      return { error: new VersionMismatch(found, allowed, "newer"), readOnly: (o) => o.readOnlyNewerVersions === true };
+    }
+    return null;
   }
 
   /**
