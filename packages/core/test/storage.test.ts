@@ -391,3 +391,19 @@ describe("resource URIs", () => {
     expect(r.isModified).toBe(false);
   });
 });
+
+describe("MemoryURIHandler.list", () => {
+  it("lists the URIs stored directly under a folder's URI, sorted, with or without its closing slash", async () => {
+    const store = new MemoryURIHandler();
+    for (const path of ["shelf/b.xmi", "shelf/a.xmi", "shelf/notes/c.xmi", "shelves/d.xmi", "shelf.xmi"]) {
+      await store.write(`mem:/${path}`, new TextEncoder().encode(path));
+    }
+    const names = async (folder: string) => (await store.list(folder)).map(String);
+    expect(await names("mem:/shelf")).toEqual(["mem:/shelf/a.xmi", "mem:/shelf/b.xmi"]);
+    expect(await names("mem:/shelf/")).toEqual(["mem:/shelf/a.xmi", "mem:/shelf/b.xmi"]);
+    expect(await names("mem:/shelf/notes/")).toEqual(["mem:/shelf/notes/c.xmi"]);
+    expect(await names("mem:/missing/")).toEqual([]);
+    await store.delete("mem:/shelf/a.xmi");
+    expect(await names("mem:/shelf/")).toEqual(["mem:/shelf/b.xmi"]);
+  });
+});

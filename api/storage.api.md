@@ -48,6 +48,7 @@ export class IndexedDBURIHandler implements URIHandler {
     delete(uri: URI): Promise<void>;
     // (undocumented)
     exists(uri: URI): Promise<boolean>;
+    list(folder: URI): Promise<URI[]>;
     // (undocumented)
     read(uri: URI): Promise<StoredContents>;
     // (undocumented)
@@ -157,6 +158,7 @@ export class OPFSURIHandler implements URIHandler {
     delete(uri: URI): Promise<void>;
     // (undocumented)
     exists(uri: URI): Promise<boolean>;
+    list(folder: URI): Promise<URI[]>;
     // (undocumented)
     read(uri: URI): Promise<StoredContents>;
     // (undocumented)

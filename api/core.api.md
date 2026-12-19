@@ -581,6 +581,8 @@ export class MemoryURIHandler implements URIHandler {
     // (undocumented)
     exists(uri: URI | string): Promise<boolean>;
     // (undocumented)
+    list(folder: URI | string): Promise<URI[]>;
+    // (undocumented)
     read(uri: URI | string): Promise<StoredContents>;
     // (undocumented)
     write(uri: URI | string, contents: Uint8Array, contentType?: string | null): Promise<void>;
@@ -881,6 +883,7 @@ export interface URIHandler {
     delete(uri: URI): Promise<void>;
     // (undocumented)
     exists(uri: URI): Promise<boolean>;
+    list?(folder: URI): Promise<URI[]>;
     read(uri: URI): Promise<StoredContents>;
     write(uri: URI, contents: Uint8Array, contentType?: string | null): Promise<void>;
 }
