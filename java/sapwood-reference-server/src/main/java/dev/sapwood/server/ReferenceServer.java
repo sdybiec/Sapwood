@@ -62,6 +62,12 @@ public final class ReferenceServer extends WebSocketServer {
   private volatile Exception failure;
   private com.sun.net.httpserver.HttpServer http;
   private volatile dev.sapwood.conformance.Oracle oracle;
+  private final java.util.concurrent.ScheduledExecutorService writeWatchdog =
+      java.util.concurrent.Executors.newSingleThreadScheduledExecutor(task -> {
+        Thread thread = new Thread(task, "sapwood-write-watchdog");
+        thread.setDaemon(true);
+        return thread;
+      });
 
   public ReferenceServer(InetSocketAddress address, Workspace workspace) {
     super(address);
@@ -87,7 +93,30 @@ public final class ReferenceServer extends WebSocketServer {
 
   @Override
   public void onStart() {
+    writeWatchdog.scheduleWithFixedDelay(this::resumeStalledWrites, 20, 20, TimeUnit.MILLISECONDS);
     started.countDown();
+  }
+
+  /**
+   * Asks again to write the frames of any connection whose selection key no longer waits to write
+   * them. Java-WebSocket 1.6.0 can lose that request: its selector thread, having written what was
+   * queued, sets the key back to waiting only to read, and a frame a worker queued in between, with
+   * its own request to write, is then never sent (ADR 0064). This sends it at most 20 ms late.
+   */
+  private void resumeStalledWrites() {
+    try {
+      for (WebSocket each : getConnections()) {
+        org.java_websocket.WebSocketImpl connection = (org.java_websocket.WebSocketImpl) each;
+        java.nio.channels.SelectionKey key = connection.getSelectionKey();
+        if (key != null && key.isValid() && !connection.outQueue.isEmpty()
+            && (key.interestOps() & java.nio.channels.SelectionKey.OP_WRITE) == 0) {
+          key.interestOps(java.nio.channels.SelectionKey.OP_READ | java.nio.channels.SelectionKey.OP_WRITE);
+          key.selector().wakeup();
+        }
+      }
+    } catch (java.nio.channels.CancelledKeyException e) {
+      // The connection closed meanwhile; the next round looks again.
+    }
   }
 
   @Override
@@ -333,6 +362,7 @@ public final class ReferenceServer extends WebSocketServer {
 
   @Override
   public void stop(int timeout) throws InterruptedException {
+    writeWatchdog.shutdownNow();
     synchronized (this) {
       if (http != null) {
         http.stop(0);
