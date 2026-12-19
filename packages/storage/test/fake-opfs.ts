@@ -44,6 +44,11 @@ export class FakeDirectory {
       : Promise.reject(new DOMException(`${name} not found`, "NotFoundError"));
   }
 
+  /** The directory's entries, as the browser's async iterator gives them. */
+  async *entries(): AsyncIterableIterator<[string, FakeDirectory | FakeFile]> {
+    yield* this.#entries;
+  }
+
   /** Every file's path, for checking what was made. */
   list(prefix = ""): string[] {
     return [...this.#entries].flatMap(([name, entry]) =>

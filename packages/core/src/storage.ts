@@ -19,6 +19,13 @@ export interface URIHandler {
   exists(uri: URI): Promise<boolean>;
   /** Removes what is stored under the URI; does nothing when there is nothing. */
   delete(uri: URI): Promise<void>;
+  /**
+   * The files stored directly in a folder, for a handler whose storage can list one; a handler
+   * without this method cannot. `folder` is the folder's URI, with or without its closing `/`. The
+   * answer holds one URI per file, the folder's URI followed by the file's name, sorted, and none
+   * for what is stored in folders below it: empty when nothing is stored in the folder.
+   */
+  list?(folder: URI): Promise<URI[]>;
 }
 
 /** What a handler holds under a URI. */
@@ -66,6 +73,20 @@ export class MemoryURIHandler implements URIHandler {
     this.#files.delete(uri.toString());
     return Promise.resolve();
   }
+
+  list(folder: URI | string): Promise<URI[]> {
+    const prefix = folderPrefix(asURI(folder));
+    const names = [...this.#files.keys()]
+      .filter((each) => each.length > prefix.length && each.startsWith(prefix) && !each.slice(prefix.length).includes("/"))
+      .sort();
+    return Promise.resolve(names.map((each) => URI.createURI(each)));
+  }
+}
+
+/** A folder URI's text, without its fragment, ending in `/`: what the URIs of the files in it start with. */
+function folderPrefix(folder: URI): string {
+  const text = folder.trimFragment().toString();
+  return text.endsWith("/") ? text : `${text}/`;
 }
 
 /** A resource set's storage: the handlers it tries, in order, for each URI. */

@@ -70,6 +70,22 @@ export class OPFSURIHandler implements URIHandler {
     }
   }
 
+  /** The files in the directory a URI's path names, sorted; none when the directory does not exist. */
+  async list(folder: URI): Promise<URI[]> {
+    const directory = await this.#directory(directoryPath(folder), false);
+    if (directory === null) {
+      return [];
+    }
+    const names: string[] = [];
+    for await (const [name, entry] of (directory as unknown as Listable).entries()) {
+      if (entry.kind === "file") {
+        names.push(name);
+      }
+    }
+    const prefix = folderPrefix(folder);
+    return names.sort().map((name) => URI.createURI(prefix + URI.encodeSegment(name, false)));
+  }
+
   /** The file's handle; null when it or a directory on its path does not exist and `create` is false. */
   async #file(uri: URI, create: boolean): Promise<FileSystemFileHandle | null> {
     const { directories, name } = path(uri);
@@ -122,6 +138,32 @@ function path(uri: URI): { directories: string[]; name: string } {
     throw new Error(`'${uri.trimFragment()}' does not name a file: use an absolute path, such as opfs:/library.xmi`);
   }
   return { directories: names, name };
+}
+
+/** The directories a folder URI's path names, decoded, with or without its closing `/`. */
+function directoryPath(uri: URI): string[] {
+  if (!uri.isHierarchical() || !uri.hasAbsolutePath() || (uri.authority ?? "") !== "" || uri.device !== null) {
+    throw new Error(`'${uri.trimFragment()}' does not name a folder: use an absolute path, such as opfs:/projects/`);
+  }
+  const names = uri.segments.map((segment) => URI.decode(segment));
+  if (names.at(-1) === "") {
+    names.pop();
+  }
+  if (names.some((segment) => segment === "" || isDot(segment))) {
+    throw new Error(`'${uri.trimFragment()}' does not name a folder: use an absolute path, such as opfs:/projects/`);
+  }
+  return names;
+}
+
+/** A folder URI's text, without its fragment, ending in `/`. */
+function folderPrefix(folder: URI): string {
+  const text = folder.trimFragment().toString();
+  return text.endsWith("/") ? text : `${text}/`;
+}
+
+/** The part of a directory handle `list` uses; not in every version of TypeScript's DOM types. */
+interface Listable {
+  entries(): AsyncIterable<[string, { readonly kind: "file" | "directory" }]>;
 }
 
 function isDot(segment: string): boolean {

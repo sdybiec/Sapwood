@@ -73,6 +73,8 @@ interface Case {
   readonly uri: (path: string) => string;
   /** Whether the storage keeps the content type it is given. */
   readonly keepsContentType: boolean;
+  /** Whether the handler can list a folder: http has no way to. */
+  readonly canList: boolean;
 }
 
 const cases: Case[] = [
@@ -81,12 +83,14 @@ const cases: Case[] = [
     handler: () => new HttpURIHandler(),
     uri: (path) => `${http.base}/${path}`,
     keepsContentType: true,
+    canList: false,
   },
   {
     name: "IndexedDB",
     handler: () => new IndexedDBURIHandler({ indexedDB: new IDBFactory() }),
     uri: (path) => `idb:/${path}`,
     keepsContentType: true,
+    canList: true,
   },
   {
     name: "Origin Private File System",
@@ -96,10 +100,11 @@ const cases: Case[] = [
     },
     uri: (path) => `opfs:/${path}`,
     keepsContentType: false,
+    canList: true,
   },
 ];
 
-describe.each(cases)("$name handler", ({ handler: make, uri, keepsContentType }) => {
+describe.each(cases)("$name handler", ({ handler: make, uri, keepsContentType, canList }) => {
   it("serves its own scheme only", () => {
     const handler = make();
     expect(handler.canHandle(URI.createURI(uri("a.json")))).toBe(true);
@@ -141,6 +146,39 @@ describe.each(cases)("$name handler", ({ handler: make, uri, keepsContentType })
     const handler = make();
     await expect(handler.read(URI.createURI(uri("missing/d.json")))).rejects.toThrow(/missing\/d\.json/);
     await expect(handler.delete(URI.createURI(uri("missing/d.json")))).resolves.toBeUndefined();
+  });
+
+  it("lists the files directly in a folder, or says it can't", async () => {
+    const handler = make();
+    if (handler.list === undefined) {
+      expect(canList).toBe(false);
+      return;
+    }
+    expect(canList).toBe(true);
+    for (const path of ["shelf/b.xmi", "shelf/a.xmi", "shelf/notes/c.xmi", "shelves/d.xmi", "shelf.xmi"]) {
+      await handler.write(URI.createURI(uri(path)), bytes(path));
+    }
+    const names = async (folder: string) => (await handler.list!(URI.createURI(uri(folder)))).map(String);
+    expect(await names("shelf")).toEqual([uri("shelf/a.xmi"), uri("shelf/b.xmi")]);
+    expect(await names("shelf/")).toEqual([uri("shelf/a.xmi"), uri("shelf/b.xmi")]);
+    expect(await names("shelf/notes/")).toEqual([uri("shelf/notes/c.xmi")]);
+    expect(await names("missing/")).toEqual([]);
+    await handler.delete(URI.createURI(uri("shelf/a.xmi")));
+    expect(await names("shelf/")).toEqual([uri("shelf/b.xmi")]);
+    const listed = (await handler.list!(URI.createURI(uri("shelf/"))))[0]!;
+    expect(text((await handler.read(listed)).contents)).toBe("shelf/b.xmi");
+  });
+
+  it("lists file names that need escaping as URIs it can read", async () => {
+    const handler = make();
+    if (handler.list === undefined) {
+      return;
+    }
+    const where = URI.createURI(uri("odd/cover%20art.png"));
+    await handler.write(where, bytes("png"));
+    const [listed] = await handler.list(URI.createURI(uri("odd/")));
+    expect(listed?.toString()).toBe(where.toString());
+    expect(text((await handler.read(listed!)).contents)).toBe("png");
   });
 
   it("saves and loads a resource through a resource set", async () => {

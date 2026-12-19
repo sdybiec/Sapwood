@@ -4,6 +4,11 @@ Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one 
 
 ## Unreleased
 
+### Added
+
+- **`@emf-sapwood/core`**: `URIHandler` gains an optional `list(folder)`, the URIs of the files stored directly in a folder, sorted. `MemoryURIHandler` lists. ADR 0064.
+- **`@emf-sapwood/storage`**: `OPFSURIHandler` and `IndexedDBURIHandler` list a folder. `HttpURIHandler` doesn't: a web server has no standard way to list one.
+
 ### Fixed
 
 - **`@emf-sapwood/xmi`**: a reference whose opposite is transient is read again. The reader left such a reference to its opposite end, which is never written, so a single-valued end with a many-valued transient opposite (a book's `author`, with a writer's derived `books`) came back empty, and a many-valued pair refused the reference. Scenario `xmi/load-transient-opposites`.

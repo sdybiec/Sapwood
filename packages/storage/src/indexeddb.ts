@@ -1,4 +1,4 @@
-import type { StoredContents, URI, URIHandler } from "@emf-sapwood/core";
+import { URI, type StoredContents, type URIHandler } from "@emf-sapwood/core";
 
 /** Options for {@link IndexedDBURIHandler}. */
 export interface IndexedDBURIHandlerOptions {
@@ -60,6 +60,20 @@ export class IndexedDBURIHandler implements URIHandler {
 
   async delete(uri: URI): Promise<void> {
     await this.#run("readwrite", (store) => store.delete(key(uri)));
+  }
+
+  /** The URIs stored under a folder's URI, as `folder/name`, without those in folders below it, sorted. */
+  async list(folder: URI): Promise<URI[]> {
+    const text = folder.trimFragment().toString();
+    const prefix = text.endsWith("/") ? text : `${text}/`;
+    // Every key, filtered here: a key range needs the IDBKeyRange of the factory in use, which
+    // the handler is not given.
+    const keys = await this.#run("readonly", (store) => store.getAllKeys());
+    return keys
+      .map(String)
+      .filter((each) => each.length > prefix.length && each.startsWith(prefix) && !each.slice(prefix.length).includes("/"))
+      .sort()
+      .map((each) => URI.createURI(each));
   }
 
   /** Closes the database; the handler opens it again when it is next used. */
