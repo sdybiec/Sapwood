@@ -1,6 +1,6 @@
 {
   "name": "@emf-sapwood/change",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Sapwood for TypeScript: change recording, undo and redo, shaped like the change model of Java EMF. One model. Every platform.",
   "license": "EPL-2.0",
   "type": "module",
@@ -35,7 +35,7 @@
     "provenance": true
   },
   "dependencies": {
-    "@emf-sapwood/core": "^0.4.0"
+    "@emf-sapwood/core": "^0.5.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
