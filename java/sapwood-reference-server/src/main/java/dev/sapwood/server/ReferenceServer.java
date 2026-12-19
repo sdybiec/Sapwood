@@ -101,7 +101,7 @@ public final class ReferenceServer extends WebSocketServer {
    * Asks again to write the frames of any connection whose selection key no longer waits to write
    * them. Java-WebSocket 1.6.0 can lose that request: its selector thread, having written what was
    * queued, sets the key back to waiting only to read, and a frame a worker queued in between, with
-   * its own request to write, is then never sent (ADR 0064). This sends it at most 20 ms late.
+   * its own request to write, is then never sent (ADR 0065). This sends it at most 20 ms late.
    */
   private void resumeStalledWrites() {
     try {

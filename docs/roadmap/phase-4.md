@@ -26,7 +26,7 @@ Carried over from phase 3:
 | Item | Package | Status | Evidence |
 | --- | --- | --- | --- |
 | Performance budgets: the core's size, and emfjson loading against `JSON.parse` | `core` | Done | Size checked in CI: 36.1 KB of 40 KB. emfjson loading went from 6.6–7.5× to 1.3–2.1× the baseline, under 2× in most runs: a `JSON.parse` fast path (ADR 0062), and direct loading of new dynamic objects, checked against loading through features (ADR 0063). The benchmark is not run in CI |
-| The reference server's intermittent stall: a client's first message now and then gets no answer | Java | Done | A race in Java-WebSocket 1.6.0 loses a connection's request to write, leaving its answer queued; the server's watchdog sends such frames, and a test recreates the state (ADR 0064). Before: 2 stalls in 29 runs of the server's suite; after: none in 39 |
+| The reference server's intermittent stall: a client's first message now and then gets no answer | Java | Done | A race in Java-WebSocket 1.6.0 loses a connection's request to write, leaving its answer queued; the server's watchdog sends such frames, and a test recreates the state (ADR 0065). Before: 2 stalls in 29 runs of the server's suite; after: none in 39 |
 | CI's Java jobs failing when Maven Central answers 429 (Too Many Requests) | CI | Done | Each job keeps its own Maven cache, so the `java` job no longer downloads its test plugins on every run, and `java/.mvn/maven.config` retries a refused download up to six times, waiting up to two minutes. Seen on 2026-12-15, 2026-12-17 and 2026-12-18; the stall was not seen in CI since 2026-12-15 |
 
 ## Order of work
