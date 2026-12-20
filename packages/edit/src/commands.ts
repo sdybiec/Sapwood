@@ -145,6 +145,14 @@ export class SetCommand extends FeatureCommand {
 
   protected doExecute(): void {
     if (this.value === UNSET_VALUE) {
+      const opposite = this.feature instanceof EReference ? this.feature.eOpposite : null;
+      if (opposite !== null && opposite.many && !this.feature.many) {
+        // As recorded: an old object whose opposite is a list lets go of the owner first.
+        const old = this.owner.eGet(this.feature) as EObject | null;
+        if (old !== null) {
+          list(old, opposite).remove(this.owner);
+        }
+      }
       this.owner.eUnset(this.feature);
     } else if (this.index !== NO_INDEX) {
       list(this.owner, this.feature).set(this.index, this.value);

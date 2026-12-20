@@ -4,6 +4,10 @@ Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one 
 
 ## Unreleased
 
+### Fixed
+
+- **`@emf-sapwood/change`**, **`@emf-sapwood/edit`**: a recorded change to a many-valued reference that can't be changed but has an opposite, such as a writer's `books` kept by each book's `author`, is applied and undone as Java EMF does: the change to the opposite puts the list back. Undoing a `SetCommand` that moved an object from one owner to another no longer fails with "feature '…' is not changeable". ADR 0068.
+
 ## 0.5.0 (2026-12-19)
 
 No package is new. The Sapwood Protocol has its own specification, `docs/spec/sapwood-protocol.md`, with a JSON Schema and a version of its own, 0.1.0 (ADR 0067). One change needs attention: a sync client from 0.4.0 or earlier cannot open resources on a reference server from this release, so update clients with the server. No other code needs a change.
