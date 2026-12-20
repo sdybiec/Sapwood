@@ -93,6 +93,11 @@ function reversed(changes: readonly ListChange[], list: readonly unknown[]): Lis
 }
 
 /** Whether a feature is a reference that changes together with another: containment, or one with an opposite. */
+/** A list of references that can't be changed reflectively, kept in step by its opposite. */
+function byOpposite(feature: EStructuralFeature): boolean {
+  return feature.isReference && feature.many && !feature.changeable && (feature as EReference).eOpposite !== null;
+}
+
 function linked(feature: EStructuralFeature): boolean {
   return feature.isReference && ((feature as EReference).containment || (feature as EReference).eOpposite !== null);
 }
@@ -155,6 +160,16 @@ export class FeatureChange {
 
   /** The change that takes this one back, read off the object before this one is applied. */
   reverse(object: EObject): FeatureChange {
+    if (byOpposite(this.feature)) {
+      // Not applied (see apply): the change that takes it back keeps whether it was set. As
+      // recorded, a set one reverses its list changes and gives the list as its opposite leaves
+      // it; one that isn't gives the list as it is now.
+      const list = object.eGet(this.feature) as EList<unknown>;
+      const now = list.toArray();
+      return this.set
+        ? new FeatureChange(this.feature, true, undefined, reversed(this.listChanges, now), () => list.toArray())
+        : new FeatureChange(this.feature, false, now);
+    }
     const set = object.eIsSet(this.feature);
     if (!this.feature.many) {
       return new FeatureChange(this.feature, set, object.eGet(this.feature));
@@ -176,6 +191,11 @@ export class FeatureChange {
     if (feature.isReference && (feature as EReference).container) {
       // A container reference is put back by the change to the list or reference that contains
       // the object, as recorded: changing it here would notify in another order.
+      return;
+    }
+    if (byOpposite(feature)) {
+      // A list that can't be changed is put back by the change to its opposite, as recorded:
+      // Java EMF leaves it alone, which also keeps the order its notifications come in.
       return;
     }
     if (!this.set) {

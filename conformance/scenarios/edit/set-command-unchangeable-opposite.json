@@ -1,0 +1,243 @@
+{
+  "id": "edit/set-command-unchangeable-opposite",
+  "level": 2,
+  "requires": "edit",
+  "description": "SetCommand on a single-valued reference whose opposite is a list that isn't changeable: setting it, moving it to another object and unsetting it, then undo and redo, which put the opposite lists back.",
+  "metamodel": "metamodels/transient-opposites.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "res",
+      "uri": "mem:/catalog.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Catalog",
+      "as": "cat"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "cat"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b"
+    },
+    {
+      "op": "add",
+      "target": "cat",
+      "feature": "writers",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "cat",
+      "feature": "writers",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "cat",
+      "feature": "books",
+      "value": {
+        "ref": "b"
+      }
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c0",
+      "target": "b",
+      "feature": "author",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "stackExecute",
+      "command": "c0"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c1",
+      "target": "b",
+      "feature": "author",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "stackExecute",
+      "command": "c1"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "command",
+      "kind": "set",
+      "as": "c2",
+      "target": "b",
+      "feature": "author",
+      "unset": true
+    },
+    {
+      "op": "stackExecute",
+      "command": "c2"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "stackState"
+    }
+  ]
+}

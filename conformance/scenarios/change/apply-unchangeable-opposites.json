@@ -1,0 +1,260 @@
+{
+  "id": "change/apply-unchangeable-opposites",
+  "level": 2,
+  "requires": "change",
+  "description": "Applying and reversing a recorded change to a single-valued reference whose opposite is a list that isn't changeable: set from nothing, moved from one object to another, and unset. The opposite list is put back too, as Java EMF does.",
+  "metamodel": "metamodels/transient-opposites.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "res",
+      "uri": "mem:/catalog.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Catalog",
+      "as": "cat"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "cat"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w2"
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b"
+    },
+    {
+      "op": "add",
+      "target": "cat",
+      "feature": "writers",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "cat",
+      "feature": "writers",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "cat",
+      "feature": "books",
+      "value": {
+        "ref": "b"
+      }
+    },
+    {
+      "op": "unset",
+      "target": "b",
+      "feature": "author"
+    },
+    {
+      "op": "beginRecording",
+      "as": "r0"
+    },
+    {
+      "op": "set",
+      "target": "b",
+      "feature": "author",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r0",
+      "as": "c0"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c0"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c0"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "describeChange",
+      "change": "c0"
+    },
+    {
+      "op": "set",
+      "target": "b",
+      "feature": "author",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "beginRecording",
+      "as": "r1"
+    },
+    {
+      "op": "set",
+      "target": "b",
+      "feature": "author",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r1",
+      "as": "c1"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c1"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c1"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "describeChange",
+      "change": "c1"
+    },
+    {
+      "op": "set",
+      "target": "b",
+      "feature": "author",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "beginRecording",
+      "as": "r2"
+    },
+    {
+      "op": "unset",
+      "target": "b",
+      "feature": "author"
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r2",
+      "as": "c2"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c2"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c2"
+    },
+    {
+      "op": "get",
+      "target": "b",
+      "feature": "author"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "books"
+    },
+    {
+      "op": "describeChange",
+      "change": "c2"
+    }
+  ]
+}
