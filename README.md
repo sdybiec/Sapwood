@@ -11,6 +11,8 @@ Sapwood makes EMF a cross-platform modeling architecture rather than a Java-spec
 
 > **Status:** phase 4 (add-ons and release), in progress; the phase 3 gate (editing and the reference server) passed in December 2026. Sapwood for Java 0.1.0 is on Maven Central (`com.humanfactor.sapwood:sapwood-java`); Sapwood for TypeScript 0.5.1 is on npm (`@emf-sapwood/core` and eleven add-ons; see [`CHANGELOG.md`](CHANGELOG.md)). The specification is in [`docs/spec/sapwood-spec.md`](docs/spec/sapwood-spec.md).
 
+**Documentation:** [sdybiec.github.io/Sapwood](https://sdybiec.github.io/Sapwood/): guides, package pages, operating models and servers, and the API reference.
+
 ## The three layers
 
 | Layer | Defined by | Role |
@@ -47,6 +49,7 @@ packages/      TypeScript packages (npm workspaces)
 java/          Sapwood for Java and the reference server (Maven)
 conformance/   Scenarios, recorded traces and the harness contract
 docs/spec/     The specification
+docs/site/     The documentation site (VitePress)
 docs/brand/    Logo kit and usage rules
 ```
 

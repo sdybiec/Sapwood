@@ -1,0 +1,29 @@
+/*
+ * The Bindery family colors (docs/brand/README.md): ink for text and structure, and the sap orange
+ * as the one accent, for links and the primary action.
+ */
+:root {
+  --vp-c-brand-1: #c2410c;
+  --vp-c-brand-2: #9a3412;
+  --vp-c-brand-3: #c2410c;
+  --vp-c-brand-soft: rgba(194, 65, 12, 0.12);
+  --vp-c-text-1: #16213a;
+  --vp-c-text-2: #4a5468;
+  --vp-home-hero-name-color: #16213a;
+}
+
+.dark {
+  --vp-c-brand-1: #fb923c;
+  --vp-c-brand-2: #fdba74;
+  --vp-c-brand-3: #c2410c;
+  --vp-c-brand-soft: rgba(251, 146, 60, 0.16);
+  --vp-c-text-1: #f4f5f7;
+  --vp-c-text-2: #b9c0cc;
+  --vp-home-hero-name-color: #f4f5f7;
+}
+
+/* The mark is small in the hero at its own size. */
+.VPHero .image-src {
+  width: 200px;
+  height: 200px;
+}

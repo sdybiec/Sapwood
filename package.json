@@ -13,14 +13,19 @@
   "scripts": {
     "build": "npm run build -w @emf-sapwood/core && npm run build -w @emf-sapwood/xmi && npm run build -w @emf-sapwood/signals && npm run build -w @emf-sapwood/validation && npm run build --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present"
+    "test": "npm run test --workspaces --if-present",
+    "docs:prepare": "node scripts/docs/api.mjs && node scripts/docs/import.mjs",
+    "docs:dev": "npm run docs:prepare && vitepress dev docs/site",
+    "docs:build": "npm run docs:prepare && tsc -p docs/site/tsconfig.json && vitepress build docs/site"
   },
   "devDependencies": {
+    "@microsoft/api-documenter": "^7.30.24",
     "@microsoft/api-extractor": "^7.61.1",
     "@types/node": "^22.20.8",
     "ajv": "^8.18.0",
     "esbuild": "^0.21.5",
     "typescript": "^5.6.0",
+    "vitepress": "^1.6.4",
     "vitest": "^2.1.0"
   }
 }
