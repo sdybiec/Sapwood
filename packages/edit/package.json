@@ -1,6 +1,6 @@
 {
   "name": "@emf-sapwood/edit",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Sapwood for TypeScript: commands, the command stack and the editing domain, with undo by change recording. One model. Every platform.",
   "license": "EPL-2.0",
   "type": "module",
@@ -36,8 +36,8 @@
     "provenance": true
   },
   "dependencies": {
-    "@emf-sapwood/core": "^0.5.0",
-    "@emf-sapwood/change": "^0.5.0"
+    "@emf-sapwood/core": "^0.5.1",
+    "@emf-sapwood/change": "^0.5.1"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
