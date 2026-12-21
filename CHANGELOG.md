@@ -4,7 +4,7 @@ Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one 
 
 ## Unreleased
 
-## 0.5.1
+## 0.5.1 (2026-12-21)
 
 A fix release: no package is new, and no code needs a change.
 
