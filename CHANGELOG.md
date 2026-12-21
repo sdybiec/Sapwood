@@ -4,6 +4,10 @@ Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one 
 
 ## Unreleased
 
+## 0.5.1
+
+A fix release: no package is new, and no code needs a change.
+
 ### Fixed
 
 - **`@emf-sapwood/change`**, **`@emf-sapwood/edit`**: a recorded change to a many-valued reference that can't be changed but has an opposite, such as a writer's `books` kept by each book's `author`, is applied and undone as Java EMF does: the change to the opposite puts the list back. Undoing a `SetCommand` that moved an object from one owner to another no longer fails with "feature '…' is not changeable". ADR 0068.
