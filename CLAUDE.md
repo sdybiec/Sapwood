@@ -46,6 +46,7 @@ npm install          # install workspace dependencies
 npm run build        # build all packages
 npm run typecheck    # tsc --noEmit across packages
 npm test             # run Vitest across packages
+npm run docs:build   # build the documentation site (after npm run build)
 ```
 
 ## Related projects
