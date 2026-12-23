@@ -4,9 +4,11 @@
 through the Central Portal (<https://central.sonatype.com>). The reference server and the conformance harness are not
 published. Central versions are **permanent**: a published version can never be changed or deleted.
 
-The version is one value for every module, the `revision` property in `java/pom.xml`. Between releases it is the next
-version with `-SNAPSHOT` (`0.1.0-SNAPSHOT`). A release takes its version from its tag instead, so no release commit
-changes the POMs: the workflow runs with `-Drevision=X.Y.Z`, and flatten-maven-plugin writes it into the published POMs.
+**Merging a pull request that sets a release version publishes it.** The version is one value for every module, the
+`revision` property in `java/pom.xml`. Between releases it is the next version with `-SNAPSHOT`, which is never
+published. The workflow **Publish Sapwood for Java to Maven Central** (`.github/workflows/central-java.yml`) runs on
+every push to `main` and releases the revision if it has no `-SNAPSHOT` and no tag yet. See
+[ADR 0070](../docs/decisions/0070-publish-on-merge.md).
 
 ## One-time setup
 
@@ -24,19 +26,18 @@ The workflow checks all four first and names any that are missing.
 
 ## Each release
 
-1. **Green main.** CI passes on the commit to release.
-2. **Tag it** `sapwood-java-vX.Y.Z`, on that commit: on GitHub, Releases → Draft a new release, a new tag with that
-   name, and the commit's SHA as the target (not `main`, which can move). The tag's prefix keeps Java releases apart
-   from the npm packages'.
-3. **Run "Publish Sapwood for Java to Maven Central"** on the tag: Actions → that workflow → Run workflow, and under
-   *Use workflow from* pick Tags → `sapwood-java-vX.Y.Z`. A run that is not on such a tag publishes nothing. The tag's
-   commit must contain `.github/workflows/central-java.yml`, so the first release is the first tag after it was
-   added.
-4. With *auto_publish* off (the default), the deployment is uploaded and validated, then waits: open
-   <https://central.sonatype.com/publishing/deployments>, check *Sapwood for Java X.Y.Z*, and click **Publish**.
-5. It reaches `repo1.maven.org` within about 30 minutes. A re-run for a version already on Central skips instead of
-   failing.
-6. **Back to development:** set `revision` in `java/pom.xml` to the next version with `-SNAPSHOT`, in a pull request.
+1. **Open the release pull request:** set `revision` in `java/pom.xml` to `X.Y.Z`, without `-SNAPSHOT`, and give the
+   version its section in [`CHANGELOG.md`](CHANGELOG.md), dated, as in `## 0.2.0 (2027-01-31)`. CI fails if the
+   section is missing, undated or empty, and says that merging will publish.
+2. **Merge it.** This is the step that can't be undone. The workflow checks the four secrets, tests Sapwood for Java,
+   tags the merge commit `sapwood-java-vX.Y.Z`, publishes (there is no **Publish** to click in the Central Portal),
+   creates the GitHub release from the changelog, and waits until the artifacts are on `repo1.maven.org`, which can
+   take about 30 minutes.
+3. **Back to development:** set `revision` to the next version with `-SNAPSHOT`, in the next pull request.
+
+**If a run stops partway:** before the tag, nothing was published, and merging a fix runs the release again. After the
+tag, the version belongs to the tagged commit: fix what stopped it, then use **Re-run failed jobs**, or run the workflow
+from the Actions tab on the tag. Whatever is already done is skipped.
 
 **Check the bundle without uploading**, with your own key, in `java/`:
 

@@ -9,7 +9,7 @@ For maintainers of Sapwood itself. Contributors start with the repository's `CLA
 | Sapwood for TypeScript, twelve packages at one version | npm, `@emf-sapwood/*` | [Releasing to npm](./npm) |
 | Sapwood for Java, `sapwood-java` | Maven Central, `com.humanfactor.sapwood` | [Releasing to Maven Central](./maven-central) |
 
-Each release is tagged, `typescript-vX.Y.Z` for npm and `sapwood-java-vX.Y.Z` for Maven Central, and published by running that registry's workflow on the tag. The changelog is the repository's [`CHANGELOG.md`](/reference/changelog).
+Merging a pull request that sets a new version publishes it. The registry's workflow tests the commit, tags it (`typescript-vX.Y.Z` for npm, `sapwood-java-vX.Y.Z` for Maven Central), publishes, creates the GitHub release from the changelog, and checks what the registry serves. The changelogs are [Sapwood for TypeScript's](/reference/changelog) and [Sapwood for Java's](https://github.com/sdybiec/Sapwood/blob/main/java/CHANGELOG.md).
 
 ## Behavior is recorded, not guessed
 

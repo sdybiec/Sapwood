@@ -1,104 +1,156 @@
 name: Publish Sapwood for TypeScript to npm
 
-# Publishes the @emf-sapwood packages to npm, one version for all of them, each after the packages it
-# depends on, with provenance. See RELEASING.md for the one-time setup (the emf-sapwood organization,
-# a trusted publisher per package, or an NPM_TOKEN secret for a first publish) and the steps of a release.
+# Merging a pull request that sets a new version releases it (ADR 0070): on every push to main, the
+# plan job asks whether the packages' version is already tagged. If it isn't, this run tests the
+# commit, tags it typescript-vX.Y.Z, publishes the @emf-sapwood packages with provenance, creates the
+# GitHub release from CHANGELOG.md, and checks what npm serves. See RELEASING.md.
 #
-# Run it on a release tag named typescript-vX.Y.Z: the tag must match the version in every package.
-# A package whose version is already on npm is skipped, so a run that stopped partway can be run
-# again. npm versions are permanent: after 72 hours one can only be deprecated, and a version number
-# can never be used twice. Tick dry_run to see what would be published without publishing.
+# If a run stops partway, re-run its failed jobs, or run this workflow on the tag: whatever is
+# already done is skipped. npm versions are permanent. The file's name matters: each package's
+# trusted publisher on npm names it.
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Build and check, and show what npm would publish, without publishing"
+        description: "Build and check, and show what npm would publish, without publishing (any branch or tag)"
         required: false
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: read
-  # Trusted publishing: npm exchanges the workflow's OIDC token for a short-lived publish token,
-  # and signs the provenance statement with it.
-  id-token: write
 
 concurrency:
-  group: npm-publish-${{ github.ref }}
+  group: npm-publish
   cancel-in-progress: false
 
 jobs:
-  npm:
-    name: Publish to npm
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.plan.outputs.release }}
+      version: ${{ steps.plan.outputs.version }}
+      tag: ${{ steps.plan.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: plan
+        run: node scripts/release/plan.mjs typescript
+
+  check:
+    needs: plan
+    if: needs.plan.outputs.release == 'true' || inputs.dry_run
     runs-on: ubuntu-latest
     steps:
-      # The version is the tag's, so a run that is not on a typescript-vX.Y.Z tag publishes nothing.
-      - name: Take the version from the tag
-        id: version
-        env:
-          REF_TYPE: ${{ github.ref_type }}
-          REF_NAME: ${{ github.ref_name }}
-        run: |
-          if [ "$REF_TYPE" != "tag" ] || ! [[ "$REF_NAME" =~ ^typescript-v([0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?)$ ]]; then
-            echo "::error::Run this on a tag named typescript-vX.Y.Z (this run is on ${REF_TYPE} '${REF_NAME}'). Not publishing."
-            exit 1
-          fi
-          echo "version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
-
       - uses: actions/checkout@v5
-
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-
-      # Trusted publishing needs npm 11.5.1 or later.
-      - name: Update npm
-        run: npm install -g npm@^11.5.1 && npm --version
-
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-
-      # Every package at the tag's version, dependencies between them at ^version, and nothing in a
-      # tarball but dist, the README, the license and package.json.
       - name: Check the packages
         env:
-          VERSION: ${{ steps.version.outputs.version }}
+          VERSION: ${{ needs.plan.outputs.version }}
         run: node scripts/release/check-packages.mjs "$VERSION"
+      - run: node scripts/api/report.mjs --check
+      - name: Show what npm would publish
+        run: node scripts/release/publish.mjs --dry-run
+      # Before anything is tagged: the release has its notes, and every package can be published.
+      - name: Check the release notes and npm access
+        if: ${{ !inputs.dry_run }}
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          node scripts/release/notes.mjs typescript "$VERSION"
+          node scripts/release/publish.mjs --preflight
 
+  # Before publishing, so the tag always names the commit the packages came from.
+  tag:
+    needs: [plan, check]
+    if: needs.plan.outputs.release == 'true' && !inputs.dry_run
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Tag this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.plan.outputs.tag }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --silent 2>/dev/null; then
+            echo "$TAG already exists."
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" --silent
+            echo "Tagged $GITHUB_SHA as $TAG."
+          fi
+
+  publish:
+    needs: [plan, tag]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Trusted publishing: npm exchanges the workflow's OIDC token for a short-lived publish token,
+      # and signs the provenance statement with it.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # Trusted publishing needs npm 11.5.1 or later.
+      - run: npm install -g npm@^11.5.1 && npm --version
+      - run: npm ci
+      - run: npm run build
       - name: Publish
         env:
-          VERSION: ${{ steps.version.outputs.version }}
-          DRY_RUN: ${{ inputs.dry_run }}
-          # Only for a first publish, before the packages have trusted publishers; see RELEASING.md.
+          # Only for a package's first publish, before it has a trusted publisher; see RELEASING.md.
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           if [ -n "$NPM_TOKEN" ]; then
-            echo "Publishing with the NPM_TOKEN secret. Delete it once every package has a trusted publisher."
+            echo "::warning::Publishing with the NPM_TOKEN secret. Delete it once every package has a trusted publisher."
             echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "$HOME/.npmrc"
           else
             echo "Publishing through trusted publishing."
           fi
-          PREVIEW=()
-          if [ "$DRY_RUN" = "true" ]; then
-            PREVIEW=(--dry-run)
+          node scripts/release/publish.mjs
+
+  release:
+    needs: [plan, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Create the GitHub release from the changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.plan.outputs.tag }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "The release $TAG already exists."
+            exit 0
           fi
-          for FOLDER in $(node --input-type=module -e "import { publishOrder } from './scripts/release/packages.mjs'; console.log(publishOrder.join(' '))"); do
-            NAME="@emf-sapwood/${FOLDER}"
-            CODE=$(curl -sS --retry 6 --retry-all-errors --retry-max-time 120 -o /dev/null -w '%{http_code}' \
-              "https://registry.npmjs.org/@emf-sapwood%2F${FOLDER}/${VERSION}" || echo "000")
-            case "$CODE" in
-              200) echo "${NAME}@${VERSION} is already on npm; skipping."; continue ;;
-              404) ;;
-              *)   echo "::error::Could not tell whether ${NAME}@${VERSION} is on npm (HTTP ${CODE}); stopping."; exit 1 ;;
-            esac
-            echo "Publishing ${NAME}@${VERSION}${PREVIEW:+ (dry run)}."
-            (cd "packages/${FOLDER}" && npm publish "${PREVIEW[@]}")
-          done
-          if [ "$DRY_RUN" = "true" ]; then
-            echo "::notice::Dry run: nothing was published."
-          else
-            echo "::notice::Sapwood for TypeScript ${VERSION} is published: https://www.npmjs.com/org/emf-sapwood"
-          fi
+          OPTIONS=()
+          case "$VERSION" in *-*) OPTIONS+=(--prerelease) ;; esac
+          node scripts/release/notes.mjs typescript "$VERSION" > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --verify-tag --title "Sapwood for TypeScript $VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md" "${OPTIONS[@]}"
+
+  verify:
+    needs: [plan, publish]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install the published packages in an empty project
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: node scripts/release/verify-npm.mjs "$VERSION"
