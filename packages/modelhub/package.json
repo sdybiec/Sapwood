@@ -1,6 +1,6 @@
 {
   "name": "@emf-sapwood/modelhub",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Sapwood for TypeScript: the runtime as an EMF Cloud Model Hub model service. One model. Every platform.",
   "license": "EPL-2.0",
   "type": "module",
@@ -37,8 +37,8 @@
     "provenance": true
   },
   "dependencies": {
-    "@emf-sapwood/core": "^0.5.1",
-    "@emf-sapwood/validation": "^0.5.1"
+    "@emf-sapwood/core": "^0.5.2",
+    "@emf-sapwood/validation": "^0.5.2"
   },
   "peerDependencies": {
     "@eclipse-emfcloud/model-manager": "^1.0.4",
