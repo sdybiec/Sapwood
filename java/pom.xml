@@ -50,9 +50,9 @@
 
   <properties>
     <!-- The version, one value for every module (CI-friendly ${revision}; flatten-maven-plugin
-         writes it into installed and deployed POMs). Releases set it from the tag: the Central
-         workflow runs with -Drevision=X.Y.Z (java/RELEASING.md). -->
-    <revision>0.1.0-SNAPSHOT</revision>
+         writes it into installed and deployed POMs). Merging a version without -SNAPSHOT into main
+         publishes it to Maven Central, permanently (java/RELEASING.md, ADR 0071). -->
+    <revision>0.1.1-SNAPSHOT</revision>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <!-- The Java EMF release used as the conformance oracle (ADR 0046). The weekly canary,

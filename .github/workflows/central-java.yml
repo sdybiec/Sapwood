@@ -1,33 +1,42 @@
 name: Publish Sapwood for Java to Maven Central
 
-# Publishes com.humanfactor.sapwood:sapwood-java and its parent POM to Maven Central through the
-# Central Portal (central.sonatype.com), signed, with sources and javadoc jars. The reference server
-# and the conformance harness are test infrastructure and are not published. See java/RELEASING.md for
-# the one-time setup (namespace, Portal token, GPG key) and the four secrets this needs.
+# Merging a pull request that sets a release version releases it (ADR 0071): on every push to main,
+# the plan job reads the revision in java/pom.xml. If it has no -SNAPSHOT and isn't tagged yet, this
+# run tests the commit, tags it sapwood-java-vX.Y.Z, publishes com.humanfactor.sapwood:sapwood-java
+# and its parent POM through the Central Portal (signed, with sources and javadoc jars), creates the
+# GitHub release from java/CHANGELOG.md, and waits for the artifacts to appear. The reference server
+# and the conformance harness are test infrastructure and are not published. See java/RELEASING.md.
 #
-# Run it on a release tag named sapwood-java-vX.Y.Z: the version comes from the tag. By default the
-# validated deployment waits in the Portal until you click "Publish" there; tick auto_publish to
-# publish as soon as it validates. Central versions are permanent: they can never be changed or deleted.
+# If a run stops partway, re-run its failed jobs, or run this workflow on the tag: whatever is
+# already done is skipped. Central versions are permanent: they can never be changed or deleted.
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      auto_publish:
-        description: "Publish as soon as Central validates it (otherwise click Publish in the Central Portal)"
-        required: false
-        type: boolean
-        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: central-java-${{ github.ref }}
+  group: central-java
   cancel-in-progress: false
 
 jobs:
-  central:
-    name: Publish to Maven Central
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.plan.outputs.release }}
+      version: ${{ steps.plan.outputs.version }}
+      tag: ${{ steps.plan.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: plan
+        run: node scripts/release/plan.mjs java
+
+  check:
+    needs: plan
+    if: needs.plan.outputs.release == 'true'
     runs-on: ubuntu-latest
     steps:
       # Fail with the names of what is missing, before anything is built or signed.
@@ -47,19 +56,45 @@ jobs:
             exit 1
           fi
 
-      # The version is the tag's, so a run that is not on a sapwood-java-vX.Y.Z tag publishes nothing.
-      - name: Take the version from the tag
-        id: version
+      - uses: actions/checkout@v5
+      - name: Check the release notes
         env:
-          REF_TYPE: ${{ github.ref_type }}
-          REF_NAME: ${{ github.ref_name }}
-        run: |
-          if [ "$REF_TYPE" != "tag" ] || ! [[ "$REF_NAME" =~ ^sapwood-java-v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
-            echo "::error::Run this on a tag named sapwood-java-vX.Y.Z (this run is on ${REF_TYPE} '${REF_NAME}'). Not publishing."
-            exit 1
-          fi
-          echo "version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: node scripts/release/notes.mjs java "$VERSION"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Test Sapwood for Java
+        working-directory: java
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: mvn -B -ntp -pl sapwood-java -am -Drevision="$VERSION" verify
 
+  # Before publishing, so the tag always names the commit the artifacts came from.
+  tag:
+    needs: [plan, check]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Tag this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.plan.outputs.tag }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --silent 2>/dev/null; then
+            echo "$TAG already exists."
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" --silent
+            echo "Tagged $GITHUB_SHA as $TAG."
+          fi
+
+  publish:
+    needs: [plan, tag]
+    runs-on: ubuntu-latest
+    steps:
       - uses: actions/checkout@v5
 
       - name: Set up JDK 17
@@ -85,8 +120,7 @@ jobs:
           CENTRAL_TOKEN_USERNAME: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
           CENTRAL_TOKEN_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
           MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
-          VERSION: ${{ steps.version.outputs.version }}
-          AUTO_PUBLISH: ${{ inputs.auto_publish }}
+          VERSION: ${{ needs.plan.outputs.version }}
         run: |
           # Skip, rather than fail, when this version is already on Central. 200 means published; 404
           # means not (yet) synced to repo1, which can lag a publish by up to 30 minutes, so the
@@ -108,18 +142,52 @@ jobs:
             exit 0
           fi
 
-          WAIT_UNTIL=VALIDATED
-          if [ "$AUTO_PUBLISH" = "true" ]; then
-            WAIT_UNTIL=PUBLISHED
-          fi
-          echo "Publishing ${VERSION} to Maven Central (autoPublish=${AUTO_PUBLISH}, waiting until ${WAIT_UNTIL})."
-
-          # Tests run in ci.yml on every push; the release build skips them.
+          echo "Publishing ${VERSION} to Maven Central."
+          # The check job ran the tests; the release build skips them.
           mvn -B -ntp -Dstyle.color=never -Pcentral -pl sapwood-java -am -DskipTests -Drevision="$VERSION" \
-              -Dcentral.autoPublish="$AUTO_PUBLISH" -Dcentral.waitUntil="$WAIT_UNTIL" \
+              -Dcentral.autoPublish=true -Dcentral.waitUntil=PUBLISHED \
               -DignorePublishedComponents=true \
               deploy
 
-          if [ "$AUTO_PUBLISH" != "true" ]; then
-            echo "::notice::Validated. Open https://central.sonatype.com/publishing/deployments and click Publish on 'Sapwood for Java ${VERSION}'."
+  release:
+    needs: [plan, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Create the GitHub release from the changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.plan.outputs.tag }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "The release $TAG already exists."
+            exit 0
           fi
+          node scripts/release/notes.mjs java "$VERSION" > "$RUNNER_TEMP/notes.md"
+          # Not "latest": that marks the newest Sapwood for TypeScript release.
+          gh release create "$TAG" --verify-tag --latest=false --title "Sapwood for Java $VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md"
+
+  verify:
+    needs: [plan, publish]
+    runs-on: ubuntu-latest
+    steps:
+      # Central syncs to repo1.maven.org within about 30 minutes of a publish.
+      - name: Wait for the artifacts on repo1.maven.org
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          CENTRAL="https://repo1.maven.org/maven2/com/humanfactor/sapwood"
+          J="sapwood-java/${VERSION}/sapwood-java-${VERSION}"
+          for FILE in "sapwood-java-parent/${VERSION}/sapwood-java-parent-${VERSION}.pom" \
+              "$J.pom" "$J.jar" "$J.jar.asc" "$J-sources.jar" "$J-javadoc.jar"; do
+            for i in $(seq 1 60); do
+              curl -sSfo /dev/null "${CENTRAL}/${FILE}" && { echo "Found ${FILE}"; continue 2; }
+              sleep 60
+            done
+            echo "::error::${FILE} is not on repo1.maven.org after an hour."
+            exit 1
+          done

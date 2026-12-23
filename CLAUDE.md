@@ -16,7 +16,8 @@ The specification is `docs/spec/sapwood-spec.md`. When code and spec disagree, t
 1. **Conformance first.** For any core behavior, add or extend a scenario in `conformance/scenarios/`, then make it pass. A feature without a scenario is not done.
 2. **Small, reviewable steps.** One behavior per commit where practical. Run `npm test` and `npm run typecheck` before committing.
 3. **Follow the roadmap.** Current phase: **4 (add-ons and release)**. Its scope: storage handlers and the browser cache, UI bindings, the Model Hub adapter, partitioning with Tessera, and the npm release; status is in `docs/roadmap/phase-4.md`. Its gate is version 1.0 published and adopted by a first project (Bindery first, per the spec). Phases 0 to 3 are complete.
-4. **Record decisions.** Non-obvious design decisions go in `docs/decisions/NNNN-title.md` (short ADRs: context, decision, consequences).
+4. **Merging a version publishes it** (ADR 0071). A pull request that changes the packages' version, or gives `java/pom.xml` a `revision` without `-SNAPSHOT`, releases to npm or Maven Central when it is merged, permanently. Say so before merging one, and never put a version change in any other pull request.
+5. **Record decisions.** Non-obvious design decisions go in `docs/decisions/NNNN-title.md` (short ADRs: context, decision, consequences).
 
 ## TypeScript conventions
 

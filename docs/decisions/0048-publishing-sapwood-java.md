@@ -1,6 +1,6 @@
 # 0048. Publishing Sapwood for Java to Maven Central
 
-Status: accepted (December 2026).
+Status: accepted (December 2026). How a release starts, and where its version comes from, changed with ADR 0071.
 
 ## Context
 
