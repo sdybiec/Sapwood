@@ -1,6 +1,7 @@
 import {
   Resource,
   SapwoodError,
+  isFeatureMapEntry,
   type EAttribute,
   type EDataType,
   type EFactory,
@@ -9,7 +10,7 @@ import {
   type EReference,
   type EStructuralFeature,
 } from "@emf-sapwood/core";
-import { equalize, type EditableList, type ListEdit } from "./list-diff.js";
+import { equalize, equalizeMap, type EditableList, type ListEdit } from "./list-diff.js";
 
 /** The kinds of list change, named as Java EMF's `ChangeKind` literals. */
 export type ChangeKind = "ADD" | "REMOVE" | "MOVE";
@@ -204,7 +205,11 @@ export class FeatureChange {
       object.eSet(feature, this.value);
     } else {
       const list = object.eGet(feature) as EList<unknown>;
-      if (linked(feature)) {
+      const to = this.value as readonly unknown[];
+      if (isFeatureMapEntry(to[0]) || (list.size > 0 && isFeatureMapEntry(list.get(0)))) {
+        // The features for text belong to no class, and a map takes any number of their entries.
+        equalizeMap(list, to, (member) => !member.many && object.eClass().getFeatureID(member) >= 0);
+      } else if (linked(feature)) {
         // Earlier changes may already have moved objects in or out through an opposite.
         equalize(list as EditableList<unknown>, this.value as readonly unknown[]);
       } else {

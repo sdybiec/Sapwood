@@ -67,3 +67,11 @@ The number D2 was used for a proposed deviation that was withdrawn (cross-resour
 - **Sapwood**: the list returns the replaced value, as every other list does. The notifications are Java EMF's.
 - **Reason**: an entry is not an element of that list; returning one breaks the list's type and looks like an accident of how Java EMF builds the list.
 - **Status**: accepted (December 2026).
+
+## D10 · Undoing a move between feature map entries keeps the value
+
+- **Scenarios**: `change/apply-feature-map-moves` and `edit/feature-map-moves`, from the first change recorded or undone; `change/apply-feature-map-opposites`, the last change.
+- **Java EMF**: applying a recorded change that moves a value from one member of a feature map to another, or to another object's map, does not put it back reliably. A contained object goes back and is moved again at once, so undo has no effect; applied once more, the object, or another one of the list, is in no list at all. For a reference with an opposite, applying the reversed change fails with `IndexOutOfBounds`. Recorded on Java EMF 2.44.0.
+- **Sapwood**: undo puts the value back where it was, and redo moves it again.
+- **Reason**: undo that loses objects is of no use, and no application can depend on it. The notifications otherwise follow Java EMF's order.
+- **Status**: accepted (December 2026).

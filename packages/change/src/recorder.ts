@@ -11,7 +11,7 @@ import {
   type Notification,
   type Notifier,
 } from "@emf-sapwood/core";
-import { listEdits } from "./list-diff.js";
+import { canonicalEntries, listEdits } from "./list-diff.js";
 import { ChangeDescription, FeatureChange, ListChange, ResourceChange } from "./model.js";
 
 /** What a feature held before its first recorded change. */
@@ -144,7 +144,8 @@ export class ChangeRecorder {
         }
         const now = (object.eGet(feature) as EList<unknown>).toArray();
         const old = before.value as unknown[];
-        const edits = before.set ? listEdits(now, old).map((edit) => ListChange.of(edit)) : [];
+        const canonical = canonicalEntries();
+        const edits = before.set ? listEdits(canonical(now), canonical(old)).map((edit) => ListChange.of(edit)) : [];
         if (set !== before.set || now.length !== old.length || edits.length > 0) {
           changes.push(new FeatureChange(feature, before.set, old, edits));
         }
@@ -203,6 +204,19 @@ export class ChangeRecorder {
     if (feature === null) {
       return;
     }
+    // A member of a feature map isn't recorded: the map stores its values, and reports the same
+    // change itself. Taking back both would make the change twice. Nor is the text of mixed
+    // content, which the map alone holds: its features belong to no class.
+    if (notifier.eClass().getFeatureID(feature) >= 0 && notifier.eClass().eGroupOf(feature) === null) {
+      this.#keep(notifier, feature, notification);
+    }
+    if (feature.isReference && (feature as EReference).containment && !notification.isTouch) {
+      this.#moved(notification);
+    }
+  }
+
+  /** Keeps what a feature held before its first change. */
+  #keep(notifier: EObject, feature: EStructuralFeature, notification: Notification): void {
     const befores = this.#before.get(notifier) ?? [];
     this.#before.set(notifier, befores);
     if (!befores.some((before) => before.feature === feature)) {
@@ -213,9 +227,6 @@ export class ChangeRecorder {
         const old = notification.oldValue;
         befores.push({ feature, set: feature.unsettable ? notification.wasSet : old !== feature.defaultValue, value: old });
       }
-    }
-    if (feature.isReference && (feature as EReference).containment && !notification.isTouch) {
-      this.#moved(notification);
     }
   }
 

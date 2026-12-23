@@ -1,8 +1,10 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { create, createProxy, EcorePackage, ResourceSet, type EClass, type EList, type EObject, type EPackage } from "@emf-sapwood/core";
+import { create, createProxy, EcorePackage, globalRegistry, ResourceSet, type EClass, type EList, type EObject, type EPackage } from "@emf-sapwood/core";
 import { SapwoodError } from "@emf-sapwood/core";
 import { ChangeRecorder, loadChangeDescription, saveChangeDescription, Transactions, type ChangeDescription } from "../src/index.js";
 import { equalize, listEdits, type ListEdit } from "../src/list-diff.js";
+import { loadTree, type TreeNode } from "../../core/test/conformance/tree.js";
 
 /** A package with one class: a node with a name, a list of labels and child nodes. */
 function metamodel(): EClass {
@@ -139,6 +141,44 @@ describe("change descriptions as emfjson", () => {
     loadChangeDescription(document, "mem:/m/change.json", set).apply();
     expect(root.eGet("name")).toBe("root");
     expect((root.eGet("labels") as EList<string>).size).toBe(0);
+  });
+});
+
+describe("changes to a feature map", () => {
+  const setup = (size: number) => {
+    const tree = JSON.parse(readFileSync(new URL("../../../conformance/metamodels/groups.json", import.meta.url), "utf8")) as TreeNode;
+    const pkg = loadTree(tree, globalRegistry);
+    const make = (name: string): EObject => create(pkg.getEClassifier(name) as EClass);
+    const kit = make("Kit");
+    const parts = kit.eGet("parts") as EList<EObject>;
+    parts.addAll(Array.from({ length: size }, () => make("Part")));
+    const set = new ResourceSet();
+    set.createResource("mem:/kit.xmi").contents.add(kit);
+    return { set, kit, parts };
+  };
+
+  it("are taken back quickly for a large map", () => {
+    const { set, parts } = setup(5_000);
+    const before = parts.toArray();
+    const recorder = new ChangeRecorder();
+    recorder.beginRecording([set]);
+    parts.clear();
+    const change = recorder.endRecording() as ChangeDescription;
+    const start = performance.now();
+    change.applyAndReverse();
+    expect(performance.now() - start).toBeLessThan(5_000);
+    expect(parts.toArray()).toEqual(before);
+    change.applyAndReverse();
+    expect(parts.size).toBe(0);
+  });
+
+  it("can't be written as emfjson, which has no form for a map", () => {
+    const { set, parts } = setup(2);
+    const recorder = new ChangeRecorder();
+    recorder.beginRecording([set]);
+    parts.removeAt(0);
+    const change = recorder.endRecording() as ChangeDescription;
+    expect(() => saveChangeDescription(change, "mem:/change.json")).toThrow("emfjson cannot hold a change to the feature map 'contents'");
   });
 });
 
