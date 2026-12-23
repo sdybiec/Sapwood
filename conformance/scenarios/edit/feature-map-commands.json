@@ -1,0 +1,1736 @@
+{
+  "id": "edit/feature-map-commands",
+  "level": 2,
+  "requires": "edit",
+  "description": "Commands on the members of a group feature map: adding, removing, moving and setting, contained objects, references and attribute values, then undo and redo.",
+  "metamodel": "metamodels/groups.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "res",
+      "uri": "mem:/kits.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Kit",
+      "as": "k"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "k"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Kit",
+      "as": "k2"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "k2"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p1"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p2"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p3"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p4"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p5"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p6"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p7"
+    },
+    {
+      "op": "create",
+      "class": "Part",
+      "as": "p8"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "labels",
+      "value": "a"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "parts",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "parts",
+      "value": {
+        "ref": "p2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "labels",
+      "value": "b"
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "uses",
+      "value": {
+        "ref": "p1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "k",
+      "feature": "parts",
+      "value": {
+        "ref": "p3"
+      }
+    },
+    {
+      "op": "command",
+      "as": "c0",
+      "target": "k",
+      "kind": "remove",
+      "feature": "parts",
+      "values": [
+        {
+          "ref": "p2"
+        }
+      ]
+    },
+    {
+      "op": "stackExecute",
+      "command": "c0"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "command",
+      "as": "c1",
+      "target": "k",
+      "kind": "add",
+      "feature": "parts",
+      "index": 1,
+      "values": [
+        {
+          "ref": "p4"
+        }
+      ]
+    },
+    {
+      "op": "stackExecute",
+      "command": "c1"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "command",
+      "as": "c2",
+      "target": "k",
+      "kind": "add",
+      "feature": "labels",
+      "values": [
+        "c"
+      ]
+    },
+    {
+      "op": "stackExecute",
+      "command": "c2"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "command",
+      "as": "c3",
+      "target": "k",
+      "kind": "remove",
+      "feature": "labels",
+      "values": [
+        "a"
+      ]
+    },
+    {
+      "op": "stackExecute",
+      "command": "c3"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "command",
+      "as": "c4",
+      "target": "k",
+      "kind": "move",
+      "feature": "parts",
+      "value": {
+        "ref": "p1"
+      },
+      "index": 2
+    },
+    {
+      "op": "stackExecute",
+      "command": "c4"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "command",
+      "as": "c5",
+      "target": "k",
+      "kind": "set",
+      "feature": "spare",
+      "value": {
+        "ref": "p5"
+      }
+    },
+    {
+      "op": "stackExecute",
+      "command": "c5"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "command",
+      "as": "c6",
+      "target": "k",
+      "kind": "set",
+      "feature": "note",
+      "value": "n"
+    },
+    {
+      "op": "stackExecute",
+      "command": "c6"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k",
+      "feature": "extra"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "contents"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "parts"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "labels"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "uses"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "spare"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "note"
+    },
+    {
+      "op": "get",
+      "target": "k2",
+      "feature": "extra"
+    }
+  ]
+}

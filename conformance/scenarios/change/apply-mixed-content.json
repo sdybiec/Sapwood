@@ -1,0 +1,539 @@
+{
+  "id": "change/apply-mixed-content",
+  "level": 2,
+  "requires": "change",
+  "description": "Applying and reversing recorded changes to mixed content: text, equal text more than once, comments, CDATA and elements added, removed, moved and cleared.",
+  "metamodel": "metamodels/mixed.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "res",
+      "uri": "mem:/para.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Para",
+      "as": "p"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "p"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Span",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Span",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Span",
+      "as": "s3"
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "x"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "bold",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "x"
+      }
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "code",
+      "value": "c"
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#comment",
+        "value": "n"
+      }
+    },
+    {
+      "op": "beginRecording",
+      "as": "r0"
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "y"
+      }
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r0",
+      "as": "c0"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c0"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c0"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "applyChange",
+      "change": "c0"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "beginRecording",
+      "as": "r1"
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#cdata",
+        "value": "d"
+      },
+      "index": 1
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "mixed",
+      "value": {
+        "entry": "#text",
+        "value": "x"
+      },
+      "index": 0
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r1",
+      "as": "c1"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c1"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c1"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "applyChange",
+      "change": "c1"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "beginRecording",
+      "as": "r2"
+    },
+    {
+      "op": "removeAt",
+      "target": "p",
+      "feature": "mixed",
+      "index": 0
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r2",
+      "as": "c2"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c2"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c2"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "applyChange",
+      "change": "c2"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "beginRecording",
+      "as": "r3"
+    },
+    {
+      "op": "removeAt",
+      "target": "p",
+      "feature": "mixed",
+      "index": 2
+    },
+    {
+      "op": "add",
+      "target": "p",
+      "feature": "bold",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r3",
+      "as": "c3"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c3"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c3"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "applyChange",
+      "change": "c3"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "beginRecording",
+      "as": "r4"
+    },
+    {
+      "op": "move",
+      "target": "p",
+      "feature": "mixed",
+      "from": 0,
+      "to": 3
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r4",
+      "as": "c4"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c4"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c4"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "applyChange",
+      "change": "c4"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "beginRecording",
+      "as": "r5"
+    },
+    {
+      "op": "clear",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r5",
+      "as": "c5"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c5"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c5"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    },
+    {
+      "op": "applyChange",
+      "change": "c5"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "mixed"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "bold"
+    },
+    {
+      "op": "get",
+      "target": "p",
+      "feature": "code"
+    }
+  ]
+}

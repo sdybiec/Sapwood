@@ -1,3 +1,5 @@
+import { isFeatureMapEntry, type EList, type EStructuralFeature, type FeatureMapEntry } from "@emf-sapwood/core";
+
 /** One step of a script that turns one list into another. */
 export type ListEdit<T> =
   | { readonly kind: "ADD"; readonly index: number; readonly values: readonly T[] }
@@ -141,5 +143,74 @@ export function equalize<T>(list: EditableList<T>, to: readonly T[]): void {
   }
   while (list.size > to.length) {
     list.remove(list.get(list.size - 1));
+  }
+}
+
+/**
+ * Gives the equal entries of feature maps the same object, so that lists of them can be compared:
+ * an entry is made anew when its value leaves the map and comes back. Other elements stay.
+ */
+export function canonicalEntries(): (list: readonly unknown[]) => unknown[] {
+  const known = new Map<EStructuralFeature, Map<unknown, unknown>>();
+  return (list) =>
+    list.map((element) => {
+      if (!isFeatureMapEntry(element)) {
+        return element;
+      }
+      const byValue = known.get(element.eStructuralFeature) ?? new Map<unknown, unknown>();
+      known.set(element.eStructuralFeature, byValue);
+      if (!byValue.has(element.value)) {
+        byValue.set(element.value, element);
+      }
+      return byValue.get(element.value);
+    });
+}
+
+/**
+ * Makes a feature map hold the entries of `to`, in order. Unlike {@link equalize} it takes equal
+ * entries, of text or of a member that isn't unique, and adds before it removes what is left
+ * over, as recorded (`change/apply-feature-maps`). Everything before position `i` is in place, so
+ * entries are only looked for after it. `single` tells the members that have at most one entry.
+ */
+export function equalizeMap(map: EList<unknown>, to: readonly unknown[], single: (feature: EStructuralFeature) => boolean): void {
+  const canonical = canonicalEntries();
+  const wanted = canonical(to) as FeatureMapEntry[];
+  let now = canonical(map.toArray()) as FeatureMapEntry[];
+  let i = 0;
+  while (i < wanted.length) {
+    const entry = wanted[i] as FeatureMapEntry;
+    const here = now[i];
+    if (here === entry) {
+      i++;
+      continue;
+    }
+    const found = now.indexOf(entry, i + 1);
+    if (here === undefined || found === -1) {
+      // The one value of a single-valued member has to go before another can come.
+      const current = !single(entry.eStructuralFeature) ? -1 : now.findIndex((each) => each.eStructuralFeature === entry.eStructuralFeature);
+      if (current !== -1) {
+        map.removeAt(current);
+        now.splice(current, 1);
+      }
+      map.addAt(i, to[i]);
+      now.splice(i, 0, entry);
+      if (map.size !== now.length) {
+        // Adding a contained object also takes it out of another member of this map.
+        now = canonical(map.toArray()) as FeatureMapEntry[];
+      }
+    } else {
+      const belongs = wanted.indexOf(here, i + 1);
+      if (belongs === -1) {
+        map.removeAt(i);
+        now.splice(i, 1);
+      } else {
+        const [from, target] = belongs > found ? [i, Math.min(belongs, now.length - 1)] : [found, i];
+        map.move(target, from);
+        now.splice(target, 0, ...now.splice(from, 1));
+      }
+    }
+  }
+  while (map.size > to.length) {
+    map.removeAt(map.size - 1);
   }
 }

@@ -4,6 +4,10 @@ Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one 
 
 ## Unreleased
 
+### Fixed
+
+- **`@emf-sapwood/change`**, **`@emf-sapwood/edit`**: changes to a feature map, and to the features whose values it holds, are applied and undone. A change was recorded twice, once for the feature and once for the map, so undoing even a simple removal failed with "the feature is unique and already has the value". Only the map's change is recorded now, as in Java EMF, so a `ChangeDescription` names the map (such as `books`) and not its members. A contained object that moved between two members, or to another object's map, comes back on undo and goes again on redo, where Java EMF loses it (deviation D10). Writing such a change as emfjson is refused, since emfjson has no form for a feature map. ADR 0070.
+
 ## 0.5.1 (2026-12-21)
 
 A fix release: no package is new, and no code needs a change.

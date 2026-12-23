@@ -1,0 +1,5619 @@
+{
+  "scenario" : "change/apply-feature-map-opposites",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "res"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "res"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "res"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "wiring",
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "wiring",
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "SET",
+          "feature" : "hub",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "slots",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "slots",
+            "value" : {
+              "ref" : "s1"
+            }
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "ADD",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "wires",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w1"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "wires",
+            "value" : {
+              "ref" : "w1"
+            }
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "SET",
+          "feature" : "hub",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "slots",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "slots",
+            "value" : {
+              "ref" : "s2"
+            }
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "slots",
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "s1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "SET",
+          "feature" : "hub",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "h1"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "slots",
+            "value" : {
+              "ref" : "s1"
+            }
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "s1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "hub",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : {
+                  "ref" : "h1"
+                },
+                "value" : {
+                  "ref" : "h1"
+                },
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [
+                      {
+                        "entry" : "slots",
+                        "value" : {
+                          "ref" : "s1"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [
+          {
+            "ref" : "s1"
+          }
+        ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "s1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "hub",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : null,
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [
+          {
+            "ref" : "s1"
+          }
+        ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "SET",
+          "feature" : "hub",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "slots",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "slots",
+            "value" : {
+              "ref" : "s1"
+            }
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "h1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "s1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "hub",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : {
+                  "ref" : "h1"
+                },
+                "value" : {
+                  "ref" : "h1"
+                },
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [
+                      {
+                        "entry" : "slots",
+                        "value" : {
+                          "ref" : "s1"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [
+          {
+            "ref" : "s1"
+          }
+        ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "slots",
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "s1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "SET",
+          "feature" : "hub",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "h1"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "slots",
+            "value" : {
+              "ref" : "s1"
+            }
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "h1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [ ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s1"
+          },
+          "eventType" : "SET",
+          "feature" : "hub",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "slots",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s1"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "slots",
+            "value" : {
+              "ref" : "s1"
+            }
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "h1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "slots",
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "s2"
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "slots",
+            "value" : {
+              "ref" : "s2"
+            }
+          },
+          "newValue" : null,
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "SET",
+          "feature" : "hub",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "h1"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 2,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [
+                      {
+                        "entry" : "slots",
+                        "value" : {
+                          "ref" : "s2"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "s2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "hub",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : {
+                  "ref" : "h1"
+                },
+                "value" : {
+                  "ref" : "h1"
+                },
+                "listChanges" : [ ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [
+          {
+            "ref" : "s2"
+          }
+        ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w1"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 2,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "s2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "hub",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : null,
+                "listChanges" : [ ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [
+          {
+            "ref" : "s2"
+          }
+        ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "SET",
+          "feature" : "hub",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "slots",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "slots",
+            "value" : {
+              "ref" : "s2"
+            }
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "h1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 2,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [
+                      {
+                        "entry" : "slots",
+                        "value" : {
+                          "ref" : "s2"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "s2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "hub",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : {
+                  "ref" : "h1"
+                },
+                "value" : {
+                  "ref" : "h1"
+                },
+                "listChanges" : [ ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [
+          {
+            "ref" : "s2"
+          }
+        ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "slots",
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "s2"
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "SET",
+          "feature" : "hub",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "h1"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "slots",
+            "value" : {
+              "ref" : "s2"
+            }
+          },
+          "newValue" : null,
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w1"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "h1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [ ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "SET",
+          "feature" : "hub",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "slots",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "slots",
+            "value" : {
+              "ref" : "s2"
+            }
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "h1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "wires",
+            "value" : {
+              "ref" : "w2"
+            }
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "wires",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "w2"
+          },
+          "eventType" : "ADD",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 3,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "w2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "hubs",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [ ],
+                "listChanges" : [ ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  },
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w2"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 3,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [
+                      {
+                        "entry" : "wires",
+                        "value" : {
+                          "ref" : "w2"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "w2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "hubs",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "h1"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [
+                      {
+                        "ref" : "h1"
+                      }
+                    ],
+                    "values" : [
+                      {
+                        "ref" : "h1"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "wires",
+          "featureID" : 4,
+          "oldValue" : {
+            "ref" : "w2"
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "w2"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "h1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "wires",
+            "value" : {
+              "ref" : "w2"
+            }
+          },
+          "newValue" : null,
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "w2"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "h1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 3,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "w2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "hubs",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [ ],
+                "listChanges" : [ ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "w2"
+          },
+          "eventType" : "ADD",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "wires",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "wires",
+            "value" : {
+              "ref" : "w2"
+            }
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        },
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        },
+        {
+          "ref" : "w2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "h1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [ ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "wires",
+          "featureID" : 4,
+          "oldValue" : {
+            "ref" : "w2"
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "w2"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "h1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "wires",
+            "value" : {
+              "ref" : "w2"
+            }
+          },
+          "newValue" : null,
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "w2"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "h1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "wires",
+          "featureID" : 4,
+          "oldValue" : {
+            "ref" : "w1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "wires",
+            "value" : {
+              "ref" : "w1"
+            }
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "h1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 1,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [
+                      {
+                        "entry" : "wires",
+                        "value" : {
+                          "ref" : "w1"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "w1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "hubs",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "h1"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [
+                      {
+                        "ref" : "h1"
+                      }
+                    ],
+                    "values" : [
+                      {
+                        "ref" : "h1"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 1,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "w1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "hubs",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [ ],
+                "listChanges" : [ ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "ADD",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "wires",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w1"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "wires",
+            "value" : {
+              "ref" : "w1"
+            }
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "h1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 1,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [
+                      {
+                        "entry" : "wires",
+                        "value" : {
+                          "ref" : "w1"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "w1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "hubs",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "h1"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [
+                      {
+                        "ref" : "h1"
+                      }
+                    ],
+                    "values" : [
+                      {
+                        "ref" : "h1"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "wires",
+          "featureID" : 4,
+          "oldValue" : {
+            "ref" : "w1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "h1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "wires",
+            "value" : {
+              "ref" : "w1"
+            }
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [ ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "ADD",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "wires",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w1"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "wires",
+            "value" : {
+              "ref" : "w1"
+            }
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "h1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "w2"
+          },
+          "eventType" : "SET",
+          "feature" : "mainOf",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "SET",
+          "feature" : "main",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "main",
+            "value" : {
+              "ref" : "w2"
+            }
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "w2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "mainOf",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : null,
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 3,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "w2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "mainOf",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : {
+                  "ref" : "h1"
+                },
+                "value" : {
+                  "ref" : "h1"
+                },
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  },
+                  {
+                    "entry" : "main",
+                    "value" : {
+                      "ref" : "w2"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 3,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [
+                      {
+                        "entry" : "main",
+                        "value" : {
+                          "ref" : "w2"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "SET",
+          "feature" : "main",
+          "featureID" : 5,
+          "oldValue" : {
+            "ref" : "w2"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "main",
+            "value" : {
+              "ref" : "w2"
+            }
+          },
+          "newValue" : null,
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "w2"
+          },
+          "eventType" : "SET",
+          "feature" : "mainOf",
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "h1"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "h1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "w2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "mainOf",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : null,
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 3,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "main",
+            "value" : {
+              "ref" : "w2"
+            }
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "SET",
+          "feature" : "main",
+          "featureID" : 5,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "w2"
+          },
+          "eventType" : "SET",
+          "feature" : "mainOf",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        },
+        {
+          "entry" : "main",
+          "value" : {
+            "ref" : "w2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "w2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "h1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [ ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "SET",
+          "feature" : "main",
+          "featureID" : 5,
+          "oldValue" : {
+            "ref" : "w2"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "main",
+            "value" : {
+              "ref" : "w2"
+            }
+          },
+          "newValue" : null,
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "w2"
+          },
+          "eventType" : "SET",
+          "feature" : "mainOf",
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "h1"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "h1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s3"
+          },
+          "eventType" : "SET",
+          "feature" : "seatOf",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "SET",
+          "feature" : "seat",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s3"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "seat",
+            "value" : {
+              "ref" : "s3"
+            }
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 3,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [
+          {
+            "ref" : "s3"
+          }
+        ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  },
+                  {
+                    "entry" : "seat",
+                    "value" : {
+                      "ref" : "s3"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 3,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [
+                      {
+                        "entry" : "seat",
+                        "value" : {
+                          "ref" : "s3"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [
+          {
+            "ref" : "s3"
+          }
+        ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "SET",
+          "feature" : "seat",
+          "featureID" : 3,
+          "oldValue" : {
+            "ref" : "s3"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s3"
+          },
+          "eventType" : "SET",
+          "feature" : "seatOf",
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "h1"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "seat",
+            "value" : {
+              "ref" : "s3"
+            }
+          },
+          "newValue" : null,
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "h1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 3,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [
+          {
+            "ref" : "s3"
+          }
+        ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s3"
+          },
+          "eventType" : "SET",
+          "feature" : "seatOf",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "SET",
+          "feature" : "seat",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "s3"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "seat",
+            "value" : {
+              "ref" : "s3"
+            }
+          },
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        },
+        {
+          "entry" : "seat",
+          "value" : {
+            "ref" : "s3"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "s3"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "h1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [ ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "SET",
+          "feature" : "seat",
+          "featureID" : 3,
+          "oldValue" : {
+            "ref" : "s3"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "s3"
+          },
+          "eventType" : "SET",
+          "feature" : "seatOf",
+          "featureID" : 2,
+          "oldValue" : {
+            "ref" : "h1"
+          },
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "seat",
+            "value" : {
+              "ref" : "s3"
+            }
+          },
+          "newValue" : null,
+          "position" : 3,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "h1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "ADD",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h2"
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h2"
+          },
+          "eventType" : "ADD",
+          "feature" : "wires",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w1"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h2"
+          },
+          "eventType" : "ADD",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "wires",
+            "value" : {
+              "ref" : "w1"
+            }
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "ref" : "w1"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "wires",
+          "featureID" : 4,
+          "oldValue" : {
+            "ref" : "w1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "h1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "wires",
+            "value" : {
+              "ref" : "w1"
+            }
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "w1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "hubs",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "h1"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  },
+                  {
+                    "kind" : "ADD",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [
+                      {
+                        "ref" : "h1"
+                      }
+                    ],
+                    "values" : [
+                      {
+                        "ref" : "h1"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "h2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : false,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [ ],
+                "listChanges" : [ ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "wires",
+                    "value" : {
+                      "ref" : "w1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 1,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [
+                      {
+                        "entry" : "wires",
+                        "value" : {
+                          "ref" : "w1"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "objectChanges" : [
+          {
+            "object" : {
+              "ref" : "w1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "hubs",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "ref" : "h2"
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  },
+                  {
+                    "kind" : "ADD",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [
+                      {
+                        "ref" : "h2"
+                      }
+                    ],
+                    "values" : [
+                      {
+                        "ref" : "h2"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "h2"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [ ],
+                "listChanges" : [
+                  {
+                    "kind" : "ADD",
+                    "index" : 0,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "object" : {
+              "ref" : "h1"
+            },
+            "featureChanges" : [
+              {
+                "feature" : "links",
+                "set" : true,
+                "dataValue" : null,
+                "referenceValue" : null,
+                "value" : [
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s1"
+                    }
+                  },
+                  {
+                    "entry" : "slots",
+                    "value" : {
+                      "ref" : "s2"
+                    }
+                  }
+                ],
+                "listChanges" : [
+                  {
+                    "kind" : "REMOVE",
+                    "index" : 1,
+                    "moveToIndex" : 0,
+                    "dataValues" : [ ],
+                    "referenceValues" : [ ],
+                    "values" : [ ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "objectsToAttach" : [ ],
+        "objectsToDetach" : [ ],
+        "resourceChanges" : [ ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "wires",
+            "value" : {
+              "ref" : "w1"
+            }
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "ADD",
+          "feature" : "wires",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "ADD",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h1"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h2"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "wires",
+          "featureID" : 4,
+          "oldValue" : {
+            "ref" : "w1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h2"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "wires",
+            "value" : {
+              "ref" : "w1"
+            }
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "h2"
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h2"
+          },
+          "eventType" : "REMOVE_MANY",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : [ ],
+          "newValue" : null,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "MOVE",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : 2,
+          "newValue" : {
+            "entry" : "wires",
+            "value" : {
+              "ref" : "w1"
+            }
+          },
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "wires",
+          "value" : {
+            "ref" : "w1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "w1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "h1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IndexOutOfBounds"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "h2"
+          },
+          "eventType" : "ADD",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "entry" : "wires",
+            "value" : {
+              "ref" : "w1"
+            }
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h2"
+          },
+          "eventType" : "ADD",
+          "feature" : "wires",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "w1"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "ADD",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "h2"
+          },
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "wires",
+          "featureID" : 4,
+          "oldValue" : {
+            "ref" : "w1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "wires",
+            "value" : {
+              "ref" : "w1"
+            }
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "h1"
+          },
+          "newValue" : null,
+          "position" : 1,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h2"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "wires",
+          "featureID" : 4,
+          "oldValue" : {
+            "ref" : "w1"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "w1"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "hubs",
+          "featureID" : 1,
+          "oldValue" : {
+            "ref" : "h2"
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "ref" : "h2"
+          },
+          "eventType" : "REMOVE",
+          "feature" : "links",
+          "featureID" : 1,
+          "oldValue" : {
+            "entry" : "wires",
+            "value" : {
+              "ref" : "w1"
+            }
+          },
+          "newValue" : null,
+          "position" : 0,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IndexOutOfBounds"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s1"
+          }
+        },
+        {
+          "entry" : "slots",
+          "value" : {
+            "ref" : "s2"
+          }
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "s1"
+        },
+        {
+          "ref" : "s2"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "h1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [ ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "h1" : {
+      "eClass" : "Hub",
+      "container" : null,
+      "features" : {
+        "links" : [
+          {
+            "entry" : "slots",
+            "value" : {
+              "ref" : "s1"
+            }
+          },
+          {
+            "entry" : "slots",
+            "value" : {
+              "ref" : "s2"
+            }
+          }
+        ],
+        "slots" : [
+          {
+            "ref" : "s1"
+          },
+          {
+            "ref" : "s2"
+          }
+        ],
+        "wiring" : [
+          {
+            "ref" : "w1"
+          },
+          {
+            "ref" : "w2"
+          }
+        ]
+      }
+    },
+    "h2" : {
+      "eClass" : "Hub",
+      "container" : null,
+      "features" : { }
+    },
+    "s1" : {
+      "eClass" : "Slot",
+      "container" : {
+        "ref" : "h1",
+        "feature" : "slots"
+      },
+      "features" : {
+        "hub" : {
+          "ref" : "h1"
+        }
+      }
+    },
+    "s2" : {
+      "eClass" : "Slot",
+      "container" : {
+        "ref" : "h1",
+        "feature" : "slots"
+      },
+      "features" : {
+        "hub" : {
+          "ref" : "h1"
+        }
+      }
+    },
+    "s3" : {
+      "eClass" : "Slot",
+      "container" : null,
+      "features" : { }
+    },
+    "w1" : {
+      "eClass" : "Wire",
+      "container" : {
+        "ref" : "h1",
+        "feature" : "wiring"
+      },
+      "features" : { }
+    },
+    "w2" : {
+      "eClass" : "Wire",
+      "container" : {
+        "ref" : "h1",
+        "feature" : "wiring"
+      },
+      "features" : { }
+    }
+  },
+  "resources" : {
+    "res" : {
+      "uri" : "mem:/hubs.xmi",
+      "contents" : [
+        {
+          "ref" : "h1"
+        },
+        {
+          "ref" : "h2"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,529 @@
+{
+  "id": "change/apply-feature-map-moves",
+  "level": 2,
+  "requires": "change",
+  "description": "Applying and reversing the move of a contained object from one member of a feature map to another, and to another object's map. Java EMF loses the object (deviation D10).",
+  "metamodel": "metamodels/cambium-library-2.1.5.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "res",
+      "uri": "mem:/libraries.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "a0"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "a0"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "b0"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "b0"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "x0"
+    },
+    {
+      "op": "add",
+      "target": "a0",
+      "feature": "returnedBooks",
+      "value": {
+        "ref": "x0"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "y0"
+    },
+    {
+      "op": "add",
+      "target": "a0",
+      "feature": "returnedBooks",
+      "value": {
+        "ref": "y0"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "a1"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "a1"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "b1"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "x1"
+    },
+    {
+      "op": "add",
+      "target": "a1",
+      "feature": "returnedBooks",
+      "value": {
+        "ref": "x1"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "y1"
+    },
+    {
+      "op": "add",
+      "target": "a1",
+      "feature": "returnedBooks",
+      "value": {
+        "ref": "y1"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "a2"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "a2"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "b2"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "x2"
+    },
+    {
+      "op": "add",
+      "target": "a2",
+      "feature": "returnedBooks",
+      "value": {
+        "ref": "x2"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "y2"
+    },
+    {
+      "op": "add",
+      "target": "a2",
+      "feature": "returnedBooks",
+      "value": {
+        "ref": "y2"
+      }
+    },
+    {
+      "op": "beginRecording",
+      "as": "r0"
+    },
+    {
+      "op": "add",
+      "target": "a0",
+      "feature": "borrowedBooks",
+      "value": {
+        "ref": "x0"
+      }
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r0",
+      "as": "c0"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c0"
+    },
+    {
+      "op": "get",
+      "target": "a0",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "a0",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "a0",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "b0",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "b0",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "b0",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c0"
+    },
+    {
+      "op": "get",
+      "target": "a0",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "a0",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "a0",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "b0",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "b0",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "b0",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "applyChange",
+      "change": "c0"
+    },
+    {
+      "op": "get",
+      "target": "a0",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "a0",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "a0",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "b0",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "b0",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "b0",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "beginRecording",
+      "as": "r1"
+    },
+    {
+      "op": "add",
+      "target": "b1",
+      "feature": "borrowedBooks",
+      "value": {
+        "ref": "x1"
+      }
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r1",
+      "as": "c1"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c1"
+    },
+    {
+      "op": "get",
+      "target": "a1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "a1",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "a1",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c1"
+    },
+    {
+      "op": "get",
+      "target": "a1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "a1",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "a1",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "applyChange",
+      "change": "c1"
+    },
+    {
+      "op": "get",
+      "target": "a1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "a1",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "a1",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "b1",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "beginRecording",
+      "as": "r2"
+    },
+    {
+      "op": "add",
+      "target": "b2",
+      "feature": "returnedBooks",
+      "value": {
+        "ref": "x2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "b2",
+      "feature": "borrowedBooks",
+      "value": {
+        "ref": "y2"
+      }
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r2",
+      "as": "c2"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c2"
+    },
+    {
+      "op": "get",
+      "target": "a2",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "a2",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "a2",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c2"
+    },
+    {
+      "op": "get",
+      "target": "a2",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "a2",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "a2",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "applyChange",
+      "change": "c2"
+    },
+    {
+      "op": "get",
+      "target": "a2",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "a2",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "a2",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "b2",
+      "feature": "returnedBooks"
+    }
+  ]
+}

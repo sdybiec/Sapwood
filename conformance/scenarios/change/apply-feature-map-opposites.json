@@ -1,0 +1,1779 @@
+{
+  "id": "change/apply-feature-map-opposites",
+  "level": 2,
+  "requires": "change",
+  "description": "Applying and reversing recorded changes to members of a feature map that have an opposite, contained and not, single- and many-valued, changed from either end.",
+  "metamodel": "metamodels/linked.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "res",
+      "uri": "mem:/hubs.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Hub",
+      "as": "h1"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "h1"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Hub",
+      "as": "h2"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "h2"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Slot",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Slot",
+      "as": "s2"
+    },
+    {
+      "op": "create",
+      "class": "Slot",
+      "as": "s3"
+    },
+    {
+      "op": "create",
+      "class": "Wire",
+      "as": "w1"
+    },
+    {
+      "op": "create",
+      "class": "Wire",
+      "as": "w2"
+    },
+    {
+      "op": "add",
+      "target": "h1",
+      "feature": "wiring",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h1",
+      "feature": "wiring",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h1",
+      "feature": "slots",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h1",
+      "feature": "wires",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "h1",
+      "feature": "slots",
+      "value": {
+        "ref": "s2"
+      }
+    },
+    {
+      "op": "beginRecording",
+      "as": "r0"
+    },
+    {
+      "op": "remove",
+      "target": "h1",
+      "feature": "slots",
+      "value": {
+        "ref": "s1"
+      }
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r0",
+      "as": "c0"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c0"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c0"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "applyChange",
+      "change": "c0"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "beginRecording",
+      "as": "r1"
+    },
+    {
+      "op": "unset",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r1",
+      "as": "c1"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c1"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c1"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "applyChange",
+      "change": "c1"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "beginRecording",
+      "as": "r2"
+    },
+    {
+      "op": "add",
+      "target": "w2",
+      "feature": "hubs",
+      "value": {
+        "ref": "h1"
+      }
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r2",
+      "as": "c2"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c2"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c2"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "applyChange",
+      "change": "c2"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "beginRecording",
+      "as": "r3"
+    },
+    {
+      "op": "remove",
+      "target": "w1",
+      "feature": "hubs",
+      "value": {
+        "ref": "h1"
+      }
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r3",
+      "as": "c3"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c3"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c3"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "applyChange",
+      "change": "c3"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "beginRecording",
+      "as": "r4"
+    },
+    {
+      "op": "set",
+      "target": "h1",
+      "feature": "main",
+      "value": {
+        "ref": "w2"
+      }
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r4",
+      "as": "c4"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c4"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c4"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "applyChange",
+      "change": "c4"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "beginRecording",
+      "as": "r5"
+    },
+    {
+      "op": "set",
+      "target": "h1",
+      "feature": "seat",
+      "value": {
+        "ref": "s3"
+      }
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r5",
+      "as": "c5"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c5"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c5"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "applyChange",
+      "change": "c5"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "beginRecording",
+      "as": "r6"
+    },
+    {
+      "op": "add",
+      "target": "h2",
+      "feature": "wires",
+      "value": {
+        "ref": "w1"
+      }
+    },
+    {
+      "op": "removeAt",
+      "target": "h1",
+      "feature": "wires",
+      "index": 0
+    },
+    {
+      "op": "endRecording",
+      "recorder": "r6",
+      "as": "c6"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c6"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "applyAndReverse",
+      "change": "c6"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    },
+    {
+      "op": "applyChange",
+      "change": "c6"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h1",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "links"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "slots"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "seat"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "wires"
+    },
+    {
+      "op": "get",
+      "target": "h2",
+      "feature": "main"
+    },
+    {
+      "op": "get",
+      "target": "s1",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "s2",
+      "feature": "hub"
+    },
+    {
+      "op": "get",
+      "target": "w1",
+      "feature": "hubs"
+    },
+    {
+      "op": "get",
+      "target": "w2",
+      "feature": "mainOf"
+    }
+  ]
+}

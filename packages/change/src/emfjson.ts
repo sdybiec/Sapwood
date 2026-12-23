@@ -1,8 +1,10 @@
 import {
   create,
   EcorePackage,
+  isFeatureMapEntry,
   loadEmfJson,
   Resource,
+  SapwoodError,
   saveEmfJson,
   type EAttribute,
   type EClass,
@@ -120,6 +122,11 @@ function parsed(feature: EStructuralFeature, text: string | null): unknown {
 }
 
 
+/** emfjson has no form for a feature map, so a change that puts entries into one can't be written. */
+function noFormForMaps(feature: EStructuralFeature | null): never {
+  throw new SapwoodError("Unsupported", `emfjson cannot hold a change to the feature map '${feature?.name ?? ""}'`);
+}
+
 function listChanges(changes: readonly ListChange[], feature: EStructuralFeature | null): EObject[] {
   const kinds = changePackage().getEClassifier("ChangeKind") as EEnum;
   return changes.map((change) =>
@@ -127,7 +134,9 @@ function listChanges(changes: readonly ListChange[], feature: EStructuralFeature
       kind: kinds.getEEnumLiteral(change.kind),
       index: change.index,
       moveToIndex: change.moveToIndex,
-      ...(feature === null || feature.isReference
+      ...(change.values.some(isFeatureMapEntry)
+        ? noFormForMaps(feature)
+        : feature === null || feature.isReference
         ? { referenceValues: change.values }
         : { dataValues: change.values.map((value) => literal(feature, value)) }),
     }),

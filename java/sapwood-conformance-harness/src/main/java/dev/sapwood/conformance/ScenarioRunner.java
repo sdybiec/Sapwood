@@ -1627,6 +1627,16 @@ final class ScenarioRunner {
       ref.put("adapter", adapterNames.get(adapter));
       return ref;
     }
+    if (value instanceof org.eclipse.emf.ecore.util.FeatureMap.Entry entry) {
+      // An entry of a feature map: the feature it is for and the value. Text, comments and CDATA
+      // of mixed content are entries for features of Java EMF's XML type package, named "#text",
+      // "#comment" and "#cdata" here. A list change to a feature map holds entries that are
+      // objects of the change model too, so this comes before objects.
+      ObjectNode node = mapper.createObjectNode();
+      node.put("entry", entryName(entry.getEStructuralFeature()));
+      node.set("value", encode(entry.getValue()));
+      return node;
+    }
     if (value instanceof EObject object) {
       ObjectNode ref = mapper.createObjectNode();
       String name = names.get(object);
@@ -1645,15 +1655,6 @@ final class ScenarioRunner {
         }
       }
       return ref;
-    }
-    if (value instanceof org.eclipse.emf.ecore.util.FeatureMap.Entry entry) {
-      // An entry of a feature map: the feature it is for and the value. Text, comments and CDATA
-      // of mixed content are entries for features of Java EMF's XML type package, named "#text",
-      // "#comment" and "#cdata" here.
-      ObjectNode node = mapper.createObjectNode();
-      node.put("entry", entryName(entry.getEStructuralFeature()));
-      node.set("value", encode(entry.getValue()));
-      return node;
     }
     if (value instanceof Resource.Diagnostic diagnostic) {
       // A diagnostic's text holds object identities; its kind is what can be compared.

@@ -145,6 +145,7 @@ These rules are where the ecore.js prototype failed; they are normative.
 - A class of kind `mixed` keeps its element features in its `:mixed` map, which also takes text, comments and CDATA sections as entries of three features of their own (`MixedContent`). XMI writes them between the elements. As on Java EMF with default options, the XMI reader keeps the elements and drops the text between them.
 - Covered so far: maps whose members are declared features of the class. Wildcard maps stay empty: with default options Java EMF does not fill them either, and reads what a class does not declare as features that are not found (`xmi/load-wildcards`). Java EMF's extended metadata load and save mode, the only one in which it reads mixed text, is out of scope: Sapwood reads and writes mixed content as Java EMF does with default options.
 - A member's list returns the value it replaced, not a feature map entry (deviation D9).
+- A change recorder records a change to a map once, on the map and not on its members. Undoing the move of a value between members, or between maps, brings it back (deviation D10).
 
 ## Notifications, adapters and change recording
 
