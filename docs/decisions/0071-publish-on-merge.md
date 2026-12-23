@@ -1,4 +1,4 @@
-# 0070. Publish on merge
+# 0071. Publish on merge
 
 Date: 2026-12-23
 

@@ -32,7 +32,7 @@ Carried over from phase 3:
 ## Order of work
 
 1. Storage handlers, because Bindery, the first adopter, plugs its engines in through the same interface.
-2. The npm release setup, on a pre-1.0 version, so Bindery and Vellum can depend on published packages. Done: published from 0.1.0 on (`CHANGELOG.md`). Since ADR 0070, merging a version publishes it, and releases are no longer recorded here.
+2. The npm release setup, on a pre-1.0 version, so Bindery and Vellum can depend on published packages. Done: published from 0.1.0 on (`CHANGELOG.md`). Since ADR 0071, merging a version publishes it, and releases are no longer recorded here.
 3. The local cache and the persisted pending queue. Done (ADR 0052).
 4. Reactive and React bindings. Done, with snapshots (ADRs 0053 and 0054).
 5. The Model Hub adapter. Done (ADR 0055).

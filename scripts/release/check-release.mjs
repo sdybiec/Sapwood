@@ -1,5 +1,5 @@
 // Run on every pull request: if merging would release a version, checks what the release needs
-// before the merge, since merging is what publishes it (ADR 0070). Run after npm run build.
+// before the merge, since merging is what publishes it (ADR 0071). Run after npm run build.
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { isReleaseVersion, products, releaseNotes, taggedCommit } from "./release.mjs";

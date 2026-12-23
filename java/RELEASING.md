@@ -8,7 +8,7 @@ published. Central versions are **permanent**: a published version can never be 
 `revision` property in `java/pom.xml`. Between releases it is the next version with `-SNAPSHOT`, which is never
 published. The workflow **Publish Sapwood for Java to Maven Central** (`.github/workflows/central-java.yml`) runs on
 every push to `main` and releases the revision if it has no `-SNAPSHOT` and no tag yet. See
-[ADR 0070](../docs/decisions/0070-publish-on-merge.md).
+[ADR 0071](../docs/decisions/0071-publish-on-merge.md).
 
 ## One-time setup
 

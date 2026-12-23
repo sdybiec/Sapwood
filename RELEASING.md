@@ -1,6 +1,6 @@
 # Releasing Sapwood for TypeScript
 
-The twelve packages are published to npm under the organization `emf-sapwood` (`@emf-sapwood/core` and so on), all at one version. **Merging a pull request that sets a new version publishes it**: the workflow **Publish Sapwood for TypeScript to npm** (`.github/workflows/npm-publish.yml`) runs on every push to `main` and releases the packages' version if it has no tag yet. Sapwood for Java has its own steps in [`java/RELEASING.md`](java/RELEASING.md). See [ADR 0051](docs/decisions/0051-publishing-to-npm.md) and [ADR 0070](docs/decisions/0070-publish-on-merge.md).
+The twelve packages are published to npm under the organization `emf-sapwood` (`@emf-sapwood/core` and so on), all at one version. **Merging a pull request that sets a new version publishes it**: the workflow **Publish Sapwood for TypeScript to npm** (`.github/workflows/npm-publish.yml`) runs on every push to `main` and releases the packages' version if it has no tag yet. Sapwood for Java has its own steps in [`java/RELEASING.md`](java/RELEASING.md). See [ADR 0051](docs/decisions/0051-publishing-to-npm.md) and [ADR 0071](docs/decisions/0071-publish-on-merge.md).
 
 ## One-time setup
 

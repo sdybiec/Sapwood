@@ -1,6 +1,6 @@
 name: Publish Sapwood for Java to Maven Central
 
-# Merging a pull request that sets a release version releases it (ADR 0070): on every push to main,
+# Merging a pull request that sets a release version releases it (ADR 0071): on every push to main,
 # the plan job reads the revision in java/pom.xml. If it has no -SNAPSHOT and isn't tagged yet, this
 # run tests the commit, tags it sapwood-java-vX.Y.Z, publishes com.humanfactor.sapwood:sapwood-java
 # and its parent POM through the Central Portal (signed, with sources and javadoc jars), creates the

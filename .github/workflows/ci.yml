@@ -19,7 +19,7 @@ jobs:
       - run: npm run build
       # What each package would publish: versions, metadata, and nothing but dist in the tarball.
       - run: node scripts/release/check-packages.mjs
-      # Merging a new version releases it (ADR 0070), so its notes and npm's dry run are checked here.
+      # Merging a new version releases it (ADR 0071), so its notes and npm's dry run are checked here.
       - run: node --test scripts/release/release.test.mjs
       - run: node scripts/release/check-release.mjs
       # Each package's public API matches its report in api/, so API changes show in review.
