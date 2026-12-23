@@ -1,0 +1,458 @@
+{
+  "id": "edit/feature-map-library-commands",
+  "level": 2,
+  "requires": "edit",
+  "description": "Commands on a library whose borrowed and returned books are members of one feature map: removing, adding and reordering, then undo and redo.",
+  "metamodel": "metamodels/cambium-library-2.1.5.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "res",
+      "uri": "mem:/library.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Library",
+      "as": "lib"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "res",
+      "value": {
+        "ref": "lib"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Writer",
+      "as": "w"
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "writers",
+      "value": {
+        "ref": "w"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b1"
+    },
+    {
+      "op": "set",
+      "target": "b1",
+      "feature": "author",
+      "value": {
+        "ref": "w"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b2"
+    },
+    {
+      "op": "set",
+      "target": "b2",
+      "feature": "author",
+      "value": {
+        "ref": "w"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b3"
+    },
+    {
+      "op": "set",
+      "target": "b3",
+      "feature": "author",
+      "value": {
+        "ref": "w"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Book",
+      "as": "b4"
+    },
+    {
+      "op": "set",
+      "target": "b4",
+      "feature": "author",
+      "value": {
+        "ref": "w"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "returnedBooks",
+      "value": {
+        "ref": "b1"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "borrowedBooks",
+      "value": {
+        "ref": "b2"
+      }
+    },
+    {
+      "op": "add",
+      "target": "lib",
+      "feature": "returnedBooks",
+      "value": {
+        "ref": "b3"
+      }
+    },
+    {
+      "op": "command",
+      "as": "c0",
+      "target": "lib",
+      "kind": "remove",
+      "feature": "returnedBooks",
+      "values": [
+        {
+          "ref": "b1"
+        }
+      ]
+    },
+    {
+      "op": "stackExecute",
+      "command": "c0"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "w",
+      "feature": "books"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "w",
+      "feature": "books"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "w",
+      "feature": "books"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "command",
+      "as": "c1",
+      "target": "lib",
+      "kind": "add",
+      "feature": "returnedBooks",
+      "values": [
+        {
+          "ref": "b4"
+        }
+      ],
+      "index": 0
+    },
+    {
+      "op": "stackExecute",
+      "command": "c1"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "w",
+      "feature": "books"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "w",
+      "feature": "books"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "w",
+      "feature": "books"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "command",
+      "as": "c2",
+      "target": "lib",
+      "kind": "move",
+      "feature": "returnedBooks",
+      "value": {
+        "ref": "b3"
+      },
+      "index": 0
+    },
+    {
+      "op": "stackExecute",
+      "command": "c2"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "w",
+      "feature": "books"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "w",
+      "feature": "books"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "w",
+      "feature": "books"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "command",
+      "as": "c3",
+      "target": "lib",
+      "kind": "remove",
+      "feature": "returnedBooks",
+      "values": [
+        {
+          "ref": "b1"
+        },
+        {
+          "ref": "b3"
+        }
+      ]
+    },
+    {
+      "op": "stackExecute",
+      "command": "c3"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "w",
+      "feature": "books"
+    },
+    {
+      "op": "stackUndo"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "w",
+      "feature": "books"
+    },
+    {
+      "op": "stackRedo"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "books"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "borrowedBooks"
+    },
+    {
+      "op": "get",
+      "target": "lib",
+      "feature": "returnedBooks"
+    },
+    {
+      "op": "get",
+      "target": "w",
+      "feature": "books"
+    },
+    {
+      "op": "stackUndo"
+    }
+  ]
+}

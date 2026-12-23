@@ -1,6 +1,6 @@
 import { defineConformanceTests } from "../../core/test/conformance/harness.js";
 import type { StepContext } from "../../core/test/conformance/runner.js";
-import type { EObject, Resource, ResourceSet } from "@emf-sapwood/core";
+import { isFeatureMapEntry, type EObject, type Resource, type ResourceSet } from "@emf-sapwood/core";
 import {
   ChangeDescription,
   ChangeRecorder,
@@ -26,7 +26,7 @@ function listChange(change: ListChange, reference: boolean, encode: (value: unkn
     kind: change.kind,
     index: change.index,
     moveToIndex: change.moveToIndex,
-    dataValues: reference ? [] : values,
+    dataValues: reference || change.values.some(isFeatureMapEntry) ? [] : values,
     referenceValues: reference ? values : [],
     values,
   };
