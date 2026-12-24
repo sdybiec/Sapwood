@@ -1343,6 +1343,11 @@ export class EReference extends EStructuralFeature {
     return (this.eSlot(F.EREFERENCE__EOPPOSITE) ?? null) as EReference | null;
   }
 
+  /** The attributes that tell this reference's objects apart; with any, paths name its objects by them. */
+  get eKeys(): EList<EAttribute> {
+    return this.eGet("eKeys") as EList<EAttribute>;
+  }
+
   /** The type as a class, resolved in place first as {@link EAttribute.eAttributeType} is. */
   get eReferenceType(): EClass | null {
     const type = this.eResolvedType();

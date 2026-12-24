@@ -1,0 +1,821 @@
+{
+  "scenario" : "xmi/save-keyed-references",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d1"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "Sales",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d2"
+          },
+          "eventType" : "SET",
+          "feature" : "name",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "R&D / Labs",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "departments",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : [
+            {
+              "ref" : "d1"
+            },
+            {
+              "ref" : "d2"
+            }
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "e1"
+          },
+          "eventType" : "SET",
+          "feature" : "first",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "Ann",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "e1"
+          },
+          "eventType" : "SET",
+          "feature" : "last",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "Lee",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "e2"
+          },
+          "eventType" : "SET",
+          "feature" : "first",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "Bob",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "e2"
+          },
+          "eventType" : "SET",
+          "feature" : "last",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "O'Neil",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "e3"
+          },
+          "eventType" : "SET",
+          "feature" : "first",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "Ann",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "e3"
+          },
+          "eventType" : "SET",
+          "feature" : "last",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "Lee",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "m"
+          },
+          "eventType" : "SET",
+          "feature" : "first",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "Max",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "m"
+          },
+          "eventType" : "SET",
+          "feature" : "last",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "Kay",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "v"
+          },
+          "eventType" : "SET",
+          "feature" : "first",
+          "featureID" : 0,
+          "oldValue" : null,
+          "newValue" : "Vic",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "v"
+          },
+          "eventType" : "SET",
+          "feature" : "last",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "Ray",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d1"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "employees",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : [
+            {
+              "ref" : "e1"
+            },
+            {
+              "ref" : "e2"
+            }
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d2"
+          },
+          "eventType" : "ADD",
+          "feature" : "employees",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "e3"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d1"
+          },
+          "eventType" : "SET",
+          "feature" : "manager",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "m"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d1"
+          },
+          "eventType" : "ADD",
+          "feature" : "visitors",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "v"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "e6"
+          },
+          "eventType" : "SET",
+          "feature" : "last",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : "a b  c",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "d1"
+          },
+          "eventType" : "ADD",
+          "feature" : "employees",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "e6"
+          },
+          "position" : 2,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "SET",
+          "feature" : "lead",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "e3"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "staff",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : [
+            {
+              "ref" : "e1"
+            },
+            {
+              "ref" : "e2"
+            },
+            {
+              "ref" : "m"
+            },
+            {
+              "ref" : "v"
+            },
+            {
+              "ref" : "e3"
+            }
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD",
+          "feature" : "staff",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "e6"
+          },
+          "position" : 5,
+          "wasSet" : true,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<keyed:Company xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:keyed=\"http://sapwood.example/conformance/keyed/1.0.0\" lead=\"//@departments[name='R%26D%20%2F%20Labs']/@employees[first='Ann',last='Lee']\" staff=\"//@departments[name='Sales']/@employees[first='Ann',last='Lee'] //@departments[name='Sales']/@employees[first='Bob',last='O%27Neil'] //@departments[name='Sales']/@manager //@departments[name='Sales']/@visitors.0 //@departments[name='R%26D%20%2F%20Labs']/@employees[first='Ann',last='Lee'] //@departments[name='Sales']/@employees[first=null,last='a%20b%20%20c']\">",
+          "  <departments name=\"Sales\">",
+          "    <employees first=\"Ann\" last=\"Lee\"/>",
+          "    <employees first=\"Bob\" last=\"O'Neil\"/>",
+          "    <employees last=\"a b  c\"/>",
+          "    <manager first=\"Max\" last=\"Kay\"/>",
+          "    <visitors first=\"Vic\" last=\"Ray\"/>",
+          "  </departments>",
+          "  <departments name=\"R&amp;D / Labs\">",
+          "    <employees xsi:type=\"keyed:Contractor\" first=\"Ann\" last=\"Lee\"/>",
+          "  </departments>",
+          "</keyed:Company>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c2"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c2"
+          },
+          "eventType" : "SET",
+          "feature" : "lead",
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "e2"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c2"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "staff",
+          "featureID" : 3,
+          "oldValue" : null,
+          "newValue" : [
+            {
+              "ref" : "e6"
+            },
+            {
+              "ref" : "e3"
+            }
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : {
+        "xml" : [
+          "<?xml version=\"1.0\" encoding=\"ASCII\"?>",
+          "<keyed:Company xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:keyed=\"http://sapwood.example/conformance/keyed/1.0.0\">",
+          "  <lead href=\"k.xmi#//@departments[name='Sales']/@employees[first='Bob',last='O%27Neil']\"/>",
+          "  <staff href=\"k.xmi#//@departments[name='Sales']/@employees[first=null,last='a%20b%20%20c']\"/>",
+          "  <staff href=\"k.xmi#//@departments[name='R%26D%20%2F%20Labs']/@employees[first='Ann',last='Lee']\"/>",
+          "</keyed:Company>",
+          ""
+        ]
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "c" : {
+      "eClass" : "Company",
+      "container" : null,
+      "features" : {
+        "departments" : [
+          {
+            "ref" : "d1"
+          },
+          {
+            "ref" : "d2"
+          }
+        ],
+        "lead" : {
+          "ref" : "e3"
+        },
+        "staff" : [
+          {
+            "ref" : "e1"
+          },
+          {
+            "ref" : "e2"
+          },
+          {
+            "ref" : "m"
+          },
+          {
+            "ref" : "v"
+          },
+          {
+            "ref" : "e3"
+          },
+          {
+            "ref" : "e6"
+          }
+        ]
+      }
+    },
+    "d1" : {
+      "eClass" : "Department",
+      "container" : {
+        "ref" : "c",
+        "feature" : "departments"
+      },
+      "features" : {
+        "name" : "Sales",
+        "employees" : [
+          {
+            "ref" : "e1"
+          },
+          {
+            "ref" : "e2"
+          },
+          {
+            "ref" : "e6"
+          }
+        ],
+        "manager" : {
+          "ref" : "m"
+        },
+        "visitors" : [
+          {
+            "ref" : "v"
+          }
+        ]
+      }
+    },
+    "d2" : {
+      "eClass" : "Department",
+      "container" : {
+        "ref" : "c",
+        "feature" : "departments"
+      },
+      "features" : {
+        "name" : "R&D / Labs",
+        "employees" : [
+          {
+            "ref" : "e3"
+          }
+        ]
+      }
+    },
+    "e1" : {
+      "eClass" : "Employee",
+      "container" : {
+        "ref" : "d1",
+        "feature" : "employees"
+      },
+      "features" : {
+        "first" : "Ann",
+        "last" : "Lee"
+      }
+    },
+    "e2" : {
+      "eClass" : "Employee",
+      "container" : {
+        "ref" : "d1",
+        "feature" : "employees"
+      },
+      "features" : {
+        "first" : "Bob",
+        "last" : "O'Neil"
+      }
+    },
+    "e3" : {
+      "eClass" : "Contractor",
+      "container" : {
+        "ref" : "d2",
+        "feature" : "employees"
+      },
+      "features" : {
+        "first" : "Ann",
+        "last" : "Lee"
+      }
+    },
+    "m" : {
+      "eClass" : "Employee",
+      "container" : {
+        "ref" : "d1",
+        "feature" : "manager"
+      },
+      "features" : {
+        "first" : "Max",
+        "last" : "Kay"
+      }
+    },
+    "v" : {
+      "eClass" : "Employee",
+      "container" : {
+        "ref" : "d1",
+        "feature" : "visitors"
+      },
+      "features" : {
+        "first" : "Vic",
+        "last" : "Ray"
+      }
+    },
+    "e6" : {
+      "eClass" : "Employee",
+      "container" : {
+        "ref" : "d1",
+        "feature" : "employees"
+      },
+      "features" : {
+        "last" : "a b  c"
+      }
+    },
+    "c2" : {
+      "eClass" : "Company",
+      "container" : null,
+      "features" : {
+        "lead" : {
+          "ref" : "e2"
+        },
+        "staff" : [
+          {
+            "ref" : "e6"
+          },
+          {
+            "ref" : "e3"
+          }
+        ]
+      }
+    }
+  },
+  "resources" : {
+    "r1" : {
+      "uri" : "mem:/docs/k.xmi",
+      "contents" : [
+        {
+          "ref" : "c"
+        }
+      ]
+    },
+    "r2" : {
+      "uri" : "mem:/docs/other.xmi",
+      "contents" : [
+        {
+          "ref" : "c2"
+        }
+      ]
+    }
+  }
+}

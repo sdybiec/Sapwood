@@ -1,0 +1,468 @@
+{
+  "scenario" : "resources/keyed-fragment-types",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "ref" : "c"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "SET",
+          "feature" : "count",
+          "featureID" : 0,
+          "oldValue" : 3,
+          "newValue" : -7,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "SET",
+          "feature" : "ratio",
+          "featureID" : 1,
+          "oldValue" : 0.0,
+          "newValue" : 1.5,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "SET",
+          "feature" : "flag",
+          "featureID" : 2,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "SET",
+          "feature" : "kind",
+          "featureID" : 3,
+          "oldValue" : {
+            "uri" : "http://sapwood.example/conformance/keyed/1.0.0#//Kind/early"
+          },
+          "newValue" : {
+            "uri" : "http://sapwood.example/conformance/keyed/1.0.0#//Kind/early"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "SET",
+          "feature" : "day",
+          "featureID" : 4,
+          "oldValue" : null,
+          "newValue" : {
+            "date" : 1784109600123
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "SET",
+          "feature" : "letter",
+          "featureID" : 5,
+          "oldValue" : "\u0000",
+          "newValue" : "x",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s2"
+          },
+          "eventType" : "SET",
+          "feature" : "price",
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : "12.50",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s3"
+          },
+          "eventType" : "SET",
+          "feature" : "kind",
+          "featureID" : 3,
+          "oldValue" : {
+            "uri" : "http://sapwood.example/conformance/keyed/1.0.0#//Kind/early"
+          },
+          "newValue" : {
+            "uri" : "http://sapwood.example/conformance/keyed/1.0.0#//Kind/late"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s3"
+          },
+          "eventType" : "SET",
+          "feature" : "ratio",
+          "featureID" : 1,
+          "oldValue" : 0.0,
+          "newValue" : 1.0E21,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s3"
+          },
+          "eventType" : "SET",
+          "feature" : "letter",
+          "featureID" : 5,
+          "oldValue" : "\u0000",
+          "newValue" : "'",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "s3"
+          },
+          "eventType" : "SET",
+          "feature" : "price",
+          "featureID" : 6,
+          "oldValue" : null,
+          "newValue" : "1E+3",
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : true,
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c"
+          },
+          "eventType" : "ADD_MANY",
+          "feature" : "slots",
+          "featureID" : 1,
+          "oldValue" : null,
+          "newValue" : [
+            {
+              "ref" : "s1"
+            },
+            {
+              "ref" : "s2"
+            },
+            {
+              "ref" : "s3"
+            }
+          ],
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        }
+      ]
+    },
+    {
+      "result" : "//@slots[count='3',ratio='0.0',flag='false',kind='Early%20Bird',day=null,letter='0',price=null]",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//@slots[count='-7',ratio='1.5',flag='true',kind='Early%20Bird',day='2026-07-15T10%3A00%3A00.123+0000',letter='120',price='12.50']",
+      "notifications" : [ ]
+    },
+    {
+      "result" : "//@slots[count='3',ratio='1.0E21',flag='false',kind='late',day=null,letter='39',price='1E+3']",
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "s1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "s2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "s2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "s2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "s2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "s2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "s3"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "s1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "s2"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "s3"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : null,
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "s3"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "error" : {
+        "kind" : "IllegalArgument"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "ref" : "s2"
+      },
+      "notifications" : [ ]
+    }
+  ],
+  "final" : {
+    "c" : {
+      "eClass" : "Company",
+      "container" : null,
+      "features" : {
+        "slots" : [
+          {
+            "ref" : "s1"
+          },
+          {
+            "ref" : "s2"
+          },
+          {
+            "ref" : "s3"
+          }
+        ]
+      }
+    },
+    "s1" : {
+      "eClass" : "Slot",
+      "container" : {
+        "ref" : "c",
+        "feature" : "slots"
+      },
+      "features" : { }
+    },
+    "s2" : {
+      "eClass" : "Slot",
+      "container" : {
+        "ref" : "c",
+        "feature" : "slots"
+      },
+      "features" : {
+        "count" : -7,
+        "ratio" : 1.5,
+        "flag" : true,
+        "day" : {
+          "date" : 1784109600123
+        },
+        "letter" : "x",
+        "price" : "12.50"
+      }
+    },
+    "s3" : {
+      "eClass" : "Slot",
+      "container" : {
+        "ref" : "c",
+        "feature" : "slots"
+      },
+      "features" : {
+        "ratio" : 1.0E21,
+        "kind" : {
+          "uri" : "http://sapwood.example/conformance/keyed/1.0.0#//Kind/late"
+        },
+        "letter" : "'",
+        "price" : "1E+3"
+      }
+    }
+  },
+  "resources" : {
+    "r1" : {
+      "uri" : "mem:/k.xmi",
+      "contents" : [
+        {
+          "ref" : "c"
+        }
+      ]
+    }
+  }
+}

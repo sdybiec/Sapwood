@@ -1,0 +1,213 @@
+{
+  "id": "xmi/load-keyed-references",
+  "level": 2,
+  "requires": "xmi",
+  "description": "Reading references written by key, forward and mixed with positions, and one whose key matches nothing.",
+  "metamodel": "metamodels/keyed.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/docs/k.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r1",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<keyed:Company xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:keyed=\"http://sapwood.example/conformance/keyed/1.0.0\"",
+        " lead=\"//@departments[name='R&amp;D%20%2F%20Labs']/@employees[first='Ann',last='Lee']\"",
+        " staff=\"//@departments[name='Sales']/@employees[first='Bob',last='O%27Neil'] //@departments[name='Sales']/@employees.0 //@departments.0/@employees[first=null,last='a%20b'] //@departments[name='Sales']/@manager\">",
+        "  <departments name=\"Sales\">",
+        "    <employees first=\"Ann\" last=\"Lee\"/>",
+        "    <employees first=\"Bob\" last=\"O'Neil\"/>",
+        "    <employees last=\"a b\"/>",
+        "    <manager first=\"Max\" last=\"Kay\"/>",
+        "  </departments>",
+        "  <departments name=\"R&amp;D / Labs\">",
+        "    <employees xsi:type=\"keyed:Contractor\" first=\"Ann\" last=\"Lee\"/>",
+        "  </departments>",
+        "</keyed:Company>"
+      ],
+      "names": {
+        "c": "/",
+        "e1": "//@departments.0/@employees.0",
+        "e2": "//@departments.0/@employees.1",
+        "e6": "//@departments.0/@employees.2",
+        "m": "//@departments.0/@manager",
+        "e3": "//@departments.1/@employees.0"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r1"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "lead"
+    },
+    {
+      "op": "get",
+      "target": "c",
+      "feature": "staff"
+    },
+    {
+      "op": "saveXmi",
+      "resource": "r1"
+    },
+    {
+      "op": "createResource",
+      "as": "r2",
+      "uri": "mem:/docs/k2.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r2",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<keyed:Company xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:keyed=\"http://sapwood.example/conformance/keyed/1.0.0\"",
+        " lead=\"//@departments[name='Sales']/@employees[first='Zed',last='Lee']\">",
+        "  <departments name=\"Sales\"/>",
+        "</keyed:Company>"
+      ],
+      "names": {
+        "c2": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r2"
+    },
+    {
+      "op": "get",
+      "target": "c2",
+      "feature": "lead"
+    },
+    {
+      "op": "createResource",
+      "as": "r3",
+      "uri": "mem:/docs/k3.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r3",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<keyed:Company xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:keyed=\"http://sapwood.example/conformance/keyed/1.0.0\"",
+        " lead=\"//@departments[name=Sales]\">",
+        "  <departments name=\"Sales\">",
+        "    <employees first=\"Ann\" last=\"Lee\"/>",
+        "  </departments>",
+        "</keyed:Company>"
+      ],
+      "names": {
+        "c3": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r3"
+    },
+    {
+      "op": "createResource",
+      "as": "r4",
+      "uri": "mem:/docs/k4.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r4",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<keyed:Company xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:keyed=\"http://sapwood.example/conformance/keyed/1.0.0\"",
+        " lead=\"//@departments[nope='x']\">",
+        "  <departments name=\"Sales\">",
+        "    <employees first=\"Ann\" last=\"Lee\"/>",
+        "  </departments>",
+        "</keyed:Company>"
+      ],
+      "names": {
+        "c4": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r4"
+    },
+    {
+      "op": "createResource",
+      "as": "r5",
+      "uri": "mem:/docs/k5.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r5",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<keyed:Company xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:keyed=\"http://sapwood.example/conformance/keyed/1.0.0\"",
+        " lead=\"//@nope[name='x']\">",
+        "  <departments name=\"Sales\">",
+        "    <employees first=\"Ann\" last=\"Lee\"/>",
+        "  </departments>",
+        "</keyed:Company>"
+      ],
+      "names": {
+        "c5": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r5"
+    },
+    {
+      "op": "createResource",
+      "as": "r6",
+      "uri": "mem:/docs/k6.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r6",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<keyed:Company xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:keyed=\"http://sapwood.example/conformance/keyed/1.0.0\"",
+        " lead=\"//@departments[name='Sales'].0\">",
+        "  <departments name=\"Sales\">",
+        "    <employees first=\"Ann\" last=\"Lee\"/>",
+        "  </departments>",
+        "</keyed:Company>"
+      ],
+      "names": {
+        "c6": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r6"
+    },
+    {
+      "op": "createResource",
+      "as": "r7",
+      "uri": "mem:/docs/k7.xmi"
+    },
+    {
+      "op": "loadXmi",
+      "resource": "r7",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+        "<keyed:Company xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:keyed=\"http://sapwood.example/conformance/keyed/1.0.0\"",
+        " lead=\"//@departments[name='Sales']/@employees[first='Ann']\">",
+        "  <departments name=\"Sales\">",
+        "    <employees first=\"Ann\" last=\"Lee\"/>",
+        "  </departments>",
+        "</keyed:Company>"
+      ],
+      "names": {
+        "c7": "/"
+      }
+    },
+    {
+      "op": "diagnostics",
+      "resource": "r7"
+    }
+  ]
+}

@@ -4,6 +4,14 @@ Sapwood for TypeScript: the `@emf-sapwood` packages on npm, all released at one 
 
 ## Unreleased
 
+### Added
+
+- **`@emf-sapwood/core`**: `EReference.eKeys`.
+
+### Fixed
+
+- **`@emf-sapwood/core`**, **`@emf-sapwood/xmi`**: references to objects of a reference with `eKeys` are read and written by key, such as `//@departments[name='Sales']`, as Java EMF does, in XMI and emfjson. Reading one failed with "class '…' has no feature '…'", which the XMI reader reported as an unresolved reference, and writing one gave the object's position. `Resource.getEObject` now throws `WrongType` for a path that selects from a single value (`//@cover.0`) or names a list without selecting from it (`//@books`). ADR 0072.
+
 ## 0.5.2 (2026-12-23)
 
 A fix release: no package is new. Code that reads recorded changes to a feature map now finds the map's own change instead of its members'.

@@ -1,4 +1,4 @@
-import { namedSegment, positionalSegment } from "./ecore/fragments.js";
+import { featureSegment, namedSegment } from "./ecore/fragments.js";
 import { createFromString, isSinglePrecision, singleLiteral, storedValue, valueKind } from "./ecore/data-types.js";
 import { Decimal } from "./decimal.js";
 import { type Zone, zoneOf } from "./time-zone.js";
@@ -1000,7 +1000,7 @@ function classURI(eClass: EClass): string {
   const segments: string[] = [];
   let current: EObject = eClass;
   for (let container = current.eContainer(); container !== null; container = current.eContainer()) {
-    segments.unshift(namedSegment(container, current) ?? (positionalSegment(container, current) as string));
+    segments.unshift(namedSegment(container, current) ?? (featureSegment(container, current) as string));
     current = container;
   }
   const nsURI = (current as { nsURI?: string | null }).nsURI ?? "";
@@ -1012,7 +1012,7 @@ function detachedPath(object: EObject): string {
   const segments: string[] = [];
   let current = object;
   for (let container = current.eContainer(); container !== null; container = current.eContainer()) {
-    segments.unshift(positionalSegment(container, current) as string);
+    segments.unshift(featureSegment(container, current) as string);
     current = container;
   }
   return `/${segments.join("/")}`;

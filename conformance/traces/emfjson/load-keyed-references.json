@@ -1,0 +1,298 @@
+{
+  "scenario" : "emfjson/load-keyed-references",
+  "oracle" : "Java EMF ecore 2.44.0, xmi 2.41.0, emfjson-jackson 2.3.0",
+  "steps" : [
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Company"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "ref" : "e1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : [
+        {
+          "ref" : "e2"
+        },
+        {
+          "ref" : "e1"
+        }
+      ],
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/keyed/1.0.0#//Company",
+          "departments" : [
+            {
+              "name" : "R&D / Labs",
+              "employees" : [
+                {
+                  "first" : "Ann",
+                  "last" : "O'Neil"
+                },
+                {
+                  "last" : "a b"
+                }
+              ]
+            }
+          ],
+          "lead" : {
+            "eClass" : "http://sapwood.example/conformance/keyed/1.0.0#//Employee",
+            "$ref" : "//@departments[name='R%26D%20%2F%20Labs']/@employees[first='Ann',last='O%27Neil']"
+          },
+          "staff" : [
+            {
+              "eClass" : "http://sapwood.example/conformance/keyed/1.0.0#//Employee",
+              "$ref" : "//@departments[name='R%26D%20%2F%20Labs']/@employees[first=null,last='a%20b']"
+            },
+            {
+              "eClass" : "http://sapwood.example/conformance/keyed/1.0.0#//Employee",
+              "$ref" : "//@departments[name='R%26D%20%2F%20Labs']/@employees[first='Ann',last='O%27Neil']"
+            }
+          ]
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r1"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "notifications" : [ ]
+    },
+    {
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "ADD",
+          "feature" : null,
+          "featureID" : 2,
+          "oldValue" : null,
+          "newValue" : {
+            "unnamed" : "Company"
+          },
+          "position" : 0,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 4,
+          "oldValue" : false,
+          "newValue" : true,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : false
+        },
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "ref" : "e1"
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "ref" : "c2"
+          },
+          "eventType" : "RESOLVE",
+          "feature" : "lead",
+          "featureID" : 2,
+          "oldValue" : {
+            "unnamed" : "Employee",
+            "proxy" : "mem:/docs/k.json#//@departments[name='R%26D%20%2F%20Labs']/@employees[first='Ann',last='O%27Neil']"
+          },
+          "newValue" : {
+            "ref" : "e1"
+          },
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    },
+    {
+      "result" : {
+        "ref" : "e1"
+      },
+      "notifications" : [ ]
+    },
+    {
+      "result" : {
+        "json" : {
+          "eClass" : "http://sapwood.example/conformance/keyed/1.0.0#//Company",
+          "lead" : {
+            "eClass" : "http://sapwood.example/conformance/keyed/1.0.0#//Employee",
+            "$ref" : "k.json#//@departments[name='R%26D%20%2F%20Labs']/@employees[first='Ann',last='O%27Neil']"
+          }
+        }
+      },
+      "notifications" : [
+        {
+          "notifier" : {
+            "resource" : "r2"
+          },
+          "eventType" : "SET",
+          "feature" : null,
+          "featureID" : 3,
+          "oldValue" : false,
+          "newValue" : false,
+          "position" : -1,
+          "wasSet" : false,
+          "touch" : true
+        }
+      ]
+    }
+  ],
+  "final" : {
+    "c" : {
+      "eClass" : "Company",
+      "container" : null,
+      "features" : {
+        "departments" : [
+          {
+            "unnamed" : "Department"
+          }
+        ],
+        "lead" : {
+          "ref" : "e1"
+        },
+        "staff" : [
+          {
+            "ref" : "e2"
+          },
+          {
+            "ref" : "e1"
+          }
+        ]
+      }
+    },
+    "e1" : {
+      "eClass" : "Employee",
+      "container" : {
+        "ref" : null,
+        "feature" : "employees"
+      },
+      "features" : {
+        "first" : "Ann",
+        "last" : "O'Neil"
+      }
+    },
+    "e2" : {
+      "eClass" : "Employee",
+      "container" : {
+        "ref" : null,
+        "feature" : "employees"
+      },
+      "features" : {
+        "last" : "a b"
+      }
+    },
+    "c2" : {
+      "eClass" : "Company",
+      "container" : null,
+      "features" : {
+        "lead" : {
+          "ref" : "e1"
+        }
+      }
+    }
+  },
+  "resources" : {
+    "r1" : {
+      "uri" : "mem:/docs/k.json",
+      "contents" : [
+        {
+          "ref" : "c"
+        }
+      ]
+    },
+    "r2" : {
+      "uri" : "mem:/docs/k2.json",
+      "contents" : [
+        {
+          "ref" : "c2"
+        }
+      ]
+    }
+  }
+}
