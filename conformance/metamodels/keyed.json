@@ -1,0 +1,390 @@
+{
+  "$id" : "/",
+  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EPackage",
+  "name" : "keyed",
+  "nsURI" : "http://sapwood.example/conformance/keyed/1.0.0",
+  "nsPrefix" : "keyed",
+  "eClassifiers" : [
+    {
+      "$id" : "//Company",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Company",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Company/departments",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "departments",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Department"
+          },
+          "containment" : true,
+          "eKeys" : [
+            {
+              "$ref" : "//Department/name"
+            }
+          ]
+        },
+        {
+          "$id" : "//Company/slots",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "slots",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Slot"
+          },
+          "containment" : true,
+          "eKeys" : [
+            {
+              "$ref" : "//Slot/count"
+            },
+            {
+              "$ref" : "//Slot/ratio"
+            },
+            {
+              "$ref" : "//Slot/flag"
+            },
+            {
+              "$ref" : "//Slot/kind"
+            },
+            {
+              "$ref" : "//Slot/day"
+            },
+            {
+              "$ref" : "//Slot/letter"
+            },
+            {
+              "$ref" : "//Slot/price"
+            }
+          ]
+        },
+        {
+          "$id" : "//Company/lead",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "lead",
+          "eType" : {
+            "$ref" : "//Employee"
+          }
+        },
+        {
+          "$id" : "//Company/staff",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "staff",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Employee"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Department",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Department",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Department/name",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "name",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Department/employees",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "employees",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Employee"
+          },
+          "containment" : true,
+          "eKeys" : [
+            {
+              "$ref" : "//Employee/first"
+            },
+            {
+              "$ref" : "//Employee/last"
+            }
+          ]
+        },
+        {
+          "$id" : "//Department/manager",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "manager",
+          "eType" : {
+            "$ref" : "//Employee"
+          },
+          "containment" : true,
+          "eKeys" : [
+            {
+              "$ref" : "//Employee/last"
+            }
+          ]
+        },
+        {
+          "$id" : "//Department/visitors",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "visitors",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Employee"
+          },
+          "containment" : true
+        }
+      ]
+    },
+    {
+      "$id" : "//Employee",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Employee",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Employee/first",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "first",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Employee/last",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "last",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Contractor",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Contractor",
+      "eSuperTypes" : [
+        {
+          "$ref" : "//Employee"
+        }
+      ]
+    },
+    {
+      "$id" : "//Slot",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Slot",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Slot/count",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "count",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EInt"
+          },
+          "defaultValueLiteral" : "3"
+        },
+        {
+          "$id" : "//Slot/ratio",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "ratio",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EDouble"
+          }
+        },
+        {
+          "$id" : "//Slot/flag",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "flag",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+          }
+        },
+        {
+          "$id" : "//Slot/kind",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "kind",
+          "eType" : {
+            "$ref" : "//Kind"
+          }
+        },
+        {
+          "$id" : "//Slot/day",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "day",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EDate"
+          }
+        },
+        {
+          "$id" : "//Slot/letter",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "letter",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EChar"
+          }
+        },
+        {
+          "$id" : "//Slot/price",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "price",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EBigDecimal"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Item",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Item",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Item/code",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "code",
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        },
+        {
+          "$id" : "//Item/tags",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "name" : "tags",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EString"
+          }
+        }
+      ]
+    },
+    {
+      "$id" : "//Bag",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EClass",
+      "name" : "Bag",
+      "eStructuralFeatures" : [
+        {
+          "$id" : "//Bag/group",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAttribute",
+          "eAnnotations" : [
+            {
+              "$id" : "//Bag/group/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Bag/group/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "kind",
+                  "value" : "group"
+                }
+              ]
+            }
+          ],
+          "name" : "group",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "http://www.eclipse.org/emf/2002/Ecore#//EFeatureMapEntry"
+          }
+        },
+        {
+          "$id" : "//Bag/items",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "eAnnotations" : [
+            {
+              "$id" : "//Bag/items/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Bag/items/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "group",
+                  "value" : "#group:0"
+                }
+              ]
+            }
+          ],
+          "name" : "items",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Item"
+          },
+          "volatile" : true,
+          "transient" : true,
+          "derived" : true,
+          "containment" : true,
+          "eKeys" : [
+            {
+              "$ref" : "//Item/code"
+            }
+          ]
+        },
+        {
+          "$id" : "//Bag/spares",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "eAnnotations" : [
+            {
+              "$id" : "//Bag/spares/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%",
+              "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EAnnotation",
+              "source" : "http:///org/eclipse/emf/ecore/util/ExtendedMetaData",
+              "details" : [
+                {
+                  "$id" : "//Bag/spares/%http:%2F%2F%2Forg%2Feclipse%2Femf%2Fecore%2Futil%2FExtendedMetaData%/@details.0",
+                  "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EStringToStringMapEntry",
+                  "key" : "group",
+                  "value" : "#group:0"
+                }
+              ]
+            }
+          ],
+          "name" : "spares",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Item"
+          },
+          "volatile" : true,
+          "transient" : true,
+          "derived" : true,
+          "containment" : true,
+          "eKeys" : [
+            {
+              "$ref" : "//Item/code"
+            }
+          ]
+        },
+        {
+          "$id" : "//Bag/tagged",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EReference",
+          "name" : "tagged",
+          "upperBound" : -1,
+          "eType" : {
+            "$ref" : "//Item"
+          },
+          "containment" : true,
+          "eKeys" : [
+            {
+              "$ref" : "//Item/tags"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "$id" : "//Kind",
+      "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnum",
+      "name" : "Kind",
+      "eLiterals" : [
+        {
+          "$id" : "//Kind/early",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "early",
+          "literal" : "Early Bird"
+        },
+        {
+          "$id" : "//Kind/late",
+          "eClass" : "http://www.eclipse.org/emf/2002/Ecore#//EEnumLiteral",
+          "name" : "late",
+          "value" : 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,602 @@
+{
+  "id": "resources/keyed-lookup",
+  "level": 1,
+  "description": "Looking objects up by paths with keys: in any order, some of them, without a match, shared by two objects, not declared as keys, and malformed.",
+  "metamodel": "metamodels/keyed.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/k.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Company",
+      "as": "c"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r1",
+      "value": {
+        "ref": "c"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Department",
+      "as": "d1"
+    },
+    {
+      "op": "set",
+      "target": "d1",
+      "feature": "name",
+      "value": "Sales"
+    },
+    {
+      "op": "create",
+      "class": "Department",
+      "as": "d2"
+    },
+    {
+      "op": "set",
+      "target": "d2",
+      "feature": "name",
+      "value": "R&D / Labs"
+    },
+    {
+      "op": "addAll",
+      "target": "c",
+      "feature": "departments",
+      "values": [
+        {
+          "ref": "d1"
+        },
+        {
+          "ref": "d2"
+        }
+      ]
+    },
+    {
+      "op": "create",
+      "class": "Employee",
+      "as": "e1"
+    },
+    {
+      "op": "set",
+      "target": "e1",
+      "feature": "first",
+      "value": "Ann"
+    },
+    {
+      "op": "set",
+      "target": "e1",
+      "feature": "last",
+      "value": "Lee"
+    },
+    {
+      "op": "create",
+      "class": "Employee",
+      "as": "e2"
+    },
+    {
+      "op": "set",
+      "target": "e2",
+      "feature": "first",
+      "value": "Bob"
+    },
+    {
+      "op": "set",
+      "target": "e2",
+      "feature": "last",
+      "value": "O'Neil"
+    },
+    {
+      "op": "create",
+      "class": "Contractor",
+      "as": "e3"
+    },
+    {
+      "op": "set",
+      "target": "e3",
+      "feature": "first",
+      "value": "Ann"
+    },
+    {
+      "op": "set",
+      "target": "e3",
+      "feature": "last",
+      "value": "Lee"
+    },
+    {
+      "op": "create",
+      "class": "Employee",
+      "as": "m"
+    },
+    {
+      "op": "set",
+      "target": "m",
+      "feature": "first",
+      "value": "Max"
+    },
+    {
+      "op": "set",
+      "target": "m",
+      "feature": "last",
+      "value": "Kay"
+    },
+    {
+      "op": "create",
+      "class": "Employee",
+      "as": "v"
+    },
+    {
+      "op": "set",
+      "target": "v",
+      "feature": "first",
+      "value": "Vic"
+    },
+    {
+      "op": "set",
+      "target": "v",
+      "feature": "last",
+      "value": "Ray"
+    },
+    {
+      "op": "addAll",
+      "target": "d1",
+      "feature": "employees",
+      "values": [
+        {
+          "ref": "e1"
+        },
+        {
+          "ref": "e2"
+        }
+      ]
+    },
+    {
+      "op": "addAll",
+      "target": "d2",
+      "feature": "employees",
+      "values": [
+        {
+          "ref": "e3"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "target": "d1",
+      "feature": "manager",
+      "value": {
+        "ref": "m"
+      }
+    },
+    {
+      "op": "addAll",
+      "target": "d1",
+      "feature": "visitors",
+      "values": [
+        {
+          "ref": "v"
+        }
+      ]
+    },
+    {
+      "op": "create",
+      "class": "Employee",
+      "as": "e4"
+    },
+    {
+      "op": "set",
+      "target": "e4",
+      "feature": "first",
+      "value": "Ann"
+    },
+    {
+      "op": "set",
+      "target": "e4",
+      "feature": "last",
+      "value": "Lee"
+    },
+    {
+      "op": "create",
+      "class": "Employee",
+      "as": "e5"
+    },
+    {
+      "op": "set",
+      "target": "e5",
+      "feature": "first",
+      "value": "a/b [c], d='e'"
+    },
+    {
+      "op": "set",
+      "target": "e5",
+      "feature": "last",
+      "value": "x]y"
+    },
+    {
+      "op": "create",
+      "class": "Employee",
+      "as": "e6"
+    },
+    {
+      "op": "set",
+      "target": "e6",
+      "feature": "last",
+      "value": "Solo"
+    },
+    {
+      "op": "create",
+      "class": "Employee",
+      "as": "e7"
+    },
+    {
+      "op": "addAll",
+      "target": "d1",
+      "feature": "employees",
+      "values": [
+        {
+          "ref": "e4"
+        },
+        {
+          "ref": "e5"
+        },
+        {
+          "ref": "e6"
+        },
+        {
+          "ref": "e7"
+        }
+      ]
+    },
+    {
+      "op": "fragment",
+      "target": "e4"
+    },
+    {
+      "op": "fragment",
+      "target": "e5"
+    },
+    {
+      "op": "fragment",
+      "target": "e6"
+    },
+    {
+      "op": "fragment",
+      "target": "e7"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments.1"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='R&D%20%2F%20Labs']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='R&D %2F Labs']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Nope']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name=null]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name=\"Sales\"]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name=Sales]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[ name = 'Sales' ]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales'].0"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']x"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='Ann',last='Lee']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[last='Lee',first='Ann']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='Ann', last='Lee']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='Ann' last='Lee']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='Ann']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[last='Lee']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='Ann',last='Nope']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='Ann',first='Bob']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='Ann',last='Lee',nope='x']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[nope='x']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='Bob',last='O%27Neil']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='Bob',last=\"O'Neil\"]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first=null,last='Solo']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first=null,last=null]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='null',last='Solo']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first=]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='Ann'"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='Ann]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='Ann',]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='Ann'][last='Lee']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees.0"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees.9"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@visitors[first='Vic']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@visitors[first='Vic',last='Ray']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@visitors.0"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@manager"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@manager[last='Kay']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@manager.0"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='R&D / Labs']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first=null,last='Solo'].0"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first=nullx]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first=nul]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='%']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='%zz']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[='x']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[,first='Ann']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='Ann',,last='Lee']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='Ann',first='Ann']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees["
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[employees='x']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[employees=null]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[manager=null]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='50.5]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Nope',nope='x']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@nope[name='x']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "/0/@departments[name='Sales']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "/1/@departments[name='Sales']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Nope']/@employees.0"
+    },
+    {
+      "op": "set",
+      "target": "e1",
+      "feature": "last",
+      "value": "Kay"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='Ann',last='Lee']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@departments[name='Sales']/@employees[first='Ann',last='Kay']"
+    }
+  ]
+}

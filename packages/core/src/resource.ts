@@ -25,7 +25,7 @@ import {
 import { isFeatureMapEntry } from "./feature-map.js";
 import { illegalArgument, indexOutOfBounds, SapwoodError, unsupported, wrongType } from "./errors.js";
 import { AdapterList, EventType, NO_INDEX, type Adapter } from "./notification.js";
-import { namedChild, namedSegment, positionalSegment } from "./ecore/fragments.js";
+import { featureSegment, keyedChild, namedChild, namedSegment } from "./ecore/fragments.js";
 import { globalRegistry, PackageRegistry } from "./registry.js";
 import {
   defaultResourceFormats,
@@ -687,7 +687,9 @@ export class Resource {
   /**
    * The object's fragment in this resource, or null when the object is not in it: the ID the
    * resource holds for it, else the value of its ID attribute when that is set, else its path, such as
-   * `//@shelves.0/@books.1`. In a path a root is `/` when it is the only one, otherwise `/index`.
+   * `//@shelves.0/@books.1`. Where a reference has `eKeys`, a path names its objects by them
+   * instead of by position, such as `//@departments[name='Sales']`. In a path a root is `/` when it
+   * is the only one, otherwise `/index`.
    */
   getURIFragment(object: EObject): string | null {
     const segments: string[] = [];
@@ -698,7 +700,7 @@ export class Resource {
       if (container === null || feature === null) {
         return null;
       }
-      segments.unshift(namedSegment(container, current) ?? (positionalSegment(container, current) as string));
+      segments.unshift(namedSegment(container, current) ?? (featureSegment(container, current) as string));
       current = container;
     }
     const id = this.#ids.get(object) ?? idOf(object);
@@ -711,7 +713,8 @@ export class Resource {
 
   /**
    * The object at a fragment, or null. A fragment that starts with `/` is a path; it throws
-   * `IllegalArgument` when a segment names a feature the object's class does not have. Any other
+   * `IllegalArgument` when a segment names a feature the object's class does not have or its keys
+   * can't be read, and `WrongType` when it selects from a single value or not from a list. Any other
    * fragment is an ID: the object the resource holds that ID for, else the first object in the
    * resource, roots first and then depth first, whose ID attribute is set to it.
    */
@@ -749,16 +752,25 @@ export class Resource {
         current = named;
         continue;
       }
-      const dot = segment.lastIndexOf(".");
-      const name = dot < 0 ? segment.slice(1) : segment.slice(1, dot);
+      const keyed = segment.endsWith("]") ? segment.indexOf("[") : -1;
+      const end = keyed < 0 ? segment.lastIndexOf(".") : keyed;
+      const name = end < 0 ? segment.slice(1) : segment.slice(1, end);
       const feature = current.eClass().getEStructuralFeature(name);
       if (feature === null) {
         throw illegalArgument(`class '${current.eClass().name}' has no feature '${name}'`);
       }
+      if (feature.many !== end >= 0) {
+        throw wrongType(feature.many ? `'${name}' holds many values, and the path selects none` : `'${name}' holds one value, and the path selects from it`);
+      }
       let next: unknown;
-      if (feature.many) {
+      if (keyed >= 0) {
+        if (!feature.isReference) {
+          throw illegalArgument(`'${name}' is not a reference, so its values have no keys`);
+        }
+        next = keyedChild(current, feature as EReference, segment.slice(keyed + 1, -1));
+      } else if (feature.many) {
         const list = current.eGet(feature) as EList<unknown>;
-        const index = dot < 0 ? NaN : Number(segment.slice(dot + 1));
+        const index = Number(segment.slice(end + 1));
         next = Number.isInteger(index) && index >= 0 && index < list.size ? list.get(index) : null;
         if (isFeatureMapEntry(next)) {
           // A feature map addressed directly gives the object its entry holds (`xmi/save-groups`).

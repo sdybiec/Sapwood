@@ -1,0 +1,231 @@
+{
+  "id": "resources/keyed-fragment-types",
+  "level": 1,
+  "description": "Paths whose keys are numbers, booleans, enum literals, dates, characters and decimals, and looking objects up by them.",
+  "metamodel": "metamodels/keyed.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/k.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Company",
+      "as": "c"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r1",
+      "value": {
+        "ref": "c"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Slot",
+      "as": "s1"
+    },
+    {
+      "op": "create",
+      "class": "Slot",
+      "as": "s2"
+    },
+    {
+      "op": "set",
+      "target": "s2",
+      "feature": "count",
+      "value": -7
+    },
+    {
+      "op": "set",
+      "target": "s2",
+      "feature": "ratio",
+      "value": 1.5
+    },
+    {
+      "op": "set",
+      "target": "s2",
+      "feature": "flag",
+      "value": true
+    },
+    {
+      "op": "set",
+      "target": "s2",
+      "feature": "kind",
+      "value": "Early Bird"
+    },
+    {
+      "op": "set",
+      "target": "s2",
+      "feature": "day",
+      "value": {
+        "date": 1784109600123
+      }
+    },
+    {
+      "op": "set",
+      "target": "s2",
+      "feature": "letter",
+      "value": "x"
+    },
+    {
+      "op": "set",
+      "target": "s2",
+      "feature": "price",
+      "value": "12.50"
+    },
+    {
+      "op": "create",
+      "class": "Slot",
+      "as": "s3"
+    },
+    {
+      "op": "set",
+      "target": "s3",
+      "feature": "kind",
+      "value": "late"
+    },
+    {
+      "op": "set",
+      "target": "s3",
+      "feature": "ratio",
+      "value": 1e+21
+    },
+    {
+      "op": "set",
+      "target": "s3",
+      "feature": "letter",
+      "value": "'"
+    },
+    {
+      "op": "set",
+      "target": "s3",
+      "feature": "price",
+      "value": "1E+3"
+    },
+    {
+      "op": "addAll",
+      "target": "c",
+      "feature": "slots",
+      "values": [
+        {
+          "ref": "s1"
+        },
+        {
+          "ref": "s2"
+        },
+        {
+          "ref": "s3"
+        }
+      ]
+    },
+    {
+      "op": "fragment",
+      "target": "s1"
+    },
+    {
+      "op": "fragment",
+      "target": "s2"
+    },
+    {
+      "op": "fragment",
+      "target": "s3"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[count='3',ratio='0.0',flag='false',kind='Early%20Bird',day=null,letter='%00',price=null]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[count='-7']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[count='-7',ratio='1.5',flag='true',kind='Early%20Bird',day='2026-07-15T10:00:00.123%2B0000',letter='x',price='12.50']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[count='-7',ratio='1.5',flag='true',kind='Early%20Bird',day='2026-07-15T10:00:00.123+0000',letter='x',price='12.50']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[count='-7',ratio='1.50',flag='true',kind='Early%20Bird',day='2026-07-15T10:00:00.123%2B0000',letter='x',price='12.50']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[count='-7',ratio='1.5',flag='true',kind='Early%20Bird',day='2026-07-15T10:00:00.123%2B0000',letter='x',price='12.5']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[flag='true']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[kind='late']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[kind='nope']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[count='x']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[day=null]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[count=null]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[count='99',kind='nope']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[letter='120']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[ratio='1.0E21']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[price='1000']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[price='1E%2B3']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[day='nonsense']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@slots[price='12.50']"
+    }
+  ]
+}

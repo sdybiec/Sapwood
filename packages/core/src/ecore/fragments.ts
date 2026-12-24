@@ -1,11 +1,13 @@
 import type { EList } from "../elist.js";
 import type { EObject } from "../eobject.js";
-import { EAnnotation, EModelElement, ENamedElement, type EReference } from "./metaobjects.js";
+import { illegalArgument, indexOutOfBounds } from "../errors.js";
+import { convertToString, createFromString } from "./data-types.js";
+import { EAnnotation, type EAttribute, EModelElement, ENamedElement, type EReference } from "./metaobjects.js";
 
 // Fragment segments for metamodel objects, as recorded on Java EMF in `bootstrap/ecore-package`
 // and `resources/metamodel-fragments`. Inside a model element, a named element is addressed by
 // its name and an annotation by its source between percent signs; a repeated key gets `.n`,
-// counting the earlier siblings with the same key. Everything else is addressed by position.
+// counting the earlier siblings with the same key. Everything else is addressed by its feature.
 
 /** The characters the recordings show escaped; `:`, `&`, `=`, `.`, `@` and non-ASCII letters are not. */
 const ESCAPES = new Map([
@@ -64,13 +66,111 @@ export function namedSegment(container: EObject, child: EObject): string | null 
   return keyedChildren(container).find(([c]) => c === child)?.[1] ?? null;
 }
 
-/** The positional segment: `@feature` or `@feature.index`. */
-export function positionalSegment(container: EObject, child: EObject): string | null {
-  const feature = child.eContainmentFeature();
+/**
+ * The segment for `child` by the feature that holds it: `@feature`, `@feature.index`, or, when the
+ * reference has `eKeys`, `@feature[key='value',…]` (recorded in `resources/keyed-fragments`).
+ */
+export function featureSegment(container: EObject, child: EObject): string | null {
+  const feature = child.eContainmentFeature() as EReference | null;
   if (feature === null) {
     return null;
   }
-  return feature.many ? `@${feature.name}.${(container.eGet(feature) as EList<EObject>).indexOf(child)}` : `@${feature.name}`;
+  if (!feature.many) {
+    return `@${feature.name}`;
+  }
+  const keys = feature.eKeys;
+  return keys.size === 0
+    ? `@${feature.name}.${(container.eGet(feature) as EList<EObject>).indexOf(child)}`
+    : `@${feature.name}[${keys.toArray().map((key) => `${key.name}=${keyText(child, key)}`).join(",")}]`;
+}
+
+/** A key's value as a path writes it: quoted, `null` without one, and a list in brackets. */
+function keyText(object: EObject, key: EAttribute): string {
+  const text = (value: unknown): string => {
+    const literal = literalOf(key, value);
+    return literal === null ? "null" : `'${literal.replace(KEY_ESCAPES, escapeCharacter)}'`;
+  };
+  const value = object.eGet(key);
+  return key.many ? `[${(value as EList<unknown>).toArray().map(text).join(",")}]` : text(value);
+}
+
+/** The characters the recordings show escaped in a key's value. `?`, `[`, `]` and non-ASCII ones are not. */
+const KEY_ESCAPES = /[\x00-\x20"#%&',/:<>]/g;
+
+function escapeCharacter(ch: string): string {
+  return `%${ch.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0")}`;
+}
+
+function literalOf(attribute: EAttribute, value: unknown): string | null {
+  const type = attribute.eAttributeType;
+  return type === null ? null : convertToString(type, value);
+}
+
+/**
+ * The first object of a many-valued reference that has the values between the brackets of a
+ * segment such as `@employees[first='Ann',last='Lee']`, or null. Any attributes of the reference's
+ * type may be named, in any order, not only its keys. Throws `IllegalArgument` when the text is
+ * malformed, names no attribute or gives a value its type can't read (`resources/keyed-lookup`).
+ */
+export function keyedChild(parent: EObject, reference: EReference, text: string): EObject | null {
+  const wanted: [EAttribute, string | null | (string | null)[]][] = [];
+  let at = 0;
+  const malformed = () => illegalArgument(`'${text}' does not select an object of '${reference.name}' by its values`);
+  const value = (attribute: EAttribute): string | null => {
+    if (text.startsWith("null", at)) {
+      at += 4;
+      return null;
+    }
+    const quote = text[at];
+    const end = quote === "'" || quote === '"' ? text.indexOf(quote, at + 1) : -1;
+    if (end < 0) {
+      throw malformed();
+    }
+    const type = attribute.eAttributeType;
+    const plain = decode(text.slice(at + 1, end));
+    at = end + 1;
+    return type === null ? plain : literalOf(attribute, createFromString(type, plain));
+  };
+  while (at < text.length) {
+    const equals = text.indexOf("=", at);
+    const attribute = equals < 0 ? null : reference.eReferenceType?.getEStructuralFeature(text.slice(at, equals));
+    if (attribute === null || attribute === undefined || attribute.isReference) {
+      throw malformed();
+    }
+    at = equals + 1;
+    if (at === text.length) {
+      throw indexOutOfBounds(at, at);
+    }
+    if (text[at] === "[") {
+      const list: (string | null)[] = [];
+      at++;
+      while (text[at] !== "]") {
+        list.push(value(attribute as EAttribute));
+        if (text[at] === ",") {
+          at++;
+        } else if (text[at] !== "]") {
+          throw malformed();
+        }
+      }
+      at++;
+      wanted.push([attribute as EAttribute, list]);
+    } else {
+      wanted.push([attribute as EAttribute, value(attribute as EAttribute)]);
+    }
+    if (at < text.length && text[at++] !== ",") {
+      throw malformed();
+    }
+  }
+  const matches = (object: EObject): boolean =>
+    wanted.every(([attribute, literal]) => {
+      const held = object.eGet(attribute);
+      if (!attribute.many) {
+        return literalOf(attribute, held) === literal;
+      }
+      const values = (held as EList<unknown>).toArray();
+      return Array.isArray(literal) && values.length === literal.length && values.every((v, i) => literalOf(attribute, v) === literal[i]);
+    });
+  return (parent.eGet(reference) as EList<EObject>).toArray().find(matches) ?? null;
 }
 
 /**

@@ -1,0 +1,235 @@
+{
+  "id": "resources/keyed-fragments-in-groups",
+  "level": 1,
+  "description": "Paths of objects whose keyed reference belongs to a feature map, and of objects keyed by a many-valued attribute.",
+  "metamodel": "metamodels/keyed.ecore",
+  "steps": [
+    {
+      "op": "createResource",
+      "as": "r1",
+      "uri": "mem:/k.xmi"
+    },
+    {
+      "op": "create",
+      "class": "Bag",
+      "as": "b"
+    },
+    {
+      "op": "resourceAdd",
+      "resource": "r1",
+      "value": {
+        "ref": "b"
+      }
+    },
+    {
+      "op": "create",
+      "class": "Item",
+      "as": "i1"
+    },
+    {
+      "op": "set",
+      "target": "i1",
+      "feature": "code",
+      "value": "one"
+    },
+    {
+      "op": "create",
+      "class": "Item",
+      "as": "i2"
+    },
+    {
+      "op": "set",
+      "target": "i2",
+      "feature": "code",
+      "value": "two"
+    },
+    {
+      "op": "create",
+      "class": "Item",
+      "as": "i3"
+    },
+    {
+      "op": "set",
+      "target": "i3",
+      "feature": "code",
+      "value": "one"
+    },
+    {
+      "op": "addAll",
+      "target": "i1",
+      "feature": "tags",
+      "values": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "op": "addAll",
+      "target": "b",
+      "feature": "items",
+      "values": [
+        {
+          "ref": "i1"
+        },
+        {
+          "ref": "i2"
+        }
+      ]
+    },
+    {
+      "op": "addAll",
+      "target": "b",
+      "feature": "spares",
+      "values": [
+        {
+          "ref": "i3"
+        }
+      ]
+    },
+    {
+      "op": "create",
+      "class": "Item",
+      "as": "i4"
+    },
+    {
+      "op": "set",
+      "target": "i4",
+      "feature": "code",
+      "value": "t"
+    },
+    {
+      "op": "addAll",
+      "target": "i4",
+      "feature": "tags",
+      "values": [
+        "p",
+        "q"
+      ]
+    },
+    {
+      "op": "addAll",
+      "target": "b",
+      "feature": "tagged",
+      "values": [
+        {
+          "ref": "i4"
+        }
+      ]
+    },
+    {
+      "op": "fragment",
+      "target": "i1"
+    },
+    {
+      "op": "fragment",
+      "target": "i2"
+    },
+    {
+      "op": "fragment",
+      "target": "i3"
+    },
+    {
+      "op": "fragment",
+      "target": "i4"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@items[code='two']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@items.1"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@spares[code='one']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@group[code='two']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@group.2"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@items[tags='x']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@tagged[tags=['p','q']]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@tagged[tags=['p']]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@tagged[tags=['q','p']]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@tagged[tags=[]]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@tagged[tags='p']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@tagged[tags=null]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@tagged[tags=['p','q']"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@tagged[tags=['p' 'q']]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@tagged[code='t',tags=['p','q']]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@tagged[tags=['p','q'],code='t']"
+    },
+    {
+      "op": "clear",
+      "target": "i4",
+      "feature": "tags"
+    },
+    {
+      "op": "fragment",
+      "target": "i4"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@tagged[tags=[]]"
+    },
+    {
+      "op": "objectAt",
+      "resource": "r1",
+      "fragment": "//@tagged[tags=null]"
+    }
+  ]
+}

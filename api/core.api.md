@@ -432,6 +432,7 @@ export class EReference extends EStructuralFeature {
     get defaultValue(): null;
     // (undocumented)
     protected eDerivedGet(id: number, feature: EStructuralFeature): unknown;
+    get eKeys(): EList<EAttribute>;
     // (undocumented)
     get eOpposite(): EReference | null;
     get eReferenceType(): EClass | null;
